@@ -137,11 +137,14 @@ def chg_col(s):
     return DN if s.strip().startswith(('-', '−', '▼')) else UP if s.strip().startswith(('+', '▲')) else INK
 
 
+LABEL = ['간밤 미장']  # 대본 'label' 로 바꿈(예: 월요일 '주말 미장')
+
+
 def header(d, date, wd):
     m, dd = int(date[5:7]), int(date[8:10])
     d.text((X0, 150), '미국주식 늬우스', font=F('Bold', 40), fill=MUTE)
     d.text((X0, 200), f'{m}월 {dd}일', font=F('Black', 120), fill=INK)
-    d.text((X0 + d.textlength(f'{m}월 {dd}일', font=F('Black', 120)) + 22, 262), f'({wd}) 간밤 미장', font=F('ExtraBold', 52), fill=INK)
+    d.text((X0 + d.textlength(f'{m}월 {dd}일', font=F('Black', 120)) + 22, 262), f"({wd}) {LABEL[0]}", font=F('ExtraBold', 52), fill=INK)
     d.line((X0, 350, X1, 350), fill=INK, width=5)
 
 
@@ -256,7 +259,7 @@ def thumbnail(V, out):
     m, dd = int(V['date'][5:7]), int(V['date'][8:10])
     d.rectangle((0, 0, W, 760), fill=INK)
     d.text((W // 2, 300), f'{m}.{dd}', font=F('Black', 330), fill=PAPER, anchor='mm')
-    d.text((W // 2, 590), f"({V['wd']}) 간밤 미장 요약", font=F('ExtraBold', 76), fill=PAPER, anchor='mm')
+    d.text((W // 2, 590), f"({V['wd']}) {V.get('label', '간밤 미장')} 요약", font=F('ExtraBold', 76), fill=PAPER, anchor='mm')
     T = V.get('thumb', {})
     y = 900
     for ln in wrap(d, T.get('head', ''), F('Black', 118), X1 - X0)[:3]:
@@ -270,6 +273,7 @@ def thumbnail(V, out):
 
 def main(spec, outdir, dry=False):
     V = json.load(open(spec, encoding='utf-8'))
+    LABEL[0] = V.get('label', '간밤 미장')
     os.makedirs(outdir, exist_ok=True)
     tmp = os.path.join(outdir, 'tmp'); os.makedirs(tmp, exist_ok=True)
     voice = Voice(dry)
