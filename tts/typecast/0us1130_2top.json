@@ -1,0 +1,84 @@
+{
+ "name": "0us1130_2top",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "이번 주 미장 달력, 핵심은 젠슨 황 청문회와 고용보고서예요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "월요일 마감엔 앤트로픽이 지수에 들어가요. 금요일 구십일 달러, 약 십이만 원대였죠. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "수요일 새벽 마벨, 목요일 아침 세일즈포스 실적이 나와요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "황 CEO는 화요일 하원 비공개 면담, 금요일 자정엔 상원 청문회에 나가요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "근데 말이죠, 연준은 지금 침묵 기간이라 지표 하나하나가 더 크게 읽혀요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_0_c1",
+   "text": "금요일 밤 고용보고서, 일자리 구만 개, 실업률 사 점 일 퍼센트 예상이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s06_0_c1",
+   "text": "반등했지만 불확실하다는 말과, 인상은 거의 확실하다는 시각이 함께 나와요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_0_c1",
+   "text": "그리고 다음 주 목요일 새벽, 연준 금리 결정이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s08_0_c1",
+   "text": "매일 아침 미장 이슈, 내일도 들고 올게요. 구독해 두세요! ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s08_1_c1",
+   "text": "그럼 이번 주 달력, 다시 볼까요? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}

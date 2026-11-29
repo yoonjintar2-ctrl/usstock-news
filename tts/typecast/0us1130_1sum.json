@@ -1,0 +1,147 @@
+{
+ "name": "0us1130_1sum",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_00_c1",
+   "text": "십일월 삼십일 월요일, 출근길 미장 주말 요약입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s00_01_c1",
+   "text": "지난 금요일 미국 증시는 짧은 장에서 나스닥이 이 점 삼 퍼센트, 반도체 지수는 사 점 칠 퍼센트 올랐습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s00_02_c1",
+   "text": "그런데 주말 사이 분위기는 조금 달랐습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_00_c1",
+   "text": "첫 번째, 비트코인이 주말 내내 육만 달러, 약 팔천만 원 아래에 머물렀습니다. 일요일엔 오만 팔천오백 달러 부근까지 밀렸습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_01_c1",
+   "text": "십일월 한 달 비트코인 현물 이티에프에서 오십칠억 팔천만 달러, 약 칠조 칠천억 원이 빠져 월간 사상 최대였습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_02_c1",
+   "text": "십이월 금리 인상 걱정이 코인에서 먼저 나타났다는 해석입니다. 자세한 건 이슈 영상에서 볼게요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_00_c1",
+   "text": "두 번째, 산유국 모임 OPEC 플러스가 내년 일분기 생산 목표를 그대로 두기로 했습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_01_c1",
+   "text": "유가는 이달 들어 이십 퍼센트 가까이 내렸고, 금요일 WTI는 팔십삼달러, 약 십일만 원이었습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_02_c1",
+   "text": "회원국 대부분이 이미 최대치 가까이 생산하고 있어 실제 공급 변화는 크지 않을 거란 분석입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_00_c1",
+   "text": "그 밖의 주말 뉴스입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_01_c1",
+   "text": "젠슨 황 엔비디아 씨이오가 이번 주 하원 비공개 면담과 상원 공개 청문회에 나갑니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_02_c1",
+   "text": "연준은 십이월 회의까지 말을 아끼는 침묵 기간에 들어갔고, 선물 시장은 영 점 이오 퍼센트포인트 인상 가능성을 약 구십구 퍼센트로 봅니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_03_c1",
+   "text": "앤트로픽은 오늘 장 마감 기준으로 MSCI 지수에 들어가고, 바이낸스는 십이월 일일부터 홍콩 주식을 토큰으로 거래하게 합니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_00_c1",
+   "text": "이번 주 일정입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_01_c1",
+   "text": "수요일 새벽 마벨, 목요일 아침 세일즈포스 실적이 나오고, 금요일 영시엔 황 씨이오 상원 청문회가 열립니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_02_c1",
+   "text": "그리고 금요일 밤 십시 반, 십일월 고용보고서가 이번 주 가장 큰 숫자입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_00_c1",
+   "text": "매일 아침 미장 소식, 내일도 들고 올게요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_01_c1",
+   "text": "구독하고, 매일 아침 미국주식 소식을 받아보세요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_02_c1",
+   "text": "그럼 주말 사이 무슨 일이 있었는지, 처음부터 다시 볼까요? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
