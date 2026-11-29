@@ -1,125 +1,122 @@
 {
- "date": "2026-11-28",
- "no": 8,
- "weekday": "토",
- "session": "2026-11-27(금) 뉴욕장 · 블랙프라이데이 조기 폐장",
+ "date": "2026-11-30",
+ "no": 9,
+ "weekday": "월",
+ "session": "주말 요약 · 지난 금요일 종가 기준",
  "publisher": "샌디스크 올인",
  "fx": {
   "usdkrw": {
    "v": 1333.09,
    "src": "https://finance.yahoo.com/quote/KRW%3DX/history",
-   "asof": "2026-11-28 06:30 KST 시세"
+   "asof": "2026-11-30 06:00 KST 시세"
   }
  },
  "top": {
-  "kicker": "지금 가장 중요한 뉴스 · 메모리 반등",
-  "title": "샌디스크 +16.0%, 마이크론 +7.6%…블랙프라이데이 짧은 장, 반도체 지수 +4.7%",
-  "img": "img/2026-11-28-top.jpg",
+  "kicker": "주말 가장 큰 뉴스 · 비트코인",
+  "title": "비트코인 주말 6만 달러(약 8,000만 원) 아래…11월 ETF 유출 '사상 최대'",
+  "img": "img/2026-11-30-top.jpg",
   "points": [
    {
-    "t": "미국 증시는 미 동부 13:00에 일찍 닫은 짧은 장에서 크게 올랐습니다. 나스닥 +2.31%, S&P 500 +1.60%, 다우 +1.18%였습니다.",
-    "src": "https://www.stocktitan.net/articles/stock-market-today-live-november-27-2026"
+    "t": "비트코인은 토요일(미 동부 12:35) 59,507.7달러(약 7933만 원)로, 한 주 고점 64,516달러보다 약 7.8% 낮았습니다.",
+    "src": "https://www.investing.com/news/cryptocurrency-news/bitcoin-price-today-falls-below-60k-as-whales-buy-dip-etf-outflows-mount-5054180"
    },
    {
-    "t": "필라델피아 반도체 지수는 9,187로 +4.69% 올라 이날 가장 강한 업종이었습니다.",
-    "src": "https://finance.yahoo.com/quote/%5ESOX/history"
+    "t": "일요일엔 58,500달러(약 7799만 원) 부근까지 더 밀렸고, 전체 암호화폐 시가총액은 약 2.01조 달러였습니다.",
+    "src": "https://crypto.news/crypto-market-watch-bitcoin-wlfi-rain-bitway/"
    },
    {
-    "t": "샌디스크는 85.36달러(약 11만 원)로 +15.96% 올라 메모리·저장장치 반등을 이끌었다고 보도됐습니다. 씨게이트 +7.9%, 웨스턴디지털 +7.2%, 마이크론 +7.6%도 함께 올랐습니다.",
-    "src": "https://www.tipranks.com/news/sandisk-stock-sndk-soars-to-lead-a-rally-in-memory-and-storage-stocks-on-black-friday"
+    "t": "미국 비트코인 현물 ETF에서 11월에만 57.8억 달러(약 7.7조 원)가 빠져 월간 기준 사상 최대였습니다(종전 6월 45.1억 달러). 금요일까지 8거래일 연속 유출이었습니다.",
+    "src": "https://www.investing.com/news/cryptocurrency-news/bitcoin-price-today-falls-below-60k-as-whales-buy-dip-etf-outflows-mount-5054180"
    },
    {
-    "t": "샌디스크는 고점에서 75% 가까이 빠진 뒤라 '지나치게 팔린 데서 나온 반등'이라는 해석이 많았습니다.",
-    "src": "https://cryptobriefing.com/sandisk-stock-surges-oversold-bounce/"
+    "t": "비트코인은 11월 들어 약 22% 내렸고, 코인마켓캡 공포·탐욕 지수는 10 안팎(극단적 공포)까지 떨어졌다고 보도됐습니다.",
+    "src": "https://finance.biggo.com/news/be654266-4a0d-40a0-af0c-4258bda840b6"
    },
    {
-    "t": "추수감사절 휴장 중 중국 반도체주가 정부 지원 신호로 사상 최대 폭 올랐고, 이 흐름이 세계 반도체주 반등으로 번졌다고 전해졌습니다.",
-    "src": "https://api.finexus.net/api/news/earnings/130006/html"
+    "t": "10월 근원 PCE가 3.3%로 높게 나온 뒤 12월 연준 금리 인상이 사실상 확정처럼 가격에 반영된 것이 부담으로 꼽혔습니다.",
+    "src": "https://finance.biggo.com/news/be654266-4a0d-40a0-af0c-4258bda840b6"
    }
   ],
   "risks": [
    {
-    "t": "샌디스크는 반등에도 52주 고점보다 71% 낮고, 200일선(161달러, 약 21만 원)보다 한참 아래입니다. 이틀 전엔 트렌드포스가 내년 낸드 값 전망을 낮췄습니다.",
-    "src": "https://247wallst.com/investing/2026/11/27/sandisk-surges-16-as-memory-stocks-extend-their-rebound-can-sndk-stock-blast-through-100-before-2026-ends/"
+    "t": "1,000~10,000개를 가진 큰손 지갑은 9/30~11/21 사이 비트코인 약 12.1만 개를 사 모았다는 크립토퀀트 집계도 있어, 파는 쪽만 있는 건 아닙니다.",
+    "src": "https://www.investing.com/news/cryptocurrency-news/bitcoin-price-today-falls-below-60k-as-whales-buy-dip-etf-outflows-mount-5054180"
    },
    {
-    "t": "조기 폐장이라 거래가 얇았습니다. 나스닥 종합 거래량은 20일 평균의 약 0.53배에 그쳐, 다음 주 정규 거래에서 다시 확인이 필요합니다.",
-    "src": "https://finance.yahoo.com/quote/%5EIXIC/history"
+    "t": "주말 코인 시장은 거래가 얇아 월요일 미국장에서 코인 관련주(코인베이스·스트래티지 등)가 같은 방향으로 움직인다고 단정할 수 없습니다.",
+    "src": "https://crypto.news/crypto-market-watch-bitcoin-wlfi-rain-bitway/"
    }
   ],
-  "why": "한 달 새 절반 넘게 빠졌던 메모리주가 하루 만에 크게 튄 날입니다. 낸드 값 걱정은 그대로라 바닥을 확인했다고 보긴 이르지만, 팔 사람은 다 팔았다는 신호인지 다음 주 거래량과 함께 봐야 합니다.",
+  "why": "비트코인은 위험 자산 심리를 가장 먼저 보여 주는 온도계로 읽힙니다. 금요일 미국 증시는 크게 올랐지만 주말 코인은 반등을 이어 가지 못했습니다. 금리 인상 우려가 코인에서 먼저 나타난 것인지, 이번 주 고용보고서 전까지 봐야 합니다.",
   "watch": [
-   "샌디스크가 100달러(약 13만 원) 위로 다시 올라서는지",
-   "12/1(화) 마벨 실적 · 12/1~3 황 엔비디아 CEO 의회 일정",
-   "반도체 ETF(SOXX)가 20일선 143달러(약 19만 원)를 되찾는지"
+   "비트코인이 20일선(약 64,500달러, 약 8598만 원)을 되찾는지",
+   "비트코인 현물 ETF 유출이 9거래일째로 이어지는지",
+   "12/4(금) 22:30 11월 고용보고서"
   ],
   "src": [
    {
-    "t": "StockTitan 마감",
-    "u": "https://www.stocktitan.net/articles/stock-market-today-live-november-27-2026"
+    "t": "Investing.com(11/28)",
+    "u": "https://www.investing.com/news/cryptocurrency-news/bitcoin-price-today-falls-below-60k-as-whales-buy-dip-etf-outflows-mount-5054180"
    },
    {
-    "t": "TipRanks(샌디스크)",
-    "u": "https://www.tipranks.com/news/sandisk-stock-sndk-soars-to-lead-a-rally-in-memory-and-storage-stocks-on-black-friday"
+    "t": "crypto.news(11/29)",
+    "u": "https://crypto.news/crypto-market-watch-bitcoin-wlfi-rain-bitway/"
    },
    {
-    "t": "24/7 Wall St.(샌디스크)",
-    "u": "https://247wallst.com/investing/2026/11/27/sandisk-surges-16-as-memory-stocks-extend-their-rebound-can-sndk-stock-blast-through-100-before-2026-ends/"
-   },
-   {
-    "t": "CryptoBriefing",
-    "u": "https://cryptobriefing.com/sandisk-stock-surges-oversold-bounce/"
-   },
-   {
-    "t": "Investing.com",
-    "u": "https://www.investing.com/news/stock-market-news/why-is-sandisk-stock-rallying-today-93CH-5053600"
+    "t": "BigGo Finance",
+    "u": "https://finance.biggo.com/news/be654266-4a0d-40a0-af0c-4258bda840b6"
    }
   ],
   "react": [
    {
     "p": "분석",
-    "t": "샌디스크가 메모리·저장장치 랠리의 선봉이었다는 평가",
-    "u": "https://www.tipranks.com/news/sandisk-stock-sndk-soars-to-lead-a-rally-in-memory-and-storage-stocks-on-black-friday"
+    "t": "큰손은 오히려 저가 매수 중인데 ETF 자금은 계속 빠진다는 엇갈린 신호",
+    "u": "https://www.investing.com/news/cryptocurrency-news/bitcoin-price-today-falls-below-60k-as-whales-buy-dip-etf-outflows-mount-5054180"
    },
    {
     "p": "분석",
-    "t": "연말 전에 100달러(약 13만 원)를 다시 뚫을 수 있을지 묻는 시각",
-    "u": "https://247wallst.com/investing/2026/11/27/sandisk-surges-16-as-memory-stocks-extend-their-rebound-can-sndk-stock-blast-through-100-before-2026-ends/"
+    "t": "ETF 이탈이 비트코인 매수 기반을 약하게 만든다는 해석",
+    "u": "https://finance.biggo.com/news/be654266-4a0d-40a0-af0c-4258bda840b6"
    },
    {
     "p": "분석",
-    "t": "75% 급락 뒤 나온 과매도 반등이라는 해석",
-    "u": "https://cryptobriefing.com/sandisk-stock-surges-oversold-bounce/"
-   },
-   {
-    "p": "시장",
-    "t": "메모리주가 '돌아왔다'며 두 자릿수 급등을 반기는 분위기",
-    "u": "https://www.tradingview.com/news/benzinga:0c8e25b38094b:0-sandisk-stock-jumps-double-digits-as-memory-names-roar-back/"
-   },
-   {
-    "p": "시장",
-    "t": "추수감사절 직전 매도를 되돌린 반등이라는 평",
-    "u": "https://finance.biggo.com/news/b23e9b57-9b30-403b-9a7e-4fca339a86c3"
+    "t": "반감기 주기상 4분기에 바닥이 올 수 있다는 기대도 일부",
+    "u": "https://finance.biggo.com/news/be654266-4a0d-40a0-af0c-4258bda840b6"
    },
    {
     "p": "분석",
-    "t": "샌디스크가 엔비디아보다 더 올라, 두들겨 맞은 메모리주로 돈이 돌아왔다는 해석",
-    "u": "https://coinpaper.com/39526/sandisk-outperforms-nvidia-as-investors-return-to-battered-memory-chip-stocks"
+    "t": "ETF 유출만으로 전체 흐름을 판단하긴 이르다는 시각",
+    "u": "https://www.investing.com/analysis/bitcoin-below-59000-why-etf-outflows-may-not-tell-the-whole-story-200692289"
    },
    {
     "p": "시장",
-    "t": "왜 오르는지 묻는 투자자가 많아 원인 정리 기사가 따로 나옴",
-    "u": "https://www.investing.com/news/stock-market-news/why-is-sandisk-stock-rallying-today-93CH-5053600"
+    "t": "아크 인베스트가 자기 비트코인 ETF 지분까지 팔았다는 소식에 주목",
+    "u": "https://www.unlock-bc.com/en/bitcoin-below-59000-ark-invest-etf-outflows"
+   },
+   {
+    "p": "시장",
+    "t": "주말 내내 6만 달러(약 7999만 원) 아래에 갇혀 극단적 공포라는 분위기",
+    "u": "https://github.com/elixirevo/agentic-blog/releases/tag/post-2026-11-29-crypto-briefing"
+   },
+   {
+    "p": "회사",
+    "t": "바이낸스는 시장 거래 내역을 들여다보고 있다고 공지",
+    "u": "https://crypto.news/crypto-market-watch-bitcoin-wlfi-rain-bitway/"
+   },
+   {
+    "p": "시장",
+    "t": "월드리버티(WLFI) 토큰 일주일 65% 급락에 투자자 불만이 쏟아짐",
+    "u": "https://crypto.news/crypto-market-watch-bitcoin-wlfi-rain-bitway/"
    },
    {
     "p": "분석",
-    "t": "반도체 ETF도 함께 올라 업종 전체 반등이라는 시각",
-    "u": "https://tickeron.com/blogs/why-is-vaneck-semiconductor-etf-smh-etf-up-2-08-today-48461/"
+    "t": "금요일 종가 뒤에도 주말 사이 더 밀렸다는 주간 정리",
+    "u": "https://palmafutures.substack.com/p/sunday-post-recap-and-week-ahead-895"
    },
    {
     "p": "시장",
-    "t": "선물부터 AI·기술주가 반등을 이끌었다는 장 전 분위기",
-    "u": "https://api.finexus.net/api/news/events/e0fbb820-e69c-4351-bab1-46f25cdc6e2b/html"
+    "t": "코인 관련주를 따로 묶어 지켜보는 목록이 다시 나옴",
+    "u": "https://www.marketbeat.com/instant-alerts/list-bitcoin-stocks-to-watch-today-november-29th-2026-11-29/"
    }
   ]
  },
@@ -196,7 +193,7 @@
     }
    }
   ],
-  "note": "블랙프라이데이라 미 동부 13:00(한국 03:00)에 일찍 닫았습니다. 반도체 지수가 +4.69%로 가장 강했고 러셀 2000도 +1.71% 올랐습니다.",
+  "note": "지난 금요일(11/27) 짧은 장 종가 기준입니다. 반도체 지수가 +4.69%로 가장 강했습니다. 주말 사이 미국 증시는 열리지 않았고, 선물은 한국 시간 월요일 08:00에 거래를 다시 시작합니다.",
   "src": "https://www.stocktitan.net/articles/stock-market-today-live-november-27-2026"
  },
  "gauges": [
@@ -304,8 +301,8 @@
      120,
      200
     ],
-    "b": "r7d4mrS/Xj7/kp2AgqO9YD//iKN/oZm7Y0D/n6uXpZu6ZkH/wMy/y6O7akP/ytC8vKm7bkT/wsOoq7K8cUX/vsWzw7m8dUb/wsWwsru8eEf/lKSSlrG6fEj/laKLkKi3f0n/nZ1/i6G0g0r/fpF6iJWwhkr/kqKHoZKtiUv/obahtJirjU3/rLaorJ6pkE7/rLeYoqKmk0//qrSosKqklk//qKqboaqlmVD/nKWTpKelm1H/prWitKmmnVL/s7mquK2poFP/rrGhpKupoVT/q7Kmr62po1b/t7mst7GopFf/srKfpK6npVj/jZyFk6empln/nKGSkqOjp1r/n6SaoqCjqFr/m6Kam5ujqVv/hYt3gJSiqVz/foR1eI6hqVz/hYZudomgql3/cXhlc3+eql3/c3xdXnOZqV7/coJwf3OXqV//ipB5i3eWqWD/j6iOpoCWqWH/rsuux5GXqmP/zM67vKSZqmT/t8K0u7CZqmX/xM3BzL2aqmf/y83FyMOcq2n/y8u8wMKdqmr/y8zEx8Sdq2z/ydXI0cmgq23/1NTKzsmjrG//0NHJycmlrHH/u7+3uMimrHL/vcCzusWorHP/tLerrb6qrHX/tLess7mtq3b/ra+mqbKwq3j/sbWssbGzqnn/r7OrsK+3qXr/u8W3xLS6qXz/w8y8vra9qH3/u722vLq+qH//rLeqr7m9qIBZr7attbq9qYJausm6xrq9qYRbx8nAw7u9qoVcxMS7v7y8q4dduryztr28q4leq7Oprry7q4pfuL+4urq5q4xgq7qqs7a4q45hsbKnqbK2qpBhr7Wgqa+2qpFivMC4vrO2q5Njw8W6w7W3rJZjzeTM4b65rZhk4+nj58q8r5pl5eXV2NO+sJ1mztnM2NjAsJ9n2eHV3t7CsaFo2NrN0tvDsqNp1tfN0dbEsqRp1uDU1NbFs6Zq2tvO1dXHtKhr5ezg5NbJtals5vXm8t3Ltqtt+v74+OXOt6xu8PXr9evRuK5v7/Pe5O7Uua9w6+7n7fDWurBx7O3l5+7ZvLFy4ujg5ercvbJz3OHHzOLdvrN0vc+5zd3ev7R1ysursdHdwLR1vci7v8ncwbV2usezv8HawrZ3x9DDzMLZw7Z4ubymqrvXxbd4pa+jqLnUxbd5q7mpsrbSxrh6uMS1wbfSxrh6xMe+xbXRxrh7tLits7fPxrh7lpqCj7LLxrh8l6CAgajFxLd8hZCFi53Aw7d9mayXnZW7w7d+lJVVWIO0wbZ+ZnFhZXuuv7V+botuhnypvrV+fIdwfHmkvbR/j5mJkHahvLR/fpZ9i4Cdu7SAjY5zgIaburOAcnRfYX+WubKAYmNIWXeRuLGAYGNTXW2MtrCBcHZCQ1+GtK+BNUEABUZ+sa2BVlo/TUJ5r6yBPEMuPDxyrauBFTYGNDRrq6qBRlA5TzdmqqmC",
-    "vb": "rnyIYVhWYl9SZWNfWVVQTWE5UENAMkU4PktmOEAtU1FRYWx+YFVxPz87Mjc3PC0yXUQ/P0ctJzZBPUMsOD42MzsyQzJER1pYTD83OU8zOERBMDIwXigwNmNef0Y6PXo5Pzs6SKFoR3b3hmhKVUZQUmlVh/+hbZs/",
+    "b": "r7d4mrS/Xj7/kp2AgqO9YD//iKN/oZm7Y0D/n6uXpZu6ZkH/wMy/y6O7akP/ytC8vKm7bkT/wsOoq7K8cUX/vsWzw7m8dUb/wsWwsru8eEf/lKSSlrG6fEj/laKLkKi3f0n/nZ1/i6G0g0r/fpF6iJWwhkr/kqKHoZKtiUv/obahtJirjU3/rLaorJ6pkE7/rLeYoqKmk0//qrSosKqklk//qKqboaqlmVD/nKWTpKelm1H/prWitKmmnVL/s7mquK2poFP/rrGhpKupoVT/q7Kmr62po1b/t7mst7GopFf/srKfpK6npVj/jZyFk6empln/nKGSkqOjp1r/n6SaoqCjqFr/m6Kam5ujqVv/hYt3gJSiqVz/foR1eI6hqVz/hYZudomgql3/cXhlc3+eql3/c3xdXnOZqV7/coJwf3OXqV//ipB5i3eWqWD/j6iOpoCWqWH/rsuux5GXqmP/zM67vKSZqmT/t8K0u7CZqmX/xM3BzL2aqmf/y83FyMOcq2n/y8u8wMKdqmr/y8zEx8Sdq2z/ydXI0cmgq23/1NTKzsmjrG//0NHJycmlrHH/u7+3uMimrHL/vcCzusWorHP/tLerrb6qrHX/tLess7mtq3b/ra+mqbKwq3j/sbWssbGzqnn/r7OrsK+3qXr/u8W3xLS6qXz/w8y8vra9qH3/u722vLq+qH//rLeqr7m9qID/r7attbq9qYJausm6xrq9qYRbx8nAw7u9qoVcxMS7v7y8q4dduryztr28q4leq7Oprry7q4pfuL+4urq5q4xgq7qqs7a4q45hsbKnqbK2qpBhr7Wgqa+2qpFivMC4vrO2q5Njw8W6w7W3rJZjzeTM4b65rZhk4+nj58q8r5pl5eXV2NO+sJ1mztnM2NjAsJ9n2eHV3t7CsaFo2NrN0tvDsqNp1tfN0dbEsqRp1uDU1NbFs6Zq2tvO1dXHtKhr5ezg5NbJtals5vXm8t3Ltqtt+v74+OXOt6xu8PXr9evRuK5v7/Pe5O7Uua9w6+7n7fDWurBx7O3l5+7ZvLFy4ujg5ercvbJz3OHHzOLdvrN0vc+5zd3ev7R1ysursdHdwLR1vci7v8ncwbV2usezv8HawrZ3x9DDzMLZw7Z4ubymqrvXxbd4pa+jqLnUxbd5q7mpsrbSxrh6uMS1wbfSxrh6xMe+xbXRxrh7tLits7fPxrh7lpqCj7LLxrh8l6CAgajFxLd8hZCFi53Aw7d9mayXnZW7w7d+lJVVWIO0wbZ+ZnFhZXuuv7V+botuhnypvrV+fIdwfHmkvbR/j5mJkHahvLR/fpZ9i4Cdu7SAjY5zgIaburOAcnRfYX+WubKAYmNIWXeRuLGAYGNTXW2MtrCBcHZCQ1+GtK+BNUEABUZ+sa2BVlo/TUJ5r6yBPEMuPDxyrauBFTYGNDRrq6qBRlA5TzdmqqmC",
+    "vb": "rnyIYVhWYl9SZWNfWVVQTWE5UENAMkU4PktmOEAtU1FRYWx+YFVxPz87Mjc3PC0yXUQ/P0ctJzZBPUMsOD42MzsyQzJER1pYTD83OU8zOERBMDIwXigwNmNef0Y6PXo5Pzs6SKFoR3b3hmhKVUZQUmlVh/+hbZtD",
     "vmax": 134753507,
     "dates": [
      "2026-06-09",
@@ -431,19 +428,19 @@
     ]
    },
    "brief": "어제 거래량은 최근 20거래일 평균의 0.52배로 적은 편이라, 2.31% 반등에 힘이 실리지는 않았습니다. 200일선 25,173(+4.3%) 돌파를 시험하는 자리이고, 밀리면 20일 저점 22,513(-6.7%)가 받침입니다.",
-   "headline": "+2.31%, 짧은 장 강한 양봉",
+   "headline": "이번 주 관문: 20일선 회복 · 금요일 +2.31%",
    "an": [
     [
-     "어제",
-     "나스닥는 23,958.46에서 시작해 24,129.50(+2.31%)로 끝났습니다. 짧은 장이었고 거래량은 평소보다 적었습니다."
+     "지난 금요일",
+     "나스닥는 23,958.46에서 시작해 24,129.50(+2.31%)로 끝났습니다. 조기 폐장이라 거래량은 평소보다 적었습니다."
     ],
     [
      "최근 대비",
      "1주 +1.1%, 1달 -9.1%, 52주 고점 대비 -13.0%입니다."
     ],
     [
-     "앞으로",
-     "20일선 24,609.76은 +2.0% 위, 200일선 25,172.96은 +4.3% 위입니다. RSI는 44입니다."
+     "이번 주",
+     "20일선 24,609.76은 +2.0% 위, 200일선 25,172.96은 +4.3% 위입니다. 정규 거래량이 돌아오는 이번 주에 20일선을 되찾는지가 첫 관문입니다."
     ]
    ]
   },
@@ -525,8 +522,8 @@
      120,
      200
     ],
-    "b": "k59ehZmdNxv/fIhlZYqcOhz/a4xjh4CbPR7/i5h/kYOaQB//p7insYqcRCH/sLSlppGdSSL/qayJjpmeTCP/oKabo5+fUST/o6uYnKGfVCb/gI97f5eeWCf/gZB4fo+cXSj/io50fYuaYSn/codtfISXZSr/hpR7k4KVaSv/lKWTo4mUbSz/namWn5CScC7/oq6Qn5aRdC//pbGjraCReDD/p62dpKOSezH/naCOnqOTfjL/oa+er6aVgDT/sLilt6uZgzX/sLSlp6mbhTb/rbKnr6ychzj/trmqtrCdiTr/s7akrLCdizv/laORmKqdjTz/oKeTlKadjj3/oKebpaSdkD7/oqqfo6Cfkj//jZaCi5mgk0D/ipmIjJeglEH/mp6EjJWhlUL/h5aEkJGhlkT/jZZycoeflkX/hpWBk4mel0b/maaJoI2emEf/pMCkvpefmUn/xufF4aeim0r/6/Hd3r2lnUz/2+PX2sunnk7/4ejd59mqoFD/5evj5uGtoVL/6urc3+GvolT/6eni5eKyo1b/6ffp8ue1pVj/9PXs7ui5p1r/8PDk5Oi9qFz/2NzV1ubAql3/3OPY2uTDq1//1djIyNzGq2H/z9fN0dbJrGP/ztDIy9HMrGT/0tTL0tDQrWb/z9XN0c7UrWj/2+PV4NPYrWr/4evY29Xbrmz/19fP1Nfcr27/x87AxtTbsHBAx9PGz9TasXJC1OfU5NXbsnVD5eXZ3dXatHdE3d3P0dXZtnlGzc3Ex9XYt3tHvMG4u9HWt31Jx9LHzMzUt4BKwMq7w8fSuIJLwcK2usLQuYVMvsWlsb7OuYdNxsrBx8DNuolOzc3Ay8DNu4xP1u3W6cfOvY9R6+7n6dHQv5JS6OjW2dnQwJRTz93O2d3QwZdU2ubW4+HRwplV3t7P1N3Qw5xW2NjM0NjQxJ5X1d7Ly9XQxJ9Yz9TCz9PQxaFZ3+bY3tLQxqNb4PHf69fRx6Vc9P7099/TyKdd8PTp8+fVyahf7fLg6ezXyqpg7/jt9fHZy6th9vjx9PLcza1i8fbv9PLez65k6+/W3e3hz7Bl1ObQ4+zi0bFm5OfGzeTi0rJn2eDU1d7h07No0uXP29nh1LVp4era59vh1rZq1tnHztfh17drx83BxNXf2LhsyNjI0tTf2blt2OHS3tXg2blu4efd49Th2bpv2ODV3dfi2btwxsequNXg2btxwM6trs7d2LxysbyvtcbZ17xyx9zH1cPY17x00tN8fK/S1bx0g5SBg6XN07x1jreOsKXJ0r12pq+bqaLG0b12usq2w5/E0b13sMuwu6vC0L14wsOjs7XB0L55p6eJja69z715jI1reaW4zr16fYBqdJWzzLx7ho1NTX+syrt7R1MAB12jxrp7W21HXlOdxLl7TFpEVEyWwrh8L1QXT0SPwLh8ZG9XbkuJvrh9",
-    "vb": "lGaRYGVxkYhPcWFbeGJeT2FVSkpGR0o7Sk5qVTo3XUtGUHdxaWV0S0FJQj44PDU6SkRNQjcuMDo+QUUySTlLN0hNSk5kVG5VO11KPkg+aVBOTD00RCYfLF5JbEE7Nls4NTAzRINWN2nUYlVFQj9BdXlXgf+VbHpB",
+    "b": "k59ehZmdNxv/fIhlZYqcOhz/a4xjh4CbPR7/i5h/kYOaQB//p7insYqcRCH/sLSlppGdSSL/qayJjpmeTCP/oKabo5+fUST/o6uYnKGfVCb/gI97f5eeWCf/gZB4fo+cXSj/io50fYuaYSn/codtfISXZSr/hpR7k4KVaSv/lKWTo4mUbSz/namWn5CScC7/oq6Qn5aRdC//pbGjraCReDD/p62dpKOSezH/naCOnqOTfjL/oa+er6aVgDT/sLilt6uZgzX/sLSlp6mbhTb/rbKnr6ychzj/trmqtrCdiTr/s7akrLCdizv/laORmKqdjTz/oKeTlKadjj3/oKebpaSdkD7/oqqfo6Cfkj//jZaCi5mgk0D/ipmIjJeglEH/mp6EjJWhlUL/h5aEkJGhlkT/jZZycoeflkX/hpWBk4mel0b/maaJoI2emEf/pMCkvpefmUn/xufF4aeim0r/6/Hd3r2lnUz/2+PX2sunnk7/4ejd59mqoFD/5evj5uGtoVL/6urc3+GvolT/6eni5eKyo1b/6ffp8ue1pVj/9PXs7ui5p1r/8PDk5Oi9qFz/2NzV1ubAql3/3OPY2uTDq1//1djIyNzGq2H/z9fN0dbJrGP/ztDIy9HMrGT/0tTL0tDQrWb/z9XN0c7UrWj/2+PV4NPYrWr/4evY29Xbrmz/19fP1Nfcr27/x87AxtTbsHD/x9PGz9TasXJC1OfU5NXbsnVD5eXZ3dXatHdE3d3P0dXZtnlGzc3Ex9XYt3tHvMG4u9HWt31Jx9LHzMzUt4BKwMq7w8fSuIJLwcK2usLQuYVMvsWlsb7OuYdNxsrBx8DNuolOzc3Ay8DNu4xP1u3W6cfOvY9R6+7n6dHQv5JS6OjW2dnQwJRTz93O2d3QwZdU2ubW4+HRwplV3t7P1N3Qw5xW2NjM0NjQxJ5X1d7Ly9XQxJ9Yz9TCz9PQxaFZ3+bY3tLQxqNb4PHf69fRx6Vc9P7099/TyKdd8PTp8+fVyahf7fLg6ezXyqpg7/jt9fHZy6th9vjx9PLcza1i8fbv9PLez65k6+/W3e3hz7Bl1ObQ4+zi0bFm5OfGzeTi0rJn2eDU1d7h07No0uXP29nh1LVp4era59vh1rZq1tnHztfh17drx83BxNXf2LhsyNjI0tTf2blt2OHS3tXg2blu4efd49Th2bpv2ODV3dfi2btwxsequNXg2btxwM6trs7d2LxysbyvtcbZ17xyx9zH1cPY17x00tN8fK/S1bx0g5SBg6XN07x1jreOsKXJ0r12pq+bqaLG0b12usq2w5/E0b13sMuwu6vC0L14wsOjs7XB0L55p6eJja69z715jI1reaW4zr16fYBqdJWzzLx7ho1NTX+syrt7R1MAB12jxrp7W21HXlOdxLl7TFpEVEyWwrh8L1QXT0SPwLh8ZG9XbkuJvrh9",
+    "vb": "lGaRYGVxkYhPcWFbeGJeT2FVSkpGR0o7Sk5qVTo3XUtGUHdxaWV0S0FJQj44PDU6SkRNQjcuMDo+QUUySTlLN0hNSk5kVG5VO11KPkg+aVBOTD00RCYfLF5JbEE7Nls4NTAzRINWN2nUYlVFQj9BdXlXgf+VbHpE",
     "vmax": 151413318,
     "dates": [
      "2026-06-09",
@@ -652,19 +649,19 @@
     ]
    },
    "brief": "어제 거래량은 최근 20거래일 평균의 0.6배로 적은 편이라, 1.60% 반등에 힘이 실리지는 않았습니다. 200일선 7,354(+0.8%) 돌파를 시험하는 자리이고, 밀리면 20일 저점 6,883(-5.7%)가 받침입니다.",
-   "headline": "+1.60%, 200일선 위로 복귀 시도",
+   "headline": "이번 주 관문: 200일선 지키기 · 금요일 +1.60%",
    "an": [
     [
-     "어제",
-     "S&P 500는 7,262.61에서 시작해 7,297.49(+1.60%)로 끝났습니다. 짧은 장이었고 거래량은 평소보다 적었습니다."
+     "지난 금요일",
+     "S&P 500는 7,262.61에서 시작해 7,297.49(+1.60%)로 끝났습니다. 조기 폐장이라 거래량은 평소보다 적었습니다."
     ],
     [
      "최근 대비",
      "1주 +1.7%, 1달 -5.8%, 52주 고점 대비 -7.0%입니다."
     ],
     [
-     "앞으로",
-     "20일선 7,401.97은 +1.4% 위, 200일선 7,354.27은 +0.8% 위입니다. RSI는 45입니다."
+     "이번 주",
+     "20일선 7,401.97은 +1.4% 위, 200일선 7,354.27은 +0.8% 위입니다. 정규 거래량이 돌아오는 이번 주에 20일선을 되찾는지가 첫 관문입니다."
     ]
    ]
   },
@@ -746,8 +743,8 @@
      120,
      200
     ],
-    "b": "w8WNr72lUCD/pricnrCmUyL/qcWpxK2oViT/wdG9zLerWib/4uje58GwXij/4+jHx8W0Yir/2eHOz8+4ZSz/5fTl8Ni9aS///P70/eLDbjH/1eDN0t7GcjP/1NfE0ODHdjX/7u/O5OTKejj/0NTFxtvKfjn/yty329XMgjz/3PXc8dvPhj7/3eLNz9vPiUD/0NapstHNjEH/wc2+v8/Mj0P/pqyZpsXNkkX/oLGgr7fMlEb/xsu9v7TNl0j/t8Ozv7fPmkr/sLOlqLLNnEv/vr+ttLXMnk3/urubqbTJoE7/m6GQlKvGoVD/gpd5jaHDo1H/l5yOj5y+pFL/pKmcp5q6plT/m66bqZq4p1X/oayfpp22qFb/oKONkZ6yqlj/lpd7iJ2vq1n/eHlqc5Kpq1r/cXdcXYOiq1v/c4NwfnuerFz/kZZ8f3ibrF3/dIRvgXaYrF7/k6GRnn+YrV//maOTlIqXrWH/jp6Ilo6VrWL/oaOVn5WTrWP/oaKTk5mSrWT/m5uUl5eRrWb/qKiiopqQrmf/oq+ipZ2Rr2j/pKefpZ6Sr2r/q7KqrKOUsGv/mp6OlaOTsGz/mZuHi56RsG3/ipCHjZmQr2//kpOHi5SQrnD/hYV6gIuPrXH/iIyDhoiQrXL/hYiCiIiSrHP/kZKJkIiTq3X/jI6AgoaTqXb/g4eBhIeUqHf/fH92e4WSp3g+eX51fIKRpno/eH1xfH+PpntAgoyBi4COpXxBlJeQk4OOpH1CkJiQlomOpH9Dio6HiYuNooBEkJWMkZCMoYFFeH12eIyKoINGfX94eoeHnoRHgIN4fIKGnIVIiYyHi4KGmoZJjpeNloOGmYhKoa+erY6ImYlLqLmouJqLmItMtrersqWNmI1NqbOnsq2Pl45OtbqzuLORlpBPtLamrrSTlpFQtbmys7OWlpNRtLixtLOZlpRStb6xu7WclpVUx8zExbiflpdVxMbAxryil5hWyczFxsCll5lXu8G5wMOnl5tZuL2qsMCpl5xatrerrbuqmJ1bp6efoLSsmJ1clKCRoKyumJ5dlZiJi6GvmJ9ee4l3h5mvl59ff4N1dY6tl59fhIZ7fIerlqBgdoJye4ColqBhg4Z9g36llqFicnZjZnehlqFiZW5kaHWelqFjbHhqdHOblqFkeoZ5hHWYlqFliI+EjXeWlqFlhYqAhn2UlaFmaW1ZY3yPlKFnZ2pSVHaJk6BnXmRaXW6EkqBoV2FJUWJ+kZ9oP0EgI053j55oNjgnLkRxjZ5pNEsySEFsi51pQVA/SD1oip1pWWZTXkBmiZxqUmRRXUxkiJxqWVtDT1Jih5trP0M5Ok9ehpprPj8tO01bhZlrQUI1PEZYg5hsR00xMj1VgpdsKywKDTBQgJVsPD0vODBOfpRsJykUGilIfZJtCBkAGSJCe5FtIyoZKCA+epBt",
-    "vb": "1JBqVkdhTVRDblBvX19XVoxJaj5XM0hAWFmHOFc2Ol90gaOXcVleU0IuTD5DMyUyVkk2NkQ4JU5JNkYyOFBMODoxYTRIOzdFN1YrKUAsJzU7JSYrWiw+SV6Qf1FYSIJLUEtJOKNdc5jDqnRrlJeKa3Fid//PpYpg",
+    "b": "w8WNr72lUCD/pricnrCmUyL/qcWpxK2oViT/wdG9zLerWib/4uje58GwXij/4+jHx8W0Yir/2eHOz8+4ZSz/5fTl8Ni9aS///P70/eLDbjH/1eDN0t7GcjP/1NfE0ODHdjX/7u/O5OTKejj/0NTFxtvKfjn/yty329XMgjz/3PXc8dvPhj7/3eLNz9vPiUD/0NapstHNjEH/wc2+v8/Mj0P/pqyZpsXNkkX/oLGgr7fMlEb/xsu9v7TNl0j/t8Ozv7fPmkr/sLOlqLLNnEv/vr+ttLXMnk3/urubqbTJoE7/m6GQlKvGoVD/gpd5jaHDo1H/l5yOj5y+pFL/pKmcp5q6plT/m66bqZq4p1X/oayfpp22qFb/oKONkZ6yqlj/lpd7iJ2vq1n/eHlqc5Kpq1r/cXdcXYOiq1v/c4NwfnuerFz/kZZ8f3ibrF3/dIRvgXaYrF7/k6GRnn+YrV//maOTlIqXrWH/jp6Ilo6VrWL/oaOVn5WTrWP/oaKTk5mSrWT/m5uUl5eRrWb/qKiiopqQrmf/oq+ipZ2Rr2j/pKefpZ6Sr2r/q7KqrKOUsGv/mp6OlaOTsGz/mZuHi56RsG3/ipCHjZmQr2//kpOHi5SQrnD/hYV6gIuPrXH/iIyDhoiQrXL/hYiCiIiSrHP/kZKJkIiTq3X/jI6AgoaTqXb/g4eBhIeUqHf/fH92e4WSp3j/eX51fIKRpno/eH1xfH+PpntAgoyBi4COpXxBlJeQk4OOpH1CkJiQlomOpH9Dio6HiYuNooBEkJWMkZCMoYFFeH12eIyKoINGfX94eoeHnoRHgIN4fIKGnIVIiYyHi4KGmoZJjpeNloOGmYhKoa+erY6ImYlLqLmouJqLmItMtrersqWNmI1NqbOnsq2Pl45OtbqzuLORlpBPtLamrrSTlpFQtbmys7OWlpNRtLixtLOZlpRStb6xu7WclpVUx8zExbiflpdVxMbAxryil5hWyczFxsCll5lXu8G5wMOnl5tZuL2qsMCpl5xatrerrbuqmJ1bp6efoLSsmJ1clKCRoKyumJ5dlZiJi6GvmJ9ee4l3h5mvl59ff4N1dY6tl59fhIZ7fIerlqBgdoJye4ColqBhg4Z9g36llqFicnZjZnehlqFiZW5kaHWelqFjbHhqdHOblqFkeoZ5hHWYlqFliI+EjXeWlqFlhYqAhn2UlaFmaW1ZY3yPlKFnZ2pSVHaJk6BnXmRaXW6EkqBoV2FJUWJ+kZ9oP0EgI053j55oNjgnLkRxjZ5pNEsySEFsi51pQVA/SD1oip1pWWZTXkBmiZxqUmRRXUxkiJxqWVtDT1Jih5trP0M5Ok9ehpprPj8tO01bhZlrQUI1PEZYg5hsR00xMj1VgpdsKywKDTBQgJVsPD0vODBOfpRsJykUGilIfZJtCBkAGSJCe5FtIyoZKCA+epBt",
+    "vb": "1JBqVkdhTVRDblBvX19XVoxJaj5XM0hAWFmHOFc2Ol90gaOXcVleU0IuTD5DMyUyVkk2NkQ4JU5JNkYyOFBMODoxYTRIOzdFN1YrKUAsJzU7JSYrWiw+SV6Qf09YSIJLUEtJOKNdc5jDq3RrlJeKa3Fid//PpY1o",
     "vmax": 88477695,
     "dates": [
      "2026-06-09",
@@ -873,96 +870,114 @@
     ]
    },
    "brief": "어제 거래량은 최근 20거래일 평균의 0.69배로 적은 편이라, 4.76% 반등에 힘이 실리지는 않았습니다. 위의 200일선(161.27)까지는 +20.3%로 멀고, 먼저 20일 저점 118.18(-11.9%) 지지를 시험하는 자리입니다.",
-   "headline": "+4.76%, 반도체 가장 강해",
+   "headline": "이번 주 관문: 마벨 실적·황 청문회 · 금요일 +4.76%",
    "an": [
     [
-     "어제",
-     "반도체 ETF는 132.02달러(약 18만 원)에서 시작해 134.07달러(약 18만 원)(+4.76%)로 끝났습니다. 짧은 장이었고 거래량은 평소보다 적었습니다."
+     "지난 금요일",
+     "반도체 ETF는 132.02달러(약 18만 원)에서 시작해 134.07달러(약 18만 원)(+4.76%)로 끝났습니다. 조기 폐장이라 거래량은 평소보다 적었습니다."
     ],
     [
      "최근 대비",
      "1주 -2.8%, 1달 -22.9%, 52주 고점 대비 -38.7%입니다."
     ],
     [
-     "앞으로",
-     "20일선 142.59달러(약 19만 원)는 +6.4% 위, 200일선 161.27달러(약 21만 원)는 +20.3% 위입니다. RSI는 42입니다."
+     "이번 주",
+     "20일선 142.59달러(약 19만 원)는 +6.4% 위, 200일선 161.27달러(약 21만 원)는 +20.3% 위입니다. 정규 거래량이 돌아오는 이번 주에 20일선을 되찾는지가 첫 관문입니다."
     ]
    ]
   }
  ],
- "chart_summary": "세 지수 모두 강하게 올랐지만 아직 **20·50일선 아래**입니다. S&P 500은 200일선(7,354)을 **-0.8%** 웃돌았고, 반도체 ETF는 **고점 대비 -38.7%**입니다.",
+ "chart_summary": "지난 금요일 종가 기준 세 지수 모두 아직 **20·50일선 아래**입니다. 이번 주엔 S&P 500이 200일선(7,354, 현재 **-0.8%**)을 지키는지, 고용보고서 전까지 반등이 이어지는지가 관건입니다.",
  "news": [
   {
-   "tag": "중국",
-   "img": "img/2026-11-28-china.jpg",
-   "title": "중국 반도체주 하루 +17.6% 사상 최대…베이징 증시 지원 신호",
-   "line": "미국이 쉬던 목요일, 중국 정부가 증시를 넓게 받치겠다는 신호를 보내자 중국 반도체주가 하루 기준 사상 가장 크게 올랐다고 보도됐습니다. 미국 반도체주 반등의 불씨로 꼽혔습니다.",
+   "tag": "엔비디아",
+   "img": "img/2026-11-30-nvda.jpg",
+   "title": "황 엔비디아 CEO, 이번 주 하원 비공개 면담·상원 공개 청문회",
+   "line": "12/1(화) 하원 비공개 면담, 12/3(목) 오전 10시(미 동부, 한국 12/4 00:00) 상원 은행위 공개 청문회가 잡혀 있습니다. 워런 의원은 황의 복귀를 비판했고, S&P는 11/25 엔비디아 신용등급(AA)을 하향 검토 대상에 올렸다고 정리됐습니다.",
    "src": [
     {
-     "t": "CNBC",
-     "u": "https://www.cnbc.com/2026/11/27/china-chip-stocks-beijing-market-support.html"
+     "t": "Catalyst Week Ahead",
+     "u": "https://mciuzelis.substack.com/p/catalyst-week-ahead-nov-30dec-6"
     },
     {
-     "t": "MLQ",
-     "u": "https://mlq.ai/news/chinas-chip-stocks-post-record-176-one-day-gain-on-state-support-pledge/"
+     "t": "Asian Market Sense",
+     "u": "https://asianmarketsense.substack.com/p/fridays-closing-numbers-and-data"
     },
     {
-     "t": "Chip Dispatch",
-     "u": "https://chipdispatch.com/articles/chinese-chip-stocks-post-record-17-6-gain-on-state-support-pledge"
+     "t": "Forbes",
+     "u": "https://www.forbes.com/sites/saradorn/2026/11/17/huang-agrees-to-testify-before-congress-on-dec-1/"
     }
    ],
-   "body": "미국이 쉬던 목요일, 중국 정부가 증시를 넓게 받치겠다는 신호를 보내자 중국 반도체주가 하루 기준 사상 가장 크게 올랐다고 보도됐습니다. 미국 반도체주 반등의 불씨로 꼽혔습니다."
+   "body": "12/1(화) 하원 비공개 면담, 12/3(목) 오전 10시(미 동부, 한국 12/4 00:00) 상원 은행위 공개 청문회가 잡혀 있습니다. 워런 의원은 황의 복귀를 비판했고, S&P는 11/25 엔비디아 신용등급(AA)을 하향 검토 대상에 올렸다고 정리됐습니다."
   },
   {
-   "tag": "대형주",
-   "img": "img/2026-11-28-big.jpg",
-   "title": "테슬라 +5.2%, 팔란티어 +5.2%, 델 +6.7%",
-   "line": "AI·기술주가 고르게 올랐습니다. 아마존 +4.0%, 메타 +3.1%, 브로드컴 +3.8%, 마벨 +7.3%였고, 엔비디아는 +0.80%로 상대적으로 덜 올랐습니다.",
+   "tag": "연준",
+   "img": "img/2026-11-30-fed.jpg",
+   "title": "연준 침묵 기간 시작…12월 0.25%p 인상 확률 약 99%",
+   "line": "연준 인사들은 11/28부터 12월 회의 결정까지 공개 발언을 멈췄습니다. 선물 시장은 12/9(미 동부) 0.25%p 인상 가능성을 약 99%로 반영하고 있다고 전해졌습니다. 10년 국채 금리는 금요일 4.93%였습니다.",
    "src": [
     {
-     "t": "StockTitan 마감",
-     "u": "https://www.stocktitan.net/articles/stock-market-today-live-november-27-2026"
+     "t": "Catalyst Week Ahead",
+     "u": "https://mciuzelis.substack.com/p/catalyst-week-ahead-nov-30dec-6"
     },
     {
-     "t": "야후 파이낸스",
-     "u": "https://finance.yahoo.com/quote/TSLA/history"
+     "t": "PalmaFutures 주간 정리",
+     "u": "https://palmafutures.substack.com/p/sunday-post-recap-and-week-ahead-895"
     }
    ],
-   "body": "AI·기술주가 고르게 올랐습니다. 아마존 +4.0%, 메타 +3.1%, 브로드컴 +3.8%, 마벨 +7.3%였고, 엔비디아는 +0.80%로 상대적으로 덜 올랐습니다."
+   "body": "연준 인사들은 11/28부터 12월 회의 결정까지 공개 발언을 멈췄습니다. 선물 시장은 12/9(미 동부) 0.25%p 인상 가능성을 약 99%로 반영하고 있다고 전해졌습니다. 10년 국채 금리는 금요일 4.93%였습니다."
   },
   {
-   "tag": "자산",
-   "img": "img/2026-11-28-gold.jpg",
-   "title": "금 +3.2% 반등, 3,650달러(약 487만 원)",
-   "line": "금 선물은 3,650.0달러(약 487만 원)로 올랐습니다(선물 마지막 체결가). 10년 국채 금리는 4.94%로 +0.08%p, 달러인덱스는 +0.37%였습니다.",
+   "tag": "AI",
+   "img": "img/2026-11-30-ant.jpg",
+   "title": "앤트로픽, 오늘(11/30) 장 마감 기준 MSCI 지수 편입",
+   "line": "공모가 위로 돌아온 앤트로픽이 월요일 장 마감 기준으로 MSCI 지수에 들어갑니다. 지수 추종 자금이 마감 무렵 몰릴 수 있습니다. 나스닥100 편입 가능성도 거론되지만 확정되지 않았습니다.",
    "src": [
     {
-     "t": "야후 파이낸스(금)",
-     "u": "https://finance.yahoo.com/quote/GC%3DF/history"
-    },
-    {
-     "t": "야후 파이낸스(10년물)",
-     "u": "https://finance.yahoo.com/quote/%5ETNX/history"
+     "t": "Catalyst Week Ahead",
+     "u": "https://mciuzelis.substack.com/p/catalyst-week-ahead-nov-30dec-6"
     }
    ],
-   "body": "금 선물은 3,650.0달러(약 487만 원)로 올랐습니다(선물 마지막 체결가). 10년 국채 금리는 4.94%로 +0.08%p, 달러인덱스는 +0.37%였습니다."
+   "body": "공모가 위로 돌아온 앤트로픽이 월요일 장 마감 기준으로 MSCI 지수에 들어갑니다. 지수 추종 자금이 마감 무렵 몰릴 수 있습니다. 나스닥100 편입 가능성도 거론되지만 확정되지 않았습니다."
   },
   {
-   "tag": "하락",
-   "img": "img/2026-11-28-health.jpg",
-   "title": "버텍스 -5.2%, 상위 100개 중 가장 크게 내려",
-   "line": "대부분 오른 날 버텍스 파마슈티컬스가 크게 내렸습니다. 크리네틱스 인수와 자금 조달 계획을 시장이 소화하는 중이라는 보도가 있었지만, 이날 하락의 직접적인 이유는 확인 중입니다.",
+   "tag": "메모리",
+   "img": "img/2026-11-30-memory.jpg",
+   "title": "인텔·샌디스크, 이번 주 UBS 기술 컨퍼런스 발표",
+   "line": "엔비디아(12/1 오전), 인텔·클라나(12/1 오후), 샌디스크(12/2 낮, 미 동부)가 UBS 컨퍼런스에 나섭니다. 인텔 재무책임자는 PC 둔화가 최소 내년 상반기까지 간다고 본다고 정리됐습니다.",
    "src": [
     {
-     "t": "Quiver Quant",
-     "u": "https://www.quiverquant.com/news/Vertex+shares+fall+as+investors+digest+Crinetics+acquisition+and+related+financing+plans"
-    },
-    {
-     "t": "야후 파이낸스",
-     "u": "https://finance.yahoo.com/quote/VRTX/history"
+     "t": "Catalyst Week Ahead",
+     "u": "https://mciuzelis.substack.com/p/catalyst-week-ahead-nov-30dec-6"
     }
    ],
-   "body": "대부분 오른 날 버텍스 파마슈티컬스가 크게 내렸습니다. 크리네틱스 인수와 자금 조달 계획을 시장이 소화하는 중이라는 보도가 있었지만, 이날 하락의 직접적인 이유는 확인 중입니다."
+   "body": "엔비디아(12/1 오전), 인텔·클라나(12/1 오후), 샌디스크(12/2 낮, 미 동부)가 UBS 컨퍼런스에 나섭니다. 인텔 재무책임자는 PC 둔화가 최소 내년 상반기까지 간다고 본다고 정리됐습니다."
+  },
+  {
+   "tag": "코인·증권",
+   "img": "img/2026-11-30-binance.jpg",
+   "title": "바이낸스, 12/1부터 홍콩 주식·ETF 1,000여 종 토큰 거래",
+   "line": "바이낸스가 홍콩 상장 주식·ETF 1,000여 종을 USDC로 24시간 사고팔게 하겠다고 밝혔습니다. 최소 5달러(약 0.7만 원)부터이며, 수탁 기관·수수료는 아직 공개되지 않았습니다.",
+   "src": [
+    {
+     "t": "Asia Daily",
+     "u": "https://asiadaily.org/news/21654/"
+    }
+   ],
+   "body": "바이낸스가 홍콩 상장 주식·ETF 1,000여 종을 USDC로 24시간 사고팔게 하겠다고 밝혔습니다. 최소 5달러(약 0.7만 원)부터이며, 수탁 기관·수수료는 아직 공개되지 않았습니다."
+  },
+  {
+   "tag": "아시아",
+   "img": "img/2026-11-30-asia.jpg",
+   "title": "금요일 아시아: 코스피 +4.34%, 코스닥 +8.13%, 닛케이 +2.11%",
+   "line": "미국 반도체 반등에 앞서 금요일 아시아 증시도 크게 올랐습니다. 코스피는 4,915.68, 상하이종합은 +3.73%였습니다. 월요일 아시아 장은 주말 비트코인 약세와 유가 흐름을 먼저 반영하게 됩니다.",
+   "src": [
+    {
+     "t": "Asian Market Sense",
+     "u": "https://asianmarketsense.substack.com/p/fridays-closing-numbers-and-data"
+    }
+   ],
+   "body": "미국 반도체 반등에 앞서 금요일 아시아 증시도 크게 올랐습니다. 코스피는 4,915.68, 상하이종합은 +3.73%였습니다. 월요일 아시아 장은 주말 비트코인 약세와 유가 흐름을 먼저 반영하게 됩니다."
   }
  ],
  "movers": [
@@ -1065,20 +1080,28 @@
  ],
  "schedule": [
   {
-   "kst": "11/30(월) 밤",
-   "type": "소비",
-   "name": "사이버먼데이",
+   "kst": "11/30(월) 23:45",
+   "type": "지표",
+   "name": "시카고 PMI · 사이버먼데이",
    "star": 2,
-   "why": "어도비는 올해 연말 온라인 쇼핑이 2,751억 달러(약 367조 원, +6.7%)로 사상 최대가 될 것으로 내다봤습니다.",
-   "src": "https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record"
+   "why": "연말 소비 열기를 가늠합니다.",
+   "src": "https://mciuzelis.substack.com/p/catalyst-week-ahead-nov-30dec-6"
+  },
+  {
+   "kst": "12/1(화) 06:00",
+   "type": "지수",
+   "name": "앤트로픽 MSCI 편입(11/30 장 마감)",
+   "star": 2,
+   "why": "마감 무렵 지수 자금이 움직입니다.",
+   "src": "https://mciuzelis.substack.com/p/catalyst-week-ahead-nov-30dec-6"
   },
   {
    "kst": "12/2(수) 00:00",
    "type": "지표",
    "name": "11월 ISM 제조업 · 10월 JOLTS 구인",
    "star": 3,
-   "why": "연준이 말을 아끼는 기간이라 지표 하나하나가 더 크게 읽힙니다.",
-   "src": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+   "why": "예상: ISM 55.0, 구인 745만 건.",
+   "src": "https://mciuzelis.substack.com/p/catalyst-week-ahead-nov-30dec-6"
   },
   {
    "kst": "12/1(화)~12/2(수)",
@@ -1091,10 +1114,26 @@
   {
    "kst": "12/2(수) 06:30",
    "type": "실적",
-   "name": "마벨 실적 (장 후)",
+   "name": "마벨 · 옥타 실적 (장 후)",
    "star": 3,
    "why": "AI 맞춤 칩·광통신 주문을 봅니다.",
    "src": "https://investor.marvell.com/news-events/press-releases/detail/1041/marvell-technology-inc-announces-conference-call-to-review-third-quarter-of-fiscal-year-2027-financial-results"
+  },
+  {
+   "kst": "12/2(수) 22:15",
+   "type": "지표",
+   "name": "ADP 민간 고용",
+   "star": 2,
+   "why": "예상 약 8만 명.",
+   "src": "https://mciuzelis.substack.com/p/catalyst-week-ahead-nov-30dec-6"
+  },
+  {
+   "kst": "12/3(목) 02:15",
+   "type": "행사",
+   "name": "샌디스크 UBS 컨퍼런스",
+   "star": 2,
+   "why": "낸드 값 전망을 어떻게 말하는지.",
+   "src": "https://mciuzelis.substack.com/p/catalyst-week-ahead-nov-30dec-6"
   },
   {
    "kst": "12/3(목) 07:00",
@@ -1105,76 +1144,58 @@
    "src": "https://investor.salesforce.com/news/news-details/2026/Salesforce-Announces-Date-of-Third-Quarter-Fiscal-2027-Earnings-Release-and-Webcast/default.aspx"
   },
   {
-   "kst": "12/3(목) 밤~",
+   "kst": "12/4(금) 00:00",
    "type": "의회",
-   "name": "황 CEO 상원 은행위 공개 청문회",
+   "name": "황 CEO 상원 은행위 공개 청문회 · ISM 서비스업",
    "star": 4,
-   "why": "수출 통제가 쟁점입니다.",
-   "src": "https://www.techtimes.com/articles/331408/20261124/nvidias-jensen-huang-face-lawmakers-public-hearings-following-his-reinstatement-ceo.htm"
+   "why": "수출 통제와 복귀 경위가 쟁점입니다.",
+   "src": "https://mciuzelis.substack.com/p/catalyst-week-ahead-nov-30dec-6"
   },
   {
    "kst": "12/4(금) 22:30",
    "type": "지표",
    "name": "11월 고용보고서",
    "star": 5,
-   "why": "예상: 일자리 +9.5만 개, 실업률 4.1%(컨티뉴엄 이코노믹스).",
-   "src": "https://continuumeconomics.com/a/13d43c4f/preview-due-december-4-us-november-employment-non-farm-payrolls-slower-but-far-from-weak"
+   "why": "예상: 일자리 +9만 개, 실업률 4.1%.",
+   "src": "https://mciuzelis.substack.com/p/catalyst-week-ahead-nov-30dec-6"
   },
   {
    "kst": "12/10(목) 04:00",
    "type": "연준",
    "name": "12월 FOMC 결정 · 점도표",
    "star": 5,
-   "why": "0.25%p 인상 여부와 내년 경로가 관건입니다.",
-   "src": "https://propdatalab.com/fomc-blackout-period-calendar-fed-speeches/"
+   "why": "0.25%p 인상 확률 약 99%가 반영돼 있습니다.",
+   "src": "https://mciuzelis.substack.com/p/catalyst-week-ahead-nov-30dec-6"
   }
  ],
- "schedule_note": "시각은 한국 시간이며 발표 기관·회사 일정에 따라 바뀔 수 있습니다.",
+ "schedule_note": "시각은 한국 시간이며 발표 기관·회사 일정에 따라 바뀔 수 있습니다. 예상치는 Catalyst Week Ahead 정리 기준입니다.",
  "calendar": {
-  "today": "2026-11-28",
+  "today": "2026-11-30",
   "days": [
-   {
-    "d": "2026-11-24",
-    "ev": [
-     {
-      "k": "급락",
-      "t": "반도체 -7.9%"
-     }
-    ]
-   },
-   {
-    "d": "2026-11-25",
-    "ev": [
-     {
-      "k": "급락",
-      "t": "장중 반도체 -8% → -0.7%"
-     },
-     {
-      "k": "지표",
-      "t": "PCE 3.8%·GDP 4.3%"
-     }
-    ]
-   },
-   {
-    "d": "2026-11-26",
-    "ev": [
-     {
-      "k": "휴장",
-      "t": "추수감사절 휴장"
-     }
-    ]
-   },
    {
     "d": "2026-11-27",
     "ev": [
      {
       "k": "급등",
-      "t": "반도체 +4.7% · 샌디스크 +16%",
-      "hl": true
+      "t": "반도체 +4.7% · 샌디스크 +16%"
      },
      {
       "k": "단축",
       "t": "조기 폐장"
+     }
+    ]
+   },
+   {
+    "d": "2026-11-29",
+    "ev": [
+     {
+      "k": "유가",
+      "t": "OPEC+ 1분기 동결",
+      "hl": true
+     },
+     {
+      "k": "코인",
+      "t": "비트코인 약세"
      }
     ]
    },
@@ -1184,6 +1205,10 @@
      {
       "k": "소비",
       "t": "사이버먼데이"
+     },
+     {
+      "k": "지수",
+      "t": "앤트로픽 MSCI 편입"
      }
     ]
    },
@@ -1210,6 +1235,10 @@
     "d": "2026-12-02",
     "ev": [
      {
+      "k": "지표",
+      "t": "ADP"
+     },
+     {
       "k": "실적",
       "t": "세일즈포스·스노우플레이크",
       "when": "장 후"
@@ -1223,6 +1252,10 @@
       "k": "의회",
       "t": "황 상원 공개 청문회",
       "hl": true
+     },
+     {
+      "k": "지표",
+      "t": "ISM 서비스업"
      }
     ]
    },
@@ -1249,8 +1282,8 @@
   ],
   "src": [
    {
-    "t": "NYSE 휴장일",
-    "u": "https://www.nyse.com/markets/hours-calendars"
+    "t": "Catalyst Week Ahead",
+    "u": "https://mciuzelis.substack.com/p/catalyst-week-ahead-nov-30dec-6"
    },
    {
     "t": "BLS 12월 일정",
@@ -1303,7 +1336,7 @@
    "done": false
   }
  ],
- "disclaimer": "투자 권유가 아니며, 투자 판단과 책임은 본인에게 있습니다. 시세는 CNBC 일봉(11/27 조기 폐장 종가) 기준이며, 그 밖의 내용은 보도된 내용을 옮긴 것입니다. 샌디스크는 8:1 액면분할을 반영한 가격입니다.",
+ "disclaimer": "투자 권유가 아니며, 투자 판단과 책임은 본인에게 있습니다. 시세는 CNBC 일봉(11/27 금 조기 폐장 종가) 기준이며, 비트코인·유가 등 주말 숫자와 그 밖의 내용은 보도된 내용을 옮긴 것입니다. 원화는 11/27 환율(1달러 약 1,333원) 기준 대략값입니다.",
  "quotes": {
   "asof": "2026-11-27 13:00 ET 종가(조기 폐장)",
   "src": "https://finance.yahoo.com",
@@ -1335,7 +1368,7 @@
      "ma20": 349.15,
      "ma50": 343.48,
      "ma200": 304.82,
-     "vr": 0.43
+     "vr": 0.44
     },
     "news": {
      "y": [],
@@ -1367,7 +1400,7 @@
      "ma20": 237.31,
      "ma50": 241.68,
      "ma200": 245.7,
-     "vr": 0.43
+     "vr": 0.44
     },
     "news": {
      "y": [],
@@ -1399,7 +1432,7 @@
      "ma20": 482.13,
      "ma50": 545.94,
      "ma200": 434.01,
-     "vr": 0.45
+     "vr": 0.47
     },
     "news": {
      "y": [],
@@ -1431,7 +1464,7 @@
      "ma20": 257.7,
      "ma50": 255.17,
      "ma200": 246.03,
-     "vr": 0.48
+     "vr": 0.49
     },
     "news": {
      "y": [],
@@ -1463,7 +1496,7 @@
      "ma20": 182.09,
      "ma50": 233.25,
      "ma200": 235.37,
-     "vr": 0.42
+     "vr": 0.44
     },
     "news": {
      "y": [],
@@ -1495,7 +1528,7 @@
      "ma20": 1431.3,
      "ma50": 1603.75,
      "ma200": 1599.79,
-     "vr": 0.5
+     "vr": 0.53
     },
     "news": {
      "y": [],
@@ -1527,7 +1560,7 @@
      "ma20": 30.98,
      "ma50": 43.33,
      "ma200": 70.15,
-     "vr": 0.56
+     "vr": 0.62
     },
     "news": {
      "y": [],
@@ -1559,7 +1592,7 @@
      "ma20": 325.36,
      "ma50": 339.85,
      "ma200": 367.16,
-     "vr": 0.49
+     "vr": 0.53
     },
     "news": {
      "y": [],
@@ -1591,7 +1624,7 @@
      "ma20": 168.63,
      "ma50": 180.87,
      "ma200": 209.96,
-     "vr": 0.4
+     "vr": 0.41
     },
     "news": {
      "y": [],
@@ -1655,7 +1688,7 @@
      "ma20": 575.68,
      "ma50": 541.84,
      "ma200": 504.08,
-     "vr": 0.45
+     "vr": 0.46
     },
     "news": {
      "y": [],
@@ -1687,7 +1720,7 @@
      "ma20": 124.54,
      "ma50": 158.19,
      "ma200": 171.32,
-     "vr": 0.51
+     "vr": 0.53
     },
     "news": {
      "y": [],
@@ -1719,7 +1752,7 @@
      "ma20": 1077.34,
      "ma50": 1002.06,
      "ma200": 981.13,
-     "vr": 0.49
+     "vr": 0.51
     },
     "news": {
      "y": [],
@@ -1783,7 +1816,7 @@
      "ma20": 227.55,
      "ma50": 244.67,
      "ma200": 178.38,
-     "vr": 0.74
+     "vr": 0.76
     },
     "news": {
      "y": [],
@@ -1815,7 +1848,7 @@
      "ma20": 214.74,
      "ma50": 215.09,
      "ma200": 197.15,
-     "vr": 0.52
+     "vr": 0.53
     },
     "news": {
      "y": [],
@@ -1847,7 +1880,7 @@
      "ma20": 118.91,
      "ma50": 111.95,
      "ma200": 104.38,
-     "vr": 0.62
+     "vr": 0.65
     },
     "news": {
      "y": [],
@@ -1879,7 +1912,7 @@
      "ma20": 352.33,
      "ma50": 369.76,
      "ma200": 403.17,
-     "vr": 0.52
+     "vr": 0.6
     },
     "news": {
      "y": [],
@@ -1911,7 +1944,7 @@
      "ma20": 282.61,
      "ma50": 316.79,
      "ma200": 336.14,
-     "vr": 0.47
+     "vr": 0.5
     },
     "news": {
      "y": [],
@@ -1943,7 +1976,7 @@
      "ma20": 75.88,
      "ma50": 95.02,
      "ma200": 90.64,
-     "vr": 0.49
+     "vr": 0.52
     },
     "news": {
      "y": [],
@@ -1975,7 +2008,7 @@
      "ma20": 39.01,
      "ma50": 43.81,
      "ma200": 40.77,
-     "vr": 0.71
+     "vr": 0.79
     },
     "news": {
      "y": [],
@@ -2007,7 +2040,7 @@
      "ma20": 57.63,
      "ma50": 86.67,
      "ma200": 87.7,
-     "vr": 0.45
+     "vr": 0.47
     },
     "news": {
      "y": [],
@@ -2039,7 +2072,7 @@
      "ma20": 27.67,
      "ma50": 33.73,
      "ma200": 40.69,
-     "vr": 0.58
+     "vr": 0.63
     },
     "news": {
      "y": [],
@@ -2103,7 +2136,7 @@
      "ma20": 332.63,
      "ma50": 334.8,
      "ma200": 325.19,
-     "vr": 0.47
+     "vr": 0.48
     },
     "news": {
      "y": [],
@@ -2135,7 +2168,7 @@
      "ma20": 96.85,
      "ma50": 92.5,
      "ma200": 84.26,
-     "vr": 0.44
+     "vr": 0.45
     },
     "news": {
      "y": [],
@@ -2167,7 +2200,7 @@
      "ma20": 1400.6,
      "ma50": 1286.76,
      "ma200": 1124.97,
-     "vr": 0.44
+     "vr": 0.53
     },
     "news": {
      "y": [],
@@ -2199,7 +2232,7 @@
      "ma20": 651.33,
      "ma50": 613.64,
      "ma200": 546.55,
-     "vr": 0.5
+     "vr": 0.51
     },
     "news": {
      "y": [],
@@ -2263,7 +2296,7 @@
      "ma20": 615.49,
      "ma50": 671.35,
      "ma200": 627.33,
-     "vr": 0.58
+     "vr": 0.61
     },
     "news": {
      "y": [],
@@ -2295,7 +2328,7 @@
      "ma20": 515.27,
      "ma50": 519.45,
      "ma200": 445.33,
-     "vr": 0.4
+     "vr": 0.41
     },
     "news": {
      "y": [],
@@ -2327,7 +2360,7 @@
      "ma20": 108.5,
      "ma50": 134.88,
      "ma200": 130.71,
-     "vr": 0.71
+     "vr": 0.78
     },
     "news": {
      "y": [],
@@ -2359,7 +2392,7 @@
      "ma20": 728.44,
      "ma50": 888.86,
      "ma200": 777.66,
-     "vr": 0.65
+     "vr": 0.73
     },
     "news": {
      "y": [],
@@ -2391,7 +2424,7 @@
      "ma20": 61.63,
      "ma50": 65.95,
      "ma200": 79.5,
-     "vr": 0.52
+     "vr": 0.54
     },
     "news": {
      "y": [],
@@ -2423,7 +2456,7 @@
      "ma20": 37.43,
      "ma50": 36.66,
      "ma200": 43.57,
-     "vr": 0.68
+     "vr": 0.69
     },
     "news": {
      "y": [],
@@ -2455,7 +2488,7 @@
      "ma20": 98.46,
      "ma50": 124.0,
      "ma200": 113.03,
-     "vr": 0.3
+     "vr": 0.34
     },
     "news": {
      "y": [],
@@ -2487,7 +2520,7 @@
      "ma20": 169.32,
      "ma50": 202.28,
      "ma200": 202.68,
-     "vr": 0.49
+     "vr": 0.53
     },
     "news": {
      "y": [],
@@ -2498,7 +2531,7 @@
       }
      ]
     },
-    "ai": "반도체 지수가 +4.7% 오른 날 +0.80%에 그쳤습니다. 다음 주 의회 일정이 남아 있습니다. 엔비디아은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -38.2%, 최근 1달 -30.1%이고 RSI는 38입니다. 최근 20일 범위는 124.5~209.98 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "ai": "반도체 지수가 +4.7% 오른 날 +0.80%에 그쳤습니다. 이번 주 의회 일정(12/1 하원 비공개 · 12/3 상원 청문회)이 있습니다. 엔비디아은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -38.2%, 최근 1달 -30.1%이고 RSI는 38입니다. 최근 20일 범위는 124.5~209.98 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
     "h": "어제 +0.80%, 1달 -30.1% · 이평선 모두 아래 약세"
    },
    {
@@ -2524,7 +2557,7 @@
      "ma20": 22.57,
      "ma50": 28.86,
      "ma200": 48.3,
-     "vr": 0.38
+     "vr": 0.4
     },
     "news": {
      "y": [],
@@ -2556,7 +2589,7 @@
      "ma20": 117.18,
      "ma50": 129.24,
      "ma200": 152.19,
-     "vr": 0.32
+     "vr": 0.38
     },
     "news": {
      "y": [],
@@ -2588,7 +2621,7 @@
      "ma20": 339.03,
      "ma50": 366.01,
      "ma200": 285.25,
-     "vr": 0.63
+     "vr": 0.65
     },
     "news": {
      "y": [],
@@ -2620,7 +2653,7 @@
      "ma20": 142.0,
      "ma50": 134.75,
      "ma200": 144.77,
-     "vr": 0.3
+     "vr": 0.31
     },
     "news": {
      "y": [],
@@ -2684,7 +2717,7 @@
      "ma20": 165.1,
      "ma50": 182.46,
      "ma200": 154.48,
-     "vr": 0.56
+     "vr": 0.58
     },
     "news": {
      "y": [],
@@ -2716,7 +2749,7 @@
      "ma20": 167.15,
      "ma50": 176.05,
      "ma200": 171.16,
-     "vr": 0.62
+     "vr": 0.63
     },
     "news": {
      "y": [],
@@ -2748,7 +2781,7 @@
      "ma20": 663.51,
      "ma50": 705.73,
      "ma200": 683.69,
-     "vr": 0.52
+     "vr": 0.56
     },
     "news": {
      "y": [],
@@ -2773,14 +2806,14 @@
     "mini": {
      "mn": 10.2842,
      "mx": 14.31,
-     "b": "XF9JWFhkRUpzfk93nNiWuMfOqr7Y/9Pv6eqdvsbVstPW9dDs3v3J2N7gyc63wZ6fn592eHCFanNyfF9lY3BVYGRsO0AvOAADLEQnOzdMMUQ1ZBxabHlheA==",
+     "b": "XF9JWFhkRUpzfk93nNiWuMfOqr7Y/9Pv6eqdvsbVstPW9dDs3v3J2N7gyc63wZ6fn592eHCFanNyfF9lY3BVYGRsO0AvOAADLEQnOzdMMUQ1ZBxabHlgeA==",
      "res": 14.31,
      "sup": 10.28,
      "ma5": 11.36,
      "ma20": 12.48,
      "ma50": 13.19,
      "ma200": 15.2,
-     "vr": 0.44
+     "vr": 0.45
     },
     "news": {
      "y": [],
@@ -2812,7 +2845,7 @@
      "ma20": 54.07,
      "ma50": 60.06,
      "ma200": 77.23,
-     "vr": 0.49
+     "vr": 0.54
     },
     "news": {
      "y": [],
@@ -2876,7 +2909,7 @@
      "ma20": 35.39,
      "ma50": 34.42,
      "ma200": 32.86,
-     "vr": 0.53
+     "vr": 0.55
     },
     "news": {
      "y": [],
@@ -2908,7 +2941,7 @@
      "ma20": 143.52,
      "ma50": 153.65,
      "ma200": 130.88,
-     "vr": 0.71
+     "vr": 0.72
     },
     "news": {
      "y": [],
@@ -2940,7 +2973,7 @@
      "ma20": 26.71,
      "ma50": 33.88,
      "ma200": 32.18,
-     "vr": 0.41
+     "vr": 0.44
     },
     "news": {
      "y": [],
@@ -2972,7 +3005,7 @@
      "ma20": 105.92,
      "ma50": 159.14,
      "ma200": 160.9,
-     "vr": 0.75,
+     "vr": 0.85,
      "note": "1시간봉을 묶은 일봉"
     },
     "news": {
@@ -3014,7 +3047,7 @@
      "ma20": 282.43,
      "ma50": 313.95,
      "ma200": 247.47,
-     "vr": 0.6
+     "vr": 0.62
     },
     "news": {
      "y": [],
@@ -3046,7 +3079,7 @@
      "ma20": 15.09,
      "ma50": 15.48,
      "ma200": 16.98,
-     "vr": 0.4
+     "vr": 0.43
     },
     "news": {
      "y": [],
@@ -3078,7 +3111,7 @@
      "ma20": 52.08,
      "ma50": 97.23,
      "ma200": 123.15,
-     "vr": 0.88
+     "vr": 0.0
     },
     "news": {
      "y": [],
@@ -3110,7 +3143,7 @@
      "ma20": 142.59,
      "ma50": 165.28,
      "ma200": 161.27,
-     "vr": 0.69
+     "vr": 0.74
     },
     "news": {
      "y": [],
@@ -3142,7 +3175,7 @@
      "ma20": 738.28,
      "ma50": 757.2,
      "ma200": 733.34,
-     "vr": 0.6
+     "vr": 0.62
     },
     "news": {
      "y": [],
@@ -3174,7 +3207,7 @@
      "ma20": 522.22,
      "ma50": 680.34,
      "ma200": 704.62,
-     "vr": 0.45
+     "vr": 0.47
     },
     "news": {
      "y": [],
@@ -3199,14 +3232,14 @@
     "mini": {
      "mn": 79.1109,
      "mx": 82.81,
-     "b": "tLdwgp2+jaS+yZy8u9OotaChgIqcuXu3qNanwr/ks8LZ2rvEjI5jenF/Xn1xdSoqDSQAExwsCxMNLQkeN1ExTENcMFVws22hiLWIsrLIo6Th/9PYu8OSlQ==",
+     "b": "tLdwgp2+jaS+yZy8u9OotaChgIqcuXu3qNanwr/ks8LZ2rvEjI5jenF/Xn1xdSoqDSQAExwsCxMNLQkeN1ExTENcMFVws22hiLWIsrLIo6Th/9PYusOSlQ==",
      "res": 82.81,
      "sup": 79.11,
      "ma5": 81.63,
      "ma20": 81.04,
      "ma50": 80.12,
      "ma200": 84.0,
-     "vr": 0.92
+     "vr": 0.96
     },
     "news": {
      "y": [],
@@ -3238,7 +3271,7 @@
      "ma20": 53.8,
      "ma50": 67.04,
      "ma200": 65.57,
-     "vr": 0.54
+     "vr": 0.63
     },
     "news": {
      "y": [],
@@ -3270,7 +3303,7 @@
      "ma20": 381.98,
      "ma50": 377.84,
      "ma200": 381.0,
-     "vr": 0.73
+     "vr": 0.75
     },
     "news": {
      "y": [],
@@ -3302,7 +3335,7 @@
      "ma20": 375.58,
      "ma50": 416.72,
      "ma200": 403.41,
-     "vr": 0.45
+     "vr": 0.49
     },
     "news": {
      "y": [],
@@ -3430,7 +3463,7 @@
      "ma20": 678.75,
      "ma50": 696.29,
      "ma200": 674.31,
-     "vr": 0.41
+     "vr": 0.46
     },
     "news": {
      "y": [],
@@ -3462,7 +3495,7 @@
      "ma20": 297.63,
      "ma50": 362.34,
      "ma200": 422.49,
-     "vr": 0.58
+     "vr": 0.61
     },
     "news": {
      "y": [],
@@ -3494,7 +3527,7 @@
      "ma20": 127.69,
      "ma50": 118.56,
      "ma200": 119.05,
-     "vr": 0.43
+     "vr": 0.44
     },
     "news": {
      "y": [],
@@ -3538,34 +3571,34 @@
    {
     "t": "SPCX",
     "n": "스페이스X",
-    "c": 128.96,
-    "won": 171915,
-    "ch": 0.0,
-    "w1": -0.5,
-    "m1": -8.7,
-    "hi": -42.8,
+    "c": 133.59,
+    "won": 178087,
+    "ch": 3.59,
+    "w1": 3.1,
+    "m1": -5.5,
+    "hi": -40.8,
     "a50": false,
     "a200": false,
-    "rsi": 42,
+    "rsi": 47,
     "why": "",
     "mini": {
      "mn": 112.93,
      "mx": 147.6,
-     "b": "ttu10ZXLlamHizdPhKVznWypXKet36XWweu23uDtvcW3/7fHyNiuwc3Yqqy8x6K0vNe01N/10OHr/aa8jJpibaaoYnrH1ZSWjJBOXylyAGtWeAB2dnZ2dg==",
+     "b": "ttu10ZXLlamHizdPhKVznWypXKet36XWweu23uDtvcW3/7fHyNiuwc3Yqqy8x6K0vNe01N/10OHr/aa8jJpibaaoYnrH1ZSWjJBOXylyAGtWeAB2hp53mA==",
      "res": 147.6,
      "sup": 112.93,
-     "ma5": 128.9,
-     "ma20": 134.83,
-     "ma50": 145.0,
+     "ma5": 129.83,
+     "ma20": 135.06,
+     "ma50": 145.09,
      "ma200": null,
-     "vr": 0.0
+     "vr": 0.58
     },
     "news": {
      "y": [],
      "t": []
     },
-    "ai": "스페이스X은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -42.8%, 최근 1달 -8.7%이고 RSI는 42입니다. 최근 20일 범위는 112.93~147.6 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
-    "h": "어제 +0.00%, 1달 -8.7% · 이평선 사이에서 방향 탐색"
+    "ai": "스페이스X은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -40.8%, 최근 1달 -5.5%이고 RSI는 47입니다. 최근 20일 범위는 112.93~147.6 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +3.59%, 1달 -5.5% · 이평선 사이에서 방향 탐색"
    },
    {
     "t": "SNXX",
@@ -3583,14 +3616,14 @@
     "mini": {
      "mn": 1.18,
      "mx": 10.4598,
-     "b": "6//m/fT13OCzvIyanJx/gYuZiZGBj211X2E0NEdKNjo+SDhFP0s3Pk1gTFhCUj5PSU85QjU4LzExMyUuMDEmKjE4JiYgIQ4QJicZGRMUCQ0FCAAIDxQLFA==",
+     "b": "6//m/fT13OCzvIyanJx/gYuZiZGBj211X2E0NEdKNjo+SDhFP0s3Pk1gTFhCUj5PSU85QjU4LzExMyUuMDEmKjE4JiYgIQ4QJicZGRMUCQ0FCAAIDhQLFA==",
      "res": 8.02,
      "sup": 1.18,
      "ma5": 1.77,
      "ma20": 3.5,
      "ma50": 9.5,
-     "ma200": 13.98,
-     "vr": 1.3
+     "ma200": 14.05,
+     "vr": 1.52
     },
     "news": {
      "y": [],
@@ -3620,30 +3653,30 @@
   },
   {
    "name": "달러인덱스",
-   "v": 104.04,
+   "v": 104.01,
    "d": 2,
-   "chg": 0.37,
+   "chg": 0.34,
    "src": "https://finance.yahoo.com/quote/DX-Y.NYB/history"
   },
   {
    "name": "WTI 유가",
-   "v": 83.33,
+   "v": 83.08,
    "d": 2,
-   "chg": -0.42,
+   "chg": -0.72,
    "src": "https://finance.yahoo.com/quote/CL%3DF/history"
   },
   {
    "name": "금",
-   "v": 3650.0,
+   "v": 3639.6,
    "d": 1,
-   "chg": 3.23,
+   "chg": 2.94,
    "src": "https://finance.yahoo.com/quote/GC%3DF/history"
   },
   {
    "name": "원/달러",
    "v": 1333.09,
    "d": 2,
-   "chg": -0.73,
+   "chg": -0.74,
    "src": "https://finance.yahoo.com/quote/KRW%3DX/history"
   }
  ],
@@ -3661,8 +3694,8 @@
      "l": 355.64,
      "c": 358.54,
      "ch": 0.83,
-     "v": 21942034,
-     "vr": 0.43,
+     "v": 22674694,
+     "vr": 0.44,
      "w1": 2.7,
      "m1": 4.3,
      "ma20": 349.15,
@@ -3678,13 +3711,13 @@
     "s": "정보기술",
     "n": "마이크로소프트",
     "d": {
-     "o": 499.76,
-     "h": 500.47,
+     "o": 499.75,
+     "h": 500.46,
      "l": 488.83,
      "c": 492.85,
      "ch": 0.6,
-     "v": 12260069,
-     "vr": 0.4,
+     "v": 12486107,
+     "vr": 0.41,
      "w1": -1.1,
      "m1": -7.2,
      "ma20": 515.27,
@@ -3705,8 +3738,8 @@
      "l": 145.39,
      "c": 150.49,
      "ch": 0.8,
-     "v": 170438032,
-     "vr": 0.49,
+     "v": 185525588,
+     "vr": 0.53,
      "w1": 3.1,
      "m1": -30.1,
      "ma20": 169.32,
@@ -3727,8 +3760,8 @@
      "l": 248.45,
      "c": 254.12,
      "ch": 3.96,
-     "v": 26353867,
-     "vr": 0.48,
+     "v": 27251976,
+     "vr": 0.49,
      "w1": -1.3,
      "m1": -0.2,
      "ma20": 257.7,
@@ -3744,13 +3777,13 @@
     "s": "커뮤니케이션",
     "n": "알파벳(구글)",
     "d": {
-     "o": 279.14,
+     "o": 279.13,
      "h": 279.58,
      "l": 270.03,
      "c": 274.96,
      "ch": 0.68,
-     "v": 21535396,
-     "vr": 0.47,
+     "v": 22623041,
+     "vr": 0.5,
      "w1": 0.8,
      "m1": -15.4,
      "ma20": 282.61,
@@ -3771,8 +3804,8 @@
      "l": 268.2,
      "c": 272.44,
      "ch": 0.54,
-     "v": 13241627,
-     "vr": 0.44,
+     "v": 14005940,
+     "vr": 0.47,
      "w1": 0.5,
      "m1": -15.4,
      "ma20": 280.48,
@@ -3793,8 +3826,8 @@
      "l": 620.8,
      "c": 628.96,
      "ch": 3.13,
-     "v": 10513485,
-     "vr": 0.58,
+     "v": 11143475,
+     "vr": 0.61,
      "w1": 5.5,
      "m1": 2.7,
      "ma20": 615.49,
@@ -3815,8 +3848,8 @@
      "l": 384.66,
      "c": 400.0,
      "ch": 5.22,
-     "v": 25748573,
-     "vr": 0.73,
+     "v": 26608716,
+     "vr": 0.75,
      "w1": 6.8,
      "m1": -1.0,
      "ma20": 381.98,
@@ -3833,12 +3866,12 @@
     "n": "브로드컴",
     "d": {
      "o": 305.21,
-     "h": 313.13,
+     "h": 313.12,
      "l": 304.75,
      "c": 312.34,
      "ch": 3.82,
-     "v": 15885399,
-     "vr": 0.49,
+     "v": 17086424,
+     "vr": 0.53,
      "w1": -9.9,
      "m1": -11.2,
      "ma20": 325.36,
@@ -3859,8 +3892,8 @@
      "l": 1383.0,
      "c": 1392.38,
      "ch": 0.01,
-     "v": 1466967,
-     "vr": 0.44,
+     "v": 1759965,
+     "vr": 0.53,
      "w1": 3.1,
      "m1": 8.1,
      "ma20": 1400.6,
@@ -3881,8 +3914,8 @@
      "l": 579.5,
      "c": 580.79,
      "ch": 0.25,
-     "v": 2438516,
-     "vr": 0.45,
+     "v": 2475361,
+     "vr": 0.46,
      "w1": 1.5,
      "m1": 7.5,
      "ma20": 575.68,
@@ -3903,8 +3936,8 @@
      "l": 131.69,
      "c": 133.13,
      "ch": 0.9,
-     "v": 10724810,
-     "vr": 0.43,
+     "v": 10876534,
+     "vr": 0.44,
      "w1": 5.6,
      "m1": 12.1,
      "ma20": 127.69,
@@ -3920,13 +3953,13 @@
     "s": "금융",
     "n": "JP모건",
     "d": {
-     "o": 321.95,
+     "o": 321.94,
      "h": 324.99,
      "l": 321.37,
      "c": 322.96,
      "ch": 1.96,
-     "v": 3499715,
-     "vr": 0.47,
+     "v": 3537289,
+     "vr": 0.48,
      "w1": 0.9,
      "m1": -4.8,
      "ma20": 332.63,
@@ -3947,7 +3980,7 @@
      "l": 423.02,
      "c": 429.56,
      "ch": 1.22,
-     "v": 3665435,
+     "v": 3686625,
      "vr": 0.5,
      "w1": 6.8,
      "m1": 7.2,
@@ -3964,13 +3997,13 @@
     "s": "정보기술",
     "n": "마이크론",
     "d": {
-     "o": 630.13,
+     "o": 630.12,
      "h": 654.44,
      "l": 607.27,
      "c": 646.95,
      "ch": 7.6,
-     "v": 24078526,
-     "vr": 0.65,
+     "v": 26868760,
+     "vr": 0.73,
      "w1": -6.3,
      "m1": -34.2,
      "ma20": 728.44,
@@ -3991,8 +4024,8 @@
      "l": 398.59,
      "c": 424.54,
      "ch": 4.56,
-     "v": 20989634,
-     "vr": 0.45,
+     "v": 22304178,
+     "vr": 0.47,
      "w1": -13.2,
      "m1": -26.6,
      "ma20": 482.13,
@@ -4013,7 +4046,7 @@
      "l": 272.62,
      "c": 275.51,
      "ch": 0.57,
-     "v": 3251892,
+     "v": 3268612,
      "vr": 0.39,
      "w1": 3.1,
      "m1": 1.6,
@@ -4030,12 +4063,12 @@
     "s": "에너지",
     "n": "엑손모빌",
     "d": {
-     "o": 159.77,
+     "o": 159.76,
      "h": 161.25,
      "l": 159.59,
      "c": 160.18,
      "ch": 1.33,
-     "v": 8398432,
+     "v": 8452535,
      "vr": 0.54,
      "w1": 0.8,
      "m1": -12.0,
@@ -4057,8 +4090,8 @@
      "l": 660.0,
      "c": 666.96,
      "ch": 1.06,
-     "v": 1647148,
-     "vr": 0.5,
+     "v": 1667930,
+     "vr": 0.51,
      "w1": 6.5,
      "m1": 9.3,
      "ma20": 651.33,
@@ -4079,8 +4112,8 @@
      "l": 289.49,
      "c": 291.88,
      "ch": -0.88,
-     "v": 4143209,
-     "vr": 0.72,
+     "v": 4160789,
+     "vr": 0.73,
      "w1": 2.9,
      "m1": 2.1,
      "ma20": 291.7,
@@ -4101,8 +4134,8 @@
      "l": 1086.04,
      "c": 1097.81,
      "ch": 1.01,
-     "v": 1301475,
-     "vr": 0.49,
+     "v": 1366663,
+     "vr": 0.51,
      "w1": 0.4,
      "m1": 11.7,
      "ma20": 1077.34,
@@ -4123,8 +4156,8 @@
      "l": 96.5,
      "c": 97.4,
      "ch": -0.19,
-     "v": 9064768,
-     "vr": 0.44,
+     "v": 9282893,
+     "vr": 0.45,
      "w1": 1.4,
      "m1": 6.2,
      "ma20": 96.85,
@@ -4145,8 +4178,8 @@
      "l": 164.8,
      "c": 172.17,
      "ch": 5.24,
-     "v": 14550402,
-     "vr": 0.56,
+     "v": 15045376,
+     "vr": 0.58,
      "w1": 12.0,
      "m1": -12.5,
      "ma20": 165.1,
@@ -4167,8 +4200,8 @@
      "l": 212.16,
      "c": 212.45,
      "ch": 0.71,
-     "v": 4573351,
-     "vr": 0.52,
+     "v": 4596279,
+     "vr": 0.53,
      "w1": 2.9,
      "m1": -7.3,
      "ma20": 214.74,
@@ -4189,8 +4222,8 @@
      "l": 171.4,
      "c": 172.86,
      "ch": -0.21,
-     "v": 4834683,
-     "vr": 0.48,
+     "v": 4861648,
+     "vr": 0.49,
      "w1": 3.0,
      "m1": 9.2,
      "ma20": 168.5,
@@ -4206,12 +4239,12 @@
     "s": "정보기술",
     "n": "Cisco Systems, Inc. Common Stock (DE)",
     "d": {
-     "o": 96.87,
+     "o": 96.86,
      "h": 97.1,
      "l": 95.3,
      "c": 97.04,
      "ch": 3.01,
-     "v": 8557250,
+     "v": 8643455,
      "vr": 0.37,
      "w1": 2.5,
      "m1": -12.0,
@@ -4233,8 +4266,8 @@
      "l": 358.1,
      "c": 362.15,
      "ch": 0.25,
-     "v": 3175859,
-     "vr": 0.59,
+     "v": 3194630,
+     "vr": 0.6,
      "w1": 7.6,
      "m1": 14.0,
      "ma20": 346.43,
@@ -4255,8 +4288,8 @@
      "l": 140.4,
      "c": 141.32,
      "ch": 0.73,
-     "v": 5092094,
-     "vr": 0.52,
+     "v": 6110759,
+     "vr": 0.62,
      "w1": 6.4,
      "m1": 0.3,
      "ma20": 143.8,
@@ -4273,11 +4306,11 @@
     "n": "뱅크오브아메리카",
     "d": {
      "o": 49.24,
-     "h": 49.35,
-     "l": 48.93,
+     "h": 49.34,
+     "l": 48.92,
      "c": 49.07,
      "ch": 1.09,
-     "v": 19390534,
+     "v": 19464371,
      "vr": 0.53,
      "w1": 1.0,
      "m1": -3.5,
@@ -4299,7 +4332,7 @@
      "l": 319.38,
      "c": 323.94,
      "ch": 2.2,
-     "v": 1572218,
+     "v": 1586771,
      "vr": 0.34,
      "w1": 1.6,
      "m1": 7.6,
@@ -4321,8 +4354,8 @@
      "l": 104.03,
      "c": 107.13,
      "ch": 3.13,
-     "v": 13082983,
-     "vr": 0.32,
+     "v": 15487396,
+     "vr": 0.38,
      "w1": -3.1,
      "m1": -25.9,
      "ma20": 117.18,
@@ -4343,7 +4376,7 @@
      "l": 349.0,
      "c": 351.41,
      "ch": 1.51,
-     "v": 3026586,
+     "v": 3052659,
      "vr": 0.4,
      "w1": 6.3,
      "m1": -13.7,
@@ -4365,8 +4398,8 @@
      "l": 54.55,
      "c": 57.4,
      "ch": 5.38,
-     "v": 72250669,
-     "vr": 0.45,
+     "v": 76514585,
+     "vr": 0.47,
      "w1": 3.0,
      "m1": -39.9,
      "ma20": 57.63,
@@ -4387,8 +4420,8 @@
      "l": 338.57,
      "c": 366.76,
      "ch": 2.98,
-     "v": 5125143,
-     "vr": 0.63,
+     "v": 5329404,
+     "vr": 0.65,
      "w1": 1.4,
      "m1": -7.0,
      "ma20": 339.03,
@@ -4409,7 +4442,7 @@
      "l": 183.59,
      "c": 187.8,
      "ch": 1.89,
-     "v": 3234377,
+     "v": 3250984,
      "vr": 0.55,
      "w1": 0.7,
      "m1": -7.3,
@@ -4431,7 +4464,7 @@
      "l": 196.29,
      "c": 198.48,
      "ch": 1.17,
-     "v": 1671457,
+     "v": 1678326,
      "vr": 0.32,
      "w1": 2.6,
      "m1": 1.3,
@@ -4453,8 +4486,8 @@
      "l": 169.59,
      "c": 170.88,
      "ch": 1.99,
-     "v": 3366270,
-     "vr": 0.49,
+     "v": 3410538,
+     "vr": 0.5,
      "w1": -2.3,
      "m1": -10.1,
      "ma20": 181.49,
@@ -4475,8 +4508,8 @@
      "l": 269.66,
      "c": 281.85,
      "ch": 4.32,
-     "v": 6819720,
-     "vr": 0.71,
+     "v": 7080177,
+     "vr": 0.74,
      "w1": -1.4,
      "m1": -9.0,
      "ma20": 291.91,
@@ -4497,7 +4530,7 @@
      "l": 551.54,
      "c": 561.74,
      "ch": 3.32,
-     "v": 1986004,
+     "v": 2013022,
      "vr": 0.47,
      "w1": 4.5,
      "m1": -21.3,
@@ -4519,7 +4552,7 @@
      "l": 467.13,
      "c": 474.08,
      "ch": 1.03,
-     "v": 1120374,
+     "v": 1127616,
      "vr": 0.38,
      "w1": 8.0,
      "m1": 4.9,
@@ -4541,8 +4574,8 @@
      "l": 307.62,
      "c": 322.04,
      "ch": 3.49,
-     "v": 4723389,
-     "vr": 0.52,
+     "v": 4965197,
+     "vr": 0.54,
      "w1": -5.0,
      "m1": -22.6,
      "ma20": 352.74,
@@ -4563,7 +4596,7 @@
      "l": 674.44,
      "c": 683.04,
      "ch": -0.36,
-     "v": 1000837,
+     "v": 1001891,
      "vr": 0.52,
      "w1": -0.8,
      "m1": -3.0,
@@ -4585,8 +4618,8 @@
      "l": 59.98,
      "c": 60.93,
      "ch": 2.56,
-     "v": 21158598,
-     "vr": 0.52,
+     "v": 21680653,
+     "vr": 0.54,
      "w1": 4.2,
      "m1": -1.7,
      "ma20": 61.63,
@@ -4607,8 +4640,8 @@
      "l": 81.8,
      "c": 82.28,
      "ch": 1.66,
-     "v": 4786717,
-     "vr": 0.39,
+     "v": 4821612,
+     "vr": 0.4,
      "w1": 2.1,
      "m1": -1.7,
      "ma20": 83.6,
@@ -4629,7 +4662,7 @@
      "l": 524.36,
      "c": 532.61,
      "ch": 1.52,
-     "v": 1626988,
+     "v": 1631774,
      "vr": 0.71,
      "w1": 4.4,
      "m1": 4.8,
@@ -4651,8 +4684,8 @@
      "l": 182.72,
      "c": 192.69,
      "ch": 4.15,
-     "v": 7376688,
-     "vr": 0.5,
+     "v": 7523322,
+     "vr": 0.51,
      "w1": -5.4,
      "m1": -24.1,
      "ma20": 212.38,
@@ -4673,8 +4706,8 @@
      "l": 244.27,
      "c": 248.08,
      "ch": 1.89,
-     "v": 2991460,
-     "vr": 0.69,
+     "v": 3020760,
+     "vr": 0.7,
      "w1": 10.8,
      "m1": -2.0,
      "ma20": 242.4,
@@ -4695,8 +4728,8 @@
      "l": 804.99,
      "c": 812.87,
      "ch": 1.48,
-     "v": 1204293,
-     "vr": 0.48,
+     "v": 1223724,
+     "vr": 0.49,
      "w1": -4.1,
      "m1": -12.1,
      "ma20": 872.48,
@@ -4717,8 +4750,8 @@
      "l": 205.77,
      "c": 217.2,
      "ch": 3.77,
-     "v": 8697951,
-     "vr": 0.74,
+     "v": 8939558,
+     "vr": 0.76,
      "w1": -10.8,
      "m1": -18.5,
      "ma20": 227.55,
@@ -4739,8 +4772,8 @@
      "l": 166.86,
      "c": 174.73,
      "ch": 6.55,
-     "v": 4335188,
-     "vr": 0.45,
+     "v": 4405121,
+     "vr": 0.46,
      "w1": -7.8,
      "m1": -6.4,
      "ma20": 179.67,
@@ -4758,10 +4791,10 @@
     "d": {
      "o": 174.67,
      "h": 177.75,
-     "l": 174.01,
+     "l": 174.0,
      "c": 177.0,
      "ch": 0.15,
-     "v": 3026691,
+     "v": 3039886,
      "vr": 0.45,
      "w1": 6.3,
      "m1": 11.2,
@@ -4783,8 +4816,8 @@
      "l": 125.45,
      "c": 127.24,
      "ch": 1.31,
-     "v": 6663237,
-     "vr": 0.62,
+     "v": 6927074,
+     "vr": 0.65,
      "w1": 5.8,
      "m1": 16.7,
      "ma20": 118.91,
@@ -4805,8 +4838,8 @@
      "l": 314.52,
      "c": 316.4,
      "ch": 1.28,
-     "v": 1130067,
-     "vr": 0.39,
+     "v": 1146509,
+     "vr": 0.4,
      "w1": 1.7,
      "m1": -0.5,
      "ma20": 318.4,
@@ -4822,13 +4855,13 @@
     "s": "정보기술",
     "n": "Dell Technologies Inc.",
     "d": {
-     "o": 307.03,
+     "o": 307.02,
      "h": 317.5,
      "l": 297.1,
      "c": 316.96,
      "ch": 6.7,
-     "v": 8534459,
-     "vr": 0.83,
+     "v": 9254687,
+     "vr": 0.9,
      "w1": 1.4,
      "m1": -35.8,
      "ma20": 340.23,
@@ -4849,7 +4882,7 @@
      "l": 281.0,
      "c": 282.62,
      "ch": -0.31,
-     "v": 1618874,
+     "v": 1640262,
      "vr": 0.28,
      "w1": 3.8,
      "m1": 12.8,
@@ -4871,8 +4904,8 @@
      "l": 143.56,
      "c": 144.6,
      "ch": 0.47,
-     "v": 3065069,
-     "vr": 0.3,
+     "v": 3085378,
+     "vr": 0.31,
      "w1": 4.0,
      "m1": 9.0,
      "ma20": 142.0,
@@ -4893,7 +4926,7 @@
      "l": 47.14,
      "c": 47.54,
      "ch": 0.55,
-     "v": 9885974,
+     "v": 9924393,
      "vr": 0.46,
      "w1": 3.9,
      "m1": 10.1,
@@ -4915,8 +4948,8 @@
      "l": 721.1,
      "c": 735.31,
      "ch": 2.84,
-     "v": 2037116,
-     "vr": 0.45,
+     "v": 2070092,
+     "vr": 0.46,
      "w1": -2.8,
      "m1": -16.3,
      "ma20": 788.55,
@@ -4937,8 +4970,8 @@
      "l": 170.37,
      "c": 179.27,
      "ch": 6.29,
-     "v": 9691903,
-     "vr": 0.62,
+     "v": 9764756,
+     "vr": 0.63,
      "w1": 10.7,
      "m1": -2.0,
      "ma20": 167.15,
@@ -4959,8 +4992,8 @@
      "l": 114.47,
      "c": 115.59,
      "ch": 1.99,
-     "v": 7444902,
-     "vr": 0.71,
+     "v": 8063006,
+     "vr": 0.77,
      "w1": 0.3,
      "m1": -6.9,
      "ma20": 119.44,
@@ -4981,7 +5014,7 @@
      "l": 106.92,
      "c": 108.07,
      "ch": 0.06,
-     "v": 3262665,
+     "v": 3270220,
      "vr": 0.4,
      "w1": 4.0,
      "m1": 5.3,
@@ -5003,8 +5036,8 @@
      "l": 73.33,
      "c": 75.14,
      "ch": 2.82,
-     "v": 9348386,
-     "vr": 0.57,
+     "v": 9376248,
+     "vr": 0.58,
      "w1": -0.6,
      "m1": -7.2,
      "ma20": 76.95,
@@ -5025,7 +5058,7 @@
      "l": 133.71,
      "c": 140.86,
      "ch": 4.96,
-     "v": 8737036,
+     "v": 8822005,
      "vr": 0.56,
      "w1": -0.4,
      "m1": -11.3,
@@ -5043,17 +5076,17 @@
     "n": "Welltower Inc.",
     "d": {
      "o": 246.75,
-     "h": 250.02,
+     "h": 250.01,
      "l": 245.16,
      "c": 249.69,
      "ch": 1.43,
-     "v": 1425603,
+     "v": 1427560,
      "vr": 0.46,
      "w1": 2.7,
      "m1": 9.9,
      "ma20": 244.4,
      "ma50": 236.31,
-     "hi": 250.02,
+     "hi": 250.01,
      "lo": 217.72
     }
    },
@@ -5069,7 +5102,7 @@
      "l": 166.25,
      "c": 170.19,
      "ch": 2.37,
-     "v": 1938175,
+     "v": 1949716,
      "vr": 0.34,
      "w1": 4.7,
      "m1": 14.9,
@@ -5088,10 +5121,10 @@
     "d": {
      "o": 1166.81,
      "h": 1174.96,
-     "l": 1161.24,
+     "l": 1161.23,
      "c": 1166.96,
      "ch": 2.2,
-     "v": 373147,
+     "v": 374234,
      "vr": 0.55,
      "w1": 2.7,
      "m1": 0.8,
@@ -5113,8 +5146,8 @@
      "l": 84.33,
      "c": 84.95,
      "ch": -0.54,
-     "v": 4211494,
-     "vr": 0.32,
+     "v": 4233667,
+     "vr": 0.33,
      "w1": 1.4,
      "m1": 4.9,
      "ma20": 85.35,
@@ -5135,7 +5168,7 @@
      "l": 297.11,
      "c": 297.89,
      "ch": -0.16,
-     "v": 1236028,
+     "v": 1237496,
      "vr": 0.4,
      "w1": 2.5,
      "m1": 0.0,
@@ -5157,8 +5190,8 @@
      "l": 645.26,
      "c": 654.24,
      "ch": 2.06,
-     "v": 1593319,
-     "vr": 1.14,
+     "v": 1596139,
+     "vr": 1.15,
      "w1": 4.7,
      "m1": 2.1,
      "ma20": 658.38,
@@ -5179,7 +5212,7 @@
      "l": 333.61,
      "c": 346.0,
      "ch": 3.87,
-     "v": 4326051,
+     "v": 4357658,
      "vr": 0.7,
      "w1": -8.3,
      "m1": -19.2,
@@ -5201,7 +5234,7 @@
      "l": 196.65,
      "c": 198.21,
      "ch": 0.51,
-     "v": 2465251,
+     "v": 2514985,
      "vr": 0.34,
      "w1": 8.1,
      "m1": -18.1,
@@ -5223,7 +5256,7 @@
      "l": 28.33,
      "c": 28.52,
      "ch": 0.21,
-     "v": 10943515,
+     "v": 11144971,
      "vr": 0.29,
      "w1": 3.6,
      "m1": -3.2,
@@ -5245,7 +5278,7 @@
      "l": 93.58,
      "c": 94.06,
      "ch": 0.65,
-     "v": 4698002,
+     "v": 4708772,
      "vr": 0.49,
      "w1": 2.1,
      "m1": 6.0,
@@ -5264,10 +5297,10 @@
     "d": {
      "o": 136.37,
      "h": 138.45,
-     "l": 135.73,
+     "l": 135.72,
      "c": 136.8,
      "ch": 1.32,
-     "v": 3083959,
+     "v": 3098082,
      "vr": 0.41,
      "w1": 1.3,
      "m1": -8.2,
@@ -5289,7 +5322,7 @@
      "l": 225.62,
      "c": 228.89,
      "ch": 0.68,
-     "v": 1838295,
+     "v": 1846773,
      "vr": 0.54,
      "w1": 0.6,
      "m1": -2.2,
@@ -5311,7 +5344,7 @@
      "l": 142.08,
      "c": 143.77,
      "ch": -1.59,
-     "v": 3682212,
+     "v": 3692160,
      "vr": 0.45,
      "w1": 3.1,
      "m1": 3.9,
@@ -5333,7 +5366,7 @@
      "l": 22.91,
      "c": 23.21,
      "ch": 1.04,
-     "v": 20714913,
+     "v": 20896745,
      "vr": 0.47,
      "w1": 6.2,
      "m1": 12.1,
@@ -5355,8 +5388,8 @@
      "l": 423.23,
      "c": 430.18,
      "ch": 0.7,
-     "v": 815603,
-     "vr": 0.32,
+     "v": 824812,
+     "vr": 0.33,
      "w1": 5.6,
      "m1": -3.2,
      "ma20": 438.01,
@@ -5373,11 +5406,11 @@
     "n": "Chubb Limited",
     "d": {
      "o": 379.86,
-     "h": 382.28,
+     "h": 382.27,
      "l": 379.63,
      "c": 381.02,
      "ch": 0.13,
-     "v": 608126,
+     "v": 612988,
      "vr": 0.38,
      "w1": 2.9,
      "m1": 7.2,
@@ -5399,7 +5432,7 @@
      "l": 239.2,
      "c": 241.84,
      "ch": 0.56,
-     "v": 1650394,
+     "v": 1657435,
      "vr": 0.33,
      "w1": 10.6,
      "m1": -0.6,
@@ -5421,7 +5454,7 @@
      "l": 599.63,
      "c": 605.88,
      "ch": 1.11,
-     "v": 528598,
+     "v": 532989,
      "vr": 0.39,
      "w1": 6.0,
      "m1": -3.8,
@@ -5443,7 +5476,7 @@
      "l": 237.25,
      "c": 239.14,
      "ch": 0.18,
-     "v": 979231,
+     "v": 979858,
      "vr": 0.41,
      "w1": 4.0,
      "m1": 6.0,
@@ -5465,7 +5498,7 @@
      "l": 66.45,
      "c": 66.63,
      "ch": 0.42,
-     "v": 7840914,
+     "v": 7938291,
      "vr": 0.4,
      "w1": 1.6,
      "m1": 2.1,
@@ -5487,8 +5520,8 @@
      "l": 502.9,
      "c": 534.57,
      "ch": -5.24,
-     "v": 2062634,
-     "vr": 1.27,
+     "v": 2130854,
+     "vr": 1.31,
      "w1": 2.7,
      "m1": 0.9,
      "ma20": 542.69,
@@ -5509,7 +5542,7 @@
      "l": 456.23,
      "c": 461.24,
      "ch": 0.11,
-     "v": 520599,
+     "v": 521781,
      "vr": 0.36,
      "w1": 4.2,
      "m1": 2.7,
@@ -5531,7 +5564,7 @@
      "l": 234.34,
      "c": 236.46,
      "ch": 0.34,
-     "v": 1066191,
+     "v": 1068069,
      "vr": 0.28,
      "w1": 7.9,
      "m1": 19.2,
@@ -5553,8 +5586,8 @@
      "l": 164.59,
      "c": 167.24,
      "ch": 1.65,
-     "v": 3219441,
-     "vr": 0.4,
+     "v": 3274534,
+     "vr": 0.41,
      "w1": 4.2,
      "m1": 0.1,
      "ma20": 168.63,
@@ -5575,8 +5608,8 @@
      "l": 387.02,
      "c": 399.21,
      "ch": 5.35,
-     "v": 2365221,
-     "vr": 0.37,
+     "v": 2417468,
+     "vr": 0.38,
      "w1": 5.3,
      "m1": 53.6,
      "ma20": 360.03,
@@ -5597,8 +5630,8 @@
      "l": 74.3,
      "c": 76.89,
      "ch": 0.8,
-     "v": 6265461,
-     "vr": 0.71,
+     "v": 6504905,
+     "vr": 0.73,
      "w1": 3.0,
      "m1": 5.3,
      "ma20": 76.7,
@@ -5619,7 +5652,7 @@
      "l": 326.77,
      "c": 334.27,
      "ch": 0.41,
-     "v": 975831,
+     "v": 977926,
      "vr": 0.3,
      "w1": 6.8,
      "m1": 10.0,
@@ -5641,8 +5674,8 @@
      "l": 318.3,
      "c": 325.92,
      "ch": 2.55,
-     "v": 1303162,
-     "vr": 0.37,
+     "v": 1323566,
+     "vr": 0.38,
      "w1": -1.4,
      "m1": -17.0,
      "ma20": 344.46,
@@ -5663,8 +5696,8 @@
      "l": 132.32,
      "c": 140.54,
      "ch": 7.34,
-     "v": 16705999,
-     "vr": 0.47,
+     "v": 18352707,
+     "vr": 0.52,
      "w1": 1.5,
      "m1": -44.2,
      "ma20": 151.07,
@@ -5685,8 +5718,8 @@
      "l": 315.64,
      "c": 319.43,
      "ch": 0.86,
-     "v": 924344,
-     "vr": 0.39,
+     "v": 929006,
+     "vr": 0.4,
      "w1": 6.1,
      "m1": 11.9,
      "ma20": 305.68,
@@ -5707,8 +5740,8 @@
      "l": 60.99,
      "c": 61.12,
      "ch": -0.71,
-     "v": 8334098,
-     "vr": 0.77,
+     "v": 8353981,
+     "vr": 0.78,
      "w1": 4.8,
      "m1": 0.9,
      "ma20": 61.79,
@@ -5729,7 +5762,7 @@
      "l": 1070.0,
      "c": 1075.66,
      "ch": -0.15,
-     "v": 231996,
+     "v": 232345,
      "vr": 0.32,
      "w1": 1.3,
      "m1": 12.0,
@@ -5751,7 +5784,7 @@
      "l": 107.75,
      "c": 108.8,
      "ch": 0.98,
-     "v": 4121390,
+     "v": 4138453,
      "vr": 0.47,
      "w1": 4.1,
      "m1": 5.4,
@@ -5768,12 +5801,12 @@
     "s": "헬스케어",
     "n": "Medtronic plc",
     "d": {
-     "o": 96.9,
-     "h": 96.9,
+     "o": 96.89,
+     "h": 96.89,
      "l": 94.6,
      "c": 95.41,
      "ch": -0.68,
-     "v": 4549668,
+     "v": 4558112,
      "vr": 0.55,
      "w1": -5.2,
      "m1": 0.7,
@@ -5795,7 +5828,7 @@
      "l": 126.66,
      "c": 126.95,
      "ch": -0.06,
-     "v": 1272036,
+     "v": 1276016,
      "vr": 0.34,
      "w1": 2.9,
      "m1": 1.4,
@@ -5817,8 +5850,8 @@
      "l": 480.26,
      "c": 509.66,
      "ch": 7.9,
-     "v": 2472217,
-     "vr": 0.45,
+     "v": 2550671,
+     "vr": 0.47,
      "w1": -2.2,
      "m1": -27.0,
      "ma20": 522.22,
@@ -5839,7 +5872,7 @@
      "l": 900.16,
      "c": 912.36,
      "ch": 1.61,
-     "v": 231865,
+     "v": 232855,
      "vr": 0.3,
      "w1": 0.7,
      "m1": 0.0,
@@ -5948,101 +5981,106 @@
   "asof": "2026-11-27 장 종료 가격 · 카드 내용은 11/27 23:30 KST 판"
  },
  "top2": {
-  "kicker": "두 번째 큰 뉴스 · 주간 성적표",
-  "title": "S&P 500 1년 반 만에 가장 좋은 한 주…앤트로픽 약 +11%로 공모가 위로",
-  "img": "img/2026-11-28-top2.jpg",
+  "kicker": "두 번째 큰 뉴스 · 유가",
+  "title": "OPEC+, 내년 1분기 생산 목표 그대로…11월 유가 약 20% 하락 속 '동결'",
+  "img": "img/2026-11-30-top2.jpg",
   "points": [
    {
-    "t": "S&P 500은 이번 주 2025년 4월 이후 가장 좋은 한 주를 보냈고, 다우도 2022년 10월 이후 가장 큰 주간 상승이었다고 보도됐습니다.",
-    "src": "https://stockanalysis.com/news/sp-500-caps-best-week-in-over-a-year/"
+    "t": "OPEC+는 일요일(11/29) 화상 회의를 앞두고 내년 1분기 생산 목표를 바꾸지 않기로 원칙적으로 합의했다고 블룸버그가 대표단을 인용해 보도했습니다.",
+    "src": "https://www.business-standard.com/world-news/opec-to-keep-oil-production-quotas-unchanged-in-early-2027-say-delegates-126112900386_1.html"
    },
    {
-    "t": "앤트로픽은 약 11% 올라 91.88달러(약 12만 원)로 공모가 83달러(약 11만 원) 위로 돌아왔고, AI주 반등의 앞줄에 섰습니다.",
-    "src": "https://stockanalysis.com/news/anthropic-jumps-11-percent-back-above-ipo-price/"
+    "t": "2027년 할당량을 정할 생산 능력 점검은 3월 말까지 늘어나 결과가 6월 회의로 넘어갔습니다. 이라크는 자국 능력 평가를 받아들이지 않았습니다.",
+    "src": "https://www.thenationalnews.com/business/energy/2026/11/29/opec-set-to-hold-output-steady-as-capacity-audit-row-delays-2027-quotas/"
    },
    {
-    "t": "다우는 짧은 장에서 약 590포인트 올라 50,775에 끝났습니다.",
-    "src": "https://www.tradingkey.com/analysis/stocks/us-stocks/262325775-nasdaq-leads-black-friday-rally-dow-posts-best-week-since-2022-tradingkey"
+    "t": "10월 OPEC+ 산유량은 하루 4,123만 배럴로 전쟁 전인 2월(4,272만 배럴)의 약 97%까지 회복했습니다.",
+    "src": "https://www.thenationalnews.com/business/energy/2026/11/29/opec-set-to-hold-output-steady-as-capacity-audit-row-delays-2027-quotas/"
    },
    {
-    "t": "공포 지표 VIX는 23.81로 -11.2% 내려왔습니다.",
-    "src": "https://finance.yahoo.com/quote/%5EVIX/history"
+    "t": "유가 선물은 이달 들어 20% 가까이 내렸습니다. 금요일 WTI는 83.08달러(약 11만 원), 브렌트는 95.44달러(약 13만 원)였습니다.",
+    "src": "https://www.investing.com/news/economy-news/opec-agrees-in-principle-to-keep-oil-quotas-unchanged-in-q1-2027--bloomberg-5054498"
    }
   ],
   "risks": [
    {
-    "t": "나스닥은 이번 달 7개월 연속 상승이 끊길 처지라는 분석이 나와, 한 주 반등만으로 흐름이 바뀌었다고 보긴 이릅니다.",
-    "src": "https://finviz.com/news/241089/nasdaq-set-to-snap-monthly-win-streak-amid-tech-volatility"
+    "t": "회원국 대부분이 이미 최대치 가까이 생산하고 있어, 동결이 실제 공급을 크게 바꾸진 않을 것이라는 분석입니다.",
+    "src": "https://www.investing.com/news/economy-news/opec-agrees-in-principle-to-keep-oil-quotas-unchanged-in-q1-2027--bloomberg-5054498"
    },
    {
-    "t": "앤트로픽은 앞으로 더 큰 시험(첫 실적·보호예수 해제 등)이 남아 있다는 지적이 있습니다.",
-    "src": "https://rollingout.com/2026/11/27/anthropic-stock-jumps-bigger-test/"
+    "t": "사우디 등 7개국은 에너지 시설 공격과 해상 수송 차질을 우려했고, 수송·보험비가 화물 가치의 3분의 1을 넘는다고 밝혔습니다.",
+    "src": "https://www.thenationalnews.com/business/energy/2026/11/29/opec-set-to-hold-output-steady-as-capacity-audit-row-delays-2027-quotas/"
    }
   ],
-  "why": "지난주 AI 신용 공포로 크게 흔들린 뒤, 한 주 만에 상당 부분을 되찾았습니다. 다음 주 고용보고서와 12월 FOMC를 앞두고 이 반등이 버티는지가 연말 분위기를 가를 수 있습니다.",
+  "why": "유가는 물가와 금리, 에너지주를 한꺼번에 흔듭니다. 동결 자체는 예상된 결과라 큰 놀라움은 없지만, 내년 공급 과잉 전망 속에서 산유국끼리 할당량을 두고 다투고 있다는 점이 월요일 에너지주의 관전 포인트입니다.",
   "watch": [
-   "12/4(금) 11월 고용보고서",
-   "12/10(목) FOMC 결정 · 점도표",
-   "앤트로픽이 공모가 83달러(약 11만 원) 위를 지키는지"
+   "WTI가 80달러(약 11만 원) 위를 지키는지",
+   "엑슨모빌·셰브론 등 에너지주 월요일 반응",
+   "호르무즈 해협 수송 상황"
   ],
   "src": [
    {
-    "t": "StockAnalysis(주간)",
-    "u": "https://stockanalysis.com/news/sp-500-caps-best-week-in-over-a-year/"
+    "t": "The National",
+    "u": "https://www.thenationalnews.com/business/energy/2026/11/29/opec-set-to-hold-output-steady-as-capacity-audit-row-delays-2027-quotas/"
    },
    {
-    "t": "StockAnalysis(앤트로픽)",
-    "u": "https://stockanalysis.com/news/anthropic-jumps-11-percent-back-above-ipo-price/"
+    "t": "Investing.com(블룸버그 인용)",
+    "u": "https://www.investing.com/news/economy-news/opec-agrees-in-principle-to-keep-oil-quotas-unchanged-in-q1-2027--bloomberg-5054498"
    },
    {
-    "t": "TradingKey",
-    "u": "https://www.tradingkey.com/analysis/stocks/us-stocks/262325775-nasdaq-leads-black-friday-rally-dow-posts-best-week-since-2022-tradingkey"
+    "t": "Business Standard(블룸버그)",
+    "u": "https://www.business-standard.com/world-news/opec-to-keep-oil-production-quotas-unchanged-in-early-2027-say-delegates-126112900386_1.html"
    },
    {
-    "t": "GuruFocus",
-    "u": "https://gurufocus.com/news/9228874/nvda-leads-stocks-rally-as-dow-and-sp-500-post-best-weekly-gains-in-years"
+    "t": "CNBC",
+    "u": "https://www.cnbc.com/2026/11/29/opec-oil-output-iran-war.html"
    }
   ],
   "react": [
    {
     "p": "분석",
-    "t": "반도체가 이끈 금요일 랠리로 S&P 500이 1년여 만의 최고 주간을 마쳤다는 평",
-    "u": "https://stockanalysis.com/news/sp-500-caps-best-week-in-over-a-year/"
+    "t": "동결은 실제 공급량엔 큰 변화가 없을 것이라는 평가",
+    "u": "https://www.investing.com/news/economy-news/opec-agrees-in-principle-to-keep-oil-quotas-unchanged-in-q1-2027--bloomberg-5054498"
    },
    {
     "p": "분석",
-    "t": "엔비디아가 랠리를 이끌며 다우·S&P가 몇 년 만의 주간 상승을 냈다는 시각",
-    "u": "https://gurufocus.com/news/9228874/nvda-leads-stocks-rally-as-dow-and-sp-500-post-best-weekly-gains-in-years"
+    "t": "내년 공급 과잉이 가격을 누르고 동맹의 결속을 시험할 것이라는 시각",
+    "u": "https://www.business-standard.com/world-news/opec-to-keep-oil-production-quotas-unchanged-in-early-2027-say-delegates-126112900386_1.html"
+   },
+   {
+    "p": "회사",
+    "t": "7개 핵심 회원국은 에너지 시설 공격을 우려하는 성명만 내고 생산은 그대로",
+    "u": "https://www.thenationalnews.com/business/energy/2026/11/29/opec-set-to-hold-output-steady-as-capacity-audit-row-delays-2027-quotas/"
+   },
+   {
+    "p": "분석",
+    "t": "이라크·카자흐스탄이 생산 능력 평가에 반발해 할당량 결정이 미뤄졌다는 해석",
+    "u": "https://particle.news/story/opec-delays-2027-quota-decision-after-capacity-audit-dispute"
    },
    {
     "p": "시장",
-    "t": "기술주 랠리로 4월 이후 최고의 한 주라는 분위기",
-    "u": "https://wisevoter.com/world/us/2026/11/27/stocks-best-week-since-april-tech-rally"
+    "t": "이란 전쟁과 생산 능력 갈등이 겹쳐 동결 말고는 선택지가 없었다는 분위기",
+    "u": "https://www.cnbc.com/2026/11/29/opec-oil-output-iran-war.html"
+   },
+   {
+    "p": "분석",
+    "t": "1분기 목표 유지는 새 할당량 논의가 멈춘 결과라는 정리",
+    "u": "https://globetv.app/news/opec-holds-q1-2027-oil-targets-steady-as-iran-war-and-capacity-disputes-stall-new-quotas-6b0c5267ec065"
    },
    {
     "p": "시장",
-    "t": "앤트로픽이 11% 뛰며 AI 반등을 이끌었다는 반응",
-    "u": "https://invezz.com/sg/news/2026/11/27/nasdaq-dow-rise-over-500-pts-as-anthropic-pops-11percent-to-lead-ai-rebound/"
+    "t": "중동 수출이 전쟁 전 수준으로 돌아왔다는 점이 함께 주목받음",
+    "u": "https://www.investing.com/news/economy-news/opec-agrees-in-principle-to-keep-oil-quotas-unchanged-in-q1-2027--bloomberg-5054498"
    },
    {
     "p": "분석",
-    "t": "앤트로픽 반등은 반갑지만 더 큰 시험이 남았다는 신중론",
-    "u": "https://rollingout.com/2026/11/27/anthropic-stock-jumps-bigger-test/"
+    "t": "공식 성명은 '시장 안정'을 다시 강조했다는 주간 전망",
+    "u": "https://mciuzelis.substack.com/p/catalyst-week-ahead-nov-30dec-6"
    },
    {
     "p": "시장",
-    "t": "나스닥100이 장중 2% 넘게 올라 고점에서 거래됐다는 속보",
-    "u": "https://www.kucoin.com/news/flash/nasdaq-100-rises-2-to-session-high-on-november-27-2026"
-   },
-   {
-    "p": "분석",
-    "t": "블랙프라이데이에 세 지수 모두 강하게 올랐다는 정리",
-    "u": "https://www.stl.news/us-stock-market-today-november-27-2026/"
-   },
-   {
-    "p": "분석",
-    "t": "나스닥은 그래도 월간 연승이 끊길 수 있다는 경계",
-    "u": "https://finviz.com/news/241089/nasdaq-set-to-snap-monthly-win-streak-amid-tech-volatility"
+    "t": "이번 주 석유주는 OPEC+ 결과에 따라 움직일 것이라는 예고",
+    "u": "https://www.tokenpost.com/news/investing/63851"
    }
   ]
  },
