@@ -1,0 +1,49 @@
+[0;93m2026-11-30 23:51:54.592111638 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Fetching 26 files:   0%|          | 0/26 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 26 files:  12%|█▏        | 3/26 [00:00<00:00, 29.44it/s]Fetching 26 files:  23%|██▎       | 6/26 [00:00<00:00, 26.83it/s]Fetching 26 files:  35%|███▍      | 9/26 [00:00<00:02,  7.90it/s]Fetching 26 files:  50%|█████     | 13/26 [00:01<00:01, 12.15it/s]Fetching 26 files:  77%|███████▋  | 20/26 [00:01<00:00, 21.10it/s]Fetching 26 files:  92%|█████████▏| 24/26 [00:01<00:00, 11.45it/s]Fetching 26 files: 100%|██████████| 26/26 [00:09<00:00,  2.85it/s]
+ok out/2026-12-01-summary.mp4 76.2 s
+업로드 건너뜀(시크릿 없음 또는 upload=false)
+[0;93m2026-11-30 23:53:15.238555990 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Traceback (most recent call last):
+  File "/home/runner/work/usstock-news/usstock-news/scripts/video/render.py", line 355, in <module>
+    main(sys.argv[1], sys.argv[2], '--dry' in sys.argv)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/usstock-news/usstock-news/scripts/video/render.py", line 287, in main
+    a, spoken = voice.say(line, os.path.join(tmp, f'{si:02d}_{li:02d}.wav'))
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/usstock-news/usstock-news/scripts/video/render.py", line 42, in say
+    spoken = read(text)
+  File "/home/runner/work/usstock-news/usstock-news/scripts/video/ko_read.py", line 47, in read
+    t = re.sub(r'(\d{1,2})/(\d{1,2})\(([월화수목금토일])\)', lambda m: f"{num(m[1])}월 {num(m[2])}일 {m[3]}요일", t)
+        ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/re/__init__.py", line 208, in sub
+    return _compile(pattern, flags).sub(repl, string, count)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+TypeError: expected string or bytes-like object, got 'list'
+Traceback (most recent call last):
+  File "/home/runner/work/usstock-news/usstock-news/scripts/video/upload.py", line 63, in <module>
+    main(*a, publish_at=pa, key=k)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/usstock-news/usstock-news/scripts/video/upload.py", line 35, in main
+    size = os.path.getsize(mp4)
+  File "<frozen genericpath>", line 86, in getsize
+FileNotFoundError: [Errno 2] No such file or directory: 'out/2026-12-01-top2-summary.mp4'
+[0;93m2026-11-30 23:53:16.241981584 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Traceback (most recent call last):
+  File "/home/runner/work/usstock-news/usstock-news/scripts/video/render.py", line 355, in <module>
+    main(sys.argv[1], sys.argv[2], '--dry' in sys.argv)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/usstock-news/usstock-news/scripts/video/render.py", line 287, in main
+    a, spoken = voice.say(line, os.path.join(tmp, f'{si:02d}_{li:02d}.wav'))
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/usstock-news/usstock-news/scripts/video/render.py", line 42, in say
+    spoken = read(text)
+  File "/home/runner/work/usstock-news/usstock-news/scripts/video/ko_read.py", line 47, in read
+    t = re.sub(r'(\d{1,2})/(\d{1,2})\(([월화수목금토일])\)', lambda m: f"{num(m[1])}월 {num(m[2])}일 {m[3]}요일", t)
+        ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/re/__init__.py", line 208, in sub
+    return _compile(pattern, flags).sub(repl, string, count)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+TypeError: expected string or bytes-like object, got 'list'
+업로드 7kQO-_QNGok 12/01 미장 이슈①｜팔로알토(PANW) +10.1%, 'AI 암호 해독' 소문에 보안주 급등 #팔로알토 #크라우드스트라이크 #미국주식 #shorts
+썸네일 200 
