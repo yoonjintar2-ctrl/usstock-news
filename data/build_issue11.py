@@ -41,6 +41,8 @@ MRVL_SCX = 'https://scanx.trade/stock-market-news/companies/marvell-technology-q
 MRVL_MA = 'https://marketanalysis.com/marvell-falls-8-on-lumentum-takeover-talks-because-the-deal-can-only-be-paid-in-stock/'
 MRVL_FUTU = 'https://news.futunn.com/en/post/1005955752/marvell-technology-released-its-q3-earnings-report-after-hours-can'
 MRVL_OPT = 'https://www.tipranks.com/news/marvell-last-minute-q3-options-alert-traders-expect-a-10-72-move-in-mrvl-stock'
+MRVL_CALL = 'https://ng.investing.com/news/stock-market-news/earnings-call-transcript-marvell-beats-q3-2026-estimates-but-shares-fall-after-hours-93CH-2837105'
+MRVL_SAN = 'https://seekingalpha.com/news/4678119-marvell-slides-amid-in-line-q3-results-guidance-updates-lumentum-deal'
 MRVL_PRE = 'https://www.tipranks.com/news/marvell-q3-earnings-preview-heres-what-analysts-and-options-traders-expect'
 FORBES_HU = 'https://www.forbes.com/sites/saradorn/2026/11/17/huang-agrees-to-testify-before-congress-on-dec-1/'
 CRM_IR = 'https://investor.salesforce.com/news/news-details/2026/Salesforce-Announces-Date-of-Third-Quarter-Fiscal-2027-Earnings-Release-and-Webcast/default.aspx'
@@ -93,15 +95,18 @@ issue['top2'] = {
   {'t': f"3분기 매출은 31억 5,500만 달러({jo(31.55)})로 1년 전보다 52% 늘어 사상 최대였습니다. 시장 예상과는 거의 같았습니다.", 'src': MRVL_FX},
   {'t': f'조정 주당순이익은 1.11달러({won(1.11)})로 예상(1.10달러)을 조금 넘었고, 데이터센터 매출은 75% 늘었습니다.', 'src': MRVL_TIP},
   {'t': f"4분기 매출 전망은 39억 달러(±5%, {jo(39)})로 시장 예상 37억 3천만 달러보다 높게 제시했습니다.", 'src': MRVL_TIP},
-  {'t': '전액 주식으로 하는 루멘텀 인수 진행 상황도 함께 밝혔습니다. 콜 내용은 업데이트 예정입니다.', 'src': MRVL_PR},
+  {'t': '전액 주식으로 하는 루멘텀 인수 진행 상황도 함께 밝혔습니다. 콜 내용 반영(08:23).', 'src': MRVL_PR},
+  {'t': f"콜에서 머피 CEO는 다음 회계연도(2028) 매출을 220억 달러({jo(220)}) 넘게, 1년 새 80% 넘는 성장으로 내다봤습니다. 지난 투자자의 날 목표보다 또 올렸습니다.", 'src': MRVL_CALL},
+  {'t': f"맞춤 칩 사업은 2028 회계연도에 두 배 넘게 늘고, 조정 주당순이익은 9달러({won(9)})에 가까워질 것이라고 했습니다. 4분기 조정 총이익률 전망은 59~60%입니다.", 'src': MRVL_CALL},
+  {'t': '루멘텀 인수는 2027년 말까지 마무리하겠다며 예전 목표(2028년 상반기)보다 앞당겼습니다. 콜 뒤 시간외 낙폭은 보도마다 약 -4%에서 -6% 사이였습니다.', 'src': MRVL_SAN},
  ],
  'risks': [
   {'t': f"마벨 주가는 6월 4일 316.43달러({won(316.43)})가 가장 높았던 때로, 지금은 그 절반 아래입니다. 11월에만 약 26% 빠졌습니다.", 'src': MRVL_SF},
   {'t': '루멘텀 주가가 인수 제시 가치보다 약 16% 낮게 거래돼, 시장이 인수 완료를 확신하지 않는다는 해석이 있습니다.', 'src': MRVL_SF},
  ],
- 'why': 'AI 맞춤 칩을 만드는 마벨은 구글·아마존 같은 큰손의 투자 속도를 보여 주는 종목입니다. 숫자는 좋았지만 이미 예상된 수준이라 주가는 식었고, 맞춤 칩 매출이 정말 크게 늘지가 다음 숙제입니다.',
- 'watch': ['마벨 컨퍼런스콜 내용(업데이트 예정)', '맞춤 칩 매출이 다음 해 두 배 넘게 늘지', '루멘텀 인수 심사 진행'],
- 'src': [{'t': 'Finexus(실적)', 'u': MRVL_FX}, {'t': 'TipRanks', 'u': MRVL_TIP}, {'t': 'Startup Fortune', 'u': MRVL_SF}, {'t': '마벨 보도자료', 'u': MRVL_PR}, {'t': '야후 파이낸스', 'u': Y('MRVL')}],
+ 'why': 'AI 맞춤 칩을 만드는 마벨은 구글·아마존 같은 큰손의 투자 속도를 보여 주는 종목입니다. 콜에서 내년 목표를 크게 올렸지만 이번 분기 숫자가 예상 수준이라 주가는 식었습니다. 머피 CEO가 말한 "연결이 AI 성능의 다음 열쇠"라는 광학·네트워크 성장과 맞춤 칩 두 배 성장이 실제로 나오는지가 다음 숙제입니다.',
+ 'watch': ['내년 매출 목표를 실제로 달성하는지', '맞춤 칩 매출이 다음 해 두 배 넘게 늘지', '루멘텀 인수 심사 진행'],
+ 'src': [{'t': 'Finexus(실적)', 'u': MRVL_FX}, {'t': 'TipRanks', 'u': MRVL_TIP}, {'t': 'Startup Fortune', 'u': MRVL_SF}, {'t': '마벨 보도자료', 'u': MRVL_PR}, {'t': 'Investing.com(콜 녹취)', 'u': MRVL_CALL}, {'t': 'Seeking Alpha', 'u': MRVL_SAN}, {'t': '야후 파이낸스', 'u': Y('MRVL')}],
  'react': [
   {'p': '분석', 't': '예상과 전망을 모두 넘겼는데도 주가가 미끄러졌다는 정리', 'u': MRVL_TIP},
   {'p': '분석', 't': '사상 최대 매출이 소폭 미달과 주가 하락에 가렸고 루멘텀 인수가 중심에 섰다는 평가', 'u': MRVL_FX},
@@ -229,7 +234,7 @@ issue['quotes']['default'] = ['SNDK']
 issue['jintari']['asof'] = f"2026-12-01 장 종료 가격 · 카드 내용은 {json.load(open('data/jintari_latest.json', encoding='utf-8'))['time']} KST 판"
 
 issue['site_v'] = 11
-issue['disclaimer'] = '투자 권유가 아니며, 투자 판단과 책임은 본인에게 있습니다. 시세는 CNBC 일봉(12/1 종가) 기준이며, 그 밖의 내용은 보도된 내용을 옮긴 것입니다. 마벨 시간외 가격은 보도 시점 값이며 콜 내용은 업데이트 예정입니다. 원화는 1달러 약 1,327원 기준 대략값입니다.'
+issue['disclaimer'] = '투자 권유가 아니며, 투자 판단과 책임은 본인에게 있습니다. 시세는 CNBC 일봉(12/1 종가) 기준이며, 그 밖의 내용은 보도된 내용을 옮긴 것입니다. 마벨 시간외 가격은 보도 시점 값이며 콜 내용 반영(08:23). 원화는 1달러 약 1,327원 기준 대략값입니다.'
 issue.pop('lead', None); issue['lead'] = ''
 json.dump(issue, open(f"drafts/{issue['date']}.json", 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('ok', issue['date'], issue['no'], issue.get('session'))
