@@ -1,0 +1,84 @@
+{
+ "name": "0us1202_2top",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "엔비디아가 이 점 칠 퍼센트 올랐어요. 젠슨 황 CEO가 의회에 나간 날이었죠. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "백오십육 달러 육십칠 센트, 우리 돈 약 이십만 팔천 원에 마감했어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "반도체 지수는 사 점 칠 퍼센트, 에이엠디는 팔 점 사 퍼센트나 올랐어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "황 CEO는 중국으로 빼돌릴 걸 알면서 칩을 판 적은 없다고 말했어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "같은 날 세레브라스와 에이아이 추론을 나눠 맡는 협력도 발표했어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_0_c1",
+   "text": "근데 말이죠, 여야 의원 모두 설명이 부족하다고 했어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_1_c1",
+   "text": "목요일 공개 청문회가 다음 고비예요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s06_0_c1",
+   "text": "에이아이 반등을 이끌었다는 평가와, 더 따져 봐야 한다는 목소리가 함께 나왔어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_0_c1",
+   "text": "매일 아침 미장 이슈, 내일도 들고 올게요. 구독해 두세요! ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_1_c1",
+   "text": "그럼 다시, 엔비디아 이 점 칠 퍼센트부터요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
