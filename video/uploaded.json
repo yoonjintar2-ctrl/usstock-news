@@ -7,11 +7,12 @@
   "publishAt": null
  },
  {
-  "key": "2026-12-01:top",
+  "key": "2026-12-01:top-WRONG-daily-video",
   "id": "7kQO-_QNGok",
   "title": "12/01 미장 이슈①｜팔로알토(PANW) +10.1%, 'AI 암호 해독' 소문에 보안주 급등 #팔로알토 #크라우드스트라이크 #미국주식 #shorts",
   "at": "2026-11-30T23:53:20Z",
-  "publishAt": null
+  "publishAt": null,
+  "note": "옛 daily-video 워크플로가 요약 영상(Supertonic 목소리)을 ① 제목으로 잘못 올림 — 발행인이 비공개/삭제 필요"
  },
  {
   "key": "2026-11-30:top2",

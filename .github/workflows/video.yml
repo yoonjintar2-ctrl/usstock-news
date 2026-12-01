@@ -1,9 +1,9 @@
 name: daily-video
 # video/<날짜>.json 이 올라오면: 목소리(Supertonic, 맥 없이) → 세로 영상 렌더 → 유튜브 업로드(시크릿 있으면)
 # 결과 영상·썸네일·점검 시트는 video-out 브랜치(매번 덮어씀)에, 업로드 기록은 video/uploaded.json 에 남긴다.
+# 12/1: 자동 실행 끔 — 11/27부터 업로드는 yt_queue.sh → yt-upload 로만 한다.
+#       push 로 돌면 옛 Supertonic 목소리 요약을 8비트 대본 제목으로 잘못 올리는 사고가 남(12/1 ①).
 on:
-  push:
-    paths: ['video/*.json', '!video/uploaded.json', '!video/*.remap.json']
   workflow_dispatch:
     inputs:
       spec: {description: 'video/<날짜>.json 경로', required: true}
