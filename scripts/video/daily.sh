@@ -64,7 +64,9 @@ PY
   cp /tmp/sumout_$D/$D-summary.mp4 $OUTV/$D-summary.mp4; cp /tmp/sumout_$D/$D-thumb.jpg $OUTV/$D-summary-thumb.jpg
   cover $OUTV/$D-summary.mp4 $OUTV/$D-summary-thumb.jpg
   L=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $OUTV/$D-summary.mp4)
-  echo "summary $L 초"; python3 -c "import sys; sys.exit(0 if float('$L') <= 175 else 1)" || { echo '!! 2분 55초 넘음 — 덜 중요한 줄을 빼고 다시'; exit 3; } ;;
+  # 12/1: 짧은 판(variant short, 화·목·토)은 59초 이하 — 전엔 175초만 봐서 63초짜리가 그대로 올라감
+  LIM=$(python3 -c "import json;print(59.9 if json.load(open('$R/video/$D.json')).get('variant')=='short' else 175)")
+  echo "summary $L 초 (한도 $LIM)"; python3 -c "import sys; sys.exit(0 if float('$L') <= $LIM else 1)" || { echo "!! 한도 $LIM 초 넘음 — 덜 중요한 줄을 빼거나 문장 끝을 잘라 다시"; exit 3; } ;;
 top)
   D=$1; C=$2; S=${3:-$R/video/top/$D.json}; S=$(readlink -f $S); TAG=$(basename $S .json | sed "s/^$D//; s/^-//"); TAG=${TAG:-top}; cd $K
   VNAME=$(python3 -c "import json;s=json.load(open('$S'));print(s.get('vid') or 'top'+s['date'][5:7]+s['date'][8:10])")

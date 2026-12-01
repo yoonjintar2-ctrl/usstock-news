@@ -18,7 +18,7 @@
 3. 목소리 받기: `bash scripts/video/daily.sh fetch 0us${M}_1sum /tmp/c_sum`. exit 4(아직 없음)면 2분씩 기다리며 다시(최대 15분). 그래도 없으면 `gh api repos/yoonjintar2-ctrl/usstock-news/actions/workflows/typecast.yml/runs?per_page=3` 로 실패 여부를 보고, 실패면 `gh api -X POST repos/yoonjintar2-ctrl/usstock-news/actions/workflows/typecast.yml/dispatches -f ref=main -f 'inputs[job]=tts/typecast/0us${M}_1sum.json'` 로 다시 돌린다. 60초가 넘으면 대본 줄을 빼거나 작업 파일에 `"tc": {"tempo": 1.1}` 을 넣어 다시 만든다.
 
 ### B. ① 요약 (07:30 전에 공개가 목표)
-1. `bash scripts/video/daily.sh sum $D /tmp/c_sum` — 피치 경고(⚠)가 난 줄은 `python3 scripts/video/sum_job.py video/$D.json 0us${M}_1sumr tts/typecast/0us${M}_1sumr.json --retake s03_01,...` → push → 받아서 /tmp/c_sum 에 합친 뒤 다시 sum. 2분 55초 넘으면 exit 3 → video/D.json 에서 덜 중요한 줄을 빼고(클립 번호 맞춰) 다시.
+1. `bash scripts/video/daily.sh sum $D /tmp/c_sum` — 피치 경고(⚠)가 난 줄은 `python3 scripts/video/sum_job.py video/$D.json 0us${M}_1sumr tts/typecast/0us${M}_1sumr.json --retake s03_01,...` → push → 받아서 /tmp/c_sum 에 합친 뒤 다시 sum. 길이 한도(짧은 판 variant short 59초 · 긴 판 2분 55초)를 넘으면 exit 3 → video/D.json 에서 덜 중요한 줄을 빼고(그 줄의 /tmp/c_sum wav 도 지우고 뒤 번호를 당긴다) 또는 문장 뒷부분을 무음 지점에서 잘라(ffmpeg silencedetect) 대본 글자도 똑같이 고친 뒤 다시. 대본을 고쳤으면 commit·push.
 2. `bash scripts/video/daily.sh sheet /home/claude/vid/$D-summary.mp4` → 시트를 Read 로 보고 글자 겹침·잘림·빈 화면 확인.
 3. 업로드(아래 '올리기') → 공개.
 
