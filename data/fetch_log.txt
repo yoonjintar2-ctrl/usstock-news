@@ -94,8 +94,8 @@
 당일 봉 보충 TXN 2026-12-02
 당일 봉 보충 AMGN 2026-12-02
 당일 봉 보충 TMO 2026-12-02
-당일 봉 보충 WFC 2026-12-02
 당일 봉 보충 LRCX 2026-12-02
+당일 봉 보충 WFC 2026-12-02
 당일 봉 보충 ANET 2026-12-02
 당일 봉 보충 GS 2026-12-02
 당일 봉 보충 LIN 2026-12-02
@@ -110,8 +110,8 @@
 당일 봉 보충 KLAC 2026-12-02
 당일 봉 보충 ABT 2026-12-02
 당일 봉 보충 NEE 2026-12-02
-당일 봉 보충 BLK 2026-12-02
 당일 봉 보충 TMUS 2026-12-02
+당일 봉 보충 BLK 2026-12-02
 당일 봉 보충 UNP 2026-12-02
 당일 봉 보충 WELL 2026-12-02
 당일 봉 보충 DE 2026-12-02
@@ -123,22 +123,22 @@
 당일 봉 보충 TJX 2026-12-02
 당일 봉 보충 ISRG 2026-12-02
 당일 봉 보충 CB 2026-12-02
-당일 봉 보충 LMT 2026-12-02
 당일 봉 보충 APP 2026-12-02
+당일 봉 보충 LMT 2026-12-02
 당일 봉 보충 ACN 2026-12-02
-당일 봉 보충 SPGI 2026-12-02
 당일 봉 보충 ETN 2026-12-02
+당일 봉 보충 SPGI 2026-12-02
 당일 봉 보충 MRVL 2026-12-02
 당일 봉 보충 VRTX 2026-12-02
-당일 봉 보충 PGR 2026-12-02
 당일 봉 보충 LOW 2026-12-02
+당일 봉 보충 PGR 2026-12-02
 당일 봉 보충 BMY 2026-12-02
 당일 봉 보충 MO 2026-12-02
 당일 봉 보충 ADP 2026-12-02
-당일 봉 보충 MCK 2026-12-02
 당일 봉 보충 PLD 2026-12-02
+당일 봉 보충 MCK 2026-12-02
 당일 봉 보충 SYK 2026-12-02
-당일 봉 보충 PH 2026-12-02
+당일 봉 보충 MDT 2026-12-02
 /home/runner/work/usstock-news/usstock-news/scripts/fetch_market.py:251: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump({'fetched_utc': dt.datetime.utcnow().isoformat(timespec='seconds'), 'last_session': last,
 마지막 거래일 2026-12-02 빠진 종목 []
