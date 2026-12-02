@@ -1,5 +1,5 @@
 """제12호(2026-12-03 목, 미국 12/2 수 정규장) — build_issue8.py 틀을 돌린 뒤 1면·뉴스·일정·차트·트리맵을 그날 것으로 바꾼다.
-숫자는 data/*(CNBC 일봉)와 아래 출처의 확인값만. 세일즈포스 콜 내용은 업데이트 예정."""
+숫자는 data/*(CNBC 일봉)와 아래 출처의 확인값만. 세일즈포스 콜 내용 반영(08:22 KST)."""
 import json
 src = open('data/build_issue8.py', encoding='utf-8').read()
 src = src.replace('("D = \'2026-11-19\'", "D = \'2026-11-28\'")', '("D = \'2026-11-19\'", "D = \'2026-12-03\'")')
@@ -39,6 +39,8 @@ CNBC_HU = 'https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testi
 PBS = 'https://www.pbs.org/newshour/politics/watch-live-nvidias-jensen-huang-expected-to-testify-in-senate-hearing-after-alleged-spy-affair'
 CRM_CNBC = 'https://www.cnbc.com/2026/12/02/salesforce-crm-q3-earnings-report-2027.html'
 CRM_MA = 'https://news.apps.myallies.com/article/635865/salesforce-shares-drop-10-following-weak-revenue-guidance'
+CRM_FX = 'https://api.finexus.net/api/news/earnings/132026/html'
+CRM_TA = 'https://tradersagency.com/blog/salesforce-shares-fall-10percent-as-fourth-quarter-revenue-guidance-trails-wall-street-estimates'
 CRM_RA = 'https://rallies.ai/news/salesforce-q3-adjusted-eps-414-vs-ibes-estimate-344-2e1b728af0b3f314'
 CRM_FW = 'https://fourweekmba.com/ai-salesforce-tops-its-guide-with-11-63b-then-falls-10-late/'
 CRM_INV = 'https://in.investing.com/news/earnings/salesforce-shares-drop-as-q4-outlook-misses-estimates-q3-beats-5736148'
@@ -97,19 +99,21 @@ issue['top2'] = {
  'title': f"세일즈포스 실적 뒤 시간외 약 -10%…4분기 전망이 예상 아래",
  'img': f'img/{D}-top2.jpg',
  'points': [
-  {'t': f"세일즈포스는 정규장에서 {CRM}달러({won(CRM)})로 {g('CRM'):+.2f}%였고, 실적 발표 뒤 시간외에서 약 10% 내렸습니다. 콜 내용은 업데이트 예정입니다.", 'src': CRM_MA},
+  {'t': f"세일즈포스는 정규장에서 {CRM}달러({won(CRM)})로 {g('CRM'):+.2f}%였고, 실적 발표 뒤 시간외에서 약 -10.1%까지 내렸습니다(보도 시점 값). 콜 내용 반영(08:22).", 'src': CRM_FX},
   {'t': f"3분기 매출은 116억 3천만 달러({jo(116.3)})로 1년 전보다 13% 늘었습니다.", 'src': CRM_RA},
   {'t': f"조정 주당순이익은 4.14달러({won(4.14)})로 시장 예상(3.44달러)을 넘었습니다.", 'src': CRM_RA},
   {'t': f"그런데 4분기 매출 전망은 121억 4천만~122억 9천만 달러로, 시장 예상 123억 4천만 달러({jo(123.4)})에 못 미쳤습니다.", 'src': CRM_MA},
   {'t': f"분기 잉여현금흐름도 14억 7천만 달러({jo(14.7)})로 예상(19억 4천만 달러)보다 적었습니다.", 'src': CRM_MA},
+  {'t': f"4분기 조정 주당순이익 전망도 3.39~3.41달러({won(3.4)})로 예상(3.55달러)보다 낮았고, 다음 분기 계약 잔고(cRPO) 증가율은 9%로 예상(약 11%)에 못 미쳤습니다. 3분기에는 14% 늘었습니다.", 'src': CRM_TA},
+  {'t': '콜에서 워싱턴 CFO는 약속했던 자체 성장 재가속이 숫자로 보이기 시작했다고 했습니다. 환율로 4분기 매출이 약 5천만 달러 깎인다고도 밝혔습니다.', 'src': CRM_TA},
  ],
  'risks': [
   {'t': f'연간 매출 전망은 462억 5천만~464억 달러({jo(462.5)} 안팎)로 올렸습니다. 회사 숫자 자체가 나빠진 것은 아닙니다.', 'src': CRM_RA},
   {'t': '주가가 올해 약 27% 빠진 상태라, 실적 전에는 너무 싸다는 의견도 있었습니다.', 'src': CRM_MA},
  ],
- 'why': '세일즈포스는 AI가 소프트웨어 회사 매출을 실제로 키우는지 보여 주는 대표 종목입니다. 이번 분기는 넘었지만 다음 분기 눈높이를 못 맞춰, AI 소프트웨어주 전반의 기대가 다시 꺾일 수 있습니다.',
+ 'why': '세일즈포스는 AI가 소프트웨어 회사 매출을 실제로 키우는지 보여 주는 대표 종목입니다. 이번 분기는 넘었지만 다음 분기 매출·이익·계약 잔고 전망이 모두 눈높이를 못 맞춰, AI 소프트웨어주 전반의 기대가 다시 꺾일 수 있습니다.',
  'watch': ['오늘 밤 정규장에서 시간외 낙폭이 이어지는지', '콜에서 나온 AI 에이전트 매출 설명', '다른 소프트웨어주로 번지는지'],
- 'src': [{'t': 'CNBC', 'u': CRM_CNBC}, {'t': 'MyAllies', 'u': CRM_MA}, {'t': 'Rallies', 'u': CRM_RA}, {'t': 'Investing.com', 'u': CRM_INV}, {'t': '야후 파이낸스(시세)', 'u': Y('CRM')}],
+ 'src': [{'t': 'CNBC', 'u': CRM_CNBC}, {'t': 'MyAllies', 'u': CRM_MA}, {'t': 'Rallies', 'u': CRM_RA}, {'t': 'Finexus', 'u': CRM_FX}, {'t': 'TradersAgency', 'u': CRM_TA}, {'t': 'Investing.com', 'u': CRM_INV}, {'t': '야후 파이낸스(시세)', 'u': Y('CRM')}],
  'react': [
   {'p': '시장', 't': '약한 실적·매출 전망에 시간외 10% 급락했다는 속보', 'u': CRM_CNBC},
   {'p': '분석', 't': '자기 가이던스는 넘겼지만 늦게 10% 빠졌다는 정리', 'u': CRM_FW},
@@ -236,7 +240,7 @@ issue['quotes']['default'] = ['SNDK']
 issue['jintari']['asof'] = f"2026-12-02 장 종료 가격 · 카드 내용은 {json.load(open('data/jintari_latest.json', encoding='utf-8'))['time']} KST 판"
 
 issue['site_v'] = 11
-issue['disclaimer'] = '투자 권유가 아니며, 투자 판단과 책임은 본인에게 있습니다. 시세는 CNBC 일봉(12/2 종가) 기준이며, 그 밖의 내용은 보도된 내용을 옮긴 것입니다. 세일즈포스 시간외 낙폭은 보도 시점 값이며 콜 내용은 업데이트 예정. 원화는 1달러 약 1,326원 기준 대략값입니다.'
+issue['disclaimer'] = '투자 권유가 아니며, 투자 판단과 책임은 본인에게 있습니다. 시세는 CNBC 일봉(12/2 종가) 기준이며, 그 밖의 내용은 보도된 내용을 옮긴 것입니다. 세일즈포스 시간외 낙폭은 보도 시점 값이며 콜 내용 반영(08:22). 원화는 1달러 약 1,326원 기준 대략값입니다.'
 issue.pop('lead', None); issue['lead'] = ''
 json.dump(issue, open(f"drafts/{issue['date']}.json", 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('ok', issue['date'], issue['no'], issue.get('session'))

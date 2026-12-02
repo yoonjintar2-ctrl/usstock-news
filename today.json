@@ -1216,7 +1216,7 @@
    "done": true
   }
  ],
- "disclaimer": "투자 권유가 아니며, 투자 판단과 책임은 본인에게 있습니다. 시세는 CNBC 일봉(12/2 종가) 기준이며, 그 밖의 내용은 보도된 내용을 옮긴 것입니다. 세일즈포스 시간외 낙폭은 보도 시점 값이며 콜 내용은 업데이트 예정. 원화는 1달러 약 1,326원 기준 대략값입니다.",
+ "disclaimer": "투자 권유가 아니며, 투자 판단과 책임은 본인에게 있습니다. 시세는 CNBC 일봉(12/2 종가) 기준이며, 그 밖의 내용은 보도된 내용을 옮긴 것입니다. 세일즈포스 시간외 낙폭은 보도 시점 값이며 콜 내용 반영(08:22). 원화는 1달러 약 1,326원 기준 대략값입니다.",
  "quotes": {
   "asof": "2026-12-02 16:00 ET 종가",
   "src": "https://finance.yahoo.com",
@@ -5749,8 +5749,8 @@
   "img": "img/2026-12-03-top2.jpg",
   "points": [
    {
-    "t": "세일즈포스는 정규장에서 192.37달러(약 26만 원)로 -1.09%였고, 실적 발표 뒤 시간외에서 약 10% 내렸습니다. 콜 내용은 업데이트 예정입니다.",
-    "src": "https://news.apps.myallies.com/article/635865/salesforce-shares-drop-10-following-weak-revenue-guidance"
+    "t": "세일즈포스는 정규장에서 192.37달러(약 26만 원)로 -1.09%였고, 실적 발표 뒤 시간외에서 약 -10.1%까지 내렸습니다(보도 시점 값). 콜 내용 반영(08:22).",
+    "src": "https://api.finexus.net/api/news/earnings/132026/html"
    },
    {
     "t": "3분기 매출은 116억 3천만 달러(약 15조 원)로 1년 전보다 13% 늘었습니다.",
@@ -5767,6 +5767,14 @@
    {
     "t": "분기 잉여현금흐름도 14억 7천만 달러(약 2조 원)로 예상(19억 4천만 달러)보다 적었습니다.",
     "src": "https://news.apps.myallies.com/article/635865/salesforce-shares-drop-10-following-weak-revenue-guidance"
+   },
+   {
+    "t": "4분기 조정 주당순이익 전망도 3.39~3.41달러(약 0.5만 원)로 예상(3.55달러)보다 낮았고, 다음 분기 계약 잔고(cRPO) 증가율은 9%로 예상(약 11%)에 못 미쳤습니다. 3분기에는 14% 늘었습니다.",
+    "src": "https://tradersagency.com/blog/salesforce-shares-fall-10percent-as-fourth-quarter-revenue-guidance-trails-wall-street-estimates"
+   },
+   {
+    "t": "콜에서 워싱턴 CFO는 약속했던 자체 성장 재가속이 숫자로 보이기 시작했다고 했습니다. 환율로 4분기 매출이 약 5천만 달러 깎인다고도 밝혔습니다.",
+    "src": "https://tradersagency.com/blog/salesforce-shares-fall-10percent-as-fourth-quarter-revenue-guidance-trails-wall-street-estimates"
    }
   ],
   "risks": [
@@ -5779,7 +5787,7 @@
     "src": "https://news.apps.myallies.com/article/635865/salesforce-shares-drop-10-following-weak-revenue-guidance"
    }
   ],
-  "why": "세일즈포스는 AI가 소프트웨어 회사 매출을 실제로 키우는지 보여 주는 대표 종목입니다. 이번 분기는 넘었지만 다음 분기 눈높이를 못 맞춰, AI 소프트웨어주 전반의 기대가 다시 꺾일 수 있습니다.",
+  "why": "세일즈포스는 AI가 소프트웨어 회사 매출을 실제로 키우는지 보여 주는 대표 종목입니다. 이번 분기는 넘었지만 다음 분기 매출·이익·계약 잔고 전망이 모두 눈높이를 못 맞춰, AI 소프트웨어주 전반의 기대가 다시 꺾일 수 있습니다.",
   "watch": [
    "오늘 밤 정규장에서 시간외 낙폭이 이어지는지",
    "콜에서 나온 AI 에이전트 매출 설명",
@@ -5797,6 +5805,14 @@
    {
     "t": "Rallies",
     "u": "https://rallies.ai/news/salesforce-q3-adjusted-eps-414-vs-ibes-estimate-344-2e1b728af0b3f314"
+   },
+   {
+    "t": "Finexus",
+    "u": "https://api.finexus.net/api/news/earnings/132026/html"
+   },
+   {
+    "t": "TradersAgency",
+    "u": "https://tradersagency.com/blog/salesforce-shares-fall-10percent-as-fourth-quarter-revenue-guidance-trails-wall-street-estimates"
    },
    {
     "t": "Investing.com",
