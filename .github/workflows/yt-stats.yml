@@ -1,0 +1,31 @@
+name: yt-stats
+# 채널 영상별 조회수·평균 시청 비율·구독 전환(14일) → data/yt_stats.json. 권한 없으면 실패로 끝나고 이유를 로그에 남김.
+# 영상 작업이 직접 dispatch 하고, 매주 일요일 05:40 KST 에도 자동으로 돈다.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 20 * * 6'
+permissions:
+  contents: write
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 모으기
+        run: |
+          pip install -q requests
+          python3 scripts/video/yt_stats.py 14 | tee /tmp/sum.txt
+      - name: 기록
+        run: |
+          git config user.name "stats-bot"; git config user.email "stats-bot@users.noreply.github.com"
+          git add data/yt_stats.json
+          git diff --cached --quiet || (git commit -qm "유튜브 성적 기록 $(date -u +%F)" && for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done)
+      - name: 댓글 원문은 저장소 대신 3일짜리 첨부로(영상 작업이 gh run download -n yt-comments 로 받아 뜻만 한 줄로)
+        uses: actions/upload-artifact@v4
+        with: {name: yt-comments, path: /tmp/yt_comments.json, retention-days: 3, if-no-files-found: ignore}

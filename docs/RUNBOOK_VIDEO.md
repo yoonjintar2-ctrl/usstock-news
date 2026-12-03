@@ -28,6 +28,7 @@
 3. sheet 확인 → 썸네일(`/home/claude/vid/$D-top-thumb.jpg`) Read 로 확인 → 업로드 → 공개.
 
 ### D. ③ 1면 두 번째 8비트
+0. **12/3부터 하루 2편(PROMPT.md '채널 개편')** — `video/top/D-top2.json` 이 없으면 이 절은 건너뛴다(정상). 있으면(옛 방식으로 쓰인 날) 렌더·업로드하지 않고 보고에만 적는다.
 1. `bash scripts/video/daily.sh fetch 0us${M}_3top2 /tmp/c_top2` → C 의 compose 가 끝난 뒤 **백그라운드로(timeout 7200000)** `bash scripts/video/daily.sh top $D /tmp/c_top2 video/top/$D-top2.json` → `/home/claude/vid/$D-top2.mp4` sheet·썸네일 확인 → 업로드(② 다음), 키 `D:top2`.
 
 ## 일요일
@@ -36,10 +37,10 @@
    → 업로드용 정보 파일 `/tmp/week.json` = `{"title": "주간 미장 정리｜M/D~M/D 이번 주 큰 이슈 N개 #미국주식 #미장", "description": "날짜별 쇼츠: https://youtu.be/<id> 줄을 날짜순으로 + 빈 줄 + '※ 투자 판단과 책임은 본인에게 있습니다.'", "tags": ["미국주식","미장","주간정리"]}` → `bash scripts/video/yt_queue.sh $D:week /home/claude/vid/$D-week.mp4 /home/claude/vid/$D-week-thumb.jpg /tmp/week.json`.
 2. **상시용 개념 쇼츠:** **`video/top/$D-concept.json` 이 이미 있고 `bash scripts/video/daily.sh fetch 0us${M}_3concept /tmp/c_con` 이 되면(전날 미리 준비해 둔 경우) 대본 쓰기·TTS 를 건너뛰고 바로 렌더로 간다.** 없을 때만: docs/EVERGREEN.md 에서 [ ] 첫 주제 → 웹 검색으로 사실 확인 → `video/top/$D-concept.json`(top8 형식, vid `concept$M`) → `python3 scripts/video/top_job.py video/top/$D-concept.json 0us${M}_3concept tts/typecast/0us${M}_3concept.json` push → 받기 → **백그라운드로(timeout 7200000)** `bash scripts/video/daily.sh top $D /tmp/c_con video/top/$D-concept.json`(약 50분) → sheet·썸네일 확인 → 업로드, 키 `D:concept`, EVERGREEN.md 에 [x].
 
-3. **주간 채널 분석(매주 일요일, 업로드 끝난 뒤) — 11/27부터 크롬을 쓰지 않으므로 유튜브 분석 API 권한이 생기기 전까지 건너뛴다.** 권한이 생기면: 유튜브 스튜디오 → 분석(지난 7일)·콘텐츠 탭을 get_page_text 로 읽는다(캡처 최소). 영상별 조회수·평균 시청 비율(%)·좋아요·구독 전환·유입(쇼츠 피드/검색/채널), 채널 전체 조회수·구독자 증감.
+3. **주간 채널 분석(매주 일요일, 업로드 끝난 뒤) — 12/3부터 API(Actions 'yt-stats').** `gh api -X POST repos/yoonjintar2-ctrl/usstock-news/actions/workflows/yt-stats.yml/dispatches -f ref=main` → 2~3분 뒤 `git pull` 해 `data/yt_stats.json`(최근 14일 영상별 조회수·평균 시청 비율·평균 시청 초·구독 전환·좋아요·댓글)을 읽는다. 실패(로그에 '권한 부족'/'권한이 없음')면 분석을 건너뛰고 보고에 그 한 줄을 적는다. 노출 클릭률·유입 경로는 API 로 안 나오므로 적지 않는다.
    - docs/ANALYTICS.md 맨 위에 그 주 표 + **잘 된 3편 / 안 된 3편의 공통점**(첫 2초 문구·주제·길이·올린 시각·썸네일 틀) + **다음 주 바로 적용할 개선 3~5개**(구체적으로: 무엇을 어떻게 바꿀지)를 적고 push.
    - 데이터로 뒷받침되는 작은 개선(제목 문구 틀, 첫 줄 패턴, 장면 순서, 썸네일 틀 비중)은 PROMPT.md·이 문서에 바로 반영해도 된다. 편수·길이 규칙·목소리·업로드 시각처럼 큰 변경은 제안만 하고 발행인 결정을 기다린다.
-   - **수익화 기준까지 남은 거리**(유튜브 파트너 프로그램 현재 기준을 스튜디오 '수익 창출' 탭에서 확인: 구독자, 시청시간 또는 쇼츠 조회수)를 매주 표에 적는다.
+   - 요약(summary)·8비트(issue)·개념(concept) 종류별 평균, 메모리·샌디스크 주제 vs 그 밖 주제 평균도 표에 넣는다(12/3 개편 효과 확인).
    - 보고 첫 줄에 '이번 주 채널: 조회수 N(전주 대비 ±%), 구독 +N' 과 개선 제안 요약.
 
 ## 올리기 (유튜브 API — 맥·크롬 없음)
@@ -49,7 +50,7 @@
 - 유튜브 일일 한도 오류가 나면 24시간 다시 시도하지 않는다. 옛 버전은 지우지 않는다.
 
 ## 마무리
-0. **어제 댓글 고르기(월~토) — 크롬을 쓰지 않으므로 지금은 건너뛴다**(나중에 API 권한이 생기면: 전날 요약 영상 댓글을 읽어 '롱/숏' 같은 가장 많은 의견의 뜻을 한 줄로 → `data/comment_pick.json` = {"date": "어제 D", "gist": "…", "count": N}(아이디·원문 저장 금지, 욕설·권유성 글 제외). 댓글이 3개 미만이면 만들지 않는다. 다음 날 발행 작업이 요약 대본에 한 줄로 쓴다.
+0. **어제 댓글 고르기(월~토) — API 로(12/3 D안).** yt-stats 를 dispatch → 끝나면 `gh run download $(gh run list -w yt-stats.yml -L 1 --json databaseId --jq '.[0].databaseId') -n yt-comments -D /tmp/yc` 로 댓글 원문을 받아(저장소엔 원문을 두지 않는다) 아래처럼 뜻만 남긴다. 권한이 없으면 건너뛴다. (전날 요약 영상 댓글을 읽어 '롱/숏' 같은 가장 많은 의견의 뜻을 한 줄로 → `data/comment_pick.json` = {"date": "어제 D", "gist": "…", "count": N}(아이디·원문 저장 금지, 욕설·권유성 글 제외). 댓글이 3개 미만이면 만들지 않는다. 다음 날 발행 작업이 요약 대본에 한 줄로 쓴다.
 1. (기록은 yt-upload 가 자동으로 uploaded.json 에 남긴다 — 사이트 '오늘의 영상' 칸에 자동으로 뜬다. 요약 영상은 variant 를 손으로 덧붙여 push.)
 2. 보고 3줄: 편별 제목·공개 시각(유튜브), 문제와 조치, 검수 결과. 막힌 게 있으면 맨 앞에.
 4. **12/11(목) 실행에서만:** 업로드 뒤 스튜디오 분석으로 11/27~12/10 요약 짧은 판(화·목·토) vs 긴 판(수·금)의 평균 시청 비율·조회수·구독 전환을 비교해 보고에 덧붙인다.
