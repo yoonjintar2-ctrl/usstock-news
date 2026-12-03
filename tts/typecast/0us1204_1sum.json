@@ -1,0 +1,175 @@
+{
+ "name": "0us1204_1sum",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_00_c1",
+   "text": "샌디스크가 십이 점 사 퍼센트 뛰었습니다. 십이월 사일 금요일, 출근길 미장입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s00_01_c1",
+   "text": "목요일 뉴욕 증시는 지수만 보면 거의 제자리였습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s00_02_c1",
+   "text": "에스앤피 오백은 영 점 공팔 퍼센트, 나스닥은 영 점 삼육 퍼센트 올랐고, 다우는 영 점 일팔 퍼센트 내렸습니다. 반도체 지수는 삼 점 구이 퍼센트 뛰었습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_00_c1",
+   "text": "첫 번째, 샌디스크가 백일 점 이칠달러, 약 십삼만 원으로 십이 점 사 퍼센트 올랐습니다. 마이크론도 육 점 이 퍼센트 뛰었습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_01_c1",
+   "text": "골드만삭스가 메모리 공급 부족이 이천이십칠년까지 간다며 마이크론을 매수로 올리고, 샌디스크 매수 의견도 유지했습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_02_c1",
+   "text": "그래도 육월 가장 높았던 때보다는 아직 육십육 퍼센트 낮습니다. 자세한 건 이슈 영상에서 볼게요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_00_c1",
+   "text": "두 번째, 미 국가안보국이 에이아이가 일부 암호의 약점을 찾았다며 암호 체계를 서둘러 바꾸라고 경고했습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_01_c1",
+   "text": "비트코인은 하루 약 십이 퍼센트 빠져 이년여 만에 가장 낮아졌고, 스트래티지는 십오 점 오 퍼센트 급락했습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_02_c1",
+   "text": "반대로 팔로알토는 십사 점 이 퍼센트, 크라우드스트라이크는 십삼 점 오 퍼센트 오르며 보안주가 급등했습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_00_c1",
+   "text": "그 밖의 소식입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_01_c1",
+   "text": "젠슨 황 씨이오는 상원 청문회에서 칩 밀반출을 처음 인정했습니다. 엔비디아는 영 점 육구 퍼센트 내리는 데 그쳤습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_02_c1",
+   "text": "세일즈포스는 약한 전망에 오 점 이오 퍼센트 내렸습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_03_c1",
+   "text": "금은 삼 점 삼 퍼센트 올랐고, 유가는 삼 점 이 퍼센트 내렸습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_00_c1",
+   "text": "주요 차트 세 개도 보겠습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_01_c1",
+   "text": "나스닥은 이십일 이동평균선보다 일 점 삼 퍼센트 위입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_02_c1",
+   "text": "에스앤피 오백은 이백일선 위를 영 점 육 퍼센트 차이로 지켰습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_03_c1",
+   "text": "반도체 이티에프는 하루 사 점 사 퍼센트 올랐지만, 가장 높았던 때보다 아직 삼십이 점 육 퍼센트 낮습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_00_c1",
+   "text": "일정입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_01_c1",
+   "text": "오늘 밤 십시 반에 십일월 고용보고서가 나오고, 다음 주 목요일 새벽엔 연준 금리 결정이 있습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s06_00_c1",
+   "text": "매일 아침 미장 소식, 내일도 들고 올게요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s06_01_c1",
+   "text": "구독하고, 매일 아침 미국주식 소식을 받아보세요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s06_02_c1",
+   "text": "투자 판단과 책임은 본인에게 있습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s06_03_c1",
+   "text": "그럼 샌디스크가 왜 뛰었는지, 처음부터 다시 볼까요? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
