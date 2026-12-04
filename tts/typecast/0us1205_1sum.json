@@ -1,0 +1,91 @@
+{
+ "name": "0us1205_1sum",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_00_c1",
+   "text": "샌디스크가 반도체 급락 속에 일 점 삼 퍼센트 올랐습니다. 십이월 오일, 출근길 미장입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s00_01_c1",
+   "text": "나스닥은 이 점 사 퍼센트, 반도체 지수는 육 점 사 퍼센트 빠졌습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_00_c1",
+   "text": "샌디스크는 백이달러, 약 십삼만 오천 원. 마이크론은 사 점 오 퍼센트 빠졌습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_01_c1",
+   "text": "SK하이닉스 자회사가 뉴욕 낸드 공장 계획을 접었다는 소식도 나왔습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_00_c1",
+   "text": "급락 이유는 오픈에이아이 매출이 목표보다 이십 퍼센트 가까이 낮다는 보도. 엔비디아는 칠 점 팔 퍼센트 빠졌습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_00_c1",
+   "text": "십일월 일자리는 육천 개 줄었고, 비트코인은 오만 달러, 약 육천육백만 원 아래로 갔습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_00_c1",
+   "text": "다음 주엔 브로드컴 실적과 연준 금리 결정이 있습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_00_c1",
+   "text": "월요일 아침에도 들고 올게요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_01_c1",
+   "text": "구독하고, 매일 아침 미국주식 소식을 받아보세요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_02_c1",
+   "text": "투자 판단과 책임은 본인에게 있습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_03_c1",
+   "text": "그럼 다시, 샌디스크부터. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
