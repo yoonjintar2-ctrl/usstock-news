@@ -44,7 +44,7 @@
    - 보고 첫 줄에 '이번 주 채널: 조회수 N(전주 대비 ±%), 구독 +N' 과 개선 제안 요약.
 
 ## 올리기 (유튜브 API — 맥·크롬 없음)
-- `bash scripts/video/yt_queue.sh D:kind <mp4> <thumb.jpg> <대본 json>` (kind = summary·top·top2·week·concept) → Actions 'yt-upload'가 채널 '샌디스크 올인'에 바로 공개로 올리고 video/uploaded.json 에 기록한다. 아동용 아님·합성 콘텐츠 '예'·썸네일 자동. 3~5분 뒤 `git pull` 해 uploaded.json 에 그 키의 id 가 생겼는지 확인. 없으면 `gh api repos/yoonjintar2-ctrl/usstock-news/actions/workflows/yt-upload.yml/runs?per_page=2` 로 실패 이유를 보고에 적는다(크롬으로 대신 올리지 않는다).
+- `bash scripts/video/yt_queue.sh D:kind <mp4> <thumb.jpg> <대본 json>` (kind = summary·top·top2·week·concept) → Actions 'yt-upload'가 채널 '샌디스크 올인'에 올리고(요약·개념·롱폼은 바로 공개, **8비트 top 은 12:10 KST 예약 공개 — 12/4 발행인 '점심 노출'. yt_queue.sh 가 자동으로 붙이고, 렌더가 늦어 12:00 을 넘기면 바로 공개**) video/uploaded.json 에 기록한다. 아동용 아님·합성 콘텐츠 '예'·썸네일 자동. 3~5분 뒤 `git pull` 해 uploaded.json 에 그 키의 id 가 생겼는지 확인. 없으면 `gh api repos/yoonjintar2-ctrl/usstock-news/actions/workflows/yt-upload.yml/runs?per_page=2` 로 실패 이유를 보고에 적는다(크롬으로 대신 올리지 않는다).
 - 재생목록·고정 댓글·관련 동영상은 API 권한 밖이라 하지 않는다.
 - 틱톡은 올리지 않는다(11/27 발행인 결정).
 - 유튜브 일일 한도 오류가 나면 24시간 다시 시도하지 않는다. 옛 버전은 지우지 않는다.

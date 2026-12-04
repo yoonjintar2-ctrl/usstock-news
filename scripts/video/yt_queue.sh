@@ -3,6 +3,12 @@
 # bash scripts/video/yt_queue.sh <key 예: 2026-11-28:top2> <mp4> <thumb.jpg> <대본 json(title/description/tags)> [publish_at ISO]
 set -e
 KEY=$1; MP4=$2; TH=$3; SPEC=$4; PA=$5
+# 12/4: 8비트(top)는 기본 12:10 KST 예약 공개(점심 노출). 이미 11:55 가 지났거나 예약 시각이 10분 안이면 바로 공개.
+if [ -z "$PA" ] && [ "${KEY##*:}" = "top" ]; then PA="${KEY%%:*}T12:10:00+09:00"; fi
+if [ -n "$PA" ]; then
+  PA=$(python3 -c "import datetime as d,sys;t=d.datetime.fromisoformat(sys.argv[1]);print('' if t-d.datetime.now(d.timezone.utc)<d.timedelta(minutes=10) else sys.argv[1])" "$PA")
+  echo "공개: ${PA:-지금 바로}"
+fi
 R=$(cd "$(dirname "$0")/../.." && pwd); W=/tmp/ytq_$$; rm -rf $W
 git -C $R fetch -q origin yt-queue 2>/dev/null && git -C $R worktree add -q $W origin/yt-queue 2>/dev/null || { git -C $R worktree add -q --detach $W && (cd $W && git checkout -q --orphan yt-queue && git rm -rqf . 2>/dev/null || true); }
 D=$W/q/${KEY//:/_}; mkdir -p $D
