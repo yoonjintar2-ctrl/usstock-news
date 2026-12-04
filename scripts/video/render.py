@@ -320,7 +320,8 @@ def main(spec, outdir, dry=False):
     marks = {int(n * k / 9) for k in range(1, 9)}
     for fi in range(n):
         tt = fi / FPS
-        si = next((k for k, (a, b) in enumerate(scenes) if a <= tt < b), len(scenes) - 1)
+        # 12/5: 첫 무음 0.6초엔 첫 장면(전엔 기본값이 마지막 장면이라 구독 안내가 0초에 먼저 스쳤음)
+        si = next((k for k, (a, b) in enumerate(scenes) if a <= tt < b), 0 if tt < scenes[0][0] else len(scenes) - 1)
         base, pic = bases[si]
         fr = base.copy()
         if pic:
