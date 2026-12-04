@@ -50,7 +50,24 @@ def pick_voice():
 _WORDS = {'S&P': '에스앤피', 'VIX': '빅스', 'NASDAQ': '나스닥', 'NYSE': '뉴욕증권거래소', 'IPO': '아이피오'}
 _LET = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     ['에이','비','씨','디','이','에프','지','에이치','아이','제이','케이','엘','엠','엔','오','피','큐','알','에스','티','유','브이','더블유','엑스','와이','지']))
+_HOUR = ['영', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열한', '열두', '열세', '열네', '열다섯', '열여섯', '열일곱', '열여덟', '열아홉', '스무', '스물한', '스물두', '스물세', '스물네']
+_SINO = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구']
+def _sino(n):
+    t, o = divmod(n, 10)
+    return ((_SINO[t] if t > 1 else '') + ('십' if t else '') + _SINO[o]) or '영'
+def say_time(t):
+    """12/4 발행인: '10시 반'을 '십 시 반'으로 읽음 → 시각의 '시'는 고유어(열 시), 분은 한자어."""
+    def hm(m):
+        h, mi = int(m.group(1)), int(m.group(2))
+        if h > 24: return m.group(0)
+        return f"{_HOUR[h]} 시" + ('' if mi == 0 else ' 반' if mi == 30 else f" {_sino(mi)} 분")
+    t = re.sub(r'(?<![\d.])(\d{1,2}):(\d{2})(?!\d)', hm, t)           # 10:30
+    t = re.sub(r'(?<![\d.])(\d{1,2})\s*시\s*(\d{1,2})\s*분', hm, t)   # 15시 05분
+    t = re.sub(r'(?<![\d.])(\d{1,2})\s*시(?!간|즌|장|가|총|리즈)', lambda m: (_HOUR[int(m.group(1))] + ' 시') if int(m.group(1)) <= 24 else m.group(0), t)   # 10시 / 10시 반
+    return t
+
 def say_en(t):
+    t = say_time(t)
     for k, v in _WORDS.items(): t = t.replace(k, v)
     t = t.replace('&', ' 앤 ')
     t = re.sub(r'\s*\([A-Z]{1,5}\)', '', t)   # '엔비디아(NVDA)' 괄호 티커는 읽지 않음

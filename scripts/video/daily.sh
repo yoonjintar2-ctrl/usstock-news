@@ -62,7 +62,7 @@ PY
   python3 $R/scripts/video/prep_sum.py $C $V | tail -3
   VOICE_DIR=$V python3 $R/scripts/video/render.py $R/video/$D.json /tmp/sumout_$D | tail -3
   cp /tmp/sumout_$D/$D-summary.mp4 $OUTV/$D-summary.mp4; cp /tmp/sumout_$D/$D-thumb.jpg $OUTV/$D-summary-thumb.jpg
-  cover $OUTV/$D-summary.mp4 $OUTV/$D-summary-thumb.jpg
+  # cover 폐지(12/4 발행인: 텍스트형 영상이라 표지 0.4초가 어색 — 첫 프레임부터). 썸네일은 업로드 때 따로 지정됨
   L=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $OUTV/$D-summary.mp4)
   # 12/1: 짧은 판(variant short, 화·목·토)은 59초 이하 — 전엔 175초만 봐서 63초짜리가 그대로 올라감
   LIM=$(python3 -c "import json;print(59.9 if json.load(open('$R/video/$D.json')).get('variant')=='short' else 175)")
@@ -81,7 +81,7 @@ top)
   python3 host_compose.py $O/spec.json $O/px $O/m $O/mix.wav $OUTV/$D-$TAG-raw.mp4
   ffmpeg -y -loglevel error -i $OUTV/$D-$TAG-raw.mp4 -c:v copy -af loudnorm=I=-16:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -movflags +faststart $OUTV/$D-$TAG.mp4
   python3 top8.py $S thumb $OUTV/$D-$TAG-thumb.jpg
-  cover $OUTV/$D-$TAG.mp4 $OUTV/$D-$TAG-thumb.jpg
+  # cover 폐지(12/4)
   echo "top $(ffprobe -v error -show_entries format=duration -of csv=p=0 $OUTV/$D-$TAG.mp4) 초" ;;
 sheet)
   F=$1; L=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $F); rm -rf /tmp/sh && mkdir -p /tmp/sh
