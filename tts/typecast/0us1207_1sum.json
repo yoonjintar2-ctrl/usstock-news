@@ -1,0 +1,168 @@
+{
+ "name": "0us1207_1sum",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_00_c1",
+   "text": "비트코인이 주말 사이 하루 십이 점 삼 퍼센트 빠졌습니다. 십이월 칠일 월요일, 출근길 미장 주말 요약입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s00_01_c1",
+   "text": "지난 금요일 뉴욕 증시는 오픈에이아이 매출 보도에 나스닥이 이 점 삼칠 퍼센트, 반도체 지수가 육 점 사 퍼센트 빠지며 끝났습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s00_02_c1",
+   "text": "그리고 주말 사이 두 가지 큰일이 있었습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_00_c1",
+   "text": "첫 번째, 비트코인이 토요일 사만 팔백삼십삼달러, 약 오천삼백팔십만 원까지 내려가 이천이십사년 이월 이후 가장 낮아졌습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_01_c1",
+   "text": "하루 사이 빚을 내 산 포지션 삼십육억 이천만 달러, 약 사조 팔천억 원어치가 강제로 정리됐습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_02_c1",
+   "text": "에이아이 때문에 암호가 뚫릴 수 있다는 보안 걱정이 이유로 꼽힙니다. 자세한 건 이슈 영상에서 볼게요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_00_c1",
+   "text": "두 번째, 나스닥과 NYSE 아카가 하루 이십삼시간 거래를 시작합니다. 한국 시간으로 오늘 오전 십일시부터입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_01_c1",
+   "text": "밤 거래는 한국 시간 오전 십일시부터 오후 육시까지이고, 매일 오전 십시부터 한 시간만 멈춥니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_02_c1",
+   "text": "다만 밤 거래는 사람이 적어 값이 크게 튈 수 있고, 지정가 주문만 받습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_00_c1",
+   "text": "그 밖의 주말 뉴스입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_01_c1",
+   "text": "선물 시장은 이번 주 연준의 영 점 이오 퍼센트포인트 금리 인상 가능성을 약 구십오 퍼센트로 봅니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_02_c1",
+   "text": "오픈에이아이 걱정 속에 브로드컴 실적이 에이아이 칩주의 시험대가 됐습니다. 시장 예상 매출은 삼백사십팔억 구천만 달러, 약 사십육조 원입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_03_c1",
+   "text": "메모리주는 주말 분석에서, 마이크론은 내년 예상 이익의 약 사 점 이 배, 샌디스크는 삼 점 삼 배라 아직 싸다는 평가가 나왔습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_04_c1",
+   "text": "미국 정부 예산은 금요일 끝나는데, 예측 시장은 셧다운 가능성을 약 십육 퍼센트로 봤습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_00_c1",
+   "text": "이번 주 일정입니다. 모두 한국 시간입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_01_c1",
+   "text": "수요일 아침엔 룰루레몬과 시놉시스 실적이 나옵니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_02_c1",
+   "text": "목요일이 가장 바쁩니다. 새벽 네 시 연준 금리 결정, 아침엔 브로드컴과 어도비 실적, 밤 열 시 반엔 십일월 소비자물가가 나옵니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_03_c1",
+   "text": "금요일 아침엔 코스트코 실적이 있습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_00_c1",
+   "text": "매일 아침 미장 소식, 내일도 들고 올게요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_01_c1",
+   "text": "구독하고, 매일 아침 미국주식 소식을 받아보세요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_02_c1",
+   "text": "투자 판단과 책임은 본인에게 있습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_03_c1",
+   "text": "그럼 비트코인이 주말 사이 얼마나 빠졌는지, 처음부터 다시 볼까요? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
