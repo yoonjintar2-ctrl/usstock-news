@@ -255,24 +255,24 @@ def draw_sub(im, text):
 
 
 def thumbnail(V, out):
-    # 12/3 발행인 A안: 첫 화면(0.4초 표지)·썸네일의 주인공은 날짜가 아니라 '종목 + 숫자'
+    # 12/7 발행인: 날짜가 크게 박힌 썸네일이 구독 전환이 좋음 → 큰 날짜(옛 틀) + 종목·숫자(12/3 A안)를 함께
     im = Image.new('RGB', (W, H), PAPER); d = ImageDraw.Draw(im)
     m, dd = int(V['date'][5:7]), int(V['date'][8:10])
-    d.rectangle((0, 0, W, 330), fill=INK)
-    d.text((W // 2, 150), f"{m}.{dd}({V['wd']})", font=F('Black', 120), fill=PAPER, anchor='mm')
-    d.text((W // 2, 262), f"출근길 미장 · {V.get('label', '간밤 미장')}", font=F('ExtraBold', 52), fill=PAPER, anchor='mm')
+    d.rectangle((0, 0, W, 700), fill=INK)
+    d.text((W // 2, 290), f'{m}.{dd}', font=F('Black', 320), fill=PAPER, anchor='mm')
+    d.text((W // 2, 560), f"({V['wd']}) 출근길 미장뉴스", font=F('ExtraBold', 78), fill=PAPER, anchor='mm')
     T = V.get('thumb', {})
     head = T.get('head', '')
-    sz = 190
-    while sz > 110 and max([d.textlength(l, font=F('Black', sz)) for l in wrap(d, head, F('Black', sz), X1 - X0)[:2]] or [0]) > X1 - X0:
+    sz = 170
+    while sz > 100 and max([d.textlength(l, font=F('Black', sz)) for l in wrap(d, head, F('Black', sz), X1 - X0)[:2]] or [0]) > X1 - X0:
         sz -= 10
     lines = wrap(d, head, F('Black', sz), X1 - X0)[:2]
-    y = 640 if len(lines) == 1 else 560
+    y = 900 if len(lines) == 1 else 850
     for ln in lines:
         d.text((W // 2, y), ln, font=F('Black', sz), fill=INK, anchor='mm'); y += int(sz * 1.15)
-    y += 40
-    for ln in wrap(d, T.get('sub', ''), F('ExtraBold', 66), X1 - X0)[:2]:
-        d.text((W // 2, y), ln, font=F('ExtraBold', 66), fill=DN, anchor='mm'); y += 86
+    y += 30
+    for ln in wrap(d, T.get('sub', ''), F('ExtraBold', 62), X1 - X0)[:2]:
+        d.text((W // 2, y), ln, font=F('ExtraBold', 62), fill=DN, anchor='mm'); y += 82
     d.text((W // 2, 1700), '미국주식 늬우스', font=F('Bold', 48), fill=MUTE, anchor='mm')
     im.save(out, quality=90)
     return im
