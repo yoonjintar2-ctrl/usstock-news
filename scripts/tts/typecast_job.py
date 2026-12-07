@@ -89,6 +89,9 @@ def say_hangul_time(t):
         return m.group(0) if v is None else f"{m.group(1)}{_HOUR[v]} 시"
     t = re.sub(ctx + r'\s*' + NUM + r'\s*시(?![간장즌작작점])', lambda m: m.group(1) + ' ' + rep(re.match(r'()(.*)', m.group(2))).strip() if _sino_val(m.group(2)) else m.group(0), t)
     t = re.sub(r'(^|[\s(])' + NUM + r'\s*시(?=\s*(반|정각|부터|까지|쯤|경|에|\s*[일이삼사오육칠팔구십]+\s*분))', rep, t)
+    # 시간 길이도 고유어: '이십삼시간'·'23시간' → '스물세 시간'
+    t = re.sub(r'(^|[\s(])' + NUM + r'\s*시간', lambda m: (m.group(1) + _HOUR[_sino_val(m.group(2))] + ' 시간') if _sino_val(m.group(2)) else m.group(0), t)
+    t = re.sub(r'(?<![\d.])(\d{1,2})\s*시간', lambda m: (_HOUR[int(m.group(1))] + ' 시간') if 1 <= int(m.group(1)) <= 24 else m.group(0), t)
     return t
 
 def say_en(t):
