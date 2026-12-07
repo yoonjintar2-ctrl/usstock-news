@@ -60,14 +60,40 @@ def say_time(t):
     def hm(m):
         h, mi = int(m.group(1)), int(m.group(2))
         if h > 24: return m.group(0)
+        pre = m.string[max(0, m.start() - 6):m.start()]
+        if 13 <= h <= 23:   # 24시간제 → '오후 여섯 시'(앞에 이미 오후·밤·저녁이 있으면 그대로)
+            h -= 12
+            if not re.search(r'(오후|밤|저녁|낮)\s*$', pre): return f"오후 {_HOUR[h]} 시" + ('' if mi == 0 else ' 반' if mi == 30 else f" {_sino(mi)} 분")
         return f"{_HOUR[h]} 시" + ('' if mi == 0 else ' 반' if mi == 30 else f" {_sino(mi)} 분")
     t = re.sub(r'(?<![\d.])(\d{1,2}):(\d{2})(?!\d)', hm, t)           # 10:30
     t = re.sub(r'(?<![\d.])(\d{1,2})\s*시\s*(\d{1,2})\s*분', hm, t)   # 15시 05분
-    t = re.sub(r'(?<![\d.])(\d{1,2})\s*시(?!간|즌|장|가|총|리즈)', lambda m: (_HOUR[int(m.group(1))] + ' 시') if int(m.group(1)) <= 24 else m.group(0), t)   # 10시 / 10시 반
+    t = re.sub(r'(?<![\d.])(\d{1,2})\s*시(?!간|즌|장|가|총|리즈)', lambda m: hm(re.match(r'(\d+)()', m.group(1) + '') and type('M', (), {'group': lambda self, i: [m.group(0), m.group(1), '00'][i], 'string': m.string, 'start': lambda self: m.start()})()) if int(m.group(1)) <= 24 else m.group(0), t)   # 10시 / 18시 → 오후 여섯 시
+    return t
+
+_SD = {'일': 1, '이': 2, '삼': 3, '사': 4, '오': 5, '육': 6, '칠': 7, '팔': 8, '구': 9}
+def _sino_val(w):
+    """'십일' → 11, '이십삼' → 23, '육' → 6. 시각(1~24)이 아니면 None."""
+    m = re.fullmatch(r'(?:([이])?(십))?([일이삼사오육칠팔구])?', w)
+    if not m or not w: return None
+    v = (2 if m.group(1) else 1) * 10 * (1 if m.group(2) else 0) + (_SD[m.group(3)] if m.group(3) else 0)
+    return v if 1 <= v <= 24 else None
+
+def say_hangul_time(t):
+    """12/7 발행인: 대본이 이미 '오후 육시'·'오전 십일시'처럼 한자어로 써 온 시각도 고유어로(여섯 시·열한 시).
+    '일시적'·'동시'·'시장' 같은 말을 건드리지 않게, 앞에 시간대 말(오전·오후·밤·새벽·아침·저녁·낮·한국 시간·미국 시간·동부 시간)이 있거나
+    뒤에 반·정각·부터·까지·쯤·경·N분 이 붙은 경우만 바꾼다."""
+    NUM = r'((?:이)?십(?:[일이삼사])?|[일이삼사오육칠팔구])'
+    ctx = r'(오전|오후|밤|새벽|아침|저녁|낮|시간|정오)'
+    def rep(m):
+        v = _sino_val(m.group(2))
+        return m.group(0) if v is None else f"{m.group(1)}{_HOUR[v]} 시"
+    t = re.sub(ctx + r'\s*' + NUM + r'\s*시(?![간장즌작작점])', lambda m: m.group(1) + ' ' + rep(re.match(r'()(.*)', m.group(2))).strip() if _sino_val(m.group(2)) else m.group(0), t)
+    t = re.sub(r'(^|[\s(])' + NUM + r'\s*시(?=\s*(반|정각|부터|까지|쯤|경|에|\s*[일이삼사오육칠팔구십]+\s*분))', rep, t)
     return t
 
 def say_en(t):
     t = say_time(t)
+    t = say_hangul_time(t)
     for k, v in _WORDS.items(): t = t.replace(k, v)
     t = t.replace('&', ' 앤 ')
     t = re.sub(r'\s*\([A-Z]{1,5}\)', '', t)   # '엔비디아(NVDA)' 괄호 티커는 읽지 않음
