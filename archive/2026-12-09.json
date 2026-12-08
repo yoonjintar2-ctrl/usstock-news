@@ -1,0 +1,5955 @@
+{
+ "date": "2026-12-09",
+ "no": 17,
+ "weekday": "수",
+ "session": "2026-12-08(화) 뉴욕장",
+ "publisher": "샌디스크 올인",
+ "fx": {
+  "usdkrw": {
+   "v": 1318.61,
+   "src": "https://finance.yahoo.com/quote/KRW%3DX/history",
+   "asof": "2026-12-09 06:30 KST 시세"
+  }
+ },
+ "top": {
+  "kicker": "가장 큰 뉴스 · 마이크로소프트 · 소프트웨어",
+  "title": "마이크로소프트 +4.0%…소프트웨어·보안주가 기술주 반등 이끌어",
+  "img": "img/2026-12-09-top.jpg",
+  "points": [
+   {
+    "t": "마이크로소프트는 476.88달러(약 63만 원)로 +3.99% 올라 S&P 500을 가장 많이 끌어올린 종목이 됐습니다.",
+    "src": "https://gvwire.com/2026/12/08/wall-street-indexes-gain-as-tech-rebounds-investors-await-fed-decision/"
+   },
+   {
+    "t": "브래드 스미스 사장이 AI의 가장 위험한 쓰임새를 법으로 막자는 다섯 가지 제안을 내놨고, 정부가 위험한 AI 모델을 출시 전에 막을 수 있게 하자는 내용도 보도됐습니다.",
+    "src": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+   },
+   {
+    "t": "티그리스 파이낸셜은 1년 뒤 주가 전망치를 690달러에서 710달러(약 94만 원)로 올렸습니다. 다만 이것이 상승의 직접 이유인지는 확인되지 않았습니다.",
+    "src": "https://www.gurufocus.com/news/9245527/why-microsoft-msft-stock-is-up-today-ai-safety-push-price-target-raise"
+   },
+   {
+    "t": "보안·소프트웨어주가 함께 올랐습니다. 포티넷 +9.6%, IBM +6.8%, 시스코 +5.8%, 크라우드스트라이크 +4.8%였습니다.",
+    "src": "https://thelibraryestate.com/united-states-markets-midday-update-software-and-cybersecurity-extend-the-rebound-at-midday-dec-8-2026/"
+   },
+   {
+    "t": "IBM은 RBC가 전망치를 300달러(약 40만 원)로 올리고, 웨드부시가 암호화 교체 수요를 짚은 것이 함께 거론됐습니다.",
+    "src": "https://www.gurufocus.com/news/9245247/why-ibm-ibm-stock-is-up-today-rbc-raises-target-encryption-boost"
+   }
+  ],
+  "risks": [
+   {
+    "t": "반도체는 반대로 빠졌습니다. 반도체 지수 -0.65%, 엔비디아 -0.77%로, 기술주 안에서도 흐름이 갈렸습니다.",
+    "src": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+   },
+   {
+    "t": "마이크로소프트는 1달 새 -10.1%였던 터라, 하루 반등이 추세 전환인지는 더 봐야 합니다.",
+    "src": "https://finance.yahoo.com/quote/MSFT/history"
+   },
+   {
+    "t": "연준 결정을 하루 앞두고 나온 반등이라, 금리 결과에 따라 흐름이 다시 바뀔 수 있습니다.",
+    "src": "https://gvwire.com/2026/12/08/wall-street-indexes-gain-as-tech-rebounds-investors-await-fed-decision/"
+   }
+  ],
+  "why": "엔비디아·메모리주가 흔들리는 사이 돈이 소프트웨어·보안 쪽으로 옮겨 가는 모습입니다. AI 규제와 암호화 교체 같은 새 이야기가 보안주의 이유로 붙고 있습니다.",
+  "watch": [
+   "연준 결정 뒤에도 소프트웨어 반등이 이어지는지",
+   "브로드컴·어도비 실적(오늘 밤 장 마감 뒤)",
+   "마이크로소프트 AI 규제 제안에 대한 정부 반응"
+  ],
+  "src": [
+   {
+    "t": "GV Wire(로이터 마감 전)",
+    "u": "https://gvwire.com/2026/12/08/wall-street-indexes-gain-as-tech-rebounds-investors-await-fed-decision/"
+   },
+   {
+    "t": "GuruFocus(MSFT)",
+    "u": "https://www.gurufocus.com/news/9245527/why-microsoft-msft-stock-is-up-today-ai-safety-push-price-target-raise"
+   },
+   {
+    "t": "야후 파이낸스(장중 라이브)",
+    "u": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+   },
+   {
+    "t": "GuruFocus(IBM)",
+    "u": "https://www.gurufocus.com/news/9245247/why-ibm-ibm-stock-is-up-today-rbc-raises-target-encryption-boost"
+   }
+  ],
+  "react": [
+   {
+    "p": "시장",
+    "t": "마이크로소프트가 S&P 500 상승을 가장 크게 끌었다는 정리",
+    "u": "https://gvwire.com/2026/12/08/wall-street-indexes-gain-as-tech-rebounds-investors-await-fed-decision/"
+   },
+   {
+    "p": "분석",
+    "t": "AI 안전 제안과 전망치 상향이 겹쳤지만 직접 원인은 불분명하다는 글",
+    "u": "https://www.gurufocus.com/news/9245527/why-microsoft-msft-stock-is-up-today-ai-safety-push-price-target-raise"
+   },
+   {
+    "p": "시장",
+    "t": "장 전부터 마이크로소프트가 오른 이유를 짚은 기사",
+    "u": "https://invezz.com/news/2026/12/08/why-microsoft-stock-is-up-in-premarket-trading-on-tuesday/"
+   },
+   {
+    "p": "시장",
+    "t": "마이크로소프트 주가가 뛴 배경을 묻는 속보",
+    "u": "https://www.benzinga.com/trading-ideas/movers/26/12/63961342/microsoft-stock-jumps-whats-happening"
+   },
+   {
+    "p": "분석",
+    "t": "AI 규제 제안과 기술주 반등이 맞물렸다는 해석",
+    "u": "https://api.finexus.net/api/news/earnings/135000/html"
+   },
+   {
+    "p": "시장",
+    "t": "소프트웨어·보안주가 한낮까지 반등을 넓혔다는 중간 정리",
+    "u": "https://thelibraryestate.com/united-states-markets-midday-update-software-and-cybersecurity-extend-the-rebound-at-midday-dec-8-2026/"
+   },
+   {
+    "p": "분석",
+    "t": "암호화 교체가 여러 해짜리 보안 투자 주기가 될 수 있다는 증권사 시각",
+    "u": "https://stocktwits.com/news-articles/markets/equity/encryption-migration-points-to-multi-year-security-upgrade-cycle-says-td-cowen-says-net-ftnt-have-strong-product-fit/cN55vjuR9Ag"
+   },
+   {
+    "p": "분석",
+    "t": "보안주 상승세가 이어질 수 있다는 글",
+    "u": "https://journalarta.com/en/2026/12/05/cybersecurity-rally-could-extend-after-a-100-billion-plus-gain/"
+   },
+   {
+    "p": "시장",
+    "t": "소프트웨어 강세에 다우도 반등했다는 장중 기사",
+    "u": "https://en.bloomingbit.io/feed/news/126189"
+   },
+   {
+    "p": "전문가",
+    "t": "RBC·웨드부시가 IBM에 긍정적인 이유를 짚었다는 전달",
+    "u": "https://www.gurufocus.com/news/9245247/why-ibm-ibm-stock-is-up-today-rbc-raises-target-encryption-boost"
+   }
+  ]
+ },
+ "market": {
+  "rows": [
+   {
+    "name": "S&P 500",
+    "unit": "",
+    "close": {
+     "v": 7257.08,
+     "src": "https://finance.yahoo.com/quote/%5EGSPC/history",
+     "asof": "2026-12-08 16:00 ET 종가"
+    },
+    "chg_pct": {
+     "v": 0.48,
+     "src": "https://finance.yahoo.com/quote/%5EGSPC/history",
+     "asof": "2026-12-08 16:00 ET 종가"
+    }
+   },
+   {
+    "name": "나스닥 종합",
+    "unit": "",
+    "close": {
+     "v": 24026.1,
+     "src": "https://finance.yahoo.com/quote/%5EIXIC/history",
+     "asof": "2026-12-08 16:00 ET 종가"
+    },
+    "chg_pct": {
+     "v": 0.84,
+     "src": "https://finance.yahoo.com/quote/%5EIXIC/history",
+     "asof": "2026-12-08 16:00 ET 종가"
+    }
+   },
+   {
+    "name": "다우",
+    "unit": "",
+    "close": {
+     "v": 50738.8,
+     "src": "https://finance.yahoo.com/quote/%5EDJI/history",
+     "asof": "2026-12-08 16:00 ET 종가"
+    },
+    "chg_pct": {
+     "v": 0.63,
+     "src": "https://finance.yahoo.com/quote/%5EDJI/history",
+     "asof": "2026-12-08 16:00 ET 종가"
+    }
+   },
+   {
+    "name": "필라델피아 반도체",
+    "unit": "",
+    "close": {
+     "v": 8933.82,
+     "src": "https://finance.yahoo.com/quote/%5ESOX/history",
+     "asof": "2026-12-08 16:00 ET 종가"
+    },
+    "chg_pct": {
+     "v": -0.65,
+     "src": "https://finance.yahoo.com/quote/%5ESOX/history",
+     "asof": "2026-12-08 16:00 ET 종가"
+    }
+   },
+   {
+    "name": "러셀 2000",
+    "unit": "",
+    "close": {
+     "v": 2716.49,
+     "src": "https://finance.yahoo.com/quote/%5ERUT/history",
+     "asof": "2026-12-08 16:00 ET 종가"
+    },
+    "chg_pct": {
+     "v": -0.32,
+     "src": "https://finance.yahoo.com/quote/%5ERUT/history",
+     "asof": "2026-12-08 16:00 ET 종가"
+    }
+   }
+  ],
+  "note": "마이크로소프트와 소프트웨어·보안주가 끌어 세 지수가 함께 올랐습니다. 반도체 지수는 -0.65%로 약했습니다.",
+  "src": "https://gvwire.com/2026/12/08/wall-street-indexes-gain-as-tech-rebounds-investors-await-fed-decision/"
+ },
+ "gauges": [
+  {
+   "name": "VIX 변동성",
+   "v": {
+    "v": 21.83,
+    "src": "https://finance.yahoo.com/quote/%5EVIX/history",
+    "asof": "2026-12-08 16:00 ET 종가"
+   },
+   "chg": {
+    "v": -6.15,
+    "src": "https://finance.yahoo.com/quote/%5EVIX/history",
+    "asof": "2026-12-08 16:00 ET 종가"
+   },
+   "scale": [
+    10,
+    40
+   ],
+   "label": "20 위 = 불안",
+   "ends": [
+    "10 안정",
+    "40 공포"
+   ],
+   "note": "하루 -6.2% · 1주 +14.4%"
+  }
+ ],
+ "macro": [],
+ "charts": [
+  {
+   "sym": "^IXIC",
+   "name": "나스닥 종합",
+   "unit": "pt",
+   "vol_sym": "QQQ",
+   "close": {
+    "v": 24026.1,
+    "src": "https://finance.yahoo.com/quote/%5EIXIC/history",
+    "asof": "2026-12-08 16:00 ET 종가"
+   },
+   "chg_pct": {
+    "v": 0.84,
+    "src": "https://finance.yahoo.com/quote/%5EIXIC/history",
+    "asof": "2026-12-08 16:00 ET 종가"
+   },
+   "tags": [
+    {
+     "t": "20·50·200일선 모두 아래",
+     "hl": true
+    },
+    {
+     "t": "200일선 -4.8%",
+     "hl": true
+    },
+    {
+     "t": "고점 대비 -13.3% · 조정",
+     "hl": true
+    },
+    {
+     "t": "데드크로스 아직",
+     "hl": false
+    },
+    {
+     "t": "거래량 0.53배 · 약한 반등",
+     "hl": false
+    },
+    {
+     "t": "RSI 44",
+     "hl": false
+    }
+   ],
+   "watch": {
+    "up": {
+     "v": 25233.5,
+     "name": "200일선",
+     "gap": 5.0
+    },
+    "down": {
+     "v": 22513.01,
+     "name": "20일 저점",
+     "gap": -6.3
+    }
+   },
+   "levels": {
+    "reclaim": 25233.5,
+    "support": 22513.01,
+    "ma20": 24355.9,
+    "ma50": 25575.45,
+    "ma200": 25233.5,
+    "hi52": 27722.75
+   },
+   "ma_step": 3,
+   "ma_offset": 2,
+   "asof": "2026-12-08 종가 · 야후 파이낸스 일봉으로 계산",
+   "title": "나스닥 차트 분석",
+   "candle": {
+    "d0": "2026-06-18",
+    "d1": "2026-12-08",
+    "n": 120,
+    "mn": 22513.013,
+    "mx": 27722.747,
+    "mas": [
+     5,
+     20,
+     60,
+     120,
+     200
+    ],
+    "b": "vsWzw7m8dUb/wsWwsru8eEf/lKSSlrG6fEj/laKLkKi3f0n/nZ1/i6G0g0r/fpF6iJWwhkr/kqKHoZKtiUv/obahtJirjU3/rLaorJ6pkE7/rLeYoqKmk0//qrSosKqklk//qKqboaqlmVD/nKWTpKelm1H/prWitKmmnVL/s7mquK2poFP/rrGhpKupoVT/q7Kmr62po1b/t7mst7GopFf/srKfpK6npVj/jZyFk6empln/nKGSkqOjp1r/n6SaoqCjqFr/m6Kam5ujqVv/hYt3gJSiqVz/foR1eI6hqVz/hYZudomgql3/cXhlc3+eql3/c3xdXnOZqV7/coJwf3OXqV//ipB5i3eWqWD/j6iOpoCWqWH/rsuux5GXqmP/zM67vKSZqmT/t8K0u7CZqmX/xM3BzL2aqmf/y83FyMOcq2n/y8u8wMKdqmr/y8zEx8Sdq2z/ydXI0cmgq23/1NTKzsmjrG//0NHJycmlrHH/u7+3uMimrHL/vcCzusWorHP/tLerrb6qrHX/tLess7mtq3b/ra+mqbKwq3j/sbWssbGzqnn/r7OrsK+3qXr/u8W3xLS6qXz/w8y8vra9qH3/u722vLq+qH//rLeqr7m9qID/r7attbq9qYL/usm6xrq9qYT/x8nAw7u9qoX/xMS7v7y8q4f/uryztr28q4n/q7Oprry7q4r/uL+4urq5q4xgq7qqs7a4q45hsbKnqbK2qpBhr7Wgqa+2qpFivMC4vrO2q5Njw8W6w7W3rJZjzeTM4b65rZhk4+nj58q8r5pl5eXV2NO+sJ1mztnM2NjAsJ9n2eHV3t7CsaFo2NrN0tvDsqNp1tfN0dbEsqRp1uDU1NbFs6Zq2tvO1dXHtKhr5ezg5NbJtals5vXm8t3Ltqtt+v74+OXOt6xu8PXr9evRuK5v7/Pe5O7Uua9w6+7n7fDWurBx7O3l5+7ZvLFy4ujg5ercvbJz3OHHzOLdvrN0vc+5zd3ev7R1ysursdHdwLR1vci7v8ncwbV2usezv8HawrZ3x9DDzMLZw7Z4ubymqrvXxbd4pa+jqLnUxbd5q7mpsrbSxrh6uMS1wbfSxrh6xMe+xbXRxrh7tLits7fPxrh7lpqCj7LLxrh8l6CAgajFxLd8hZCFi53Aw7d9mayXnZW7w7d+lJVVWIO0wbZ+ZnFhZXuuv7V+botuhnypvrV+fIdwfHmkvbR/j5mJkHahvLR/fpZ9i4Cdu7SAjY5zgIaburOAcnRfYX+WubKAYmNIWXeRuLGAYGNTXW2MtrCBcHZCQ1+GtK+BNUEABUZ+sa2BVlo/TUJ5r6yBPEMuPDxyrauBFTYGNDRrq6qBRlA5TzdmqqmCVWRUYElkqKmCZHJgcFBjpqiDam9jallhpaiDZHNhbmRfpKiEW2JMUmVfoqaERUc7QF9doKWERE0/SldanqWF",
+    "vb": "X1JlY19ZVVBNYTlQQ0AyRTg+S2Y4QC1TUVFhbH5gVXE/PzsyNzc8LTJdRD8/Ry0nNkE9Qyw4PjYzOzJDMkRHXFhMPzc5TzM4REEwMjBeKDA2Y15/Rjo9ejk/OzpIoWhHdveEaEpVRlBSaVWH/6FtmENfW0dLZUs3",
+    "vmax": 134753507,
+    "dates": [
+     "2026-06-18",
+     "2026-06-22",
+     "2026-06-23",
+     "2026-06-24",
+     "2026-06-25",
+     "2026-06-26",
+     "2026-06-29",
+     "2026-06-30",
+     "2026-07-01",
+     "2026-07-02",
+     "2026-07-06",
+     "2026-07-07",
+     "2026-07-08",
+     "2026-07-09",
+     "2026-07-10",
+     "2026-07-13",
+     "2026-07-14",
+     "2026-07-15",
+     "2026-07-16",
+     "2026-07-17",
+     "2026-07-20",
+     "2026-07-21",
+     "2026-07-22",
+     "2026-07-23",
+     "2026-07-24",
+     "2026-07-27",
+     "2026-07-28",
+     "2026-07-29",
+     "2026-07-30",
+     "2026-07-31",
+     "2026-08-03",
+     "2026-08-04",
+     "2026-08-05",
+     "2026-08-06",
+     "2026-08-07",
+     "2026-08-10",
+     "2026-08-11",
+     "2026-08-12",
+     "2026-08-13",
+     "2026-08-14",
+     "2026-08-17",
+     "2026-08-18",
+     "2026-08-19",
+     "2026-08-20",
+     "2026-08-21",
+     "2026-08-24",
+     "2026-08-25",
+     "2026-08-26",
+     "2026-08-27",
+     "2026-08-28",
+     "2026-08-31",
+     "2026-09-01",
+     "2026-09-02",
+     "2026-09-03",
+     "2026-09-04",
+     "2026-09-08",
+     "2026-09-09",
+     "2026-09-10",
+     "2026-09-11",
+     "2026-09-14",
+     "2026-09-15",
+     "2026-09-16",
+     "2026-09-17",
+     "2026-09-18",
+     "2026-09-21",
+     "2026-09-22",
+     "2026-09-23",
+     "2026-09-24",
+     "2026-09-25",
+     "2026-09-28",
+     "2026-09-29",
+     "2026-09-30",
+     "2026-10-01",
+     "2026-10-02",
+     "2026-10-05",
+     "2026-10-06",
+     "2026-10-07",
+     "2026-10-08",
+     "2026-10-09",
+     "2026-10-12",
+     "2026-10-13",
+     "2026-10-14",
+     "2026-10-15",
+     "2026-10-16",
+     "2026-10-19",
+     "2026-10-20",
+     "2026-10-21",
+     "2026-10-22",
+     "2026-10-23",
+     "2026-10-26",
+     "2026-10-27",
+     "2026-10-28",
+     "2026-10-29",
+     "2026-10-30",
+     "2026-11-02",
+     "2026-11-03",
+     "2026-11-04",
+     "2026-11-05",
+     "2026-11-06",
+     "2026-11-09",
+     "2026-11-10",
+     "2026-11-11",
+     "2026-11-12",
+     "2026-11-13",
+     "2026-11-16",
+     "2026-11-17",
+     "2026-11-18",
+     "2026-11-19",
+     "2026-11-20",
+     "2026-11-23",
+     "2026-11-24",
+     "2026-11-25",
+     "2026-11-27",
+     "2026-11-30",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-04",
+     "2026-12-07",
+     "2026-12-08"
+    ]
+   },
+   "brief": "어제 거래량은 최근 20거래일 평균의 0.53배로 적은 편이라, 0.84% 반등에 힘이 실리지는 않았습니다. 200일선 25,234(+5.0%) 돌파를 시험하는 자리이고, 밀리면 20일 저점 22,513(-6.3%)가 받침입니다.",
+   "headline": "+0.84%, 20일선 -1.4%",
+   "an": [
+    [
+     "어제",
+     "나스닥는 23,899.27에서 시작해 24,026.10(+0.84%)로 끝났습니다."
+    ],
+    [
+     "최근 대비",
+     "1주 -3.1%, 1달 -2.2%, 52주 고점 대비 -13.3%입니다."
+    ],
+    [
+     "앞으로",
+     "20일선 24,355.90은 +1.4% 위치, 200일선 25,233.50은 +5.0% 위치입니다. RSI는 44입니다."
+    ]
+   ]
+  },
+  {
+   "sym": "^GSPC",
+   "name": "S&P 500",
+   "unit": "pt",
+   "vol_sym": "SPY",
+   "close": {
+    "v": 7257.08,
+    "src": "https://finance.yahoo.com/quote/%5EGSPC/history",
+    "asof": "2026-12-08 16:00 ET 종가"
+   },
+   "chg_pct": {
+    "v": 0.48,
+    "src": "https://finance.yahoo.com/quote/%5EGSPC/history",
+    "asof": "2026-12-08 16:00 ET 종가"
+   },
+   "tags": [
+    {
+     "t": "20·50·200일선 모두 아래",
+     "hl": true
+    },
+    {
+     "t": "200일선 -1.5%",
+     "hl": true
+    },
+    {
+     "t": "고점 대비 -7.5%",
+     "hl": false
+    },
+    {
+     "t": "데드크로스 아직",
+     "hl": false
+    },
+    {
+     "t": "거래량 0.50배 · 약한 반등",
+     "hl": false
+    },
+    {
+     "t": "RSI 44",
+     "hl": false
+    }
+   ],
+   "watch": {
+    "up": {
+     "v": 7370.92,
+     "name": "200일선",
+     "gap": 1.6
+    },
+    "down": {
+     "v": 6882.66,
+     "name": "20일 저점",
+     "gap": -5.2
+    }
+   },
+   "levels": {
+    "reclaim": 7370.92,
+    "support": 6882.66,
+    "ma20": 7335.64,
+    "ma50": 7542.04,
+    "ma200": 7370.92,
+    "hi52": 7844.52
+   },
+   "ma_step": 3,
+   "ma_offset": 2,
+   "asof": "2026-12-08 종가 · 야후 파이낸스 일봉으로 계산",
+   "title": "S&P 500 차트 분석",
+   "candle": {
+    "d0": "2026-06-18",
+    "d1": "2026-12-08",
+    "n": 120,
+    "mn": 6882.66,
+    "mx": 7844.52,
+    "mas": [
+     5,
+     20,
+     60,
+     120,
+     200
+    ],
+    "b": "oKabo5+fUST/o6uYnKGfVCb/gI97f5eeWCf/gZB4fo+cXSj/io50fYuaYSn/codtfISXZSr/hpR7k4KVaSv/lKWTo4mUbSz/namWn5CScC7/oq6Qn5aRdC//pbGjraCReDD/p62dpKOSezH/naCOnqOTfjL/oa+er6aVgDT/sLilt6uZgzX/sLSlp6mbhTb/rbKnr6ychzj/trmqtrCdiTr/s7akrLCdizv/laORmKqdjTz/oKeTlKadjj3/oKebpaSdkD7/oqqfo6Cfkj//jZaCi5mgk0D/ipmIjJeglEH/mp6EjJWhlUL/h5aEkJGhlkT/jZZycoeflkX/hpWBk4mel0b/maaJoI2emEf/pMCkvpefmUn/xufF4aeim0r/6/Hd3r2lnUz/2+PX2sunnk7/4ejd59mqoFD/5evj5uGtoVL/6urc3+GvolT/6eni5eKyo1b/6ffp8ue1pVj/9PXs7ui5p1r/8PDk5Oi9qFz/2NzV1ubAql3/3OPY2uTDq1//1djIyNzGq2H/z9fN0dbJrGP/ztDIy9HMrGT/0tTL0tDQrWb/z9XN0c7UrWj/2+PV4NPYrWr/4evY29Xbrmz/19fP1Nfcr27/x87AxtTbsHD/x9PGz9TasXL/1OfU5NXbsnX/5eXZ3dXatHf/3d3P0dXZtnn/zc3Ex9XYt3v/vMG4u9HWt33/x9LHzMzUt4BKwMq7w8fSuIJLwcK2usLQuYVMvsWlsb7OuYdNxsrBx8DNuolOzc3Ay8DNu4xP1u3W6cfOvY9R6+7n6dHQv5JS6OjW2dnQwJRTz93O2d3QwZdU2ubW4+HRwplV3t7P1N3Qw5xW2NjM0NjQxJ5X1d7Ly9XQxJ9Yz9TCz9PQxaFZ3+bY3tLQxqNb4PHf69fRx6Vc9P7099/TyKdd8PTp8+fVyahf7fLg6ezXyqpg7/jt9fHZy6th9vjx9PLcza1i8fbv9PLez65k6+/W3e3hz7Bl1ObQ4+zi0bFm5OfGzeTi0rJn2eDU1d7h07No0uXP29nh1LVp4era59vh1rZq1tnHztfh17drx83BxNXf2LhsyNjI0tTf2blt2OHS3tXg2blu4efd49Th2bpv2ODV3dfi2btwxsequNXg2btxwM6trs7d2LxysbyvtcbZ17xyx9zH1cPY17x00tN8fK/S1bx0g5SBg6XN07x1jreOsKXJ0r12pq+bqaLG0b12usq2w5/E0b13sMuwu6vC0L14wsOjs7XB0L55p6eJja69z715jI1reaW4zr16fYBqdJWzzLx7ho1NTX+syrt7R1MAB12jxrp7W21HXlOdxLl7TFpEVEyWwrh8L1QXT0SPwLh8ZG9XbkuJvrh9doFwemKGvbd9gI17imuEu7h+hpCEiXWCurh/fY56ioF+ubh/fIFmbYF+uLeAY2VUWnp7treAXWZVY3N4tLaB",
+    "vb": "iE9xYVt4Yl5PYVVKSkZHSjtKTmpVOjddS0ZQd3FpZXRLQUlCPjg8NTpKRE1CNy4wOj5BRTJJOUs3SE1KTmRUblU7XUo+SD5pUE5MPTREJh8sXklsQTs2Wzg1MDNEg1Y3adRjVUVCP0F1eVeB/5Vse0RiRDo+W0Mx",
+    "vmax": 151413318,
+    "dates": [
+     "2026-06-18",
+     "2026-06-22",
+     "2026-06-23",
+     "2026-06-24",
+     "2026-06-25",
+     "2026-06-26",
+     "2026-06-29",
+     "2026-06-30",
+     "2026-07-01",
+     "2026-07-02",
+     "2026-07-06",
+     "2026-07-07",
+     "2026-07-08",
+     "2026-07-09",
+     "2026-07-10",
+     "2026-07-13",
+     "2026-07-14",
+     "2026-07-15",
+     "2026-07-16",
+     "2026-07-17",
+     "2026-07-20",
+     "2026-07-21",
+     "2026-07-22",
+     "2026-07-23",
+     "2026-07-24",
+     "2026-07-27",
+     "2026-07-28",
+     "2026-07-29",
+     "2026-07-30",
+     "2026-07-31",
+     "2026-08-03",
+     "2026-08-04",
+     "2026-08-05",
+     "2026-08-06",
+     "2026-08-07",
+     "2026-08-10",
+     "2026-08-11",
+     "2026-08-12",
+     "2026-08-13",
+     "2026-08-14",
+     "2026-08-17",
+     "2026-08-18",
+     "2026-08-19",
+     "2026-08-20",
+     "2026-08-21",
+     "2026-08-24",
+     "2026-08-25",
+     "2026-08-26",
+     "2026-08-27",
+     "2026-08-28",
+     "2026-08-31",
+     "2026-09-01",
+     "2026-09-02",
+     "2026-09-03",
+     "2026-09-04",
+     "2026-09-08",
+     "2026-09-09",
+     "2026-09-10",
+     "2026-09-11",
+     "2026-09-14",
+     "2026-09-15",
+     "2026-09-16",
+     "2026-09-17",
+     "2026-09-18",
+     "2026-09-21",
+     "2026-09-22",
+     "2026-09-23",
+     "2026-09-24",
+     "2026-09-25",
+     "2026-09-28",
+     "2026-09-29",
+     "2026-09-30",
+     "2026-10-01",
+     "2026-10-02",
+     "2026-10-05",
+     "2026-10-06",
+     "2026-10-07",
+     "2026-10-08",
+     "2026-10-09",
+     "2026-10-12",
+     "2026-10-13",
+     "2026-10-14",
+     "2026-10-15",
+     "2026-10-16",
+     "2026-10-19",
+     "2026-10-20",
+     "2026-10-21",
+     "2026-10-22",
+     "2026-10-23",
+     "2026-10-26",
+     "2026-10-27",
+     "2026-10-28",
+     "2026-10-29",
+     "2026-10-30",
+     "2026-11-02",
+     "2026-11-03",
+     "2026-11-04",
+     "2026-11-05",
+     "2026-11-06",
+     "2026-11-09",
+     "2026-11-10",
+     "2026-11-11",
+     "2026-11-12",
+     "2026-11-13",
+     "2026-11-16",
+     "2026-11-17",
+     "2026-11-18",
+     "2026-11-19",
+     "2026-11-20",
+     "2026-11-23",
+     "2026-11-24",
+     "2026-11-25",
+     "2026-11-27",
+     "2026-11-30",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-04",
+     "2026-12-07",
+     "2026-12-08"
+    ]
+   },
+   "brief": "어제 거래량은 최근 20거래일 평균의 0.5배로 적은 편이라, 0.48% 반등에 힘이 실리지는 않았습니다. 200일선 7,371(+1.6%) 돌파를 시험하는 자리이고, 밀리면 20일 저점 6,883(-5.2%)가 받침입니다.",
+   "headline": "+0.48%, 200일선 대비 -1.5%",
+   "an": [
+    [
+     "어제",
+     "S&P 500는 7,235.29에서 시작해 7,257.08(+0.48%)로 끝났습니다."
+    ],
+    [
+     "최근 대비",
+     "1주 -2.0%, 1달 -1.6%, 52주 고점 대비 -7.5%입니다."
+    ],
+    [
+     "앞으로",
+     "20일선 7,335.64은 +1.1% 위치, 200일선 7,370.92은 +1.6% 위치입니다. RSI는 44입니다."
+    ]
+   ]
+  },
+  {
+   "sym": "SOXX",
+   "name": "반도체 ETF SOXX",
+   "unit": "달러",
+   "vol_sym": "SOXX",
+   "close": {
+    "v": 130.95,
+    "src": "https://finance.yahoo.com/quote/SOXX/history",
+    "asof": "2026-12-08 16:00 ET 종가"
+   },
+   "chg_pct": {
+    "v": -0.69,
+    "src": "https://finance.yahoo.com/quote/SOXX/history",
+    "asof": "2026-12-08 16:00 ET 종가"
+   },
+   "tags": [
+    {
+     "t": "20·50·200일선 모두 아래",
+     "hl": true
+    },
+    {
+     "t": "200일선 -19.2%",
+     "hl": true
+    },
+    {
+     "t": "고점 대비 -40.1% · 약세장",
+     "hl": true
+    },
+    {
+     "t": "데드크로스",
+     "hl": true
+    },
+    {
+     "t": "거래량 0.56배",
+     "hl": false
+    },
+    {
+     "t": "RSI 41",
+     "hl": false
+    }
+   ],
+   "watch": {
+    "up": {
+     "v": 161.98,
+     "name": "200일선",
+     "gap": 23.7
+    },
+    "down": {
+     "v": 118.18,
+     "name": "20일 저점",
+     "gap": -9.8
+    }
+   },
+   "levels": {
+    "reclaim": 161.98,
+    "support": 118.18,
+    "ma20": 139.73,
+    "ma50": 158.51,
+    "ma200": 161.98,
+    "hi52": 218.65
+   },
+   "ma_step": 3,
+   "ma_offset": 2,
+   "asof": "2026-12-08 종가 · 야후 파이낸스 일봉으로 계산",
+   "title": "반도체(SOXX) 차트 분석",
+   "candle": {
+    "d0": "2026-06-18",
+    "d1": "2026-12-08",
+    "n": 120,
+    "mn": 118.18,
+    "mx": 218.6498,
+    "mas": [
+     5,
+     20,
+     60,
+     120,
+     200
+    ],
+    "b": "5fTl8Ni9aS///P70/eLDbjH/1eDN0t7GcjP/1NfE0ODHdjX/7u/O5OTKejj/0NTFxtvKfjn/yty329XMgjz/3PXc8dvPhj7/3eLNz9vPiUD/0NapstHNjEH/wc2+v8/Mj0P/pqyZpsXNkkX/oLGgr7fMlEb/xsu9v7TNl0j/t8Ozv7fPmkr/sLOlqLLNnEv/vr+ttLXMnk3/urubqbTJoE7/m6GQlKvGoVD/gpd5jaHDo1H/l5yOj5y+pFL/pKmcp5q6plT/m66bqZq4p1X/oayfpp22qFb/oKONkZ6yqlj/lpd7iJ2vq1n/eHlqc5Kpq1r/cXdcXYOiq1v/c4NwfnuerFz/kZZ8f3ibrF3/dIRvgXaYrF7/k6GRnn+YrV//maOTlIqXrWH/jp6Ilo6VrWL/oaOVn5WTrWP/oaKTk5mSrWT/m5uUl5eRrWb/qKiiopqQrmf/oq+ipZ2Rr2j/pKefpZ6Sr2r/q7KqrKOUsGv/mp6OlaOTsGz/mZuHi56RsG3/ipCHjZmQr2//kpOHi5SQrnD/hYV6gIuPrXH/iIyDhoiQrXL/hYiCiIiSrHP/kZKJkIiTq3X/jI6AgoaTqXb/g4eBhIeUqHf/fH92e4WSp3j/eX51fIKRpnr/eH1xfH+Ppnv/goyBi4COpXz/lJeQk4OOpH3/kJiQlomOpH//io6HiYuNooD/kJWMkZCMoYFFeH12eIyKoINGfX94eoeHnoRHgIN4fIKGnIVIiYyHi4KGmoZJjpeNloOGmYhKoa+erY6ImYlLqLmouJqLmItMtrersqWNmI1NqbOnsq2Pl45OtbqzuLORlpBPtLamrrSTlpFQtbmys7OWlpNRtLixtLOZlpRStb6xu7WclpVUx8zExbiflpdVxMbAxryil5hWyczFxsCll5lXu8G5wMOnl5tZuL2qsMCpl5xatrerrbuqmJ1bp6efoLSsmJ1clKCRoKyumJ5dlZiJi6GvmJ9ee4l3h5mvl59ff4N1dY6tl59fhIZ7fIerlqBgdoJye4ColqBhg4Z9g36llqFicnZjZnehlqFiZW5kaHWelqFjbHhqdHOblqFkeoZ5hHWYlqFliI+EjXeWlqFlhYqAhn2UlaFmaW1ZY3yPlKFnZ2pSVHaJk6BnXmRaXW6EkqBoV2FJUWJ+kZ9oP0EgI053j55oNjgnLkRxjZ5pNEsySEFsi51pQVA/SD1oip1pWWZTXkBmiZxqUmRRXUxkiJxqWVtDT1Jih5trP0M5Ok9ehpprPj8tO01bhZlrQUI1PEZYg5hsR00xMj1VgpdsKywKDTBQgJVsPD0vODBOfpRsJykUGilIfZJtCBkAGSJCe5FtIyoZKCA+epBtMDcuMic7eI9tOkY2Qyo6d45uO0A1OjA5do1uPE08Sjo4dYxuNzguMTw5c4tuJCUdIzk4cYlvJigdIDI2cIhv",
+    "vb": "VENuUG9fX1dWjElqPlczSEBYWYc4VzY6X3SBo5dxWV5TQi5MPkMzJTJWSTY2RDglTkk2RjI4UEw4OjFhNEg7N0U3VispQCwnNTslJitaLD5JXpB/T1hIgktQS0k4o11zmMOrdGuUl4prcWJ3/8+ljXBhdV1nhXFK",
+    "vmax": 88477695,
+    "dates": [
+     "2026-06-18",
+     "2026-06-22",
+     "2026-06-23",
+     "2026-06-24",
+     "2026-06-25",
+     "2026-06-26",
+     "2026-06-29",
+     "2026-06-30",
+     "2026-07-01",
+     "2026-07-02",
+     "2026-07-06",
+     "2026-07-07",
+     "2026-07-08",
+     "2026-07-09",
+     "2026-07-10",
+     "2026-07-13",
+     "2026-07-14",
+     "2026-07-15",
+     "2026-07-16",
+     "2026-07-17",
+     "2026-07-20",
+     "2026-07-21",
+     "2026-07-22",
+     "2026-07-23",
+     "2026-07-24",
+     "2026-07-27",
+     "2026-07-28",
+     "2026-07-29",
+     "2026-07-30",
+     "2026-07-31",
+     "2026-08-03",
+     "2026-08-04",
+     "2026-08-05",
+     "2026-08-06",
+     "2026-08-07",
+     "2026-08-10",
+     "2026-08-11",
+     "2026-08-12",
+     "2026-08-13",
+     "2026-08-14",
+     "2026-08-17",
+     "2026-08-18",
+     "2026-08-19",
+     "2026-08-20",
+     "2026-08-21",
+     "2026-08-24",
+     "2026-08-25",
+     "2026-08-26",
+     "2026-08-27",
+     "2026-08-28",
+     "2026-08-31",
+     "2026-09-01",
+     "2026-09-02",
+     "2026-09-03",
+     "2026-09-04",
+     "2026-09-08",
+     "2026-09-09",
+     "2026-09-10",
+     "2026-09-11",
+     "2026-09-14",
+     "2026-09-15",
+     "2026-09-16",
+     "2026-09-17",
+     "2026-09-18",
+     "2026-09-21",
+     "2026-09-22",
+     "2026-09-23",
+     "2026-09-24",
+     "2026-09-25",
+     "2026-09-28",
+     "2026-09-29",
+     "2026-09-30",
+     "2026-10-01",
+     "2026-10-02",
+     "2026-10-05",
+     "2026-10-06",
+     "2026-10-07",
+     "2026-10-08",
+     "2026-10-09",
+     "2026-10-12",
+     "2026-10-13",
+     "2026-10-14",
+     "2026-10-15",
+     "2026-10-16",
+     "2026-10-19",
+     "2026-10-20",
+     "2026-10-21",
+     "2026-10-22",
+     "2026-10-23",
+     "2026-10-26",
+     "2026-10-27",
+     "2026-10-28",
+     "2026-10-29",
+     "2026-10-30",
+     "2026-11-02",
+     "2026-11-03",
+     "2026-11-04",
+     "2026-11-05",
+     "2026-11-06",
+     "2026-11-09",
+     "2026-11-10",
+     "2026-11-11",
+     "2026-11-12",
+     "2026-11-13",
+     "2026-11-16",
+     "2026-11-17",
+     "2026-11-18",
+     "2026-11-19",
+     "2026-11-20",
+     "2026-11-23",
+     "2026-11-24",
+     "2026-11-25",
+     "2026-11-27",
+     "2026-11-30",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-04",
+     "2026-12-07",
+     "2026-12-08"
+    ]
+   },
+   "brief": "어제 거래량은 최근 20거래일 평균의 0.56배로 적은 편이라, 0.69% 하락에 힘이 실리지는 않았습니다. 위의 200일선(161.98)까지는 +23.7%로 멀고, 먼저 20일 저점 118.18(-9.8%) 지지를 시험하는 자리입니다.",
+   "headline": "-0.69%, 고점 대비 -40.1%",
+   "an": [
+    [
+     "어제",
+     "반도체 ETF는 133.27달러(약 18만 원)에서 시작해 130.95달러(약 17만 원)(-0.69%)로 끝났습니다."
+    ],
+    [
+     "최근 대비",
+     "1주 -9.6%, 1달 -4.1%, 52주 고점 대비 -40.1%입니다."
+    ],
+    [
+     "앞으로",
+     "20일선 139.73달러(약 18만 원)는 +6.7% 위치, 200일선 161.98달러(약 21만 원)는 +23.7% 위치입니다. RSI는 41입니다."
+    ]
+   ]
+  }
+ ],
+ "chart_summary": "나스닥은 20일선(24,356) 대비 **-1.4%**입니다. S&P 500은 200일선(7,371) 대비 **-1.5%**, 반도체 ETF는 **고점 대비 -40.1%**입니다.",
+ "news": [
+  {
+   "tag": "메모리",
+   "img": "img/2026-12-09-memory.jpg",
+   "title": "샌디스크 -1.4%·마이크론 -1.9%…메모리주 이틀째 약세",
+   "line": "전날 번스타인의 '메모리 값 정점' 경고에 크게 빠진 메모리주가 하루 더 밀렸습니다. 샌디스크 89.60달러(약 12만 원), 마이크론 665.15달러(약 88만 원). 스티펠은 마이크론 1년 뒤 주가 전망치를 1,500달러에서 1,000달러(약 132만 원)로 낮췄지만 매수 의견은 유지했습니다. 반면 SK하이닉스는 약 2% 올랐다고 전해졌습니다.",
+   "src": [
+    {
+     "t": "야후 파이낸스(장중 라이브)",
+     "u": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+    },
+    {
+     "t": "FinanceFeeds(샌디스크)",
+     "u": "https://financefeeds.com/sandisk-sndk-stock-92-tuesday-after-11-percent-drop-on-bernstein-memory-call-bull-102-bear-85/"
+    },
+    {
+     "t": "벤징가",
+     "u": "https://www.benzinga.com/markets/tech/26/12/63959732/sandisk-stock-moving-today-mondays-memory-chip-selloff"
+    }
+   ],
+   "body": "전날 번스타인의 '메모리 값 정점' 경고에 크게 빠진 메모리주가 하루 더 밀렸습니다. 샌디스크 89.60달러(약 12만 원), 마이크론 665.15달러(약 88만 원). 스티펠은 마이크론 1년 뒤 주가 전망치를 1,500달러에서 1,000달러(약 132만 원)로 낮췄지만 매수 의견은 유지했습니다. 반면 SK하이닉스는 약 2% 올랐다고 전해졌습니다."
+  },
+  {
+   "tag": "AI 칩",
+   "img": "img/2026-12-09-nvda.jpg",
+   "title": "엔비디아 -0.8%…오늘 분기 보고서 기한, 내일 의회 출석",
+   "line": "엔비디아는 129.86달러(약 17만 원)로 5거래일째 밀렸습니다(1주 -17.1%). 늦춘 분기 보고서 제출 기한이 미국 12/9이고, 젠슨 황은 12/10 하원 정보위원회에 출석할 예정이라고 보도됐습니다.",
+   "src": [
+    {
+     "t": "야후 파이낸스(장중 라이브)",
+     "u": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+    },
+    {
+     "t": "Tekedia",
+     "u": "https://www.tekedia.com/wall-street-slides-as-nvidia-tesla-selloffs-deepen-ai-market-concerns-ahead-of-fed-decision/"
+    }
+   ],
+   "body": "엔비디아는 129.86달러(약 17만 원)로 5거래일째 밀렸습니다(1주 -17.1%). 늦춘 분기 보고서 제출 기한이 미국 12/9이고, 젠슨 황은 12/10 하원 정보위원회에 출석할 예정이라고 보도됐습니다."
+  },
+  {
+   "tag": "광고 기술",
+   "img": "img/2026-12-09-cyber.jpg",
+   "title": "앱러빈 +11.4%…공매도 보고서에도 '매수' 첫 평가",
+   "line": "공매도 업체 컬퍼 리서치가 앱러빈 광고 상점 일부가 가짜라고 주장하는 보고서를 냈지만, 스티펠이 '매수'로 분석을 시작하면서 주가는 433.38달러(약 57만 원)로 +11.4% 올랐습니다.",
+   "src": [
+    {
+     "t": "GuruFocus(스티펠)",
+     "u": "https://www.gurufocus.com/news/9245625/why-applovin-app-stock-is-up-today-stifel-starts-at-buy"
+    },
+    {
+     "t": "벤징가(컬퍼 보고서)",
+     "u": "https://www.benzinga.com/trading-ideas/movers/26/12/63973529/applovin-stock-climbs-despite-short-report-alleging-shell-and-scam-storefronts"
+    },
+    {
+     "t": "야후 파이낸스",
+     "u": "https://finance.yahoo.com/markets/stocks/articles/applovin-shares-volatile-culper-research-190739927.html"
+    }
+   ],
+   "body": "공매도 업체 컬퍼 리서치가 앱러빈 광고 상점 일부가 가짜라고 주장하는 보고서를 냈지만, 스티펠이 '매수'로 분석을 시작하면서 주가는 433.38달러(약 57만 원)로 +11.4% 올랐습니다."
+  },
+  {
+   "tag": "실적",
+   "img": "img/2026-12-09-ledger.jpg",
+   "title": "룰루레몬 매출 9% 감소…신발 사업 접는다",
+   "line": "룰루레몬은 3분기 매출이 23억 4천만 달러(약 3조 857억 원)로 9% 줄고, 미주 매출이 16% 줄었다고 밝혔습니다. 4분기 매출 전망은 14~17% 감소이고, 2027년 상반기에 신발 판매를 그만둘 계획입니다. 시간외 반응은 콜 내용과 함께 업데이트 예정입니다.",
+   "src": [
+    {
+     "t": "룰루레몬 보도자료",
+     "u": "https://financialcontent.com/article/bizwire-2026-12-8-lululemon-athletica-inc-reports-third-quarter-fiscal-2026-results-announces-plan-to-exit-footwear-category"
+    },
+    {
+     "t": "StockTitan",
+     "u": "https://www.stocktitan.net/news/LULU/lululemon-athletica-inc-reports-third-quarter-fiscal-2026-results-ih4doqkj6ecp.html"
+    },
+    {
+     "t": "블룸버그",
+     "u": "https://www.bloomberg.com/news/articles/2026-12-08/lululemon-to-phase-out-footwear-in-new-ceo-s-first-major-shift"
+    }
+   ],
+   "body": "룰루레몬은 3분기 매출이 23억 4천만 달러(약 3조 857억 원)로 9% 줄고, 미주 매출이 16% 줄었다고 밝혔습니다. 4분기 매출 전망은 14~17% 감소이고, 2027년 상반기에 신발 판매를 그만둘 계획입니다. 시간외 반응은 콜 내용과 함께 업데이트 예정입니다."
+  },
+  {
+   "tag": "유가·금",
+   "img": "img/2026-12-09-gold_oil.jpg",
+   "title": "WTI 82.24달러(약 11만 원)…호르무즈 위험에도 공급 과잉이 앞서",
+   "line": "WTI는 82.24달러(약 11만 원)로 마감했습니다. 장중엔 11월 말 이후 가장 낮은 수준까지 내려갔고, 호르무즈 해협 유조선 피해 보도보다 공급 과잉 신호가 더 크게 작용했다고 전해졌습니다. 금은 3,784달러(약 499만 원)로 거의 그대로였습니다.",
+   "src": [
+    {
+     "t": "야후 파이낸스(장중 라이브)",
+     "u": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+    },
+    {
+     "t": "야후 파이낸스(WTI)",
+     "u": "https://finance.yahoo.com/quote/CL=F/history"
+    }
+   ],
+   "body": "WTI는 82.24달러(약 11만 원)로 마감했습니다. 장중엔 11월 말 이후 가장 낮은 수준까지 내려갔고, 호르무즈 해협 유조선 피해 보도보다 공급 과잉 신호가 더 크게 작용했다고 전해졌습니다. 금은 3,784달러(약 499만 원)로 거의 그대로였습니다."
+  }
+ ],
+ "movers": [
+  {
+   "ticker": "MSFT",
+   "name": "마이크로소프트",
+   "close": {
+    "v": 476.88,
+    "src": "https://finance.yahoo.com/quote/MSFT/history",
+    "asof": "2026-12-08 16:00 ET 종가"
+   },
+   "chg_pct": {
+    "v": 3.99,
+    "src": "https://finance.yahoo.com/quote/MSFT/history",
+    "asof": "2026-12-08 16:00 ET 종가"
+   },
+   "won": "약 63만 원",
+   "why": "AI 규제 제안·소프트웨어 반등"
+  },
+  {
+   "ticker": "APP",
+   "name": "앱러빈",
+   "close": {
+    "v": 433.38,
+    "src": "https://finance.yahoo.com/quote/APP/history",
+    "asof": "2026-12-08 16:00 ET 종가"
+   },
+   "chg_pct": {
+    "v": 11.4,
+    "src": "https://finance.yahoo.com/quote/APP/history",
+    "asof": "2026-12-08 16:00 ET 종가"
+   },
+   "won": "약 57만 원",
+   "why": "스티펠 매수 첫 평가"
+  },
+  {
+   "ticker": "FTNT",
+   "name": "포티넷",
+   "close": {
+    "v": 184.56,
+    "src": "https://finance.yahoo.com/quote/FTNT/history",
+    "asof": "2026-12-08 16:00 ET 종가"
+   },
+   "chg_pct": {
+    "v": 9.6,
+    "src": "https://finance.yahoo.com/quote/FTNT/history",
+    "asof": "2026-12-08 16:00 ET 종가"
+   },
+   "won": "약 24만 원",
+   "why": "보안주 강세"
+  },
+  {
+   "ticker": "IBM",
+   "name": "IBM",
+   "close": {
+    "v": 286.19,
+    "src": "https://finance.yahoo.com/quote/IBM/history",
+    "asof": "2026-12-08 16:00 ET 종가"
+   },
+   "chg_pct": {
+    "v": 6.76,
+    "src": "https://finance.yahoo.com/quote/IBM/history",
+    "asof": "2026-12-08 16:00 ET 종가"
+   },
+   "won": "약 38만 원",
+   "why": "RBC 전망치 상향"
+  },
+  {
+   "ticker": "MU",
+   "name": "마이크론",
+   "close": {
+    "v": 665.15,
+    "src": "https://finance.yahoo.com/quote/MU/history",
+    "asof": "2026-12-08 16:00 ET 종가"
+   },
+   "chg_pct": {
+    "v": -1.91,
+    "src": "https://finance.yahoo.com/quote/MU/history",
+    "asof": "2026-12-08 16:00 ET 종가"
+   },
+   "won": "약 88만 원",
+   "why": "메모리주 이틀째 약세"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "엔비디아",
+   "close": {
+    "v": 129.86,
+    "src": "https://finance.yahoo.com/quote/NVDA/history",
+    "asof": "2026-12-08 16:00 ET 종가"
+   },
+   "chg_pct": {
+    "v": -0.77,
+    "src": "https://finance.yahoo.com/quote/NVDA/history",
+    "asof": "2026-12-08 16:00 ET 종가"
+   },
+   "won": "약 17만 원",
+   "why": "5거래일째 하락"
+  }
+ ],
+ "schedule": [
+  {
+   "kst": "12/10(목) 04:00",
+   "type": "연준",
+   "name": "FOMC 금리 결정 · 점도표 (04:30 워시 의장 회견)",
+   "star": 5,
+   "why": "0.25%p 인상이 널리 예상, 내년 인상 횟수가 관건.",
+   "src": "https://gvwire.com/2026/12/08/wall-street-indexes-gain-as-tech-rebounds-investors-await-fed-decision/"
+  },
+  {
+   "kst": "12/10(목) 아침",
+   "type": "실적",
+   "name": "브로드컴·어도비(미국 12/9 장 마감 후)",
+   "star": 5,
+   "why": "AI 칩 주문과 소프트웨어 수요.",
+   "src": "https://www.regardsofwallstreet.com/news/stock-market-week-ahead-december-7-2026"
+  },
+  {
+   "kst": "12/10(목) 아침",
+   "type": "공시",
+   "name": "엔비디아 분기 보고서 제출 기한(미국 12/9)",
+   "star": 4,
+   "why": "내부 통제 약점이 어떻게 정리되는지.",
+   "src": "https://www.tekedia.com/wall-street-slides-as-nvidia-tesla-selloffs-deepen-ai-market-concerns-ahead-of-fed-decision/"
+  },
+  {
+   "kst": "12/10(목) 22:30",
+   "type": "지표",
+   "name": "11월 소비자물가(CPI)",
+   "star": 5,
+   "why": "금리 결정 직후 나오는 물가 숫자.",
+   "src": "https://www.regardsofwallstreet.com/news/stock-market-week-ahead-december-7-2026"
+  },
+  {
+   "kst": "12/11(금) 아침",
+   "type": "실적",
+   "name": "코스트코(미국 12/10 장 마감 후)",
+   "star": 3,
+   "why": "미국 소비 체력.",
+   "src": "https://www.regardsofwallstreet.com/news/stock-market-week-ahead-december-7-2026"
+  },
+  {
+   "kst": "12/18(금) 아침",
+   "type": "실적",
+   "name": "마이크론 실적(미국 12/17)",
+   "star": 5,
+   "why": "\"메모리 값 정점\" 논쟁을 확인할 자리.",
+   "src": "https://unusualwhales.com/news/micron-stock-falls-bernstein-downgrade-memory-price-peak-2026-12-07"
+  }
+ ],
+ "schedule_note": "시각은 한국 시간이며 발표 기관·회사 일정에 따라 바뀔 수 있습니다.",
+ "calendar": {
+  "today": "2026-12-09",
+  "days": [
+   {
+    "d": "2026-12-08",
+    "ev": [
+     {
+      "k": "반등",
+      "t": "소프트웨어·보안주",
+      "hl": true
+     },
+     {
+      "k": "실적",
+      "t": "룰루레몬",
+      "when": "장 후"
+     }
+    ]
+   },
+   {
+    "d": "2026-12-09",
+    "ev": [
+     {
+      "k": "연준",
+      "t": "FOMC 결정",
+      "hl": true
+     },
+     {
+      "k": "실적",
+      "t": "브로드컴·어도비",
+      "when": "장 후",
+      "hl": true
+     },
+     {
+      "k": "공시",
+      "t": "엔비디아 10-Q 기한"
+     }
+    ]
+   },
+   {
+    "d": "2026-12-10",
+    "ev": [
+     {
+      "k": "지표",
+      "t": "11월 CPI",
+      "hl": true
+     },
+     {
+      "k": "실적",
+      "t": "코스트코",
+      "when": "장 후"
+     }
+    ]
+   },
+   {
+    "d": "2026-12-17",
+    "ev": [
+     {
+      "k": "실적",
+      "t": "마이크론",
+      "hl": true
+     }
+    ]
+   }
+  ],
+  "src": [
+   {
+    "t": "Regards of Wall Street(이번 주)",
+    "u": "https://www.regardsofwallstreet.com/news/stock-market-week-ahead-december-7-2026"
+   },
+   {
+    "t": "GV Wire",
+    "u": "https://gvwire.com/2026/12/08/wall-street-indexes-gain-as-tech-rebounds-investors-await-fed-decision/"
+   },
+   {
+    "t": "Unusual Whales(마이크론 실적일)",
+    "u": "https://unusualwhales.com/news/micron-stock-falls-bernstein-downgrade-memory-price-peak-2026-12-07"
+   }
+  ]
+ },
+ "earnings": [
+  {
+   "date": "12/8(화)",
+   "time": "장 마감 후",
+   "company": "룰루레몬",
+   "ticker": "LULU",
+   "done": true
+  },
+  {
+   "date": "12/9(수)",
+   "time": "장 마감 후",
+   "company": "브로드컴",
+   "ticker": "AVGO",
+   "done": false
+  },
+  {
+   "date": "12/9(수)",
+   "time": "장 마감 후",
+   "company": "어도비",
+   "ticker": "ADBE",
+   "done": false
+  },
+  {
+   "date": "12/10(목)",
+   "time": "장 마감 후",
+   "company": "코스트코",
+   "ticker": "COST",
+   "done": false
+  },
+  {
+   "date": "12/17(목)",
+   "time": "장 마감 후",
+   "company": "마이크론",
+   "ticker": "MU",
+   "done": false
+  }
+ ],
+ "disclaimer": "투자 권유가 아니며, 투자 판단과 책임은 본인에게 있습니다. 시세는 CNBC 일봉(12/8 종가) 기준입니다. 그 밖의 내용은 보도된 내용을 옮긴 것입니다. 원화는 1달러 약 1,319원 기준 대략값입니다.",
+ "quotes": {
+  "asof": "2026-12-08 16:00 ET 종가",
+  "src": "https://finance.yahoo.com",
+  "fx": 1318.61,
+  "default": [
+   "SNDK"
+  ],
+  "list": [
+   {
+    "t": "AAPL",
+    "n": "애플",
+    "c": 354.05,
+    "won": 466854,
+    "ch": 1.31,
+    "w1": 0.8,
+    "m1": 3.4,
+    "hi": -1.9,
+    "a50": true,
+    "a200": true,
+    "rsi": 55,
+    "why": "",
+    "mini": {
+     "mn": 338.3,
+     "mx": 360.83,
+     "b": "BVUALkyfSYyUsFx0f8d9xN3utrzf/8bL1dWTpKTBgZqazZWgpcBce6W2GjBsolF6brZWsqzRTcTh8MTl6++cspCYc5Kcn36Pf389YYKPRFZ3nVB+jLpwsg==",
+     "res": 360.83,
+     "sup": 340.56,
+     "ma5": 349.44,
+     "ma20": 351.69,
+     "ma50": 345.18,
+     "ma200": 307.89,
+     "vr": 0.8
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "애플은(는) 주요 이동평균선 위에서 추세를 유지하고 있습니다. 고점 대비 -1.9%, 최근 1달 +3.4%이고 RSI는 55입니다. 최근 20일 범위는 340.56~360.83 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +1.31%, 1달 +3.4% · 이평선 위 추세 유지"
+   },
+   {
+    "t": "ADBE",
+    "n": "어도비",
+    "c": 220.58,
+    "won": 290859,
+    "ch": 2.64,
+    "w1": -1.1,
+    "m1": -7.8,
+    "hi": -39.2,
+    "a50": false,
+    "a200": false,
+    "rsi": 41,
+    "why": "",
+    "mini": {
+     "mn": 213.375,
+     "mx": 251.34,
+     "b": "rMqerqG2maGkpHydlbWQo6u3h6m1zKXI3P/G28fLiZWLkU5WVG0rODVtGB0tSx9HQIg9fnOdYIODn4KQf4JXWEtRNkJDUC8/ECYAHiFTGCM0XQcKCDcEMA==",
+     "res": 251.34,
+     "sup": 213.38,
+     "ma5": 218.94,
+     "ma20": 228.55,
+     "ma50": 238.91,
+     "ma200": 244.34,
+     "vr": 0.94
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "어도비은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -39.2%, 최근 1달 -7.8%이고 RSI는 41입니다. 최근 20일 범위는 213.38~251.34 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +2.64%, 1달 -7.8% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "AMD",
+    "n": "AMD",
+    "c": 418.96,
+    "won": 552445,
+    "ch": -2.27,
+    "w1": -9.6,
+    "m1": -6.7,
+    "hi": -36.4,
+    "a50": false,
+    "a200": false,
+    "rsi": 42,
+    "why": "반도체 약세",
+    "mini": {
+     "mn": 370.4,
+     "mx": 594.0,
+     "b": "VGZIWnWlcJ6XwY6lxeGu0OP/0vXg5au7mLKVmaKifpifuI62xNNyh3R3Nz55ekZfPkMdMQ4rACk5QCA+SUxAQU5vSWpfcV1kbIxsiWxtUVw/RjZCSEgyNw==",
+     "res": 594.0,
+     "sup": 370.4,
+     "ma5": 449.39,
+     "ma20": 473.73,
+     "ma50": 523.08,
+     "ma200": 442.62,
+     "vr": 0.43
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "AMD은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -36.4%, 최근 1달 -6.7%이고 RSI는 42입니다. 최근 20일 범위는 370.4~594.0 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -2.27%, 1달 -6.7% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "AMZN",
+    "n": "아마존",
+    "c": 259.43,
+    "won": 342087,
+    "ch": 1.63,
+    "w1": -1.2,
+    "m1": 0.1,
+    "hi": -9.7,
+    "a50": true,
+    "a200": true,
+    "rsi": 52,
+    "why": "",
+    "mini": {
+     "mn": 235.96,
+     "mx": 275.34,
+     "b": "mreSl9j/yMnE78Pi8/zAxM/0ysza3bXHq6+GjYybdY6a0ZjO7faHi3GbPUadrGN+an9eai5FADdefVF2hqN/lHavYqy8yaGskKJ8lIGYaniBjnZ9h6aAmA==",
+     "res": 274.87,
+     "sup": 235.96,
+     "ma5": 258.09,
+     "ma20": 258.83,
+     "ma50": 256.18,
+     "ma200": 247.97,
+     "vr": 0.62
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "아마존은(는) 주요 이동평균선 위에서 추세를 유지하고 있습니다. 고점 대비 -9.7%, 최근 1달 +0.1%이고 RSI는 52입니다. 최근 20일 범위는 235.96~274.87 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +1.63%, 1달 +0.1% · 이평선 위 추세 유지"
+   },
+   {
+    "t": "ARM",
+    "n": "ARM",
+    "c": 153.43,
+    "won": 202314,
+    "ch": -0.27,
+    "w1": -14.5,
+    "m1": -12.1,
+    "hi": -66.1,
+    "a50": false,
+    "a200": false,
+    "rsi": 38,
+    "why": "반도체 약세",
+    "mini": {
+     "mn": 143.55,
+     "mx": 207.44,
+     "b": "hohofIW6fauZq4GXwf+z77v0ueDT35O8k5l8foyldp+0wJWcuryDhmZsGyOeoG6EZms3SBhPAEhucUZwgopjb4SZdI92kHV5fKl6kFVXQEcsNRspMDIVJw==",
+     "res": 207.44,
+     "sup": 143.55,
+     "ma5": 164.42,
+     "ma20": 174.5,
+     "ma50": 213.42,
+     "ma200": 236.84,
+     "vr": 0.66
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "ARM은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -66.1%, 최근 1달 -12.1%이고 RSI는 38입니다. 최근 20일 범위는 143.55~207.44 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -0.27%, 1달 -12.1% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "ASML",
+    "n": "ASML",
+    "c": 1329.57,
+    "won": 1753184,
+    "ch": -0.3,
+    "w1": -0.2,
+    "m1": -6.7,
+    "hi": -33.5,
+    "a50": false,
+    "a200": false,
+    "rsi": 42,
+    "why": "",
+    "mini": {
+     "mn": 1235.1,
+     "mx": 1563.46,
+     "b": "pKWHk7zitdjR8cjU8P/b6NDmxMvE07DKnaSDhYSGW3N+iWd8m6JdXkxPEhiEi2tzX2I7Ths4ADVESixGTFU+P0dRLEw9Rio7THBIZ1hYQUVBTzZMVlxFSQ==",
+     "res": 1563.46,
+     "sup": 1235.1,
+     "ma5": 1333.23,
+     "ma20": 1375.28,
+     "ma50": 1547.61,
+     "ma200": 1595.78,
+     "vr": 0.69
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "ASML은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -33.5%, 최근 1달 -6.7%이고 RSI는 42입니다. 최근 20일 범위는 1235.1~1563.46 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -0.30%, 1달 -6.7% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "ASTS",
+    "n": "AST 스페이스모바일",
+    "c": 27.18,
+    "won": 35840,
+    "ch": 1.08,
+    "w1": -8.0,
+    "m1": -15.9,
+    "hi": -79.7,
+    "a50": false,
+    "a200": false,
+    "rsi": 40,
+    "why": "",
+    "mini": {
+     "mn": 22.5,
+     "mx": 38.1999,
+     "b": "g61ToLL/n+q+6Zq2yeq25cbjwsO5w5CklJteY2JtSVNbWysxU2EvMiY4BA1OUCkzLC0AEgJEADlARyNHSXpCY2aDYXNigmF8fJB1gGx6TFhPZUNHRE02TA==",
+     "res": 36.91,
+     "sup": 22.5,
+     "ma5": 28.51,
+     "ma20": 28.54,
+     "ma50": 38.78,
+     "ma200": 68.24,
+     "vr": 0.42
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "AST 스페이스모바일은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -79.7%, 최근 1달 -15.9%이고 RSI는 40입니다. 최근 20일 범위는 22.5~36.91 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +1.08%, 1달 -15.9% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "AVGO",
+    "n": "브로드컴",
+    "c": 312.04,
+    "won": 411459,
+    "ch": 0.59,
+    "w1": -8.7,
+    "m1": 6.2,
+    "hi": -37.0,
+    "a50": false,
+    "a200": false,
+    "rsi": 45,
+    "why": "실적 앞두고 소폭 상승",
+    "mini": {
+     "mn": 278.0,
+     "mx": 369.82,
+     "b": "XF0hLEx9SXNsnWuWyNu4u9v/1fDa36bAl6aKmqC3kbHE3K7T7P26v7W1QEl3gUpjQVc3QBlBAD9MYkpffZBxgZe9kLGst56ttrymuIuNYW1PXT9ZXmdNXw==",
+     "res": 369.82,
+     "sup": 278.0,
+     "ma5": 324.78,
+     "ma20": 329.33,
+     "ma50": 335.8,
+     "ma200": 367.01,
+     "vr": 0.6
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "브로드컴은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -37.0%, 최근 1달 +6.2%이고 RSI는 45입니다. 최근 20일 범위는 278.0~369.82 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +0.59%, 1달 +6.2% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "BA",
+    "n": "보잉",
+    "c": 163.92,
+    "won": 216147,
+    "ch": -0.65,
+    "w1": -5.6,
+    "m1": -5.5,
+    "hi": -35.6,
+    "a50": false,
+    "a200": false,
+    "rsi": 40,
+    "why": "",
+    "mini": {
+     "mn": 155.56,
+     "mx": 177.8,
+     "b": "vNmkzfr6mcG016vMxt2/2s3htLe3uqG3qKtpb2yRWWBaZ0dUXmMnOT5qAAQzWSlOSHY/XEJ3LmeJimiGhLx9sarQm87X/8fHx860ztHZnKB+lF1sd3w5YA==",
+     "res": 177.8,
+     "sup": 155.56,
+     "ma5": 168.97,
+     "ma20": 167.33,
+     "ma50": 177.13,
+     "ma200": 207.6,
+     "vr": 0.78
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "보잉은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -35.6%, 최근 1달 -5.5%이고 RSI는 40입니다. 최근 20일 범위는 155.56~177.8 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -0.65%, 1달 -5.5% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "BAC",
+    "n": "뱅크오브아메리카",
+    "c": 46.54,
+    "won": 61368,
+    "ch": 0.0,
+    "w1": -4.4,
+    "m1": -5.8,
+    "hi": -28.6,
+    "a50": false,
+    "a200": false,
+    "rsi": 31,
+    "why": "",
+    "mini": {
+     "mn": 45.96,
+     "mx": 51.07,
+     "b": "s+Clrcz8vOX2/+Ds9ffa6+r43OP2/t/99Pe3zsDRm66isIuTp6pognyMLjZ0g1ZtYJJcgjyKMYGkqZSbl56Bhp+lhYmcqX9/PV00TENEFioqOBQdKioAHQ==",
+     "res": 51.07,
+     "sup": 45.96,
+     "ma5": 47.17,
+     "ma20": 48.72,
+     "ma50": 50.62,
+     "ma200": 54.4,
+     "vr": 1.2
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "뱅크오브아메리카은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -28.6%, 최근 1달 -5.8%이고 RSI는 31입니다. 최근 20일 범위는 45.96~51.07 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +0.00%, 1달 -5.8% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "BRK-B",
+    "n": "버크셔 해서웨이",
+    "c": 577.37,
+    "won": 761326,
+    "ch": 0.19,
+    "w1": 0.6,
+    "m1": 1.1,
+    "hi": -3.3,
+    "a50": true,
+    "a200": true,
+    "rsi": 57,
+    "why": "",
+    "mini": {
+     "mn": 559.61,
+     "mx": 596.92,
+     "b": "EWoATUd8E2ttt2Kid8Z1xOX/yc/h89Hk8vjG49DdtbqgpVxnVlwpVV12L0dYbTxXYopQeHWVXYePpYiRkaBhY2N8YGBFgTNwUWk8ZZSugJmzwWpyc4FheQ==",
+     "res": 596.92,
+     "sup": 565.6,
+     "ma5": 577.2,
+     "ma20": 579.71,
+     "ma50": 551.8,
+     "ma200": 506.81,
+     "vr": 0.56
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "버크셔 해서웨이은(는) 50일선·200일선 위, 20일선 아래에서 방향을 고르는 중입니다. 고점 대비 -3.3%, 최근 1달 +1.1%이고 RSI는 57입니다. 최근 20일 범위는 565.6~596.92 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +0.19%, 1달 +1.1% · 이평선 사이에서 방향 탐색"
+   },
+   {
+    "t": "COIN",
+    "n": "코인베이스",
+    "c": 98.67,
+    "won": 130107,
+    "ch": 0.12,
+    "w1": -10.0,
+    "m1": -26.8,
+    "hi": -65.3,
+    "a50": false,
+    "a200": false,
+    "rsi": 35,
+    "why": "보합",
+    "mini": {
+     "mn": 90.32,
+     "mx": 139.75,
+     "b": "7v3V5dT/0uza7crY3frc7czny9C/0LXBlqmLmJChe3+Ag2VofIJfYFVrOzxjbVdfV1k8PihIF0VeYElWUWBBRmp4YmNZa1VcJzsaJBooAgUCLwAqKjAXKw==",
+     "res": 138.86,
+     "sup": 90.32,
+     "ma5": 98.8,
+     "ma20": 110.62,
+     "ma50": 144.73,
+     "ma200": 169.19,
+     "vr": 0.77
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "코인베이스은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -65.3%, 최근 1달 -26.8%이고 RSI는 35입니다. 최근 20일 범위는 90.32~138.86 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +0.12%, 1달 -26.8% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "COST",
+    "n": "코스트코",
+    "c": 1085.86,
+    "won": 1431826,
+    "ch": -0.99,
+    "w1": 0.8,
+    "m1": 3.1,
+    "hi": -3.3,
+    "a50": true,
+    "a200": true,
+    "rsi": 56,
+    "why": "",
+    "mini": {
+     "mn": 1043.0,
+     "mx": 1122.81,
+     "b": "B0AAIgtOCUpDUi5KeJxbj6q/k52l1J/K2uzG4tig0tbD4qmrlaWAor3/sb2Xu4avW6VQnJ2wioyKuoqvqKxzdWh9Wm2Bo3CXiM2Dp9bxvMbw8KWsn6Z/iQ==",
+     "res": 1122.81,
+     "sup": 1057.38,
+     "ma5": 1094.64,
+     "ma20": 1093.64,
+     "ma50": 1027.86,
+     "ma200": 984.35,
+     "vr": 0.58
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "코스트코은(는) 50일선·200일선 위, 20일선 아래에서 방향을 고르는 중입니다. 고점 대비 -3.3%, 최근 1달 +3.1%이고 RSI는 56입니다. 최근 20일 범위는 1057.38~1122.81 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -0.99%, 1달 +3.1% · 이평선 사이에서 방향 탐색"
+   },
+   {
+    "t": "CRM",
+    "n": "세일즈포스",
+    "c": 183.38,
+    "won": 241807,
+    "ch": 1.76,
+    "w1": -5.7,
+    "m1": -14.2,
+    "hi": -31.9,
+    "a50": false,
+    "a200": false,
+    "rsi": 34,
+    "why": "",
+    "mini": {
+     "mn": 167.88,
+     "mx": 220.0,
+     "b": "7/nT4OXz4ebk5snf5vbf9fj84fP//+n09fvg5snTfYJ7fVtudIdIS0trOz5LWERWToROfG6bY4+Rn42UipN+fnOHboKAjHF4FksASUxsNjxQWzg8Qls+TA==",
+     "res": 220.0,
+     "sup": 167.88,
+     "ma5": 183.81,
+     "ma20": 195.59,
+     "ma50": 218.25,
+     "ma200": 197.87,
+     "vr": 0.61
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "세일즈포스은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -31.9%, 최근 1달 -14.2%이고 RSI는 34입니다. 최근 20일 범위는 167.88~220.0 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +1.76%, 1달 -14.2% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "CRWD",
+    "n": "크라우드스트라이크",
+    "c": 257.23,
+    "won": 339186,
+    "ch": 4.79,
+    "w1": 10.4,
+    "m1": 18.6,
+    "hi": -10.4,
+    "a50": true,
+    "a200": true,
+    "rsi": 57,
+    "why": "보안주 강세",
+    "mini": {
+     "mn": 194.7,
+     "mx": 278.37,
+     "b": "bm5BRE1vQmdbbUhffIVnaWJtR2t+fkthWVtIV1pfOkxZi0mBn72JlYKNY2pGXhIrMD8pMRYwACwxRiJFVX5QfGyDbHVmiVSIyf/G6uj0zt3g4ZWbodOfvw==",
+     "res": 278.37,
+     "sup": 194.7,
+     "ma5": 256.18,
+     "ma20": 232.97,
+     "ma50": 244.24,
+     "ma200": 183.59,
+     "vr": 0.93
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "크라우드스트라이크은(는) 주요 이동평균선 위에서 추세를 유지하고 있습니다. 고점 대비 -10.4%, 최근 1달 +18.6%이고 RSI는 57입니다. 최근 20일 범위는 194.7~278.37 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +4.79%, 1달 +18.6% · 이평선 위 추세 유지"
+   },
+   {
+    "t": "CVX",
+    "n": "셰브론",
+    "c": 212.45,
+    "won": 280139,
+    "ch": 0.2,
+    "w1": -0.5,
+    "m1": -0.1,
+    "hi": -10.2,
+    "a50": false,
+    "a200": true,
+    "rsi": 48,
+    "why": "",
+    "mini": {
+     "mn": 205.34,
+     "mx": 220.03,
+     "b": "a6pYfmB5O14vcQxmeY1giqjdmL/h/cP9///CzdT2rLt+jwcJJTAEFBNTCjULQgAOHVkPOy5yIGGHpnZ7nrJyc7jTiJC72aSza6lreYqKXnmRq3J0hY5rew==",
+     "res": 220.03,
+     "sup": 205.34,
+     "ma5": 212.96,
+     "ma20": 212.17,
+     "ma50": 216.14,
+     "ma200": 198.18,
+     "vr": 0.49
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "셰브론은(는) 20일선·200일선 위, 50일선 아래에서 방향을 고르는 중입니다. 고점 대비 -10.2%, 최근 1달 -0.1%이고 RSI는 48입니다. 최근 20일 범위는 205.34~220.03 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +0.20%, 1달 -0.1% · 이평선 사이에서 방향 탐색"
+   },
+   {
+    "t": "DIS",
+    "n": "디즈니",
+    "c": 133.07,
+    "won": 175467,
+    "ch": 0.1,
+    "w1": 1.6,
+    "m1": 14.0,
+    "hi": -0.5,
+    "a50": true,
+    "a200": true,
+    "rsi": 75,
+    "why": "",
+    "mini": {
+     "mn": 113.79,
+     "mx": 133.76,
+     "b": "CDMAJjVHLEQ/SS5FOU05S0lVNjk7STZCSkozPzlyHig8eiVtaG1PUlxpMDY3VS9TTHRFb2mfXJeVr5Wsrb+jvbbjttzY5Mfgy9vHztvkys/h9tv1/P/v9g==",
+     "res": 133.76,
+     "sup": 116.13,
+     "ma5": 131.47,
+     "ma20": 124.24,
+     "ma50": 115.66,
+     "ma200": 105.28,
+     "vr": 0.77
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "디즈니은(는) 주요 이동평균선 위에서 추세를 유지하고 있습니다. 고점 대비 -0.5%, 최근 1달 +14.0%이고 RSI는 75입니다. 과열 구간이라 단기 숨 고르기가 나올 수 있습니다. 최근 20일 범위는 116.13~133.76 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +0.10%, 1달 +14.0% · 이평선 위 추세 유지 · 과열 구간"
+   },
+   {
+    "t": "GLD",
+    "n": "금 ETF(GLD)",
+    "c": 344.61,
+    "won": 454406,
+    "ch": -0.51,
+    "w1": 4.2,
+    "m1": -7.5,
+    "hi": -32.4,
+    "a50": false,
+    "a200": false,
+    "rsi": 47,
+    "why": "",
+    "mini": {
+     "mn": 313.96,
+     "mx": 380.18,
+     "b": "1ubV4vf/7vzd38/V1dXExaiplp6jp5ygm6OSlpqkk5R9fWdpZGZRUjI4GyJcXUdJQ0gqLBA5ADRKT0NPQ1JCRkpQO0BNVkpTcnltb2aAZH92gHF9foR1dg==",
+     "res": 371.88,
+     "sup": 313.96,
+     "ma5": 343.23,
+     "ma20": 342.44,
+     "ma50": 362.23,
+     "ma200": 398.91,
+     "vr": 0.47
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "금 ETF(GLD)은(는) 20일선 위, 50일선·200일선 아래에서 방향을 고르는 중입니다. 고점 대비 -32.4%, 최근 1달 -7.5%이고 RSI는 47입니다. 최근 20일 범위는 313.96~371.88 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -0.51%, 1달 -7.5% · 이평선 사이에서 방향 탐색"
+   },
+   {
+    "t": "GOOGL",
+    "n": "알파벳(구글)",
+    "c": 284.55,
+    "won": 375210,
+    "ch": -1.11,
+    "w1": -5.1,
+    "m1": -0.1,
+    "hi": -30.4,
+    "a50": false,
+    "a200": false,
+    "rsi": 45,
+    "why": "",
+    "mini": {
+     "mn": 262.73,
+     "mx": 304.9699,
+     "b": "hqiEhbHLmZmesYuVpcehubvwu9nz/7nHvL56f32BX2l5hmZ3v8U6PEd7CQ+Ch0x1cnNQYw5CAD9jZixKX8lexMXrwOHX4amupLKdr6K/fImor5GXoqeAhA==",
+     "res": 304.97,
+     "sup": 262.73,
+     "ma5": 288.21,
+     "ma20": 285.25,
+     "ma50": 309.07,
+     "ma200": 335.57,
+     "vr": 0.73
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "알파벳(구글)은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -30.4%, 최근 1달 -0.1%이고 RSI는 45입니다. 최근 20일 범위는 262.73~304.97 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -1.11%, 1달 -0.1% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "HOOD",
+    "n": "로빈후드",
+    "c": 69.38,
+    "won": 91485,
+    "ch": 0.42,
+    "w1": -6.0,
+    "m1": -14.3,
+    "hi": -50.4,
+    "a50": false,
+    "a200": false,
+    "rsi": 39,
+    "why": "",
+    "mini": {
+     "mn": 61.26,
+     "mx": 86.1499,
+     "b": "u9Crycn3xuLN4sDO3v/V78jwxc69wJ2qgpJib2ttPVFQWUFRdoNLTERMBQlcXDo/LjQYLQwzAC5QUSxEQ1Q9Un2WboF1lHKRX4VVemx7T1BDWTdQW1s+Uw==",
+     "res": 86.15,
+     "sup": 61.26,
+     "ma5": 71.23,
+     "ma20": 71.62,
+     "ma50": 88.07,
+     "ma200": 90.53,
+     "vr": 0.8
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "로빈후드은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -50.4%, 최근 1달 -14.3%이고 RSI는 39입니다. 최근 20일 범위는 61.26~86.15 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +0.42%, 1달 -14.3% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "IBIT",
+    "n": "비트코인 ETF(IBIT)",
+    "c": 26.85,
+    "won": 35405,
+    "ch": -0.41,
+    "w1": -21.5,
+    "m1": -37.4,
+    "hi": -51.7,
+    "a50": false,
+    "a200": false,
+    "rsi": 19,
+    "why": "비트코인 약세",
+    "mini": {
+     "mn": 26.05,
+     "mx": 43.02,
+     "b": "+//0/fL67/Tr9OLr6fTn89ve1dfEx7vCnaeZoaClkpiXmIiMl5iFiIiIY2mam32BenxvdGZ6X3mCgmx1bnNjZ3qCd3pyeG9zOUwrNjAzDBcDEwAODRABDA==",
+     "res": 42.28,
+     "sup": 26.05,
+     "ma5": 28.95,
+     "ma20": 34.39,
+     "ma50": 41.36,
+     "ma200": 40.51,
+     "vr": 1.13
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "비트코인 ETF(IBIT)은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -51.7%, 최근 1달 -37.4%이고 RSI는 19입니다. 과매도 구간이라 기술적 반등이 나올 수 있지만 추세 전환 신호는 아닙니다. 최근 20일 범위는 26.05~42.28 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -0.41%, 1달 -37.4% · 이평선 모두 아래 약세 · 과매도 구간"
+   },
+   {
+    "t": "INTC",
+    "n": "인텔",
+    "c": 55.35,
+    "won": 72985,
+    "ch": -0.52,
+    "w1": -11.5,
+    "m1": -1.7,
+    "hi": -61.1,
+    "a50": false,
+    "a200": false,
+    "rsi": 40,
+    "why": "반도체 약세",
+    "mini": {
+     "mn": 49.155,
+     "mx": 64.055,
+     "b": "ZIxdeoS6cq+XxYSa1v/K5LTpsM7F0Ya0gYpibGdoOGdrdUlej7BhcFh9ISSqtoC0i5BLYTFkAFt/nlyNmbKPrLrus+XI16XCyf3I7re9kqB1eVlveHxUag==",
+     "res": 64.06,
+     "sup": 49.16,
+     "ma5": 58.61,
+     "ma20": 57.75,
+     "ma50": 78.1,
+     "ma200": 88.19,
+     "vr": 0.52
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "인텔은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -61.1%, 최근 1달 -1.7%이고 RSI는 40입니다. 최근 20일 범위는 49.16~64.06 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -0.52%, 1달 -1.7% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "IONQ",
+    "n": "아이온큐",
+    "c": 31.05,
+    "won": 40943,
+    "ch": -0.51,
+    "w1": 11.3,
+    "m1": -4.8,
+    "hi": -57.8,
+    "a50": false,
+    "a200": false,
+    "rsi": 54,
+    "why": "",
+    "mini": {
+     "mn": 20.28,
+     "mx": 36.35,
+     "b": "e8R0xMb/u+/g9djp9vna273Npaian36Id3heYmdqPEhTVC4zQFolJyAnBAc9SS0xJjEbIhA5ADRHUT5KVWhMX2qBX3lrjmmHqOyh5M79pKqyypytnLuJqw==",
+     "res": 36.22,
+     "sup": 20.28,
+     "ma5": 31.34,
+     "ma20": 27.6,
+     "ma50": 31.99,
+     "ma200": 40.6,
+     "vr": 0.96
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "아이온큐은(는) 20일선 위, 50일선·200일선 아래에서 방향을 고르는 중입니다. 고점 대비 -57.8%, 최근 1달 -4.8%이고 RSI는 54입니다. 최근 20일 범위는 20.28~36.22 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -0.51%, 1달 -4.8% · 이평선 사이에서 방향 탐색"
+   },
+   {
+    "t": "JNJ",
+    "n": "존슨앤드존슨",
+    "c": 267.84,
+    "won": 353177,
+    "ch": -0.03,
+    "w1": 0.8,
+    "m1": -3.0,
+    "hi": -7.7,
+    "a50": true,
+    "a200": true,
+    "rsi": 47,
+    "why": "",
+    "mini": {
+     "mn": 262.61,
+     "mx": 290.2495,
+     "b": "Ln8bfo66fbSzvpmojquBpMnZqsHP67DV8/+2uJewipR3lVxdQUoTKkhbP0lDWixFRIMygJGfZGlfhFx3gIFLTVNhHR4qTictJi0AED1OHzRHTScxGUsWMA==",
+     "res": 290.25,
+     "sup": 262.61,
+     "ma5": 267.19,
+     "ma20": 273.53,
+     "ma50": 267.55,
+     "ma200": 252.32,
+     "vr": 0.68
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "존슨앤드존슨은(는) 50일선·200일선 위, 20일선 아래에서 방향을 고르는 중입니다. 고점 대비 -7.7%, 최근 1달 -3.0%이고 RSI는 47입니다. 최근 20일 범위는 262.61~290.25 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -0.03%, 1달 -3.0% · 이평선 사이에서 방향 탐색"
+   },
+   {
+    "t": "JPM",
+    "n": "JP모건",
+    "c": 311.53,
+    "won": 410787,
+    "ch": -1.03,
+    "w1": -3.9,
+    "m1": -6.9,
+    "hi": -15.0,
+    "a50": false,
+    "a200": false,
+    "rsi": 35,
+    "why": "",
+    "mini": {
+     "mn": 305.38,
+     "mx": 347.2,
+     "b": "qd6oss3pteDr8dvg5fLY6Pj/4eT6/eT59fu/yKzAjpaHl3BygIxJWlhfFx9UYztFOVMyRyBPGUVleGJrfYRmZ3d+a3J/lnZ4SmhIX2NoRExHTjI5Pj4AJQ==",
+     "res": 347.2,
+     "sup": 305.38,
+     "ma5": 318.03,
+     "ma20": 325.38,
+     "ma50": 331.59,
+     "ma200": 325.69,
+     "vr": 1.45
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "JP모건은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -15.0%, 최근 1달 -6.9%이고 RSI는 35입니다. 최근 20일 범위는 305.38~347.2 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -1.03%, 1달 -6.9% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "KO",
+    "n": "코카콜라",
+    "c": 97.05,
+    "won": 127971,
+    "ch": 0.74,
+    "w1": 3.3,
+    "m1": 1.4,
+    "hi": -3.5,
+    "a50": true,
+    "a200": true,
+    "rsi": 56,
+    "why": "",
+    "mini": {
+     "mn": 93.0,
+     "mx": 100.56,
+     "b": "B3AAWmFnOmZ7h2CEbqNZmrG1lJav1KfT7P/N28Pfu8OnxoysbHw6aIehfoc2dzZhbbNZnKzDl5uAonaUlJpgY0pZHCEzWS41HEQVPlFlPVx8gWZxXo1aiQ==",
+     "res": 100.56,
+     "sup": 93.61,
+     "ma5": 95.71,
+     "ma20": 96.88,
+     "ma50": 93.56,
+     "ma200": 84.83,
+     "vr": 0.73
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "코카콜라은(는) 주요 이동평균선 위에서 추세를 유지하고 있습니다. 고점 대비 -3.5%, 최근 1달 +1.4%이고 RSI는 56입니다. 최근 20일 범위는 93.61~100.56 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +0.74%, 1달 +1.4% · 이평선 위 추세 유지"
+   },
+   {
+    "t": "LLY",
+    "n": "일라이 릴리",
+    "c": 1424.1,
+    "won": 1877833,
+    "ch": -0.31,
+    "w1": 3.4,
+    "m1": 5.2,
+    "hi": -3.5,
+    "a50": true,
+    "a200": true,
+    "rsi": 59,
+    "why": "",
+    "mini": {
+     "mn": 1333.22,
+     "mx": 1475.25,
+     "b": "H08AJTqbOI2HvniymMGSu8vkqamu0ZvG2P+qsZWye5SGoVRZQVgPIDRGDxkVVxM4QpNChoGPQ2pigFlqiZFRbnucR05nomeLj5RKaJW6c6O6vYerrtSfow==",
+     "res": 1475.25,
+     "sup": 1341.46,
+     "ma5": 1415.64,
+     "ma20": 1403.74,
+     "ma50": 1319.97,
+     "ma200": 1138.09,
+     "vr": 0.73
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "일라이 릴리은(는) 주요 이동평균선 위에서 추세를 유지하고 있습니다. 고점 대비 -3.5%, 최근 1달 +5.2%이고 RSI는 59입니다. 최근 20일 범위는 1341.46~1475.25 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -0.31%, 1달 +5.2% · 이평선 위 추세 유지"
+   },
+   {
+    "t": "MA",
+    "n": "마스터카드",
+    "c": 677.43,
+    "won": 893266,
+    "ch": 0.43,
+    "w1": 2.4,
+    "m1": 3.8,
+    "hi": -0.7,
+    "a50": true,
+    "a200": true,
+    "rsi": 65,
+    "why": "",
+    "mini": {
+     "mn": 624.11,
+     "mx": 682.16,
+     "b": "UJw9fo+ga4uYpniZeaNhoba/e32MqoijvMKbpYuZW19TZTZVOUoEChY5AAcgQBUyMGwjZlmrQp6exp68vsGXrsTEoKS55rTToL6RvNvmscHk/9re3fHS6g==",
+     "res": 682.16,
+     "sup": 624.11,
+     "ma5": 671.81,
+     "ma20": 656.52,
+     "ma50": 628.31,
+     "ma200": 551.78,
+     "vr": 0.63
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "마스터카드은(는) 주요 이동평균선 위에서 추세를 유지하고 있습니다. 고점 대비 -0.7%, 최근 1달 +3.8%이고 RSI는 65입니다. 최근 20일 범위는 624.11~682.16 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +0.43%, 1달 +3.8% · 이평선 위 추세 유지"
+   },
+   {
+    "t": "MCD",
+    "n": "맥도날드",
+    "c": 283.35,
+    "won": 373628,
+    "ch": -0.25,
+    "w1": 4.2,
+    "m1": 2.5,
+    "hi": -17.1,
+    "a50": true,
+    "a200": true,
+    "rsi": 62,
+    "why": "",
+    "mini": {
+     "mn": 267.4705,
+     "mx": 288.72,
+     "b": "H4QUbXK9cairwXawio9UWHKUPkpTYjI2cn5SVjKMKmQ6ZzVPEj8AO2WCPUU0cipre69pn6jmkcCswKK2oqeBg1pjKDRCizqGc6VeotPjvM72/8THwMKlvw==",
+     "res": 288.72,
+     "sup": 267.47,
+     "ma5": 282.33,
+     "ma20": 277.89,
+     "ma50": 259.96,
+     "ma200": 277.68,
+     "vr": 0.52
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "맥도날드은(는) 주요 이동평균선 위에서 추세를 유지하고 있습니다. 고점 대비 -17.1%, 최근 1달 +2.5%이고 RSI는 62입니다. 최근 20일 범위는 267.47~288.72 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -0.25%, 1달 +2.5% · 이평선 위 추세 유지"
+   },
+   {
+    "t": "META",
+    "n": "메타",
+    "c": 660.62,
+    "won": 871100,
+    "ch": 1.54,
+    "w1": 2.0,
+    "m1": 8.3,
+    "hi": -15.3,
+    "a50": true,
+    "a200": true,
+    "rsi": 57,
+    "why": "기술주 반등",
+    "mini": {
+     "mn": 558.68,
+     "mx": 669.3,
+     "b": "cJpvd6fMpL+3zLG/y8+gopqli5aexJi/u72OnJeffouOj3eFmKVWVzpFAAVMZTFaR2A7SCZ5FXahtI+ipsCSrK3Yqc7V4LbKs7SZn6fVk5q36LXU6f/e6w==",
+     "res": 669.3,
+     "sup": 558.68,
+     "ma5": 642.15,
+     "ma20": 623.63,
+     "ma50": 658.54,
+     "ma200": 627.24,
+     "vr": 1.07
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "메타은(는) 주요 이동평균선 위에서 추세를 유지하고 있습니다. 고점 대비 -15.3%, 최근 1달 +8.3%이고 RSI는 57입니다. 최근 20일 범위는 558.68~669.3 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +1.54%, 1달 +8.3% · 이평선 위 추세 유지"
+   },
+   {
+    "t": "MSFT",
+    "n": "마이크로소프트",
+    "c": 476.88,
+    "won": 628819,
+    "ch": 3.99,
+    "w1": 0.3,
+    "m1": -10.1,
+    "hi": -14.7,
+    "a50": false,
+    "a200": true,
+    "rsi": 42,
+    "why": "AI 규제 제안·소프트웨어 반등",
+    "mini": {
+     "mn": 446.13,
+     "mx": 548.28,
+     "b": "x+bE0/b/5/fy9cjZ3N21u7vRuMC4yKnCxcyws6uufpaUoYmbt8mCgneQV2CWnXN0botqfWJ2Tm2GiGt1d3xjZ19hQElKUDdMPDwwNB4hAAocIwsfJ08kTQ==",
+     "res": 544.19,
+     "sup": 446.13,
+     "ma5": 465.82,
+     "ma20": 493.98,
+     "ma50": 514.94,
+     "ma200": 447.89,
+     "vr": 0.9
+    },
+    "news": {
+     "y": [
+      {
+       "t": "MSFT 상승 이유(GuruFocus)",
+       "u": "https://www.gurufocus.com/news/9245527/why-microsoft-msft-stock-is-up-today-ai-safety-push-price-target-raise"
+      }
+     ],
+     "t": []
+    },
+    "ai": "+3.99%. AI 규제 제안과 소프트웨어 반등이 겹쳤습니다. 마이크로소프트은(는) 200일선 위, 20일선·50일선 아래에서 방향을 고르는 중입니다. 고점 대비 -14.7%, 최근 1달 -10.1%이고 RSI는 42입니다. 최근 20일 범위는 446.13~544.19 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +3.99%, 1달 -10.1% · 이평선 사이에서 방향 탐색"
+   },
+   {
+    "t": "MSTR",
+    "n": "스트래티지",
+    "c": 64.4,
+    "won": 84918,
+    "ch": -1.03,
+    "w1": -24.6,
+    "m1": -50.1,
+    "hi": -67.5,
+    "a50": false,
+    "a200": false,
+    "rsi": 25,
+    "why": "비트코인 약세",
+    "mini": {
+     "mn": 60.95,
+     "mx": 130.64,
+     "b": "9f/t+ej64e3f79Lc2ufZ4cPXvMS7v625naSVmpmdgoJ9fmtrdnhcXF1jPT5ub1RWTlA8PTFJIkZWV0FMPk48RFhhVVlTXVBULTUfJSIkCQ0LEwUPDxMADQ==",
+     "res": 126.4,
+     "sup": 60.95,
+     "ma5": 69.76,
+     "ma20": 88.03,
+     "ma50": 122.57,
+     "ma200": 128.81,
+     "vr": 1.02
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "스트래티지은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -67.5%, 최근 1달 -50.1%이고 RSI는 25입니다. 과매도 구간이라 기술적 반등이 나올 수 있지만 추세 전환 신호는 아닙니다. 최근 20일 범위는 60.95~126.4 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -1.03%, 1달 -50.1% · 이평선 모두 아래 약세 · 과매도 구간"
+   },
+   {
+    "t": "MU",
+    "n": "마이크론",
+    "c": 665.15,
+    "won": 877073,
+    "ch": -1.91,
+    "w1": -9.1,
+    "m1": -3.6,
+    "hi": -47.0,
+    "a50": false,
+    "a200": false,
+    "rsi": 43,
+    "why": "메모리주 이틀째 약세",
+    "mini": {
+     "mn": 548.13,
+     "mx": 827.58,
+     "b": "kqF1gY2zgambtIqh0f/E8MrmxuTW4rjSqq6anKKjbJaboH+Pr8GBgmtuIiqCnWySb3FESxg0ADBLYTZadI5vgpGufqeXwZacrs+rwpyykKN6emB3eoBlaw==",
+     "res": 827.58,
+     "sup": 548.13,
+     "ma5": 710.19,
+     "ma20": 704.68,
+     "ma50": 839.43,
+     "ma200": 787.96,
+     "vr": 0.63
+    },
+    "news": {
+     "y": [
+      {
+       "t": "장중 라이브(야후)",
+       "u": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+      }
+     ],
+     "t": []
+    },
+    "ai": "-1.9%. 스티펠이 1년 뒤 주가 전망치를 1,500달러에서 1,000달러로 낮췄습니다(매수 유지). 마이크론은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -47.0%, 최근 1달 -3.6%이고 RSI는 43입니다. 최근 20일 범위는 548.13~827.58 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -1.91%, 1달 -3.6% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "NFLX",
+    "n": "넷플릭스",
+    "c": 59.46,
+    "won": 78405,
+    "ch": 0.81,
+    "w1": -2.6,
+    "m1": -6.2,
+    "hi": -45.4,
+    "a50": false,
+    "a200": false,
+    "rsi": 43,
+    "why": "",
+    "mini": {
+     "mn": 56.56,
+     "mx": 64.56,
+     "b": "6fjX2tfxzOzc5cHWyP/F/vb3v8PJ7LGyys19hoCOW2Nkfltoa3w0PTlZAAU/QRUxKmUgSi1gD1ttkW2LfKhpoI+qh46Ol2J0V2pFZ217LC0xYi9NVINHXA==",
+     "res": 64.56,
+     "sup": 56.56,
+     "ma5": 59.28,
+     "ma20": 60.22,
+     "ma50": 64.32,
+     "ma200": 78.9,
+     "vr": 0.75
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "넷플릭스은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -45.4%, 최근 1달 -6.2%이고 RSI는 43입니다. 최근 20일 범위는 56.56~64.56 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +0.81%, 1달 -6.2% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "NKE",
+    "n": "나이키",
+    "c": 34.38,
+    "won": 45334,
+    "ch": 0.56,
+    "w1": -2.8,
+    "m1": -10.9,
+    "hi": -50.3,
+    "a50": false,
+    "a200": false,
+    "rsi": 42,
+    "why": "",
+    "mini": {
+     "mn": 32.89,
+     "mx": 40.68,
+     "b": "sM6mu8Puu+XV2ba9tbefsrO7m5+kspunsr+gsO//UWFXg0RwXmYmLyk2AAEQIgUcKGoiXlqJUHuAlXaRhYdnb1hgS1FVaU1UPWw4aGJwPD1ASygrKTYgMQ==",
+     "res": 40.68,
+     "sup": 32.89,
+     "ma5": 34.97,
+     "ma20": 36.02,
+     "ma50": 36.55,
+     "ma200": 42.56,
+     "vr": 0.74
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "나이키은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -50.3%, 최근 1달 -10.9%이고 RSI는 42입니다. 최근 20일 범위는 32.89~40.68 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +0.56%, 1달 -10.9% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "NOW",
+    "n": "서비스나우",
+    "c": 86.17,
+    "won": 113625,
+    "ch": 3.21,
+    "w1": -4.9,
+    "m1": -15.5,
+    "hi": -50.8,
+    "a50": false,
+    "a200": false,
+    "rsi": 30,
+    "why": "소프트웨어 반등",
+    "mini": {
+     "mn": 83.08,
+     "mx": 104.519,
+     "b": "5vbQ4d3/2+rQ5KbFz/XO6trnxdHj68bk2eC8wrG9a3V2fUhZXn88RTN4MzZfe1dnT3ZOZ0l0LWx4iWt0a25RWlJgPVlZYkFTLz4KODtNDxAiKQAFCDQEJQ==",
+     "res": 103.65,
+     "sup": 83.08,
+     "ma5": 86.38,
+     "ma20": 92.31,
+     "ma50": 117.14,
+     "ma200": 112.41,
+     "vr": 0.86
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "서비스나우은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -50.8%, 최근 1달 -15.5%이고 RSI는 30입니다. 최근 20일 범위는 83.08~103.65 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +3.21%, 1달 -15.5% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "NVDA",
+    "n": "엔비디아",
+    "c": 129.86,
+    "won": 171235,
+    "ch": -0.77,
+    "w1": -17.1,
+    "m1": -30.4,
+    "hi": -46.6,
+    "a50": false,
+    "a200": false,
+    "rsi": 31,
+    "why": "5거래일째 하락·공시 기한 앞둬",
+    "mini": {
+     "mn": 124.5,
+     "mx": 194.895,
+     "b": "8f/c4bDJpsSztpahr8CosmCaWJekpXuLfYxvc3V6XnB+gF5gZ3pNTkVGAASaqnWTfYBecEdePFpjZExeU2lRZnaBcXVoaVpjTmVOXjg8LDQTHQcXFx8PEw==",
+     "res": 177.54,
+     "sup": 124.5,
+     "ma5": 140.37,
+     "ma20": 151.85,
+     "ma50": 190.85,
+     "ma200": 201.17,
+     "vr": 0.52
+    },
+    "news": {
+     "y": [
+      {
+       "t": "엔비디아 일정(Tekedia)",
+       "u": "https://www.tekedia.com/wall-street-slides-as-nvidia-tesla-selloffs-deepen-ai-market-concerns-ahead-of-fed-decision/"
+      }
+     ],
+     "t": []
+    },
+    "ai": "-0.77%. 미국 12/9가 분기 보고서 제출 기한입니다. 엔비디아은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -46.6%, 최근 1달 -30.4%이고 RSI는 31입니다. 최근 20일 범위는 124.5~177.54 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -0.77%, 1달 -30.4% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "OKLO",
+    "n": "오클로",
+    "c": 19.08,
+    "won": 25159,
+    "ch": 3.02,
+    "w1": -17.3,
+    "m1": -19.0,
+    "hi": -83.5,
+    "a50": false,
+    "a200": false,
+    "rsi": 37,
+    "why": "",
+    "mini": {
+     "mn": 17.28,
+     "mx": 27.7266,
+     "b": "YKVXmZ7/henO5Lm/3OrN0a7Hn6+ysoiihqeAjIWTbnyEoWtueIlVV1VvOT90glRVSUwnLx84ADVNWTdXWHdUanGXb42Bk32Ehpt5hWl9Oj0wNBYeHi4OLA==",
+     "res": 26.85,
+     "sup": 17.28,
+     "ma5": 20.55,
+     "ma20": 21.75,
+     "ma50": 26.39,
+     "ma200": 46.74,
+     "vr": 0.96
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "오클로은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -83.5%, 최근 1달 -19.0%이고 RSI는 37입니다. 최근 20일 범위는 17.28~26.85 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +3.02%, 1달 -19.0% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "ORCL",
+    "n": "오라클",
+    "c": 97.18,
+    "won": 128143,
+    "ch": 2.51,
+    "w1": -11.0,
+    "m1": -16.3,
+    "hi": -61.2,
+    "a50": false,
+    "a200": false,
+    "rsi": 36,
+    "why": "소프트웨어 반등",
+    "mini": {
+     "mn": 92.27,
+     "mx": 130.7699,
+     "b": "tbZwnqS5lraquZqq1P/T7870zOfp7cPbysyssrG+ipefp4uPoq53eWtvNTugr4WOf4RqcklYL01gZU5iaoFpeH+FZ3BlbFBjWXZSZj1EHSMPEwARFCYLIQ==",
+     "res": 130.77,
+     "sup": 92.27,
+     "ma5": 100.88,
+     "ma20": 110.84,
+     "ma50": 123.74,
+     "ma200": 150.45,
+     "vr": 1.05
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "오라클은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -61.2%, 최근 1달 -16.3%이고 RSI는 36입니다. 최근 20일 범위는 92.27~130.77 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +2.51%, 1달 -16.3% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "PANW",
+    "n": "팔로알토 네트웍스",
+    "c": 471.11,
+    "won": 621210,
+    "ch": 3.51,
+    "w1": 18.5,
+    "m1": 50.1,
+    "hi": -2.1,
+    "a50": true,
+    "a200": true,
+    "rsi": 73,
+    "why": "보안주 강세",
+    "mini": {
+     "mn": 301.28,
+     "mx": 481.24,
+     "b": "KysQEhotEiohKhQkNDkpLyAkEx4pLBMeGhoOFRUVAAsSOg83TWFGVlJdOTxWXUZKRFJASTVRM048XTVdbp1tkYSTeYiAlnmSzvXM5OP12ur1+Mza4P/e8Q==",
+     "res": 481.24,
+     "sup": 301.28,
+     "ma5": 451.87,
+     "ma20": 373.31,
+     "ma50": 374.03,
+     "ma200": 295.11,
+     "vr": 0.99
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "팔로알토 네트웍스은(는) 주요 이동평균선 위에서 추세를 유지하고 있습니다. 고점 대비 -2.1%, 최근 1달 +50.1%이고 RSI는 73입니다. 과열 구간이라 단기 숨 고르기가 나올 수 있습니다. 최근 20일 범위는 301.28~481.24 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +3.51%, 1달 +50.1% · 이평선 위 추세 유지 · 과열 구간"
+   },
+   {
+    "t": "PEP",
+    "n": "펩시코",
+    "c": 137.1,
+    "won": 180781,
+    "ch": -0.4,
+    "w1": -3.0,
+    "m1": -3.0,
+    "hi": -20.0,
+    "a50": true,
+    "a200": false,
+    "rsi": 43,
+    "why": "",
+    "mini": {
+     "mn": 136.23,
+     "mx": 148.25,
+     "b": "LH4mbHGaXHhzn2Gdd6VbpK6xfYCLy4bD3//T2JGjb3tYi1J4VVUXO1iWTVs6YClUZpxQiajDmqOftZuypqZtfnaCUmuNl2htR1w3RkVVHSlJThseCR0AEg==",
+     "res": 148.25,
+     "sup": 136.23,
+     "ma5": 138.76,
+     "ma20": 141.69,
+     "ma50": 136.18,
+     "ma200": 143.87,
+     "vr": 0.81
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "펩시코은(는) 50일선 위, 20일선·200일선 아래에서 방향을 고르는 중입니다. 고점 대비 -20.0%, 최근 1달 -3.0%이고 RSI는 43입니다. 최근 20일 범위는 136.23~148.25 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -0.40%, 1달 -3.0% · 이평선 사이에서 방향 탐색"
+   },
+   {
+    "t": "PFE",
+    "n": "화이자",
+    "c": 28.73,
+    "won": 37884,
+    "ch": -0.66,
+    "w1": 1.6,
+    "m1": -2.2,
+    "hi": -8.6,
+    "a50": false,
+    "a200": true,
+    "rsi": 50,
+    "why": "",
+    "mini": {
+     "mn": 27.31,
+     "mx": 29.77,
+     "b": "ttyA2Ozwrce/16rUteKq3v3/nZ6nroikx8yboXmMbHhOf0hOP0YNGDJTBAkYJgAJE4YHd4eNUXdyhWp9f45dhYShXWR+p3WHgodNaYKre6Gntoqnn9mQkw==",
+     "res": 29.77,
+     "sup": 27.31,
+     "ma5": 28.69,
+     "ma20": 28.5,
+     "ma50": 28.93,
+     "ma200": 27.09,
+     "vr": 0.8
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "화이자은(는) 20일선·200일선 위, 50일선 아래에서 방향을 고르는 중입니다. 고점 대비 -8.6%, 최근 1달 -2.2%이고 RSI는 50입니다. 최근 20일 범위는 27.31~29.77 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -0.66%, 1달 -2.2% · 이평선 사이에서 방향 탐색"
+   },
+   {
+    "t": "PLTR",
+    "n": "팔란티어",
+    "c": 184.42,
+    "won": 243178,
+    "ch": 3.86,
+    "w1": 2.1,
+    "m1": 15.0,
+    "hi": -13.4,
+    "a50": true,
+    "a200": true,
+    "rsi": 58,
+    "why": "소프트웨어 반등",
+    "mini": {
+     "mn": 142.28,
+     "mx": 187.02,
+     "b": "XXxVZ2yja5mUnnyXsr2jrJ+vlKeoq4CThohdZ2Z0QlFaXEBSaY4+QSo6AAdWbEZhV3ZXbESANXmdsICqsbaUlaLkotra8Nbt7PPc4dXwxcvB3bbJ1f/Q8A==",
+     "res": 187.02,
+     "sup": 142.28,
+     "ma5": 181.1,
+     "ma20": 168.12,
+     "ma50": 181.4,
+     "ma200": 156.1,
+     "vr": 0.77
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "팔란티어은(는) 주요 이동평균선 위에서 추세를 유지하고 있습니다. 고점 대비 -13.4%, 최근 1달 +15.0%이고 RSI는 58입니다. 최근 20일 범위는 142.28~187.02 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +3.86%, 1달 +15.0% · 이평선 위 추세 유지"
+   },
+   {
+    "t": "QCOM",
+    "n": "퀄컴",
+    "c": 156.7,
+    "won": 206626,
+    "ch": 0.49,
+    "w1": -8.2,
+    "m1": -5.3,
+    "hi": -39.7,
+    "a50": false,
+    "a200": false,
+    "rsi": 42,
+    "why": "",
+    "mini": {
+     "mn": 149.13,
+     "mx": 183.4,
+     "b": "WohKeXbKaaaSvIa22faxzMH/wNDL04aulrGNkJWjY4OFh0ZPbKFUYFtkAAZ2e1R5VodVdk6TL5G16Z7g8fGfoaurh6CNoX2CepdvlGeKX2BQVSgzOUQsOA==",
+     "res": 183.4,
+     "sup": 149.13,
+     "ma5": 162.05,
+     "ma20": 166.83,
+     "ma50": 172.05,
+     "ma200": 171.97,
+     "vr": 0.43
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "퀄컴은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -39.7%, 최근 1달 -5.3%이고 RSI는 42입니다. 최근 20일 범위는 149.13~183.4 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +0.49%, 1달 -5.3% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "QQQ",
+    "n": "나스닥100 ETF(QQQ)",
+    "c": 649.73,
+    "won": 856740,
+    "ch": 0.86,
+    "w1": -3.0,
+    "m1": -1.0,
+    "hi": -14.8,
+    "a50": false,
+    "a200": false,
+    "rsi": 44,
+    "why": "나스닥100 반등",
+    "mini": {
+     "mn": 606.2293,
+     "mx": 695.57,
+     "b": "laaIjqHan9G91a7E5//d8NP80urr7LvSubybnqKjc5GcoYaYucltb11qAAaOkmaAYXdHWx9SBE9xgVeAjZ6HlJ25mLaptZ+rpMajvJylg4p0eWRscoNsfA==",
+     "res": 695.57,
+     "sup": 606.23,
+     "ma5": 657.34,
+     "ma20": 657.69,
+     "ma50": 694.55,
+     "ma200": 685.65,
+     "vr": 0.53
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "나스닥100 ETF(QQQ)은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -14.8%, 최근 1달 -1.0%이고 RSI는 44입니다. 최근 20일 범위는 606.23~695.57 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +0.86%, 1달 -1.0% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "RIVN",
+    "n": "리비안",
+    "c": 11.84,
+    "won": 15612,
+    "ch": 0.0,
+    "w1": -5.0,
+    "m1": -13.0,
+    "hi": -47.8,
+    "a50": false,
+    "a200": false,
+    "rsi": 44,
+    "why": "",
+    "mini": {
+     "mn": 10.2842,
+     "mx": 14.28,
+     "b": "x9az1Nf30u7g/8ra4OLL0LnCn6GhoXd5cYZrdHN9X2ZkcVVhZW07QC85AAMsRSc8N00xRDVlHFttemF5dIhufX2UeIt/knJ/b4Rje4SieYFzgmJjXmhKYw==",
+     "res": 14.28,
+     "sup": 10.28,
+     "ma5": 12.1,
+     "ma20": 12.06,
+     "ma50": 12.77,
+     "ma200": 15.07,
+     "vr": 0.95
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "리비안은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -47.8%, 최근 1달 -13.0%이고 RSI는 44입니다. 최근 20일 범위는 10.28~14.28 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +0.00%, 1달 -13.0% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "RKLB",
+    "n": "로켓랩",
+    "c": 57.14,
+    "won": 75345,
+    "ch": 4.86,
+    "w1": -1.8,
+    "m1": 7.7,
+    "hi": -62.2,
+    "a50": false,
+    "a200": false,
+    "rsi": 52,
+    "why": "",
+    "mini": {
+     "mn": 42.1201,
+     "mx": 68.2599,
+     "b": "PGsra3eraqN+033J2P/O6tTw0tbT2qy9q8GTlZWhbn6Hi2lrgI9RV0pTHSBiYzxJPEEYJhE7ADBIVjRVXH5Xd36kfJ2Sq5Cgo7yfsKKvhod8j2l5f5Zwkw==",
+     "res": 68.26,
+     "sup": 42.12,
+     "ma5": 57.25,
+     "ma20": 55.43,
+     "ma50": 58.1,
+     "ma200": 76.75,
+     "vr": 0.65
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "로켓랩은(는) 20일선 위, 50일선·200일선 아래에서 방향을 고르는 중입니다. 고점 대비 -62.2%, 최근 1달 +7.7%이고 RSI는 52입니다. 최근 20일 범위는 42.12~68.26 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +4.86%, 1달 +7.7% · 이평선 사이에서 방향 탐색"
+   },
+   {
+    "t": "SBUX",
+    "n": "스타벅스",
+    "c": 108.55,
+    "won": 143135,
+    "ch": -0.63,
+    "w1": -0.8,
+    "m1": 3.0,
+    "hi": -3.2,
+    "a50": true,
+    "a200": true,
+    "rsi": 56,
+    "why": "",
+    "mini": {
+     "mn": 102.68,
+     "mx": 112.12,
+     "b": "F2oASmLLYbelxX7Ew86hw7jUenxrhWJmh8mFo4XKdoJ9wnaunqklMD9qAAw4ci5jVXQ/ZEWgRYmMs4mlmMGPsqm9mbfG/7bGodmXtsH6s7XZ46yxqLOGnw==",
+     "res": 112.12,
+     "sup": 102.68,
+     "ma5": 109.31,
+     "ma20": 108.05,
+     "ma50": 102.74,
+     "ma200": 101.42,
+     "vr": 0.64
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "스타벅스은(는) 주요 이동평균선 위에서 추세를 유지하고 있습니다. 고점 대비 -3.2%, 최근 1달 +3.0%이고 RSI는 56입니다. 최근 20일 범위는 102.68~112.12 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -0.63%, 1달 +3.0% · 이평선 위 추세 유지"
+   },
+   {
+    "t": "SCHD",
+    "n": "배당 ETF(SCHD)",
+    "c": 35.57,
+    "won": 46903,
+    "ch": 0.28,
+    "w1": 0.7,
+    "m1": 1.1,
+    "hi": -2.2,
+    "a50": true,
+    "a200": true,
+    "rsi": 55,
+    "why": "",
+    "mini": {
+     "mn": 33.86,
+     "mx": 36.27,
+     "b": "aaBji6XJj72m1aDQzeW75fj/19vr78zv9fnN1LfLkJmBi1VZVlkUJDhaAAgkPxk4NnknbWGrVJemxKXAxsijp6y7mJyuyKy4l7eRt9DlwcTX3aaqsb6qtQ==",
+     "res": 36.27,
+     "sup": 33.86,
+     "ma5": 35.59,
+     "ma20": 35.34,
+     "ma50": 34.72,
+     "ma200": 33.0,
+     "vr": 0.89
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "배당 ETF(SCHD)은(는) 주요 이동평균선 위에서 추세를 유지하고 있습니다. 고점 대비 -2.2%, 최근 1달 +1.1%이고 RSI는 55입니다. 최근 20일 범위는 33.86~36.27 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +0.28%, 1달 +1.1% · 이평선 위 추세 유지"
+   },
+   {
+    "t": "SHOP",
+    "n": "쇼피파이",
+    "c": 150.85,
+    "won": 198912,
+    "ch": 2.61,
+    "w1": 7.1,
+    "m1": 1.3,
+    "hi": -16.6,
+    "a50": false,
+    "a200": true,
+    "rsi": 56,
+    "why": "",
+    "mini": {
+     "mn": 122.83,
+     "mx": 156.24,
+     "b": "ndqXx9jjwN/S2ZO1zNC5ysDTpbe61aa5qtKPv7nOi5KVmnd/i5FCRjlbAAdha0FYSXE+SBdcB1F8l3iRanVFa3SRXIqJn32XfZdwinyjfJDI/7a5vuOy1g==",
+     "res": 156.24,
+     "sup": 122.83,
+     "ma5": 144.6,
+     "ma20": 140.86,
+     "ma50": 153.91,
+     "ma200": 131.76,
+     "vr": 0.93
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "쇼피파이은(는) 20일선·200일선 위, 50일선 아래에서 방향을 고르는 중입니다. 고점 대비 -16.6%, 최근 1달 +1.3%이고 RSI는 56입니다. 최근 20일 범위는 122.83~156.24 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +2.61%, 1달 +1.3% · 이평선 사이에서 방향 탐색"
+   },
+   {
+    "t": "SMCI",
+    "n": "슈퍼마이크로",
+    "c": 22.34,
+    "won": 29458,
+    "ch": -3.21,
+    "w1": -12.8,
+    "m1": -22.3,
+    "hi": -56.5,
+    "a50": false,
+    "a200": false,
+    "rsi": 36,
+    "why": "",
+    "mini": {
+     "mn": 20.76,
+     "mx": 31.19,
+     "b": "xdWsxLTbncCwxpys2f/M7J/JeZiboH2VdX1maHBwPlNfZ0lYb3xISzlDERaHiVNcSUwiLQ0/Bj5TVDVJVVhDSll8Vndnf2R2f5JxfmBpSVxFRTA5PT4AJw==",
+     "res": 31.19,
+     "sup": 20.76,
+     "ma5": 24.29,
+     "ma20": 24.81,
+     "ma50": 31.51,
+     "ma200": 31.95,
+     "vr": 1.05
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "슈퍼마이크로은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -56.5%, 최근 1달 -22.3%이고 RSI는 36입니다. 최근 20일 범위는 20.76~31.19 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -3.21%, 1달 -22.3% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "SNDK",
+    "n": "샌디스크",
+    "c": 89.6,
+    "won": 118147,
+    "ch": -1.35,
+    "w1": -4.5,
+    "m1": -14.2,
+    "hi": -69.6,
+    "a50": false,
+    "a200": false,
+    "rsi": 40,
+    "why": "메모리 값 정점 걱정 이어져",
+    "mini": {
+     "mn": 67.02,
+     "mx": 126.38,
+     "b": "wsqWoKzGnryvy5yu0v/O7b3gs9fM2ai7naKNk5OZcoyRlXWBlKd1dmNmMDSIilZZQ0giLxIdABw3TytPZnZXYmF1TnNeb1Jjc5pykn+qfphzc1tmZG1SYQ==",
+     "res": 126.38,
+     "sup": 67.02,
+     "ma5": 94.82,
+     "ma20": 95.57,
+     "ma50": 141.03,
+     "ma200": 160.9,
+     "vr": 0.68,
+     "note": "1시간봉을 묶은 일봉"
+    },
+    "news": {
+     "y": [
+      {
+       "t": "화요일 흐름(FinanceFeeds)",
+       "u": "https://financefeeds.com/sandisk-sndk-stock-92-tuesday-after-11-percent-drop-on-bernstein-memory-call-bull-102-bear-85/"
+      }
+     ],
+     "t": [
+      {
+       "t": "메모리 매도 정리(벤징가)",
+       "u": "https://www.benzinga.com/markets/tech/26/12/63959732/sandisk-stock-moving-today-mondays-memory-chip-selloff"
+      }
+     ]
+    },
+    "ai": "-1.4%. 전날 번스타인의 메모리 값 정점 경고로 11% 넘게 빠진 뒤 하루 더 밀렸습니다. 샌디스크은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -69.6%, 최근 1달 -14.2%이고 RSI는 40입니다. 최근 20일 범위는 67.02~126.38 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -1.35%, 1달 -14.2% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "SNOW",
+    "n": "스노우플레이크",
+    "c": 298.28,
+    "won": 393315,
+    "ch": 5.57,
+    "w1": -0.5,
+    "m1": 8.1,
+    "hi": -22.4,
+    "a50": false,
+    "a200": true,
+    "rsi": 53,
+    "why": "소프트웨어 반등",
+    "mini": {
+     "mn": 251.0802,
+     "mx": 310.1919,
+     "b": "fYFCa3a6dq2q0JfB8//V2LXZo83a2ouskpp3f3qDN15pfk57oMZJTD1TBxB0dUtXWHBLViRMAEhbcEhtgcGArbXvrNK/263O8PV/jIHYeraq2YSIn/OSzA==",
+     "res": 310.19,
+     "sup": 251.08,
+     "ma5": 291.27,
+     "ma20": 283.84,
+     "ma50": 308.07,
+     "ma200": 251.62,
+     "vr": 0.99
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "스노우플레이크은(는) 20일선·200일선 위, 50일선 아래에서 방향을 고르는 중입니다. 고점 대비 -22.4%, 최근 1달 +8.1%이고 RSI는 53입니다. 최근 20일 범위는 251.08~310.19 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +5.57%, 1달 +8.1% · 이평선 사이에서 방향 탐색"
+   },
+   {
+    "t": "SOFI",
+    "n": "소파이",
+    "c": 13.08,
+    "won": 17247,
+    "ch": 3.07,
+    "w1": -5.6,
+    "m1": -19.3,
+    "hi": -56.2,
+    "a50": false,
+    "a200": false,
+    "rsi": 39,
+    "why": "",
+    "mini": {
+     "mn": 11.95,
+     "mx": 17.04,
+     "b": "0efH1dv/0vDj5sbd6PTX2MLUt7i7vp2unqWIkZGUa3V4fmpsdXlPT0BSFxtYWTc5Mj4iLhY+ADhQUTpHRlE9TVZrUl9ZalZcR1hFTUROLjInLyElKTskOQ==",
+     "res": 16.82,
+     "sup": 11.95,
+     "ma5": 13.19,
+     "ma20": 13.93,
+     "ma50": 15.01,
+     "ma200": 16.77,
+     "vr": 1.66
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "소파이은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -56.2%, 최근 1달 -19.3%이고 RSI는 39입니다. 최근 20일 범위는 11.95~16.82 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +3.07%, 1달 -19.3% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "SOXL",
+    "n": "반도체 3배(SOXL)",
+    "c": 32.65,
+    "won": 43053,
+    "ch": -2.13,
+    "w1": -28.5,
+    "m1": -29.0,
+    "hi": -89.2,
+    "a50": false,
+    "a200": false,
+    "rsi": 37,
+    "why": "반도체 지수 하락을 3배로",
+    "mini": {
+     "mn": 24.605,
+     "mx": 69.7286,
+     "b": "iYxqeYS6gbOhxpuy4P/N6sf6xOfb452/lp6GiZKTa4qXmnyLprNzdWVmHSNycltpSUsfLQ4qACo7RipEUl9OVWR7XndmcVljZ4hmgllbRk00NygxNzooLQ==",
+     "res": 69.73,
+     "sup": 24.61,
+     "ma5": 38.79,
+     "ma20": 44.64,
+     "ma50": 82.74,
+     "ma200": 122.27,
+     "vr": 0.55
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "반도체 3배(SOXL)은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -89.2%, 최근 1달 -29.0%이고 RSI는 37입니다. 최근 20일 범위는 24.61~69.73 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -2.13%, 1달 -29.0% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "SOXX",
+    "n": "반도체 ETF(SOXX)",
+    "c": 130.95,
+    "won": 172672,
+    "ch": -0.69,
+    "w1": -9.6,
+    "m1": -4.1,
+    "hi": -40.1,
+    "a50": false,
+    "a200": false,
+    "rsi": 41,
+    "why": "반도체 약세",
+    "mini": {
+     "mn": 118.18,
+     "mx": 158.58,
+     "b": "h4tjdIG8fbSjx52z3//O68z5yeje5KfEnaaPkZydcZOipISVscB7fWttGSGXmHWLYmYxQhM/AD5XaT5keIpyfZCuiKiToYSRlr+VuIqLc3tZXUlWX2NJUQ==",
+     "res": 158.58,
+     "sup": 118.18,
+     "ma5": 137.77,
+     "ma20": 139.73,
+     "ma50": 158.51,
+     "ma200": 161.98,
+     "vr": 0.56
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "반도체 ETF(SOXX)은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -40.1%, 최근 1달 -4.1%이고 RSI는 41입니다. 최근 20일 범위는 118.18~158.58 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -0.69%, 1달 -4.1% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "SPY",
+    "n": "S&P500 ETF(SPY)",
+    "c": 724.36,
+    "won": 955148,
+    "ch": 0.45,
+    "w1": -2.0,
+    "m1": -1.5,
+    "hi": -7.3,
+    "a50": false,
+    "a200": false,
+    "rsi": 44,
+    "why": "",
+    "mini": {
+     "mn": 686.75,
+     "mx": 763.04,
+     "b": "obmgornmtdzN28LT6v3k9OH/4Ov19czi0tOssq2xh5mcoYaRqbJhYVppAAp+ilp3X3JVazdqHWSDjm6Ll6SNmqOznK+rtqeum7Sbr56lgop/gmxzeINtfg==",
+     "res": 763.04,
+     "sup": 686.75,
+     "ma5": 730.32,
+     "ma20": 731.96,
+     "ma50": 752.06,
+     "ma200": 735.02,
+     "vr": 0.5
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "S&P500 ETF(SPY)은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -7.3%, 최근 1달 -1.5%이고 RSI는 44입니다. 최근 20일 범위는 686.75~763.04 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +0.45%, 1달 -1.5% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "STX",
+    "n": "씨게이트",
+    "c": 513.79,
+    "won": 677489,
+    "ch": 0.82,
+    "w1": -13.5,
+    "m1": 11.5,
+    "hi": -55.1,
+    "a50": false,
+    "a200": false,
+    "rsi": 44,
+    "why": "메모리주 속 소폭 상승",
+    "mini": {
+     "mn": 432.0401,
+     "mx": 614.0,
+     "b": "Z2oYKTNxMGhXaUZioMCOqIaxd56QommHX2lTXm5zSGV/g1l2ob99fWZoHiOqq217YWc7Rxs6ADhSbURtm7yTuNPksOLL/8vMyey10qSuepxxc1ltbnhacw==",
+     "res": 614.0,
+     "sup": 432.04,
+     "ma5": 545.12,
+     "ma20": 524.59,
+     "ma50": 631.51,
+     "ma200": 709.41,
+     "vr": 0.46
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "씨게이트은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -55.1%, 최근 1달 +11.5%이고 RSI는 44입니다. 최근 20일 범위는 432.04~614.0 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +0.82%, 1달 +11.5% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "TLT",
+    "n": "美 장기채 ETF(TLT)",
+    "c": 80.38,
+    "won": 105990,
+    "ch": -0.31,
+    "w1": 0.6,
+    "m1": -1.9,
+    "hi": -11.5,
+    "a50": true,
+    "a200": false,
+    "rsi": 48,
+    "why": "",
+    "mini": {
+     "mn": 79.1109,
+     "mx": 82.81,
+     "b": "v+Szwtnau8SMjmN6cX9efXF1KioNJAATHCwLEw0tCR43UTFMQ1wwVXCzbaGItYiyssijpOH/09i6w5KVnK99pWBlNDUsPCUwP0MjNFFyTmBXbVFpg4hWVw==",
+     "res": 82.81,
+     "sup": 79.11,
+     "ma5": 80.24,
+     "ma20": 80.56,
+     "ma50": 80.12,
+     "ma200": 83.68,
+     "vr": 0.59
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "美 장기채 ETF(TLT)은(는) 50일선 위, 20일선·200일선 아래에서 방향을 고르는 중입니다. 고점 대비 -11.5%, 최근 1달 -1.9%이고 RSI는 48입니다. 최근 20일 범위는 79.11~82.81 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -0.31%, 1달 -1.9% · 이평선 사이에서 방향 탐색"
+   },
+   {
+    "t": "TQQQ",
+    "n": "나스닥 3배(TQQQ)",
+    "c": 48.19,
+    "won": 63544,
+    "ch": 2.49,
+    "w1": -9.3,
+    "m1": -7.8,
+    "hi": -45.3,
+    "a50": false,
+    "a200": false,
+    "rsi": 42,
+    "why": "나스닥100 상승을 3배로",
+    "mini": {
+     "mn": 39.59,
+     "mx": 61.77,
+     "b": "l6iLkqPXoc+81azD5//c8NH80Onq6rfQtrmXm56fcYyYnYKUs79qbFtnBhN5fVltUVo6TBdEAEFea0hqd4dxfIWfgJyQm4aSiquKooKLanFcYU5VWmlVYw==",
+     "res": 61.77,
+     "sup": 39.59,
+     "ma5": 50.11,
+     "ma20": 51.28,
+     "ma50": 63.2,
+     "ma200": 65.63,
+     "vr": 0.54
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "나스닥 3배(TQQQ)은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -45.3%, 최근 1달 -7.8%이고 RSI는 42입니다. 최근 20일 범위는 39.59~61.77 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +2.49%, 1달 -7.8% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "TSLA",
+    "n": "테슬라",
+    "c": 364.7,
+    "won": 480897,
+    "ch": -0.93,
+    "w1": -14.1,
+    "m1": 1.8,
+    "hi": -26.9,
+    "a50": false,
+    "a200": false,
+    "rsi": 42,
+    "why": "BNP 투자의견 하향",
+    "mini": {
+     "mn": 344.33,
+     "mx": 430.495,
+     "b": "DjoKKS9wLmROak1pfZd8inyoeZ2qsnuIfoddaXByWGp5hWV1h5JOWU1XAARaklJ6dYdcd011J2qLqHel0dexzdnxzO3g99Lu4P/a7uHtvcROUShGLkIWPA==",
+     "res": 430.5,
+     "sup": 344.33,
+     "ma5": 398.56,
+     "ma20": 390.17,
+     "ma50": 382.34,
+     "ma200": 380.76,
+     "vr": 1.1
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "테슬라은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -26.9%, 최근 1달 +1.8%이고 RSI는 42입니다. 최근 20일 범위는 344.33~430.5 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -0.93%, 1달 +1.8% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "TSM",
+    "n": "TSMC",
+    "c": 337.64,
+    "won": 445215,
+    "ch": -0.93,
+    "w1": -10.8,
+    "m1": -10.1,
+    "hi": -30.7,
+    "a50": false,
+    "a200": false,
+    "rsi": 39,
+    "why": "반도체 약세",
+    "mini": {
+     "mn": 318.481,
+     "mx": 416.8,
+     "b": "oaGAlKbFoLa11LLK+//m9sXyxOLn6L3Qnq6Mj4uOW2uBg2NyhJJVVzNCAAGusXB1Y2Q3UBxABz5ZXURae4VzeomegJuNlHqHi6SLlW12YmhASDI6QUwxMg==",
+     "res": 416.8,
+     "sup": 318.48,
+     "ma5": 356.7,
+     "ma20": 365.81,
+     "ma50": 404.61,
+     "ma200": 403.23,
+     "vr": 0.7
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "TSMC은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -30.7%, 최근 1달 -10.1%이고 RSI는 39입니다. 최근 20일 범위는 318.48~416.8 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -0.93%, 1달 -10.1% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "UBER",
+    "n": "우버",
+    "c": 62.38,
+    "won": 82255,
+    "ch": -2.32,
+    "w1": -5.4,
+    "m1": -9.1,
+    "hi": -32.8,
+    "a50": false,
+    "a200": false,
+    "rsi": 33,
+    "why": "",
+    "mini": {
+     "mn": 61.69,
+     "mx": 71.26,
+     "b": "q+GouND/v/30+cjfxfrD8O/zwcbL68TV3fXP3dPgj76s4Km8yMphaG2yKy9ecjk/MGwuUD6NMnyXon+EgIBdb2h8T3KAkHB2XmU2YWd4SkxVaS06ESsAEg==",
+     "res": 71.09,
+     "sup": 61.69,
+     "ma5": 64.45,
+     "ma20": 66.6,
+     "ma50": 67.81,
+     "ma200": 72.01,
+     "vr": 1.12
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "우버은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -32.8%, 최근 1달 -9.1%이고 RSI는 33입니다. 최근 20일 범위는 61.69~71.09 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -2.32%, 1달 -9.1% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "UNH",
+    "n": "유나이티드헬스",
+    "c": 361.58,
+    "won": 476783,
+    "ch": 0.83,
+    "w1": 3.1,
+    "m1": -8.3,
+    "hi": -21.7,
+    "a50": false,
+    "a200": false,
+    "rsi": 45,
+    "why": "",
+    "mini": {
+     "mn": 319.13,
+     "mx": 415.19,
+     "b": "uM+3x9HUx9DT6dDk4uPO3uTn1+Ts7djq9//v99XXtbu1tj5SVVwPHjdLMzcILwAtJ0kcPDNNKkhTW09WWWBTYGJkSlRdblVrbX9sdIOJcHJzeGVpc4dncQ==",
+     "res": 415.19,
+     "sup": 319.13,
+     "ma5": 360.91,
+     "ma20": 366.42,
+     "ma50": 383.65,
+     "ma200": 372.36,
+     "vr": 0.67
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "유나이티드헬스은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -21.7%, 최근 1달 -8.3%이고 RSI는 45입니다. 최근 20일 범위는 319.13~415.19 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +0.83%, 1달 -8.3% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "V",
+    "n": "비자",
+    "c": 437.47,
+    "won": 576852,
+    "ch": 0.9,
+    "w1": 2.9,
+    "m1": 3.5,
+    "hi": -1.1,
+    "a50": true,
+    "a200": true,
+    "rsi": 64,
+    "why": "",
+    "mini": {
+     "mn": 400.735,
+     "mx": 438.12,
+     "b": "XqBSlZ+vdJKNpn2YcatrqcPJhIactpWrxc6nr5qna21odUxjRlcAChM3AwgWSRY7OG4tbWSxV6Gd1ZjFzs6rv8LFoaW84bHdn9Gayurzx87q/93g3/vX+w==",
+     "res": 438.12,
+     "sup": 400.74,
+     "ma5": 433.09,
+     "ma20": 422.82,
+     "ma50": 407.49,
+     "ma200": 354.96,
+     "vr": 0.68
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "비자은(는) 주요 이동평균선 위에서 추세를 유지하고 있습니다. 고점 대비 -1.1%, 최근 1달 +3.5%이고 RSI는 64입니다. 최근 20일 범위는 400.74~438.12 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +0.90%, 1달 +3.5% · 이평선 위 추세 유지"
+   },
+   {
+    "t": "VOO",
+    "n": "S&P500 ETF(VOO)",
+    "c": 665.88,
+    "won": 878036,
+    "ch": 0.45,
+    "w1": -2.0,
+    "m1": -1.5,
+    "hi": -7.3,
+    "a50": false,
+    "a200": false,
+    "rsi": 44,
+    "why": "",
+    "mini": {
+     "mn": 631.235,
+     "mx": 701.42,
+     "b": "obmgo7jltdzN2sLU6v3k9OH/4Ov19szi0tOssq2xh5icoYaSqrJhYVppABB+ill3X3JVazdqHWSDjm6Ml6SNl6OznK+rtqeum7Sbr5+lgot/gmxzeINtfg==",
+     "res": 701.42,
+     "sup": 631.24,
+     "ma5": 671.36,
+     "ma20": 672.89,
+     "ma50": 691.34,
+     "ma200": 675.84,
+     "vr": 0.45
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "S&P500 ETF(VOO)은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -7.3%, 최근 1달 -1.5%이고 RSI는 44입니다. 최근 20일 범위는 631.24~701.42 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +0.45%, 1달 -1.5% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "WDC",
+    "n": "웨스턴디지털",
+    "c": 298.52,
+    "won": 393631,
+    "ch": -0.1,
+    "w1": -11.5,
+    "m1": 13.2,
+    "hi": -62.7,
+    "a50": false,
+    "a200": false,
+    "rsi": 46,
+    "why": "보합",
+    "mini": {
+     "mn": 244.7702,
+     "mx": 344.8,
+     "b": "bG4jMER8QHNigFBxpL2Rr4+3gKmaq2qCXW1OXGhwRWJ2glhvnbZ4hWxwHyqWonSGbHA/Sh9IAEdnelZ5qMuhxN/tuezV/8fI0PXM2avFmLWMj3SKjJhxiQ==",
+     "res": 344.8,
+     "sup": 244.77,
+     "ma5": 313.19,
+     "ma20": 299.01,
+     "ma50": 343.08,
+     "ma200": 423.63,
+     "vr": 0.5
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "웨스턴디지털은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -62.7%, 최근 1달 +13.2%이고 RSI는 46입니다. 최근 20일 범위는 244.77~344.8 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -0.10%, 1달 +13.2% · 이평선 모두 아래 약세"
+   },
+   {
+    "t": "WMT",
+    "n": "월마트",
+    "c": 126.31,
+    "won": 166554,
+    "ch": 0.47,
+    "w1": -0.8,
+    "m1": 0.6,
+    "hi": -6.5,
+    "a50": true,
+    "a200": true,
+    "rsi": 51,
+    "why": "",
+    "mini": {
+     "mn": 123.03,
+     "mx": 133.1899,
+     "b": "GFsAPipKDkJCUic/IUwUQl90PU9ehFB/q6t6h3CWaHFVdzNtD2IGTGq8aHtar0akreyo6e7/zeDe/tn9+fqQsJ6kXmxnkFNbNlozTHyNVl6BiD1EOF0uUg==",
+     "res": 133.19,
+     "sup": 123.27,
+     "ma5": 126.29,
+     "ma20": 127.93,
+     "ma50": 121.15,
+     "ma200": 119.01,
+     "vr": 0.65
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "월마트은(는) 50일선·200일선 위, 20일선 아래에서 방향을 고르는 중입니다. 고점 대비 -6.5%, 최근 1달 +0.6%이고 RSI는 51입니다. 최근 20일 범위는 123.27~133.19 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +0.47%, 1달 +0.6% · 이평선 사이에서 방향 탐색"
+   },
+   {
+    "t": "XOM",
+    "n": "엑손모빌",
+    "c": 162.74,
+    "won": 214591,
+    "ch": 0.36,
+    "w1": 0.4,
+    "m1": -1.9,
+    "hi": -13.7,
+    "a50": false,
+    "a200": true,
+    "rsi": 46,
+    "why": "",
+    "mini": {
+     "mn": 156.67,
+     "mx": 171.71,
+     "b": "gax0nHmXaYlYjTqEkKuEqsTytd76/9Xs2uamrbfZorOdrkJCT1whJiVSITgWMwAEDS0HGhkzAxg0TjE8XXRRUoWfWlyPl2VsS2tKUF1nRF9vjFpdXHFWZw==",
+     "res": 171.71,
+     "sup": 156.67,
+     "ma5": 162.32,
+     "ma20": 162.69,
+     "ma50": 168.95,
+     "ma200": 157.43,
+     "vr": 0.6
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "엑손모빌은(는) 20일선·200일선 위, 50일선 아래에서 방향을 고르는 중입니다. 고점 대비 -13.7%, 최근 1달 -1.9%이고 RSI는 46입니다. 최근 20일 범위는 156.67~171.71 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +0.36%, 1달 -1.9% · 이평선 사이에서 방향 탐색"
+   },
+   {
+    "t": "SPCX",
+    "n": "스페이스X",
+    "c": 130.42,
+    "won": 171973,
+    "ch": 1.73,
+    "w1": -6.8,
+    "m1": -6.2,
+    "hi": -42.2,
+    "a50": false,
+    "a200": false,
+    "rsi": 44,
+    "why": "",
+    "mini": {
+     "mn": 112.93,
+     "mx": 147.29,
+     "b": "ytqwws7aq62+yaS1vtm21uH40uPt/6i9jZtjbqipY3vJ15aYjZFPYClzAGxXeQB3iKB4mZygeJKJvn+5w8y0tqbLpsi9z7jArLiEjqW4eYSLk2hxjLRogg==",
+     "res": 147.29,
+     "sup": 112.93,
+     "ma5": 132.02,
+     "ma20": 133.77,
+     "ma50": 139.71,
+     "ma200": null,
+     "vr": 0.0
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "스페이스X은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -42.2%, 최근 1달 -6.2%이고 RSI는 44입니다. 최근 20일 범위는 112.93~147.29 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 +1.73%, 1달 -6.2% · 이평선 사이에서 방향 탐색"
+   },
+   {
+    "t": "SNXX",
+    "n": "샌디스크 2배(SNXX)",
+    "c": 16.26,
+    "won": 21441,
+    "ch": -3.21,
+    "w1": -12.0,
+    "m1": -38.4,
+    "hi": -95.9,
+    "a50": false,
+    "a200": false,
+    "rsi": 35,
+    "why": "샌디스크 하락을 2배로",
+    "mini": {
+     "mn": 9.44,
+     "mx": 37.28,
+     "b": "vcaPm6TBlrenyJKmzv/K67DbpNLE0pmwjZR9goSJYnyBhGRwg5VlZlRXJSpkaEJDMjYXIg0VABUmNh41SVQ8RURUNVNATjZFUnFRa1p/WW9OUDlDQEgyPg==",
+     "res": 37.28,
+     "sup": 9.44,
+     "ma5": 18.55,
+     "ma20": 20.58,
+     "ma50": 58.66,
+     "ma200": 111.1,
+     "vr": 0.57
+    },
+    "news": {
+     "y": [],
+     "t": []
+    },
+    "ai": "샌디스크 2배(SNXX)은(는) 20·50·200일선 아래에 있어 단기·중기 흐름이 모두 약합니다. 고점 대비 -95.9%, 최근 1달 -38.4%이고 RSI는 35입니다. 최근 20일 범위는 9.44~37.28 사이로, 이 범위를 벗어나는 방향이 다음 흐름을 정할 가능성이 큽니다.",
+    "h": "어제 -3.21%, 1달 -38.4% · 이평선 모두 아래 약세"
+   }
+  ]
+ },
+ "indicators": [
+  {
+   "name": "VIX",
+   "v": 21.83,
+   "d": 2,
+   "chg": -6.15,
+   "src": "https://finance.yahoo.com/quote/%5EVIX/history"
+  },
+  {
+   "name": "미 국채 10년",
+   "v": 5.0,
+   "d": 2,
+   "suf": "%",
+   "chg": 0.0,
+   "chgsuf": "%p",
+   "src": "https://finance.yahoo.com/quote/%5ETNX/history"
+  },
+  {
+   "name": "달러인덱스",
+   "v": 104.75,
+   "d": 2,
+   "chg": 0.1,
+   "src": "https://finance.yahoo.com/quote/DX-Y.NYB/history"
+  },
+  {
+   "name": "WTI 유가",
+   "v": 82.24,
+   "d": 2,
+   "chg": 0.8,
+   "src": "https://finance.yahoo.com/quote/CL%3DF/history"
+  },
+  {
+   "name": "금",
+   "v": 3783.7,
+   "d": 1,
+   "chg": -0.03,
+   "src": "https://finance.yahoo.com/quote/GC%3DF/history"
+  },
+  {
+   "name": "원/달러",
+   "v": 1318.61,
+   "d": 2,
+   "chg": 0.49,
+   "src": "https://finance.yahoo.com/quote/KRW%3DX/history"
+  }
+ ],
+ "treemap": {
+  "items": [
+   {
+    "t": "AAPL",
+    "w": 7.76,
+    "ch": 1.31,
+    "s": "정보기술",
+    "n": "애플",
+    "d": {
+     "o": 350.63,
+     "h": 354.7,
+     "l": 348.16,
+     "c": 354.05,
+     "ch": 1.31,
+     "v": 33478742,
+     "vr": 0.8,
+     "w1": 0.8,
+     "m1": 3.4,
+     "ma20": 351.69,
+     "ma50": 345.18,
+     "hi": 360.83,
+     "lo": 316.51
+    }
+   },
+   {
+    "t": "MSFT",
+    "w": 5.31,
+    "ch": 3.99,
+    "s": "정보기술",
+    "n": "마이크로소프트",
+    "d": {
+     "o": 461.89,
+     "h": 477.83,
+     "l": 460.69,
+     "c": 476.88,
+     "ch": 3.99,
+     "v": 24295826,
+     "vr": 0.9,
+     "w1": 0.3,
+     "m1": -10.1,
+     "ma20": 493.98,
+     "ma50": 514.94,
+     "hi": 559.15,
+     "lo": 446.13
+    }
+   },
+   {
+    "t": "NVDA",
+    "w": 4.76,
+    "ch": -0.77,
+    "s": "정보기술",
+    "n": "엔비디아",
+    "d": {
+     "o": 130.77,
+     "h": 132.93,
+     "l": 128.75,
+     "c": 129.86,
+     "ch": -0.77,
+     "v": 203513457,
+     "vr": 0.52,
+     "w1": -17.1,
+     "m1": -30.4,
+     "ma20": 151.85,
+     "ma50": 190.85,
+     "hi": 243.37,
+     "lo": 124.5
+    }
+   },
+   {
+    "t": "AMZN",
+    "w": 4.24,
+    "ch": 1.63,
+    "s": "경기소비재",
+    "n": "아마존",
+    "d": {
+     "o": 256.85,
+     "h": 261.56,
+     "l": 255.66,
+     "c": 259.43,
+     "ch": 1.63,
+     "v": 27469422,
+     "vr": 0.62,
+     "w1": -1.2,
+     "m1": 0.1,
+     "ma20": 258.83,
+     "ma50": 256.18,
+     "hi": 275.34,
+     "lo": 229.36
+    }
+   },
+   {
+    "t": "GOOGL",
+    "w": 2.72,
+    "ch": -1.11,
+    "s": "커뮤니케이션",
+    "n": "알파벳(구글)",
+    "d": {
+     "o": 289.62,
+     "h": 290.39,
+     "l": 283.87,
+     "c": 284.55,
+     "ch": -1.11,
+     "v": 26836719,
+     "vr": 0.73,
+     "w1": -5.1,
+     "m1": -0.1,
+     "ma20": 285.25,
+     "ma50": 309.07,
+     "hi": 364.17,
+     "lo": 262.73
+    }
+   },
+   {
+    "t": "META",
+    "w": 2.55,
+    "ch": 1.54,
+    "s": "커뮤니케이션",
+    "n": "메타",
+    "d": {
+     "o": 659.97,
+     "h": 669.3,
+     "l": 655.2,
+     "c": 660.62,
+     "ch": 1.54,
+     "v": 15809571,
+     "vr": 1.07,
+     "w1": 2.0,
+     "m1": 8.3,
+     "ma20": 623.63,
+     "ma50": 658.54,
+     "hi": 779.82,
+     "lo": 558.68
+    }
+   },
+   {
+    "t": "GOOG",
+    "w": 2.53,
+    "ch": -1.38,
+    "s": "커뮤니케이션",
+    "n": "Alphabet Inc. Class C Capital Stock",
+    "d": {
+     "o": 286.39,
+     "h": 286.39,
+     "l": 279.84,
+     "c": 280.06,
+     "ch": -1.38,
+     "v": 16141435,
+     "vr": 0.68,
+     "w1": -5.6,
+     "m1": -1.4,
+     "ma20": 282.32,
+     "ma50": 306.13,
+     "hi": 359.98,
+     "lo": 260.69
+    }
+   },
+   {
+    "t": "AVGO",
+    "w": 2.26,
+    "ch": 0.59,
+    "s": "정보기술",
+    "n": "브로드컴",
+    "d": {
+     "o": 311.91,
+     "h": 315.1,
+     "l": 305.55,
+     "c": 312.04,
+     "ch": 0.59,
+     "v": 18386490,
+     "vr": 0.6,
+     "w1": -8.7,
+     "m1": 6.2,
+     "ma20": 329.33,
+     "ma50": 335.8,
+     "hi": 380.84,
+     "lo": 278.0
+    }
+   },
+   {
+    "t": "TSLA",
+    "w": 2.18,
+    "ch": -0.93,
+    "s": "경기소비재",
+    "n": "테슬라",
+    "d": {
+     "o": 360.03,
+     "h": 366.54,
+     "l": 351.93,
+     "c": 364.7,
+     "ch": -0.93,
+     "v": 37386471,
+     "vr": 1.1,
+     "w1": -14.1,
+     "m1": 1.8,
+     "ma20": 390.17,
+     "ma50": 382.34,
+     "hi": 430.5,
+     "lo": 338.15
+    }
+   },
+   {
+    "t": "LLY",
+    "w": 1.92,
+    "ch": -0.31,
+    "s": "헬스케어",
+    "n": "일라이 릴리",
+    "d": {
+     "o": 1429.95,
+     "h": 1451.26,
+     "l": 1421.76,
+     "c": 1424.1,
+     "ch": -0.31,
+     "v": 2190319,
+     "vr": 0.73,
+     "w1": 3.4,
+     "m1": 5.2,
+     "ma20": 1403.74,
+     "ma50": 1319.97,
+     "hi": 1475.25,
+     "lo": 1113.29
+    }
+   },
+   {
+    "t": "BRK.B",
+    "w": 1.86,
+    "ch": 0.19,
+    "s": "금융",
+    "n": "BERKSHIRE HATHAWAY Class B",
+    "d": {
+     "o": 576.5,
+     "h": 578.5,
+     "l": 573.8,
+     "c": 577.37,
+     "ch": 0.19,
+     "v": 2664297,
+     "vr": 0.56,
+     "w1": 0.6,
+     "m1": 1.1,
+     "ma20": 579.71,
+     "ma50": 551.8,
+     "hi": 596.92,
+     "lo": 495.96
+    }
+   },
+   {
+    "t": "WMT",
+    "w": 1.51,
+    "ch": 0.47,
+    "s": "필수소비재",
+    "n": "월마트",
+    "d": {
+     "o": 125.27,
+     "h": 126.75,
+     "l": 124.87,
+     "c": 126.31,
+     "ch": 0.47,
+     "v": 15541460,
+     "vr": 0.65,
+     "w1": -0.8,
+     "m1": 0.6,
+     "ma20": 127.93,
+     "ma50": 121.15,
+     "hi": 133.19,
+     "lo": 103.39
+    }
+   },
+   {
+    "t": "JPM",
+    "w": 1.25,
+    "ch": -1.03,
+    "s": "금융",
+    "n": "JP모건",
+    "d": {
+     "o": 315.52,
+     "h": 315.6,
+     "l": 305.38,
+     "c": 311.53,
+     "ch": -1.03,
+     "v": 9547367,
+     "vr": 1.45,
+     "w1": -3.9,
+     "m1": -6.9,
+     "ma20": 325.38,
+     "ma50": 331.59,
+     "hi": 360.05,
+     "lo": 305.38
+    }
+   },
+   {
+    "t": "V",
+    "w": 1.23,
+    "ch": 0.9,
+    "s": "금융",
+    "n": "비자",
+    "d": {
+     "o": 433.4,
+     "h": 437.55,
+     "l": 432.24,
+     "c": 437.47,
+     "ch": 0.9,
+     "v": 4377042,
+     "vr": 0.68,
+     "w1": 2.9,
+     "m1": 3.5,
+     "ma20": 422.82,
+     "ma50": 407.49,
+     "hi": 442.23,
+     "lo": 356.75
+    }
+   },
+   {
+    "t": "MU",
+    "w": 1.14,
+    "ch": -1.91,
+    "s": "정보기술",
+    "n": "마이크론",
+    "d": {
+     "o": 682.31,
+     "h": 688.56,
+     "l": 658.35,
+     "c": 665.15,
+     "ch": -1.91,
+     "v": 22617969,
+     "vr": 0.63,
+     "w1": -9.1,
+     "m1": -3.6,
+     "ma20": 704.68,
+     "ma50": 839.43,
+     "hi": 1108.72,
+     "lo": 548.13
+    }
+   },
+   {
+    "t": "AMD",
+    "w": 1.05,
+    "ch": -2.27,
+    "s": "정보기술",
+    "n": "AMD",
+    "d": {
+     "o": 433.28,
+     "h": 433.59,
+     "l": 414.68,
+     "c": 418.96,
+     "ch": -2.27,
+     "v": 17988613,
+     "vr": 0.43,
+     "w1": -9.6,
+     "m1": -6.7,
+     "ma20": 473.73,
+     "ma50": 523.08,
+     "hi": 658.52,
+     "lo": 370.4
+    }
+   },
+   {
+    "t": "XOM",
+    "w": 1.0,
+    "ch": 0.36,
+    "s": "에너지",
+    "n": "엑손모빌",
+    "d": {
+     "o": 162.12,
+     "h": 163.31,
+     "l": 161.76,
+     "c": 162.74,
+     "ch": 0.36,
+     "v": 8336511,
+     "vr": 0.6,
+     "w1": 0.4,
+     "m1": -1.9,
+     "ma20": 162.69,
+     "ma50": 168.95,
+     "hi": 188.5,
+     "lo": 155.85
+    }
+   },
+   {
+    "t": "JNJ",
+    "w": 0.98,
+    "ch": -0.03,
+    "s": "헬스케어",
+    "n": "존슨앤드존슨",
+    "d": {
+     "o": 265.31,
+     "h": 270.77,
+     "l": 265.01,
+     "c": 267.84,
+     "ch": -0.03,
+     "v": 5432342,
+     "vr": 0.68,
+     "w1": 0.8,
+     "m1": -3.0,
+     "ma20": 273.53,
+     "ma50": 267.55,
+     "hi": 290.25,
+     "lo": 245.17
+    }
+   },
+   {
+    "t": "MA",
+    "w": 0.89,
+    "ch": 0.43,
+    "s": "금융",
+    "n": "마스터카드",
+    "d": {
+     "o": 674.5,
+     "h": 678.9,
+     "l": 672.0,
+     "c": 677.43,
+     "ch": 0.43,
+     "v": 1772199,
+     "vr": 0.63,
+     "w1": 2.4,
+     "m1": 3.8,
+     "ma20": 656.52,
+     "ma50": 628.31,
+     "hi": 682.16,
+     "lo": 545.4
+    }
+   },
+   {
+    "t": "ABBV",
+    "w": 0.78,
+    "ch": 0.53,
+    "s": "헬스케어",
+    "n": "ABBVIE INC.",
+    "d": {
+     "o": 287.88,
+     "h": 291.59,
+     "l": 287.11,
+     "c": 290.91,
+     "ch": 0.53,
+     "v": 4609871,
+     "vr": 0.84,
+     "w1": 2.1,
+     "m1": -0.1,
+     "ma20": 290.71,
+     "ma50": 284.74,
+     "hi": 302.98,
+     "lo": 249.74
+    }
+   },
+   {
+    "t": "COST",
+    "w": 0.73,
+    "ch": -0.99,
+    "s": "필수소비재",
+    "n": "코스트코",
+    "d": {
+     "o": 1092.78,
+     "h": 1094.99,
+     "l": 1082.82,
+     "c": 1085.86,
+     "ch": -0.99,
+     "v": 1477701,
+     "vr": 0.58,
+     "w1": 0.8,
+     "m1": 3.1,
+     "ma20": 1093.64,
+     "ma50": 1027.86,
+     "hi": 1122.81,
+     "lo": 883.1
+    }
+   },
+   {
+    "t": "CSCO",
+    "w": 0.7,
+    "ch": 5.76,
+    "s": "정보기술",
+    "n": "Cisco Systems, Inc. Common Stock (DE)",
+    "d": {
+     "o": 111.98,
+     "h": 119.62,
+     "l": 111.7,
+     "c": 117.01,
+     "ch": 5.76,
+     "v": 31958340,
+     "vr": 1.38,
+     "w1": 15.1,
+     "m1": 24.7,
+     "ma20": 99.91,
+     "ma50": 104.99,
+     "hi": 119.62,
+     "lo": 89.98
+    }
+   },
+   {
+    "t": "PLTR",
+    "w": 0.67,
+    "ch": 3.86,
+    "s": "정보기술",
+    "n": "팔란티어",
+    "d": {
+     "o": 179.62,
+     "h": 187.02,
+     "l": 178.8,
+     "c": 184.42,
+     "ch": 3.86,
+     "v": 15584103,
+     "vr": 0.77,
+     "w1": 2.1,
+     "m1": 15.0,
+     "ma20": 168.12,
+     "ma50": 181.4,
+     "hi": 212.94,
+     "lo": 142.28
+    }
+   },
+   {
+    "t": "KO",
+    "w": 0.63,
+    "ch": 0.74,
+    "s": "필수소비재",
+    "n": "코카콜라",
+    "d": {
+     "o": 95.78,
+     "h": 97.18,
+     "l": 95.66,
+     "c": 97.05,
+     "ch": 0.74,
+     "v": 14522026,
+     "vr": 0.73,
+     "w1": 3.3,
+     "m1": 1.4,
+     "ma20": 96.88,
+     "ma50": 93.56,
+     "hi": 100.56,
+     "lo": 85.13
+    }
+   },
+   {
+    "t": "CVX",
+    "w": 0.63,
+    "ch": 0.2,
+    "s": "에너지",
+    "n": "셰브론",
+    "d": {
+     "o": 213.0,
+     "h": 213.51,
+     "l": 211.49,
+     "c": 212.45,
+     "ch": 0.2,
+     "v": 3981114,
+     "vr": 0.49,
+     "w1": -0.5,
+     "m1": -0.1,
+     "ma20": 212.17,
+     "ma50": 216.14,
+     "hi": 236.48,
+     "lo": 200.78
+    }
+   },
+   {
+    "t": "PG",
+    "w": 0.62,
+    "ch": 0.18,
+    "s": "필수소비재",
+    "n": "Procter & Gamble Company",
+    "d": {
+     "o": 175.62,
+     "h": 177.53,
+     "l": 175.13,
+     "c": 177.08,
+     "ch": 0.18,
+     "v": 6258670,
+     "vr": 0.69,
+     "w1": 2.9,
+     "m1": 7.1,
+     "ma20": 171.94,
+     "ma50": 162.76,
+     "hi": 178.24,
+     "lo": 141.86
+    }
+   },
+   {
+    "t": "PANW",
+    "w": 0.59,
+    "ch": 3.51,
+    "s": "정보기술",
+    "n": "팔로알토 네트웍스",
+    "d": {
+     "o": 459.67,
+     "h": 481.24,
+     "l": 458.0,
+     "c": 471.11,
+     "ch": 3.51,
+     "v": 9016877,
+     "vr": 0.99,
+     "w1": 18.5,
+     "m1": 50.1,
+     "ma20": 373.31,
+     "ma50": 374.03,
+     "hi": 481.24,
+     "lo": 301.28
+    }
+   },
+   {
+    "t": "MRK",
+    "w": 0.54,
+    "ch": 0.56,
+    "s": "헬스케어",
+    "n": "Merck & Co., Inc.",
+    "d": {
+     "o": 142.36,
+     "h": 144.58,
+     "l": 141.66,
+     "c": 143.85,
+     "ch": 0.56,
+     "v": 5635785,
+     "vr": 0.53,
+     "w1": 1.9,
+     "m1": -2.0,
+     "ma20": 142.05,
+     "ma50": 144.02,
+     "hi": 154.02,
+     "lo": 131.36
+    }
+   },
+   {
+    "t": "HD",
+    "w": 0.53,
+    "ch": -1.07,
+    "s": "경기소비재",
+    "n": "Home Depot, Inc.",
+    "d": {
+     "o": 351.68,
+     "h": 352.0,
+     "l": 347.82,
+     "c": 348.43,
+     "ch": -1.07,
+     "v": 2702137,
+     "vr": 0.54,
+     "w1": -1.9,
+     "m1": 1.4,
+     "ma20": 350.07,
+     "ma50": 327.09,
+     "hi": 363.65,
+     "lo": 277.15
+    }
+   },
+   {
+    "t": "GE",
+    "w": 0.52,
+    "ch": 0.63,
+    "s": "산업재",
+    "n": "GE Aerospace",
+    "d": {
+     "o": 333.5,
+     "h": 334.92,
+     "l": 324.41,
+     "c": 334.71,
+     "ch": 0.63,
+     "v": 2878592,
+     "vr": 0.74,
+     "w1": -0.7,
+     "m1": 3.5,
+     "ma20": 329.11,
+     "ma50": 316.89,
+     "hi": 343.59,
+     "lo": 278.37
+    }
+   },
+   {
+    "t": "UNH",
+    "w": 0.49,
+    "ch": 0.83,
+    "s": "헬스케어",
+    "n": "유나이티드헬스",
+    "d": {
+     "o": 362.5,
+     "h": 370.14,
+     "l": 358.0,
+     "c": 361.58,
+     "ch": 0.83,
+     "v": 5139341,
+     "vr": 0.67,
+     "w1": 3.1,
+     "m1": -8.3,
+     "ma20": 366.42,
+     "ma50": 383.65,
+     "hi": 426.55,
+     "lo": 319.13
+    }
+   },
+   {
+    "t": "BAC",
+    "w": 0.49,
+    "ch": 0.0,
+    "s": "금융",
+    "n": "뱅크오브아메리카",
+    "d": {
+     "o": 46.8,
+     "h": 46.81,
+     "l": 45.96,
+     "c": 46.54,
+     "ch": 0.0,
+     "v": 40446614,
+     "vr": 1.2,
+     "w1": -4.4,
+     "m1": -5.8,
+     "ma20": 48.72,
+     "ma50": 50.62,
+     "hi": 63.83,
+     "lo": 45.96
+    }
+   },
+   {
+    "t": "ORCL",
+    "w": 0.46,
+    "ch": 2.51,
+    "s": "정보기술",
+    "n": "오라클",
+    "d": {
+     "o": 95.28,
+     "h": 97.98,
+     "l": 93.93,
+     "c": 97.18,
+     "ch": 2.51,
+     "v": 31228230,
+     "vr": 1.05,
+     "w1": -11.0,
+     "m1": -16.3,
+     "ma20": 110.84,
+     "ma50": 123.74,
+     "hi": 166.0,
+     "lo": 92.27
+    }
+   },
+   {
+    "t": "INTC",
+    "w": 0.44,
+    "ch": -0.52,
+    "s": "정보기술",
+    "n": "인텔",
+    "d": {
+     "o": 56.17,
+     "h": 56.38,
+     "l": 54.08,
+     "c": 55.35,
+     "ch": -0.52,
+     "v": 59770532,
+     "vr": 0.52,
+     "w1": -11.5,
+     "m1": -1.7,
+     "ma20": 57.75,
+     "ma50": 78.1,
+     "hi": 127.44,
+     "lo": 49.16
+    }
+   },
+   {
+    "t": "PM",
+    "w": 0.44,
+    "ch": -0.17,
+    "s": "필수소비재",
+    "n": "Philip Morris International Inc.",
+    "d": {
+     "o": 187.5,
+     "h": 189.53,
+     "l": 187.42,
+     "c": 188.61,
+     "ch": -0.17,
+     "v": 2981350,
+     "vr": 0.49,
+     "w1": 4.9,
+     "m1": -4.7,
+     "ma20": 189.15,
+     "ma50": 195.47,
+     "hi": 214.35,
+     "lo": 179.32
+    }
+   },
+   {
+    "t": "RTX",
+    "w": 0.41,
+    "ch": 0.21,
+    "s": "산업재",
+    "n": "RTX Corporation",
+    "d": {
+     "o": 202.89,
+     "h": 204.21,
+     "l": 201.34,
+     "c": 203.59,
+     "ch": 0.21,
+     "v": 2287194,
+     "vr": 0.56,
+     "w1": 1.7,
+     "m1": 7.4,
+     "ma20": 198.94,
+     "ma50": 194.18,
+     "hi": 209.77,
+     "lo": 179.02
+    }
+   },
+   {
+    "t": "IBM",
+    "w": 0.41,
+    "ch": 6.76,
+    "s": "정보기술",
+    "n": "International Business Machines Corporation",
+    "d": {
+     "o": 268.85,
+     "h": 286.91,
+     "l": 267.64,
+     "c": 286.19,
+     "ch": 6.76,
+     "v": 9030403,
+     "vr": 1.76,
+     "w1": 16.1,
+     "m1": 16.8,
+     "ma20": 246.96,
+     "ma50": 242.0,
+     "hi": 286.91,
+     "lo": 217.79
+    }
+   },
+   {
+    "t": "CRWD",
+    "w": 0.4,
+    "ch": 4.79,
+    "s": "정보기술",
+    "n": "크라우드스트라이크",
+    "d": {
+     "o": 247.69,
+     "h": 264.08,
+     "l": 246.73,
+     "c": 257.23,
+     "ch": 4.79,
+     "v": 11978643,
+     "vr": 0.93,
+     "w1": 10.4,
+     "m1": 18.6,
+     "ma20": 232.97,
+     "ma50": 244.24,
+     "hi": 286.99,
+     "lo": 194.7
+    }
+   },
+   {
+    "t": "MS",
+    "w": 0.4,
+    "ch": 0.72,
+    "s": "금융",
+    "n": "Morgan Stanley",
+    "d": {
+     "o": 168.63,
+     "h": 169.03,
+     "l": 165.37,
+     "c": 168.5,
+     "ch": 0.72,
+     "v": 5136534,
+     "vr": 0.8,
+     "w1": -3.6,
+     "m1": -7.1,
+     "ma20": 176.49,
+     "ma50": 182.38,
+     "hi": 217.76,
+     "lo": 162.58
+    }
+   },
+   {
+    "t": "TMO",
+    "w": 0.4,
+    "ch": 0.68,
+    "s": "헬스케어",
+    "n": "Thermo Fisher Scientific, Inc.",
+    "d": {
+     "o": 707.79,
+     "h": 717.64,
+     "l": 705.65,
+     "c": 714.15,
+     "ch": 0.68,
+     "v": 1096037,
+     "vr": 0.6,
+     "w1": 5.5,
+     "m1": 2.8,
+     "ma20": 695.41,
+     "ma50": 686.81,
+     "hi": 727.56,
+     "lo": 594.82
+    }
+   },
+   {
+    "t": "AMGN",
+    "w": 0.39,
+    "ch": -0.03,
+    "s": "헬스케어",
+    "n": "Amgen Inc",
+    "d": {
+     "o": 479.81,
+     "h": 484.05,
+     "l": 477.2,
+     "c": 481.12,
+     "ch": -0.03,
+     "v": 1360754,
+     "vr": 0.5,
+     "w1": 3.1,
+     "m1": 4.5,
+     "ma20": 465.59,
+     "ma50": 447.65,
+     "hi": 488.53,
+     "lo": 374.46
+    }
+   },
+   {
+    "t": "CAT",
+    "w": 0.39,
+    "ch": -0.05,
+    "s": "산업재",
+    "n": "Caterpillar Inc.",
+    "d": {
+     "o": 568.91,
+     "h": 569.4,
+     "l": 552.52,
+     "c": 563.4,
+     "ch": -0.05,
+     "v": 2049748,
+     "vr": 0.59,
+     "w1": -4.5,
+     "m1": 0.9,
+     "ma20": 569.54,
+     "ma50": 662.42,
+     "hi": 876.95,
+     "lo": 508.11
+    }
+   },
+   {
+    "t": "TXN",
+    "w": 0.38,
+    "ch": 0.68,
+    "s": "정보기술",
+    "n": "Texas Instruments Incorporated",
+    "d": {
+     "o": 277.67,
+     "h": 279.71,
+     "l": 274.9,
+     "c": 276.17,
+     "ch": 0.68,
+     "v": 4635088,
+     "vr": 0.57,
+     "w1": -6.4,
+     "m1": -0.4,
+     "ma20": 287.58,
+     "ma50": 289.16,
+     "hi": 317.2,
+     "lo": 244.81
+    }
+   },
+   {
+    "t": "AMAT",
+    "w": 0.38,
+    "ch": 1.38,
+    "s": "정보기술",
+    "n": "Applied Materials Inc",
+    "d": {
+     "o": 318.11,
+     "h": 323.79,
+     "l": 312.71,
+     "c": 316.38,
+     "ch": 1.38,
+     "v": 4438825,
+     "vr": 0.53,
+     "w1": -8.4,
+     "m1": -4.9,
+     "ma20": 340.94,
+     "ma50": 398.17,
+     "hi": 547.25,
+     "lo": 289.47
+    }
+   },
+   {
+    "t": "ANET",
+    "w": 0.37,
+    "ch": 1.27,
+    "s": "정보기술",
+    "n": "Arista Networks",
+    "d": {
+     "o": 192.99,
+     "h": 198.62,
+     "l": 190.2,
+     "c": 193.62,
+     "ch": 1.27,
+     "v": 6675739,
+     "vr": 0.8,
+     "w1": -1.1,
+     "m1": 13.4,
+     "ma20": 187.73,
+     "ma50": 188.73,
+     "hi": 217.41,
+     "lo": 154.51
+    }
+   },
+   {
+    "t": "NFLX",
+    "w": 0.37,
+    "ch": 0.81,
+    "s": "커뮤니케이션",
+    "n": "넷플릭스",
+    "d": {
+     "o": 59.18,
+     "h": 60.68,
+     "l": 58.79,
+     "c": 59.46,
+     "ch": 0.81,
+     "v": 27961500,
+     "vr": 0.75,
+     "w1": -2.6,
+     "m1": -6.2,
+     "ma20": 60.22,
+     "ma50": 64.32,
+     "hi": 81.02,
+     "lo": 56.56
+    }
+   },
+   {
+    "t": "WFC",
+    "w": 0.36,
+    "ch": -0.56,
+    "s": "금융",
+    "n": "Wells Fargo & Co.",
+    "d": {
+     "o": 80.05,
+     "h": 80.05,
+     "l": 78.41,
+     "c": 79.4,
+     "ch": -0.56,
+     "v": 11329027,
+     "vr": 1.06,
+     "w1": -2.6,
+     "m1": -5.4,
+     "ma20": 82.05,
+     "ma50": 82.5,
+     "hi": 91.99,
+     "lo": 78.0
+    }
+   },
+   {
+    "t": "LIN",
+    "w": 0.36,
+    "ch": -0.91,
+    "s": "소재",
+    "n": "Linde plc Ordinary Share",
+    "d": {
+     "o": 522.82,
+     "h": 522.92,
+     "l": 514.82,
+     "c": 517.4,
+     "ch": -0.91,
+     "v": 1323357,
+     "vr": 0.62,
+     "w1": -1.2,
+     "m1": 0.4,
+     "ma20": 521.28,
+     "ma50": 507.75,
+     "hi": 533.94,
+     "lo": 454.19
+    }
+   },
+   {
+    "t": "LRCX",
+    "w": 0.36,
+    "ch": -0.76,
+    "s": "정보기술",
+    "n": "Lam Research Corp",
+    "d": {
+     "o": 194.21,
+     "h": 195.21,
+     "l": 185.5,
+     "c": 188.97,
+     "ch": -0.76,
+     "v": 7786061,
+     "vr": 0.6,
+     "w1": -8.8,
+     "m1": -5.7,
+     "ma20": 205.64,
+     "ma50": 246.19,
+     "hi": 352.56,
+     "lo": 171.53
+    }
+   },
+   {
+    "t": "GS",
+    "w": 0.35,
+    "ch": 0.59,
+    "s": "금융",
+    "n": "Goldman Sachs Group Inc.",
+    "d": {
+     "o": 808.91,
+     "h": 809.1,
+     "l": 791.25,
+     "c": 806.23,
+     "ch": 0.59,
+     "v": 2177130,
+     "vr": 0.89,
+     "w1": -5.0,
+     "m1": -6.9,
+     "ma20": 849.37,
+     "ma50": 876.9,
+     "hi": 1042.99,
+     "lo": 772.74
+    }
+   },
+   {
+    "t": "DIS",
+    "w": 0.34,
+    "ch": 0.1,
+    "s": "커뮤니케이션",
+    "n": "디즈니",
+    "d": {
+     "o": 133.5,
+     "h": 133.76,
+     "l": 132.5,
+     "c": 133.07,
+     "ch": 0.1,
+     "v": 9290261,
+     "vr": 0.77,
+     "w1": 1.6,
+     "m1": 14.0,
+     "ma20": 124.24,
+     "ma50": 115.66,
+     "hi": 133.76,
+     "lo": 101.15
+    }
+   },
+   {
+    "t": "DELL",
+    "w": 0.33,
+    "ch": 2.35,
+    "s": "정보기술",
+    "n": "Dell Technologies Inc.",
+    "d": {
+     "o": 336.23,
+     "h": 345.28,
+     "l": 331.12,
+     "c": 341.99,
+     "ch": 2.35,
+     "v": 5969081,
+     "vr": 0.58,
+     "w1": -3.1,
+     "m1": 4.1,
+     "ma20": 333.05,
+     "ma50": 422.62,
+     "hi": 595.51,
+     "lo": 265.0
+    }
+   },
+   {
+    "t": "GILD",
+    "w": 0.32,
+    "ch": -0.94,
+    "s": "헬스케어",
+    "n": "Gilead Sciences Inc",
+    "d": {
+     "o": 172.56,
+     "h": 174.28,
+     "l": 170.61,
+     "c": 171.72,
+     "ch": -0.94,
+     "v": 5815107,
+     "vr": 0.95,
+     "w1": -1.5,
+     "m1": 2.9,
+     "ma20": 171.72,
+     "ma50": 162.64,
+     "hi": 179.68,
+     "lo": 142.6
+    }
+   },
+   {
+    "t": "AXP",
+    "w": 0.31,
+    "ch": 0.47,
+    "s": "금융",
+    "n": "American Express Company",
+    "d": {
+     "o": 308.81,
+     "h": 311.21,
+     "l": 302.41,
+     "c": 309.88,
+     "ch": 0.47,
+     "v": 2443710,
+     "vr": 0.94,
+     "w1": -1.5,
+     "m1": -3.5,
+     "ma20": 314.19,
+     "ma50": 314.5,
+     "hi": 343.88,
+     "lo": 297.2
+    }
+   },
+   {
+    "t": "VZ",
+    "w": 0.31,
+    "ch": 0.64,
+    "s": "커뮤니케이션",
+    "n": "Verizon Communications",
+    "d": {
+     "o": 48.01,
+     "h": 49.23,
+     "l": 47.75,
+     "c": 49.03,
+     "ch": 0.64,
+     "v": 21602354,
+     "vr": 1.11,
+     "w1": 4.8,
+     "m1": 7.3,
+     "ma20": 47.02,
+     "ma50": 45.69,
+     "hi": 51.66,
+     "lo": 40.81
+    }
+   },
+   {
+    "t": "MCD",
+    "w": 0.3,
+    "ch": -0.25,
+    "s": "경기소비재",
+    "n": "맥도날드",
+    "d": {
+     "o": 283.51,
+     "h": 283.67,
+     "l": 281.22,
+     "c": 283.35,
+     "ch": -0.25,
+     "v": 2454662,
+     "vr": 0.52,
+     "w1": 4.2,
+     "m1": 2.5,
+     "ma20": 277.89,
+     "ma50": 259.96,
+     "hi": 288.72,
+     "lo": 229.2
+    }
+   },
+   {
+    "t": "GEV",
+    "w": 0.29,
+    "ch": 1.11,
+    "s": "산업재",
+    "n": "GE Vernova Inc.",
+    "d": {
+     "o": 738.0,
+     "h": 741.21,
+     "l": 716.38,
+     "c": 739.55,
+     "ch": 1.11,
+     "v": 2793976,
+     "vr": 0.72,
+     "w1": -7.9,
+     "m1": -4.5,
+     "ma20": 771.08,
+     "ma50": 856.99,
+     "hi": 1052.78,
+     "lo": 671.79
+    }
+   },
+   {
+    "t": "APH",
+    "w": 0.29,
+    "ch": 1.05,
+    "s": "정보기술",
+    "n": "Amphenol Corporation",
+    "d": {
+     "o": 76.58,
+     "h": 77.38,
+     "l": 75.14,
+     "c": 76.95,
+     "ch": 1.05,
+     "v": 10843723,
+     "vr": 0.73,
+     "w1": -8.2,
+     "m1": 3.2,
+     "ma20": 77.46,
+     "ma50": 79.88,
+     "hi": 89.93,
+     "lo": 67.8
+    }
+   },
+   {
+    "t": "C",
+    "w": 0.28,
+    "ch": -1.63,
+    "s": "금융",
+    "n": "Citigroup Inc.",
+    "d": {
+     "o": 116.06,
+     "h": 116.06,
+     "l": 110.87,
+     "c": 113.36,
+     "ch": -1.63,
+     "v": 19629879,
+     "vr": 1.98,
+     "w1": -4.8,
+     "m1": -4.8,
+     "ma20": 117.72,
+     "ma50": 121.92,
+     "hi": 141.27,
+     "lo": 109.98
+    }
+   },
+   {
+    "t": "PEP",
+    "w": 0.28,
+    "ch": -0.4,
+    "s": "필수소비재",
+    "n": "펩시코",
+    "d": {
+     "o": 136.64,
+     "h": 137.62,
+     "l": 136.23,
+     "c": 137.1,
+     "ch": -0.4,
+     "v": 7153421,
+     "vr": 0.81,
+     "w1": -3.0,
+     "m1": -3.0,
+     "ma20": 141.69,
+     "ma50": 136.18,
+     "hi": 148.25,
+     "lo": 123.47
+    }
+   },
+   {
+    "t": "WELL",
+    "w": 0.28,
+    "ch": -0.04,
+    "s": "부동산",
+    "n": "Welltower Inc.",
+    "d": {
+     "o": 253.48,
+     "h": 255.22,
+     "l": 252.89,
+     "c": 254.4,
+     "ch": -0.04,
+     "v": 2123745,
+     "vr": 0.72,
+     "w1": 5.1,
+     "m1": 3.8,
+     "ma20": 246.69,
+     "ma50": 238.84,
+     "hi": 258.23,
+     "lo": 217.72
+    }
+   },
+   {
+    "t": "ABT",
+    "w": 0.28,
+    "ch": 1.13,
+    "s": "헬스케어",
+    "n": "Abbott Laboratories",
+    "d": {
+     "o": 106.82,
+     "h": 108.88,
+     "l": 106.22,
+     "c": 107.67,
+     "ch": 1.13,
+     "v": 7618570,
+     "vr": 1.03,
+     "w1": 2.7,
+     "m1": -2.1,
+     "ma20": 106.05,
+     "ma50": 104.62,
+     "hi": 117.07,
+     "lo": 95.06
+    }
+   },
+   {
+    "t": "KLAC",
+    "w": 0.27,
+    "ch": -0.34,
+    "s": "정보기술",
+    "n": "KLA Corporation Common Stock",
+    "d": {
+     "o": 142.72,
+     "h": 144.5,
+     "l": 137.8,
+     "c": 139.71,
+     "ch": -0.34,
+     "v": 6924558,
+     "vr": 0.52,
+     "w1": -8.5,
+     "m1": 0.9,
+     "ma20": 145.27,
+     "ma50": 160.83,
+     "hi": 208.68,
+     "lo": 122.39
+    }
+   },
+   {
+    "t": "NEE",
+    "w": 0.27,
+    "ch": -1.88,
+    "s": "유틸리티",
+    "n": "NextEra Energy, Inc.",
+    "d": {
+     "o": 86.94,
+     "h": 87.14,
+     "l": 85.33,
+     "c": 85.39,
+     "ch": -1.88,
+     "v": 9024606,
+     "vr": 0.84,
+     "w1": -0.4,
+     "m1": -1.8,
+     "ma20": 85.44,
+     "ma50": 82.48,
+     "hi": 90.04,
+     "lo": 74.41
+    }
+   },
+   {
+    "t": "TMUS",
+    "w": 0.27,
+    "ch": -2.09,
+    "s": "커뮤니케이션",
+    "n": "T-Mobile US, Inc.",
+    "d": {
+     "o": 167.52,
+     "h": 169.12,
+     "l": 163.35,
+     "c": 165.34,
+     "ch": -2.09,
+     "v": 4167035,
+     "vr": 0.9,
+     "w1": -2.9,
+     "m1": 2.1,
+     "ma20": 168.33,
+     "ma50": 161.98,
+     "hi": 185.57,
+     "lo": 143.75
+    }
+   },
+   {
+    "t": "DE",
+    "w": 0.26,
+    "ch": -1.29,
+    "s": "산업재",
+    "n": "Deere & Company",
+    "d": {
+     "o": 652.95,
+     "h": 655.34,
+     "l": 646.71,
+     "c": 652.69,
+     "ch": -1.29,
+     "v": 647694,
+     "vr": 0.46,
+     "w1": -0.1,
+     "m1": -2.8,
+     "ma20": 653.17,
+     "ma50": 655.38,
+     "hi": 721.22,
+     "lo": 580.51
+    }
+   },
+   {
+    "t": "UNP",
+    "w": 0.26,
+    "ch": -1.75,
+    "s": "산업재",
+    "n": "Union Pacific Corp.",
+    "d": {
+     "o": 297.7,
+     "h": 298.5,
+     "l": 292.5,
+     "c": 294.0,
+     "ch": -1.75,
+     "v": 2020776,
+     "vr": 0.68,
+     "w1": -2.9,
+     "m1": 1.3,
+     "ma20": 298.38,
+     "ma50": 292.71,
+     "hi": 309.86,
+     "lo": 268.26
+    }
+   },
+   {
+    "t": "BLK",
+    "w": 0.26,
+    "ch": 0.09,
+    "s": "금융",
+    "n": "Blackrock, Inc.",
+    "d": {
+     "o": 1129.68,
+     "h": 1136.52,
+     "l": 1112.38,
+     "c": 1135.08,
+     "ch": 0.09,
+     "v": 454726,
+     "vr": 0.73,
+     "w1": -2.7,
+     "m1": -3.7,
+     "ma20": 1167.14,
+     "ma50": 1139.12,
+     "hi": 1242.12,
+     "lo": 1017.46
+    }
+   },
+   {
+    "t": "QCOM",
+    "w": 0.25,
+    "ch": 0.49,
+    "s": "정보기술",
+    "n": "퀄컴",
+    "d": {
+     "o": 156.73,
+     "h": 158.31,
+     "l": 155.06,
+     "c": 156.7,
+     "ch": 0.49,
+     "v": 5598493,
+     "vr": 0.43,
+     "w1": -8.2,
+     "m1": -5.3,
+     "ma20": 166.83,
+     "ma50": 172.05,
+     "hi": 205.85,
+     "lo": 148.25
+    }
+   },
+   {
+    "t": "DHR",
+    "w": 0.25,
+    "ch": 0.99,
+    "s": "헬스케어",
+    "n": "Danaher Corporation",
+    "d": {
+     "o": 232.44,
+     "h": 236.88,
+     "l": 231.66,
+     "c": 235.62,
+     "ch": 0.99,
+     "v": 2249267,
+     "vr": 0.73,
+     "w1": 4.8,
+     "m1": 2.3,
+     "ma20": 229.61,
+     "ma50": 227.66,
+     "hi": 238.46,
+     "lo": 199.09
+    }
+   },
+   {
+    "t": "PFE",
+    "w": 0.25,
+    "ch": -0.66,
+    "s": "헬스케어",
+    "n": "화이자",
+    "d": {
+     "o": 28.84,
+     "h": 29.4,
+     "l": 28.7,
+     "c": 28.73,
+     "ch": -0.66,
+     "v": 24849706,
+     "vr": 0.8,
+     "w1": 1.6,
+     "m1": -2.2,
+     "ma20": 28.5,
+     "ma50": 28.93,
+     "hi": 31.44,
+     "lo": 27.12
+    }
+   },
+   {
+    "t": "ADI",
+    "w": 0.25,
+    "ch": -0.31,
+    "s": "정보기술",
+    "n": "Analog Devices, Inc.",
+    "d": {
+     "o": 342.54,
+     "h": 344.42,
+     "l": 336.85,
+     "c": 338.2,
+     "ch": -0.31,
+     "v": 3374739,
+     "vr": 0.59,
+     "w1": -8.4,
+     "m1": -7.0,
+     "ma20": 365.89,
+     "ma50": 389.29,
+     "hi": 433.72,
+     "lo": 300.25
+    }
+   },
+   {
+    "t": "SCHW",
+    "w": 0.25,
+    "ch": 3.26,
+    "s": "금융",
+    "n": "The Charles Schwab Corporation",
+    "d": {
+     "o": 91.08,
+     "h": 94.31,
+     "l": 89.01,
+     "c": 94.17,
+     "ch": 3.26,
+     "v": 13961119,
+     "vr": 1.45,
+     "w1": 0.7,
+     "m1": 2.9,
+     "ma20": 92.47,
+     "ma50": 92.97,
+     "hi": 109.56,
+     "lo": 87.37
+    }
+   },
+   {
+    "t": "COP",
+    "w": 0.24,
+    "ch": 0.54,
+    "s": "에너지",
+    "n": "ConocoPhillips",
+    "d": {
+     "o": 136.3,
+     "h": 137.51,
+     "l": 135.47,
+     "c": 136.75,
+     "ch": 0.54,
+     "v": 4421684,
+     "vr": 0.66,
+     "w1": -2.3,
+     "m1": 0.4,
+     "ma20": 137.34,
+     "ma50": 138.72,
+     "hi": 154.28,
+     "lo": 123.46
+    }
+   },
+   {
+    "t": "T",
+    "w": 0.23,
+    "ch": -0.39,
+    "s": "커뮤니케이션",
+    "n": "AT&T Inc.",
+    "d": {
+     "o": 21.87,
+     "h": 22.92,
+     "l": 21.76,
+     "c": 22.89,
+     "ch": -0.39,
+     "v": 68438672,
+     "vr": 1.59,
+     "w1": 0.5,
+     "m1": 5.8,
+     "ma20": 22.56,
+     "ma50": 22.62,
+     "hi": 26.93,
+     "lo": 20.52
+    }
+   },
+   {
+    "t": "TJX",
+    "w": 0.23,
+    "ch": -0.29,
+    "s": "경기소비재",
+    "n": "TJX Companies, Inc. (The)",
+    "d": {
+     "o": 136.55,
+     "h": 138.87,
+     "l": 136.18,
+     "c": 136.87,
+     "ch": -0.29,
+     "v": 4475291,
+     "vr": 0.53,
+     "w1": 0.4,
+     "m1": 1.2,
+     "ma20": 137.96,
+     "ma50": 139.38,
+     "hi": 148.57,
+     "lo": 122.78
+    }
+   },
+   {
+    "t": "ACN",
+    "w": 0.23,
+    "ch": 1.61,
+    "s": "정보기술",
+    "n": "Accenture PLC",
+    "d": {
+     "o": 247.69,
+     "h": 255.95,
+     "l": 246.26,
+     "c": 251.95,
+     "ch": 1.61,
+     "v": 3601762,
+     "vr": 0.8,
+     "w1": 10.7,
+     "m1": -3.3,
+     "ma20": 240.57,
+     "ma50": 233.98,
+     "hi": 271.76,
+     "lo": 172.11
+    }
+   },
+   {
+    "t": "ISRG",
+    "w": 0.22,
+    "ch": 0.92,
+    "s": "헬스케어",
+    "n": "Intuitive Surgical Inc.",
+    "d": {
+     "o": 419.04,
+     "h": 425.37,
+     "l": 417.12,
+     "c": 423.17,
+     "ch": 0.92,
+     "v": 1207443,
+     "vr": 0.59,
+     "w1": 1.6,
+     "m1": -6.5,
+     "ma20": 426.78,
+     "ma50": 429.93,
+     "hi": 485.85,
+     "lo": 345.25
+    }
+   },
+   {
+    "t": "CRM",
+    "w": 0.22,
+    "ch": 1.76,
+    "s": "정보기술",
+    "n": "세일즈포스",
+    "d": {
+     "o": 181.37,
+     "h": 186.47,
+     "l": 180.6,
+     "c": 183.38,
+     "ch": 1.76,
+     "v": 5350262,
+     "vr": 0.61,
+     "w1": -5.7,
+     "m1": -14.2,
+     "ma20": 195.59,
+     "ma50": 218.25,
+     "hi": 262.33,
+     "lo": 167.88
+    }
+   },
+   {
+    "t": "CB",
+    "w": 0.22,
+    "ch": 0.12,
+    "s": "금융",
+    "n": "Chubb Limited",
+    "d": {
+     "o": 377.21,
+     "h": 379.83,
+     "l": 376.22,
+     "c": 378.93,
+     "ch": 0.12,
+     "v": 1616316,
+     "vr": 1.01,
+     "w1": 1.4,
+     "m1": 3.8,
+     "ma20": 374.92,
+     "ma50": 360.98,
+     "hi": 384.26,
+     "lo": 325.0
+    }
+   },
+   {
+    "t": "LMT",
+    "w": 0.22,
+    "ch": 0.77,
+    "s": "산업재",
+    "n": "Lockheed Martin Corp.",
+    "d": {
+     "o": 615.04,
+     "h": 624.05,
+     "l": 613.29,
+     "c": 623.01,
+     "ch": 0.77,
+     "v": 656519,
+     "vr": 0.58,
+     "w1": 4.0,
+     "m1": 9.9,
+     "ma20": 598.55,
+     "ma50": 575.59,
+     "hi": 657.0,
+     "lo": 497.0
+    }
+   },
+   {
+    "t": "APP",
+    "w": 0.22,
+    "ch": 11.4,
+    "s": "정보기술",
+    "n": "Applovin Corporation Class A Common Stock",
+    "d": {
+     "o": 396.0,
+     "h": 436.3,
+     "l": 386.5,
+     "c": 433.38,
+     "ch": 11.4,
+     "v": 10415396,
+     "vr": 2.28,
+     "w1": 1.3,
+     "m1": 10.8,
+     "ma20": 396.92,
+     "ma50": 326.77,
+     "hi": 438.21,
+     "lo": 225.19
+    }
+   },
+   {
+    "t": "SPGI",
+    "w": 0.21,
+    "ch": 0.69,
+    "s": "금융",
+    "n": "S&P Global Inc.",
+    "d": {
+     "o": 475.9,
+     "h": 479.26,
+     "l": 471.55,
+     "c": 478.61,
+     "ch": 0.69,
+     "v": 1187892,
+     "vr": 0.91,
+     "w1": 3.9,
+     "m1": 2.3,
+     "ma20": 462.35,
+     "ma50": 444.18,
+     "hi": 485.99,
+     "lo": 382.21
+    }
+   },
+   {
+    "t": "VRTX",
+    "w": 0.21,
+    "ch": -1.11,
+    "s": "헬스케어",
+    "n": "Vertex Pharmaceuticals Inc",
+    "d": {
+     "o": 544.66,
+     "h": 544.66,
+     "l": 533.0,
+     "c": 540.0,
+     "ch": -1.11,
+     "v": 657806,
+     "vr": 0.47,
+     "w1": 3.9,
+     "m1": -1.3,
+     "ma20": 538.24,
+     "ma50": 527.81,
+     "hi": 571.75,
+     "lo": 484.08
+    }
+   },
+   {
+    "t": "FTNT",
+    "w": 0.21,
+    "ch": 9.6,
+    "s": "기타",
+    "n": "Fortinet, Inc.",
+    "d": {
+     "o": 169.88,
+     "h": 186.37,
+     "l": 169.88,
+     "c": 184.56,
+     "ch": 9.6,
+     "v": 9610358,
+     "vr": 1.73,
+     "w1": 26.8,
+     "m1": 55.3,
+     "ma20": 140.78,
+     "ma50": 156.64,
+     "hi": 197.13,
+     "lo": 118.62
+    }
+   },
+   {
+    "t": "PGR",
+    "w": 0.2,
+    "ch": 1.01,
+    "s": "금융",
+    "n": "Progressive Corporation",
+    "d": {
+     "o": 228.27,
+     "h": 231.62,
+     "l": 228.04,
+     "c": 231.57,
+     "ch": 1.01,
+     "v": 2293115,
+     "vr": 0.97,
+     "w1": 2.2,
+     "m1": 1.7,
+     "ma20": 232.41,
+     "ma50": 225.99,
+     "hi": 241.02,
+     "lo": 200.96
+    }
+   },
+   {
+    "t": "MRVL",
+    "w": 0.2,
+    "ch": 0.05,
+    "s": "정보기술",
+    "n": "Marvell Technology, Inc. Common Stock",
+    "d": {
+     "o": 148.71,
+     "h": 149.03,
+     "l": 144.26,
+     "c": 146.79,
+     "ch": 0.05,
+     "v": 14484845,
+     "vr": 0.47,
+     "w1": -4.5,
+     "m1": 4.0,
+     "ma20": 147.6,
+     "ma50": 198.24,
+     "hi": 301.27,
+     "lo": 117.8
+    }
+   },
+   {
+    "t": "MO",
+    "w": 0.2,
+    "ch": -0.34,
+    "s": "필수소비재",
+    "n": "Altria Group, Inc.",
+    "d": {
+     "o": 78.54,
+     "h": 79.43,
+     "l": 78.5,
+     "c": 78.95,
+     "ch": -0.34,
+     "v": 5809820,
+     "vr": 0.8,
+     "w1": 4.4,
+     "m1": 3.7,
+     "ma20": 76.91,
+     "ma50": 74.65,
+     "hi": 80.31,
+     "lo": 65.78
+    }
+   },
+   {
+    "t": "BA",
+    "w": 0.2,
+    "ch": -0.65,
+    "s": "산업재",
+    "n": "보잉",
+    "d": {
+     "o": 165.97,
+     "h": 166.34,
+     "l": 160.51,
+     "c": 163.92,
+     "ch": -0.65,
+     "v": 5166436,
+     "vr": 0.78,
+     "w1": -5.6,
+     "m1": -5.5,
+     "ma20": 167.33,
+     "ma50": 177.13,
+     "hi": 212.4,
+     "lo": 155.56
+    }
+   },
+   {
+    "t": "LOW",
+    "w": 0.19,
+    "ch": -1.28,
+    "s": "경기소비재",
+    "n": "Lowe's Companies Inc.",
+    "d": {
+     "o": 233.11,
+     "h": 233.29,
+     "l": 229.32,
+     "c": 230.36,
+     "ch": -1.28,
+     "v": 2680111,
+     "vr": 0.83,
+     "w1": -2.7,
+     "m1": 2.6,
+     "ma20": 230.36,
+     "ma50": 211.35,
+     "hi": 243.47,
+     "lo": 178.45
+    }
+   },
+   {
+    "t": "ETN",
+    "w": 0.19,
+    "ch": 0.25,
+    "s": "산업재",
+    "n": "Eaton Corporation, plc Ordinary Shares",
+    "d": {
+     "o": 327.25,
+     "h": 329.98,
+     "l": 320.09,
+     "c": 329.02,
+     "ch": 0.25,
+     "v": 2655051,
+     "vr": 0.93,
+     "w1": -6.4,
+     "m1": -3.7,
+     "ma20": 338.52,
+     "ma50": 373.63,
+     "hi": 452.0,
+     "lo": 301.43
+    }
+   },
+   {
+    "t": "UBER",
+    "w": 0.19,
+    "ch": -2.32,
+    "s": "산업재",
+    "n": "우버",
+    "d": {
+     "o": 62.31,
+     "h": 63.3,
+     "l": 61.69,
+     "c": 62.38,
+     "ch": -2.32,
+     "v": 20067623,
+     "vr": 1.12,
+     "w1": -5.4,
+     "m1": -9.1,
+     "ma20": 66.6,
+     "ma50": 67.81,
+     "hi": 73.48,
+     "lo": 61.69
+    }
+   },
+   {
+    "t": "ADP",
+    "w": 0.19,
+    "ch": 0.36,
+    "s": "산업재",
+    "n": "Automatic Data Processing",
+    "d": {
+     "o": 320.51,
+     "h": 323.62,
+     "l": 320.31,
+     "c": 321.71,
+     "ch": 0.36,
+     "v": 1314802,
+     "vr": 0.63,
+     "w1": 3.0,
+     "m1": 6.1,
+     "ma20": 311.56,
+     "ma50": 295.25,
+     "hi": 327.22,
+     "lo": 255.96
+    }
+   },
+   {
+    "t": "BMY",
+    "w": 0.19,
+    "ch": -4.03,
+    "s": "헬스케어",
+    "n": "Bristol-Myers Squibb Co.",
+    "d": {
+     "o": 64.51,
+     "h": 64.77,
+     "l": 61.81,
+     "c": 62.08,
+     "ch": -4.03,
+     "v": 12909478,
+     "vr": 1.2,
+     "w1": 0.7,
+     "m1": -0.1,
+     "ma20": 61.93,
+     "ma50": 61.34,
+     "hi": 65.54,
+     "lo": 56.15
+    }
+   },
+   {
+    "t": "MCK",
+    "w": 0.19,
+    "ch": 0.4,
+    "s": "헬스케어",
+    "n": "McKesson Corporation",
+    "d": {
+     "o": 1074.2,
+     "h": 1088.84,
+     "l": 1074.2,
+     "c": 1084.41,
+     "ch": 0.4,
+     "v": 364130,
+     "vr": 0.54,
+     "w1": 3.8,
+     "m1": 2.2,
+     "ma20": 1075.21,
+     "ma50": 1015.26,
+     "hi": 1121.5,
+     "lo": 847.28
+    }
+   },
+   {
+    "t": "SBUX",
+    "w": 0.19,
+    "ch": -0.63,
+    "s": "경기소비재",
+    "n": "스타벅스",
+    "d": {
+     "o": 108.89,
+     "h": 109.31,
+     "l": 107.65,
+     "c": 108.55,
+     "ch": -0.63,
+     "v": 4872737,
+     "vr": 0.64,
+     "w1": -0.8,
+     "m1": 3.0,
+     "ma20": 108.05,
+     "ma50": 102.74,
+     "hi": 112.12,
+     "lo": 87.35
+    }
+   },
+   {
+    "t": "PLD",
+    "w": 0.18,
+    "ch": 0.38,
+    "s": "부동산",
+    "n": "PROLOGIS, INC.",
+    "d": {
+     "o": 127.32,
+     "h": 128.12,
+     "l": 126.72,
+     "c": 128.08,
+     "ch": 0.38,
+     "v": 2631739,
+     "vr": 0.75,
+     "w1": -0.0,
+     "m1": 0.9,
+     "ma20": 127.14,
+     "ma50": 127.94,
+     "hi": 136.49,
+     "lo": 122.18
+    }
+   },
+   {
+    "t": "PH",
+    "w": 0.18,
+    "ch": -0.24,
+    "s": "산업재",
+    "n": "Parker-Hannifin Corporation",
+    "d": {
+     "o": 955.73,
+     "h": 955.73,
+     "l": 941.68,
+     "c": 945.82,
+     "ch": -0.24,
+     "v": 382086,
+     "vr": 0.62,
+     "w1": -1.4,
+     "m1": 3.1,
+     "ma20": 934.47,
+     "ma50": 938.13,
+     "hi": 992.0,
+     "lo": 865.84
+    }
+   },
+   {
+    "t": "STX",
+    "w": 0.18,
+    "ch": 0.82,
+    "s": "정보기술",
+    "n": "씨게이트",
+    "d": {
+     "o": 510.66,
+     "h": 517.79,
+     "l": 495.94,
+     "c": 513.79,
+     "ch": 0.82,
+     "v": 2068045,
+     "vr": 0.46,
+     "w1": -13.5,
+     "m1": 11.5,
+     "ma20": 524.59,
+     "ma50": 631.51,
+     "hi": 946.36,
+     "lo": 432.04
+    }
+   },
+   {
+    "t": "SYK",
+    "w": 0.18,
+    "ch": -2.6,
+    "s": "헬스케어",
+    "n": "Stryker Corporation",
+    "d": {
+     "o": 313.27,
+     "h": 313.62,
+     "l": 301.7,
+     "c": 305.72,
+     "ch": -2.6,
+     "v": 3481764,
+     "vr": 1.36,
+     "w1": -3.1,
+     "m1": -6.2,
+     "ma20": 317.49,
+     "ma50": 305.06,
+     "hi": 349.48,
+     "lo": 267.0
+    }
+   }
+  ],
+  "asof": "2026-12-08 16:00 ET 종가",
+  "src": "https://www.slickcharts.com/sp500",
+  "note": "S&P 500 시가총액 비중 상위 100개 종목 · 크기=지수 비중, 색=전일 등락",
+  "comment": {
+   "h": "100개 중 58개 상승 — 소프트웨어·보안주 반등, 반도체는 약세",
+   "t": "상위 100개 중 58개가 올랐습니다. 가장 크게 오른 곳은 앱러빈(+11.4%)·포티넷(+9.6%)·IBM(+6.76%)·시스코(+5.76%)·크라우드스트라이크(+4.79%)였습니다. 반대로 BMY(-4.03%)·SYK(-2.6%)·UBER(-2.32%)·AMD(-2.27%)·TMUS(-2.09%)가 약했습니다. 업종 가중 평균: 유틸리티 -1.9% · 소재 -0.9% · 커뮤니케이션 -0.3% · 산업재 -0.1% · 헬스케어 -0.0% · 필수소비재 +0.1% · 부동산 +0.1% · 금융 +0.2% · 에너지 +0.3% · 경기소비재 +0.5% · 정보기술 +1.5% · 기타 +9.6%.",
+   "src": [
+    {
+     "t": "slickcharts",
+     "u": "https://www.slickcharts.com/sp500"
+    },
+    {
+     "t": "야후 파이낸스(마감 라이브)",
+     "u": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+    }
+   ]
+  }
+ },
+ "site_v": 11,
+ "jintari": {
+  "cards": [],
+  "cash": [],
+  "note": "발행인이 직접 만든 규칙 카드입니다. 정해진 조건이 켜졌다는 기록일 뿐 투자 권유가 아니며, 결과는 본인 책임입니다.",
+  "u": "https://stock.jintar.co.kr/",
+  "asof": "카드 내용은 12/1 23:10 KST 판(이번 호는 새 카드를 못 받아 이전 판)"
+ },
+ "top2": {
+  "kicker": "두 번째 큰 뉴스 · 연준",
+  "title": "내일 새벽 4시 금리 결정…인상은 거의 확실, 공포 지수 -6.2%",
+  "img": "img/2026-12-09-top2.jpg",
+  "points": [
+   {
+    "t": "연준은 이틀짜리 회의를 미국 12/9(수)에 마치고 금리를 발표합니다. 한국 시간으로 12/10(목) 새벽 4시, 워시 의장 회견은 4시 반입니다.",
+    "src": "https://gvwire.com/2026/12/08/wall-street-indexes-gain-as-tech-rebounds-investors-await-fed-decision/"
+   },
+   {
+    "t": "시카고상품거래소 페드워치 기준으로 0.25%p 인상이 널리 예상된다고 보도됐습니다. 물가가 계속 높고 고용이 버티는 것이 이유로 꼽힙니다.",
+    "src": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+   },
+   {
+    "t": "미국 10년 국채 금리는 5.00%로 그대로였고, 공포 지수(VIX)는 21.83로 -6.2% 내렸습니다.",
+    "src": "https://finance.yahoo.com/quote/^VIX/history"
+   },
+   {
+    "t": "시장은 금리 결정 자체보다 점도표(위원들의 앞으로 금리 예상)와 의장 발언을 더 본다고 전해졌습니다.",
+    "src": "https://gvwire.com/2026/12/08/wall-street-indexes-gain-as-tech-rebounds-investors-await-fed-decision/"
+   },
+   {
+    "t": "10월 무역적자는 1,203억 달러(약 158조 원)로 19개월 만에 가장 컸고, AI 데이터센터 장비 수입이 한 원인으로 꼽혔습니다.",
+    "src": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+   }
+  ],
+  "risks": [
+   {
+    "t": "인상 폭이 예상보다 크거나 점도표가 내년 인상을 더 많이 그리면 기술주에 부담이 될 수 있습니다.",
+    "src": "https://www.schwab.com/learn/story/stock-market-update-open"
+   },
+   {
+    "t": "반대로 인상이 마지막이라는 신호가 나오면 반등 재료가 될 수 있다는 시각도 있습니다.",
+    "src": "https://www.tipranks.com/news/stock-market-today-dec-8-markets-focus-on-feds-interest-rate-decision"
+   },
+   {
+    "t": "같은 주에 11월 소비자물가(12/10 밤 10시 반, 한국 시간)가 나와 결정 뒤에도 흔들릴 수 있습니다.",
+    "src": "https://www.regardsofwallstreet.com/news/stock-market-week-ahead-december-7-2026"
+   }
+  ],
+  "why": "금리가 오르면 앞으로 벌 돈의 현재 가치가 줄어 성장주·기술주가 가장 먼저 흔들립니다. 오늘 새벽 결정은 이번 주 모든 종목의 방향을 정하는 이벤트입니다.",
+  "watch": [
+   "인상 폭(0.25%p인지)",
+   "점도표의 2027년 금리 예상",
+   "워시 의장 회견의 말투"
+  ],
+  "src": [
+   {
+    "t": "GV Wire(로이터)",
+    "u": "https://gvwire.com/2026/12/08/wall-street-indexes-gain-as-tech-rebounds-investors-await-fed-decision/"
+   },
+   {
+    "t": "야후 파이낸스(장중 라이브)",
+    "u": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+   },
+   {
+    "t": "슈왑",
+    "u": "https://www.schwab.com/learn/story/stock-market-update-open"
+   },
+   {
+    "t": "TipRanks",
+    "u": "https://www.tipranks.com/news/stock-market-today-dec-8-markets-focus-on-feds-interest-rate-decision"
+   }
+  ],
+  "react": [
+   {
+    "p": "시장",
+    "t": "0.25%p 인상은 거의 굳어졌다는 트레이더 시각",
+    "u": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+   },
+   {
+    "p": "시장",
+    "t": "점도표 변화와 의장 회견을 지켜본다는 정리",
+    "u": "https://gvwire.com/2026/12/08/wall-street-indexes-gain-as-tech-rebounds-investors-await-fed-decision/"
+   },
+   {
+    "p": "분석",
+    "t": "인상 가능성이 큰 회의를 앞두고 기술주가 반등을 시도했다는 글",
+    "u": "https://www.schwab.com/learn/story/stock-market-update-open"
+   },
+   {
+    "p": "시장",
+    "t": "시장 초점은 금리 결정에 맞춰져 있다는 장 시작 정리",
+    "u": "https://www.tipranks.com/news/stock-market-today-dec-8-markets-focus-on-feds-interest-rate-decision"
+   },
+   {
+    "p": "시장",
+    "t": "연준 결정을 앞두고 나스닥이 힘겨웠다는 한낮 정리",
+    "u": "https://www.fool.com/coverage/stock-market-today/2026/12/08/stock-market-midday-dec-8-tesla-extends-10-rout-as-nasdaq-struggles-ahead-of-fed-decision/"
+   },
+   {
+    "p": "분석",
+    "t": "엔비디아 공시 기한과 연준 결정이 겹친 하루라는 해석",
+    "u": "https://finance.biggo.com/news/d5ceaa3e-9f9d-4687-9c57-faf0aa19c14c"
+   },
+   {
+    "p": "시장",
+    "t": "회의 시작과 함께 주가가 오름세로 출발했다는 기사",
+    "u": "https://jbiznews.com/stocks-open-higher-as-fed-meeting-gets-underway/"
+   },
+   {
+    "p": "분석",
+    "t": "두 번의 기술주 매도 뒤 선물이 올랐다는 장 전 정리",
+    "u": "https://eurasiabusinessnews.com/2026/12/08/stock-market-today-december-8-2026-futures-rise-before-the-fed-meeting-after-two-tech-sell-offs"
+   }
+  ]
+ },
+ "lead": ""
+}
