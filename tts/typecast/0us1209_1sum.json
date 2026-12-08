@@ -1,0 +1,182 @@
+{
+ "name": "0us1209_1sum",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_00_c1",
+   "text": "마이크로소프트가 사 퍼센트 올랐습니다. 십이월 구일 수요일, 출근길 미장입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s00_01_c1",
+   "text": "화요일 뉴욕 증시는 이틀 하락을 끊고 반등했습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s00_02_c1",
+   "text": "나스닥은 영 점 팔사 퍼센트, 에스앤피 오백은 영 점 사팔 퍼센트, 다우는 영 점 육삼 퍼센트 올랐습니다. 반도체 지수만 영 점 육오 퍼센트 내렸습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_00_c1",
+   "text": "첫 번째, 마이크로소프트가 사백칠십육 점 팔팔달러, 약 육십삼만 원으로 사 퍼센트 가까이 오르며 에스앤피 오백을 가장 많이 끌어올렸습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_01_c1",
+   "text": "회사 사장이 에이아이의 위험한 쓰임새를 법으로 막자고 제안한 날이었습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_02_c1",
+   "text": "포티넷은 구 점 육 퍼센트, 아이비엠은 육 점 팔 퍼센트, 시스코는 오 점 팔 퍼센트 오르며 소프트웨어와 보안주가 함께 뛰었습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_00_c1",
+   "text": "두 번째, 연준이 한국 시간 내일 새벽 네 시에 금리를 발표합니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_01_c1",
+   "text": "영 점 이오 퍼센트포인트 인상이 널리 예상되고, 시장은 내년 금리 예상과 의장 발언을 더 본다고 합니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_02_c1",
+   "text": "공포 지수는 육 점 이 퍼센트 내렸고, 십년 국채 금리는 오 퍼센트에서 그대로였습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_00_c1",
+   "text": "그 밖의 소식입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_01_c1",
+   "text": "샌디스크는 일 점 삼오 퍼센트, 마이크론은 일 점 구일 퍼센트 내리며 메모리주가 이틀째 약했습니다. 스티펠은 마이크론 전망치를 천오백달러에서 천달러로 낮췄지만 매수 의견은 유지했습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_02_c1",
+   "text": "앱러빈은 공매도 보고서가 나왔는데도 스티펠의 매수 평가에 십일 점 사 퍼센트 올랐습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_03_c1",
+   "text": "룰루레몬은 삼분기 매출이 구 퍼센트 줄었고, 신발 사업을 접겠다고 밝혔습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_00_c1",
+   "text": "주요 차트 세 개도 보겠습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_01_c1",
+   "text": "나스닥은 반등했지만 이십일 이동평균선보다 아직 일 점 사 퍼센트 아래입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_02_c1",
+   "text": "에스앤피 오백은 이백일선보다 일 점 오 퍼센트 아래에 머물렀습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_03_c1",
+   "text": "반도체 이티에프는 가장 높았던 때보다 사십 점 일 퍼센트 낮습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_00_c1",
+   "text": "일정입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_01_c1",
+   "text": "내일 새벽 네 시 금리 결정, 아침엔 브로드컴과 어도비 실적, 밤 열 시 반엔 십일월 소비자물가가 나옵니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s06_00_c1",
+   "text": "마이크로소프트 얘기는 점심 열두 시 이슈 영상에서 더 자세히 풀어 드릴게요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s06_01_c1",
+   "text": "매일 아침 미장 소식, 내일도 들고 올게요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s06_02_c1",
+   "text": "구독하고, 매일 아침 미국주식 소식을 받아보세요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s06_03_c1",
+   "text": "투자 판단과 책임은 본인에게 있습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s06_04_c1",
+   "text": "그럼 다시, 마이크로소프트부터. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
