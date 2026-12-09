@@ -1,0 +1,98 @@
+{
+ "name": "0us1210_1sum",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_00_c1",
+   "text": "마이크론이 하루 십일 점 일 퍼센트 뛰었습니다. 십이월 십일, 출근길 미장입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s00_01_c1",
+   "text": "연준이 금리를 올렸지만, 지수는 거의 제자리로 마쳤습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_00_c1",
+   "text": "이년 동안 묶였던 자사주 매입 제한이 풀린 게 이유였습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_01_c1",
+   "text": "샌디스크도 사 점 삼 퍼센트, 웨스턴디지털과 씨게이트는 오 퍼센트 넘게 올랐습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_00_c1",
+   "text": "연준은 금리를 영 점 이오 퍼센트포인트 올렸고, 내년에도 두 번 더 올릴 수 있다는 그림을 내놨습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_00_c1",
+   "text": "장 마감 뒤 브로드컴은 에이아이 칩 매출이 일년 새 이백사십오 퍼센트 늘었다고 밝혔습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_01_c1",
+   "text": "마이크로소프트는 사 퍼센트 빠졌습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_00_c1",
+   "text": "오늘 밤 열 시 반엔 십일월 소비자물가가 나옵니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_00_c1",
+   "text": "마이크론 얘기는 점심 열두 시 이슈 영상에서 더 자세히 풀어 드릴게요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_01_c1",
+   "text": "매일 아침 미장 소식, 내일도 들고 올게요. 구독해 두세요! ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_02_c1",
+   "text": "투자 판단과 책임은 본인에게 있습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_03_c1",
+   "text": "그럼 다시, 마이크론부터. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
