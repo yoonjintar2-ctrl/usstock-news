@@ -94,9 +94,18 @@ def say_hangul_time(t):
     t = re.sub(r'(?<![\d.])(\d{1,2})\s*시간', lambda m: (_HOUR[int(m.group(1))] + ' 시간') if 1 <= int(m.group(1)) <= 24 else m.group(0), t)
     return t
 
+# 12/11 발행인: '새 공장 사곳'처럼 고유어로 세야 할 단위를 한자어로 읽음 → 네 곳
+_COUNTER = r'(곳|군데|가지|명|마리|개(?!월|국|년|사|발|선|인|장|정|편|최|막|표|혁|방)|번째|차례)'
+def say_counter(t):
+    NUM = r'((?:이)?십(?:[일이삼사오육칠팔구])?|[일이삼사오육칠팔구])'
+    t = re.sub(r'(^|[\s(])' + NUM + r'\s*' + _COUNTER, lambda m: (m.group(1) + _HOUR[_sino_val(m.group(2))] + ' ' + m.group(3)) if _sino_val(m.group(2)) else m.group(0), t)
+    t = re.sub(r'(?<![\d.,])(\d{1,2})\s*' + _COUNTER, lambda m: (_HOUR[int(m.group(1))] + ' ' + m.group(2)) if 1 <= int(m.group(1)) <= 24 else m.group(0), t)
+    return t.replace('한 번째', '첫 번째')
+
 def say_en(t):
     t = say_time(t)
     t = say_hangul_time(t)
+    t = say_counter(t)
     for k, v in _WORDS.items(): t = t.replace(k, v)
     t = t.replace('&', ' 앤 ')
     t = re.sub(r'\s*\([A-Z]{1,5}\)', '', t)   # '엔비디아(NVDA)' 괄호 티커는 읽지 않음
