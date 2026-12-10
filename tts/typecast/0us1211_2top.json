@@ -1,0 +1,91 @@
+{
+ "name": "0us1211_2top",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "샌디스크가 하루 팔 점 육 퍼센트 빠졌어요. 이번엔 중국에서 날아온 소식 때문이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "중국 최대 낸드 회사 와이엠티씨가 새 공장 네 곳을 짓는다고 일본 지지통신이 보도했어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_1_c1",
+   "text": "공급이 늘면 낸드 값이 식을 수 있다는 걱정이 바로 번졌어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "종가는 팔십오 점 사삼 달러, 우리 돈 약 십일만 원이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "씨게이트 육 점 이, 웨스턴디지털 오 점 팔, 마이크론도 사 퍼센트 내렸어요. 시장 전체도 크게 밀린 날이었고요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "근데 말이죠, 익명 소식통 보도라 공장 규모도 안 나왔고, 회사가 확인한 것도 아니에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_0_c1",
+   "text": "샌디스크는 이천이십팔 회계연도 물량의 약 삼분의 이를 여러 해 계약으로 묶어 뒀다고 밝혔어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s06_0_c1",
+   "text": "낸드 값이 먼저 꺾인다는 걱정과, 이미 몸값에 반영됐다는 반론이 맞서요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_0_c1",
+   "text": "다음 주 금요일 아침엔 마이크론 실적이 나와요. 낸드 값 전망을 꼭 볼게요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_1_c1",
+   "text": "매일 아침 미장 이슈, 내일도 들고 올게요. 구독해 두세요! ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_2_c1",
+   "text": "그럼 다시, 샌디스크 팔 점 육 퍼센트부터요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
