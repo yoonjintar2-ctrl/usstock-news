@@ -1,0 +1,84 @@
+{
+ "name": "0us1212_1sum",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_00_c1",
+   "text": "마이크론이 육 점 육 퍼센트 뛰었는데, 샌디스크는 제자리였습니다. 십이월 십이일 토요일, 출근길 미장입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_00_c1",
+   "text": "샌디스크는 이번 주에만 십육 점 오 퍼센트 빠졌고, 마이크론은 사 점 일 퍼센트 올랐습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_01_c1",
+   "text": "중국 낸드 공장 증설 보도에, 낸드값이 내후년부터 내릴 거란 전망까지 겹친 탓입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_00_c1",
+   "text": "다음 소식입니다. 브로드컴은 에이아이 칩 매출이 일년 새 이백사십오 퍼센트 늘며 팔 점 칠 퍼센트 올랐습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_00_c1",
+   "text": "유가는 오 점 구 퍼센트 떨어졌고, 세 지수는 한 주 내내 밀려 주간으로 모두 내렸습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_00_c1",
+   "text": "다음 주 금요일 아침엔 마이크론 실적이 나옵니다. 메모리가 갈린 흐름, 잠깐일까요 오래갈까요? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_00_c1",
+   "text": "둘이 왜 갈렸는지는 점심 열두 시 이슈 영상에서 풀어 드릴게요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_01_c1",
+   "text": "내일도 들고 올게요. 구독해 두세요! ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_02_c1",
+   "text": "투자 판단과 책임은 본인에게 있습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_03_c1",
+   "text": "그럼 다시, 마이크론부터. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}

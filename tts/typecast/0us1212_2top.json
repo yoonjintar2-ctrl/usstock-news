@@ -1,0 +1,91 @@
+{
+ "name": "0us1212_2top",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "같은 메모리인데, 마이크론은 육 점 육 퍼센트 뛰고 샌디스크는 제자리였어요. 왜 갈렸을까요? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s00_1_c1",
+   "text": "샌디스크 갖고 계시면, 다음 주 마이크론 실적 전에 이것부터 보세요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "이번 주로 보면 차이가 더 커요. 샌디스크는 십육 점 오 퍼센트 빠졌고, 마이크론은 사 점 일 퍼센트 올랐어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "답은 파는 물건이에요. 마이크론은 디램과 에이치비엠이 주력이고, 샌디스크는 낸드만 만들어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "그런데 이번 주 낸드 쪽에 걱정이 몰렸어요. 중국 새 공장 네 곳 보도에, 낸드값이 이천이십칠 년부터 내린다는 전망까지 나왔죠. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "마이크론은 칩스법 때문에 묶였던 자사주 매입이 풀렸어요. 한도가 약 삼백오십일억 달러, 우리 돈 약 사십칠조 원이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_0_c1",
+   "text": "근데 말이죠, 샌디스크는 이천이십팔 회계연도 물량의 약 삼분의 이를 여러 해 계약으로 묶어 뒀다고 밝혔어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s06_0_c1",
+   "text": "낸드가 먼저 꺾인다는 걱정과, 이미 충분히 싸졌다는 반론이 맞서요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_0_c1",
+   "text": "여러분은 이 갈림, 잠깐이라고 보세요, 오래간다고 보세요? 댓글로 알려 주세요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_1_c1",
+   "text": "매일 아침 미장 이슈, 구독해 두세요! ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_2_c1",
+   "text": "그럼 다시, 마이크론 육 점 육 퍼센트부터요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
