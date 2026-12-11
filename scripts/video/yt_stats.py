@@ -24,8 +24,10 @@ YTA = 'https://youtubeanalytics.googleapis.com/v2/reports'
 def token():
     r = requests.post('https://oauth2.googleapis.com/token', data={
         'client_id': os.environ['YT_CLIENT_ID'], 'client_secret': os.environ['YT_CLIENT_SECRET'],
-        'refresh_token': os.environ['YT_REFRESH_TOKEN'], 'grant_type': 'refresh_token'}, timeout=30)
-    r.raise_for_status()
+        'refresh_token': os.environ['YT_REFRESH_TOKEN'].strip(), 'grant_type': 'refresh_token'}, timeout=30)
+    if r.status_code != 200:
+        print('토큰 교환 실패:', r.status_code, r.json().get('error'), '-', r.json().get('error_description'))
+        sys.exit(2)
     j = r.json()
     return j['access_token'], j.get('scope', '')
 
