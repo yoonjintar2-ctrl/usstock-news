@@ -36,7 +36,7 @@ def get(url, H, **p):
     r = requests.get(url, headers=H, params=p, timeout=60)
     if r.status_code in (401, 403):
         msg = r.json().get('error', {}).get('message', r.text[:200])
-        print('권한 부족:', r.status_code, msg)
+        print('권한 부족:', r.status_code, msg, '·', url.split('/')[-1])
         sys.exit(2)
     r.raise_for_status()
     return r.json()
@@ -51,6 +51,7 @@ def kind_of(title):
 
 def main(days=14):
     tok, scope = token()
+    print('토큰 권한:', ' '.join(x.split('/')[-1] for x in scope.split()))
     need = ['youtube.readonly', 'yt-analytics.readonly']
     miss = [n for n in need if n not in scope]
     if miss:
