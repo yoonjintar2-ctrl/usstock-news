@@ -254,20 +254,21 @@ def draw_sub(im, text):
     d.text((x, SUB_Y - 62), text, font=f, fill=INK)
 
 
-def thumbnail(V, out):
+def thumbnail(V, out, cover=False):
     # 12/7 발행인: 날짜가 크게 박힌 썸네일이 구독 전환이 좋음 → 큰 날짜(옛 틀) + 종목·숫자(12/3 A안)를 함께
     im = Image.new('RGB', (W, H), PAPER); d = ImageDraw.Draw(im)
     m, dd = int(V['date'][5:7]), int(V['date'][8:10])
-    d.rectangle((0, 0, W, 700), fill=INK)
-    d.text((W // 2, 290), f'{m}.{dd}', font=F('Black', 320), fill=PAPER, anchor='mm')
-    d.text((W // 2, 560), f"({V['wd']}) 출근길 미장뉴스", font=F('ExtraBold', 78), fill=PAPER, anchor='mm')
+    BH = 600 if cover else 700          # 표지 장면은 자막(1260~1350) 자리를 비워 두려고 전체를 위로
+    d.rectangle((0, 0, W, BH), fill=INK)
+    d.text((W // 2, BH * 290 // 700), f'{m}.{dd}', font=F('Black', 300 if cover else 320), fill=PAPER, anchor='mm')
+    d.text((W // 2, BH - 140), f"({V['wd']}) 출근길 미장뉴스", font=F('ExtraBold', 78), fill=PAPER, anchor='mm')
     T = V.get('thumb', {})
     head = T.get('head', '')
     sz = 170
     while sz > 100 and max([d.textlength(l, font=F('Black', sz)) for l in wrap(d, head, F('Black', sz), X1 - X0)[:2]] or [0]) > X1 - X0:
         sz -= 10
     lines = wrap(d, head, F('Black', sz), X1 - X0)[:2]
-    y = 900 if len(lines) == 1 else 850
+    y = (790 if cover else 900) if len(lines) == 1 else (740 if cover else 850)
     for ln in lines:
         d.text((W // 2, y), ln, font=F('Black', sz), fill=INK, anchor='mm'); y += int(sz * 1.15)
     y += 30
@@ -311,6 +312,12 @@ def main(spec, outdir, dry=False):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
 
     bases = [scene_base(sc, V) for sc in V['scenes']]
+    # 12/12 발행인 '퀄리티 개선': 첫 문장이 읽히는 동안은 '큰 날짜 + 종목·숫자' 표지 장면(썸네일과 같은 그림)을 진짜 첫 장면으로 —
+    # 피드 첫 화면·채널 목록 대표 화면이 되고(11/21~26 큰 날짜 요약이 구독을 데려옴), 0.4초 번쩍 표지(12/4 폐지)와 달리 내레이션과 함께 간다.
+    cover, cover_end = None, 0
+    if V['scenes'] and V['scenes'][0].get('kind') == 'intro' and V.get('thumb', {}).get('head'):
+        cover = thumbnail(V, os.path.join(outdir, f"{V['date']}-cover.jpg"), cover=True)
+        cover_end = max([e for (a, e, si_, c, li) in timeline if si_ == 0 and li == 0] or [0])
     n = int(total * FPS)
     mp4 = os.path.join(outdir, f"{V['date']}-summary.mp4")
     ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
@@ -323,6 +330,8 @@ def main(spec, outdir, dry=False):
         # 12/5: 첫 무음 0.6초엔 첫 장면(전엔 기본값이 마지막 장면이라 구독 안내가 0초에 먼저 스쳤음)
         si = next((k for k, (a, b) in enumerate(scenes) if a <= tt < b), 0 if tt < scenes[0][0] else len(scenes) - 1)
         base, pic = bases[si]
+        if cover is not None and tt < cover_end:
+            base, pic = cover, None
         fr = base.copy()
         if pic:
             p, (x, y, pw, ph) = pic
@@ -334,7 +343,7 @@ def main(spec, outdir, dry=False):
             ImageDraw.Draw(fr).rectangle((x - 2, y - 2, x + pw + 1, y + ph + 1), outline=INK, width=3)
         while ti < len(timeline) and timeline[ti][1] <= tt: ti += 1
         cur = timeline[ti] if ti < len(timeline) and timeline[ti][0] <= tt else None
-        bx = V['scenes'][si].get('_boxes')
+        bx = V['scenes'][si].get('_boxes') if not (cover is not None and tt < cover_end) else None
         if bx and cur and cur[2] == si:
             hl = V['scenes'][si].get('hl')
             k = (hl[cur[4]] if cur[4] < len(hl) else -1) if hl else cur[4] - (len(V['scenes'][si]['lines']) - len(bx))
