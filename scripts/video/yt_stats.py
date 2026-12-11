@@ -92,13 +92,12 @@ def main(days=14):
     # 최근 요약 영상 댓글(comment_pick 재료)
     com = {}
     for v in [x for x in out if x['kind'] == 'summary'][:2]:
-        try:
-            j = get(f'{API}/commentThreads', H, part='snippet', videoId=v['id'], maxResults=50, textFormat='plainText')
-            com[v['id']] = [it['snippet']['topLevelComment']['snippet']['textDisplay'][:200] for it in j.get('items', [])]
-        except SystemExit:
-            raise
-        except Exception as e:
-            com[v['id']] = [f'(댓글 읽기 실패: {e})']
+        r = requests.get(f'{API}/commentThreads', headers=H, params=dict(part='snippet', videoId=v['id'], maxResults=50, textFormat='plainText'), timeout=60)
+        if r.status_code == 200:
+            com[v['id']] = [it['snippet']['topLevelComment']['snippet']['textDisplay'][:200] for it in r.json().get('items', [])]
+        else:   # 댓글 읽기는 youtube.force-ssl 권한이 필요할 수 있음 — 성적 수집은 계속
+            print('댓글 읽기 건너뜀:', r.status_code)
+            break
     json.dump({'made': dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'), 'range': [start, end], 'videos': out},
               open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     json.dump(com, open('/tmp/yt_comments.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
