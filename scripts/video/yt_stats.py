@@ -88,6 +88,29 @@ def main(days=14):
         r = rows.get(v['id'], [0, 0, 0, 0, 0, 0])
         out.append({**v, 'kind': kind_of(v['title']), 'views': int(r[0]), 'avg_pct': round(float(r[1]), 1),
                     'avg_sec': round(float(r[2]), 1), 'subs': int(r[3]), 'likes': int(r[4]), 'comments': int(r[5])})
+    # 12/12 발행인 '데일리 분석으로 간 잡기': 실시간 숫자(Data API) + 유입 경로 + 시청 곡선(최근 영상)
+    for o in out:
+        st = by.get(o['id'], {}).get('statistics', {})
+        o['views_now'] = int(st.get('viewCount', 0)); o['likes_now'] = int(st.get('likeCount', 0)); o['comments_now'] = int(st.get('commentCount', 0))
+    for o in out:
+        try:
+            r = get(YTA, H, ids='channel==MINE', startDate=start, endDate=end, dimensions='insightTrafficSourceType',
+                    metrics='views', filters='video==' + o['id'])
+            o['sources'] = {k: int(v) for k, v in r.get('rows', [])}
+        except SystemExit:
+            raise
+        except Exception as e:
+            o['sources'] = {'오류': str(e)[:60]}
+    for o in sorted(out, key=lambda x: x['published'], reverse=True)[:8]:
+        try:
+            r = get(YTA, H, ids='channel==MINE', startDate=start, endDate=end, dimensions='elapsedVideoTimeRatio',
+                    metrics='audienceWatchRatio', filters='video==' + o['id'])
+            rows = r.get('rows', [])
+            o['curve'] = [[round(float(a), 2), round(float(b), 2)] for a, b in rows][::5]   # 0.00~1.00 중 5칸마다
+        except SystemExit:
+            raise
+        except Exception:
+            pass
     out.sort(key=lambda x: x['published'], reverse=True)
     # 최근 요약 영상 댓글(comment_pick 재료)
     com = {}
