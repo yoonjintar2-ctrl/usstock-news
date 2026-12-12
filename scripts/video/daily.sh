@@ -5,6 +5,7 @@
 #   bash scripts/video/daily.sh fetch NAME DIR      맥 대기기가 깃허브 tts-out 에 올린 결과를 받아 DIR 에 풂(없으면 exit 4 → 맥에서 직접 가져오기)
 #   bash scripts/video/daily.sh sum D <후보폴더>      요약: 클립 정리 → 렌더 → 길이·피치 점검 → /home/claude/vid/D-summary.mp4
 #   bash scripts/video/daily.sh top D <후보폴더> [대본]  8비트(대본 기본 video/top/D.json, 일요일 개념 영상은 video/top/D-concept.json): 내레이션 → 오디오 → 마스코트 → 합성 → /home/claude/vid/D-top.mp4 + 썸네일
+#   bash scripts/video/daily.sh top3d D <후보폴더> [대본] 점심 영상 3D A안(12/12~ 기본). exit≠0 이면 top(8비트)로 대체
 #   bash scripts/video/daily.sh sheet <mp4>         검수용 12프레임 시트(<mp4>.sheet.jpg)
 #   bash scripts/video/daily.sh split <mp4>         3.5MB 조각(<mp4>.part_aa …) — 크롬 file_upload 용
 set -e
@@ -83,6 +84,24 @@ top)
   python3 top8.py $S thumb $OUTV/$D-$TAG-thumb.jpg
   # cover 폐지(12/4)
   echo "top $(ffprobe -v error -show_entries format=duration -of csv=p=0 $OUTV/$D-$TAG.mp4) 초" ;;
+top3d)
+  # 12/12~ 점심 영상 기본 = 3D A안(화이트 스튜디오). 실패(레이아웃 자동 검수 불통과 등)하면 exit≠0 → RUNBOOK 대로 'top' (8비트)로 대체
+  D=$1; C=$2; S=${3:-$R/video/top/$D.json}; S=$(readlink -f $S); TAG=$(basename $S .json | sed "s/^$D//; s/^-//"); TAG=${TAG:-top}; cd $K
+  cp $R/scripts/video/shorts/top8.py $R/scripts/video/narr_prep.py $K/
+  VNAME=$(python3 -c "import json;s=json.load(open('$S'));print(s.get('vid') or 'top'+s['date'][5:7]+s['date'][8:10])")
+  O=$K/top_$VNAME/out; X=$R/scripts/video/shorts; export PIXEL_KIT=$K MASCOT3D=/home/claude/mascot3d
+  [ -d $X/w3dA/node_modules/three ] || (cd $X/w3dA && npm i --silent --no-save three@0.160.0 >/dev/null 2>&1)
+  python3 $R/scripts/video/pitch_check.py $C | tail -5 || true
+  TOP8_SPEC=$S python3 narr_prep.py $C - top8 | tail -2
+  python3 top8.py $S times
+  L=$(python3 -c "import json;print(json.load(open('$O/spec.json'))['total'])"); python3 -c "import sys; sys.exit(0 if $L <= 60 else 1)" || { echo '!! 60초 넘음 — 덜 중요한 줄을 빼고 다시'; exit 3; }
+  python3 top8.py $S audio
+  python3 $X/top3d.py $S qa || exit 5            # 레이아웃 자동 검수(겹침·안전영역·잘림) + 자동 보정
+  python3 $X/top3d.py $S mascot                  # 마스코트 전신·구석 구간(bpy)
+  rm -rf $O/px3; python3 $X/top3d.py $S frames
+  python3 $X/top3d.py $S encode $OUTV/$D-$TAG.mp4 || exit 6
+  python3 top8.py $S thumb $OUTV/$D-$TAG-thumb.jpg
+  echo "top3d $(ffprobe -v error -show_entries format=duration -of csv=p=0 $OUTV/$D-$TAG.mp4) 초 · 검수 시트 $OUTV/$D-$TAG.mp4.sheet.jpg" ;;
 sheet)
   F=$1; L=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $F); rm -rf /tmp/sh && mkdir -p /tmp/sh
   for i in $(seq 0 11); do T=$(python3 -c "print(round(0.3+($L-0.8)*$i/11,2))"); ffmpeg -loglevel error -y -ss $T -i $F -frames:v 1 -vf scale=270:480 /tmp/sh/$(printf %02d $i).jpg; done

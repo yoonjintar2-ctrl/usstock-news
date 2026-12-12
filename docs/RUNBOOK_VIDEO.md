@@ -22,9 +22,13 @@
 2. `bash scripts/video/daily.sh sheet /home/claude/vid/$D-summary.mp4` → 시트를 Read 로 보고 글자 겹침·잘림·빈 화면 확인.
 3. 업로드(아래 '올리기') → 공개.
 
-### C. ② 1면 8비트 (월요일은 '이번 주 실적·일정 달력')
+### C. ② 점심 영상 — 12/12~ 3D A안(화이트 스튜디오)이 기본, 8비트는 대체용 (월요일은 '이번 주 실적·일정 달력')
 1. `bash scripts/video/daily.sh fetch 0us${M}_2top /tmp/c_top` .
-2. **백그라운드 도구 실행으로(반드시 `timeout` 7200000 — 기본값 30분이면 렌더 중간에 강제 종료된다. 끊겼으면 같은 명령을 다시 돌리면 이미 그린 프레임은 건너뛴다)** `bash scripts/video/daily.sh top $D /tmp/c_top` (마스코트 렌더 프레임당 약 9초). 60초 넘으면 exit 3 → video/top/D.json 줄을 빼고 다시. compose 는 한 번에 하나만.
+2-3D. **백그라운드(timeout 7200000)** `bash scripts/video/daily.sh top3d $D /tmp/c_top` (약 40분: 레이아웃 자동 검수 → 마스코트 → 프레임 → 인코딩). 대본 형식은 8비트와 같다(video/top/D.json).
+   - exit 5(자동 보정 뒤에도 레이아웃 문제) · 6(규격·빈 화면) · 그 밖의 오류면 → 아래 2번 `daily.sh top`(8비트)로 대체하고 보고에 이유(qa.json 문제 목록)를 적는다.
+   - **꼼꼼 검수(발행인 12/12 요구, 건너뛰지 않음):** ① `/home/claude/vid/$D-top.mp4.sheet.jpg` 를 Read 로 열어 장면마다 겹침·잘림·빈 화면·마스코트가 내용을 가리는지 본다 ② 이상한 장면이 있으면 그 구간 정지 컷을 크게 본다: `cd scripts/video/shorts/w3dA && node shoot.mjs stills $K/top_<vid>/out/tl.json /tmp/chk <초,초,...>` ③ 문제면 scene.html/대본을 고쳐 qa→frames→encode 다시(이미 그린 마스코트는 재사용). 고친 점은 보고에 적는다.
+   - 전환은 장면 에셋에 맞춰 자동으로 고르고(같은 전환 반복 피함), 마스코트는 stage 장면 전신·다른 장면 구석 등장(가리면 자동으로 뺌).
+2. (대체용 8비트) **백그라운드 도구 실행으로(반드시 `timeout` 7200000 — 기본값 30분이면 렌더 중간에 강제 종료된다. 끊겼으면 같은 명령을 다시 돌리면 이미 그린 프레임은 건너뛴다)** `bash scripts/video/daily.sh top $D /tmp/c_top` (마스코트 렌더 프레임당 약 9초). 60초 넘으면 exit 3 → video/top/D.json 줄을 빼고 다시. compose 는 한 번에 하나만.
 3. sheet 확인 → 썸네일(`/home/claude/vid/$D-top-thumb.jpg`) Read 로 확인 → 업로드 → 공개.
 
 ### D. ③ 1면 두 번째 8비트
