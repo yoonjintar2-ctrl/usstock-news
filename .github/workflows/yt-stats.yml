@@ -19,12 +19,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: 모으기
         run: |
-          pip install -q requests
+          pip install -q requests yfinance pytrends
           python3 scripts/video/yt_stats.py 14 | tee /tmp/sum.txt
+          python3 scripts/video/yt_ctx.py || true
       - name: 기록
         run: |
           git config user.name "stats-bot"; git config user.email "stats-bot@users.noreply.github.com"
-          git add data/yt_stats.json
+          git add data/yt_stats.json data/yt_ctx.json
           git diff --cached --quiet || (git commit -qm "유튜브 성적 기록 $(date -u +%F)" && for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done)
       - name: 댓글 원문은 저장소 대신 3일짜리 첨부로(영상 작업이 gh run download -n yt-comments 로 받아 뜻만 한 줄로)
         uses: actions/upload-artifact@v4
