@@ -10,7 +10,7 @@ OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'yt_ctx.json')
 res = {'made': dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'), 'px': {}, 'trends': {}, 'notes': []}
 try:
     import yfinance as yf
-    T = {'^IXIC': '나스닥', '^GSPC': 'S&P500', 'SOXX': '반도체', '^VIX': 'VIX', 'SNDK': '샌디스크', 'MU': '마이크론'}
+    T = {'^IXIC': '나스닥', 'QQQ': '나스닥100', '^GSPC': 'S&P500', 'SOXX': '반도체', '^VIX': 'VIX', 'SNDK': '샌디스크', 'MU': '마이크론'}
     df = yf.download(list(T), period='45d', interval='1d', progress=False, auto_adjust=False)['Close']
     ch = df.pct_change() * 100
     for idx, row in ch.dropna(how='all').iterrows():
@@ -22,11 +22,15 @@ except Exception as e:
 try:
     from pytrends.request import TrendReq
     tr = TrendReq(hl='ko-KR', tz=-540, timeout=(10, 30))
-    kw = ['미국주식', '나스닥', '샌디스크', '엔비디아']
-    tr.build_payload(kw, timeframe='today 1-m', geo='KR')
-    t = tr.interest_over_time()
-    for idx, row in t.iterrows():
-        res['trends'][idx.strftime('%Y-%m-%d')] = {k: int(row[k]) for k in kw}
+    import time
+    for k in ['미국주식', '나스닥', '샌디스크', '마이크론', '엔비디아']:   # 검색어마다 따로 — 각자 최고치 100 기준이라 날짜별 '튐'이 잘 보임
+        try:
+            tr.build_payload([k], timeframe='today 1-m', geo='KR')
+            for idx, row in tr.interest_over_time().iterrows():
+                res['trends'].setdefault(idx.strftime('%Y-%m-%d'), {})[k] = int(row[k])
+        except Exception as e:
+            res['notes'].append(f'트렌드 {k} 실패: {e}'[:120])
+        time.sleep(2)
 except Exception as e:
     res['notes'].append(f'구글 트렌드 실패: {e}'[:200])
 json.dump(res, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
