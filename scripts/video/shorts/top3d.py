@@ -13,6 +13,8 @@
  · 레이아웃 꼬임은 qa 단계가 잡는다(실패가 남으면 exit 5 → daily.sh 가 8비트로 대체)"""
 import os, sys, json, re, math, random, hashlib, datetime, subprocess
 import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from subdisp import disp     # 12/13: 자막은 숫자·영문 표기(내레이션은 한글 읽기 그대로)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -99,7 +101,7 @@ def time_chunks(narr, clip, t0):
     for p, (a, b) in zip(phrases, spans):
         tot = sum(syl(s) for s in p); t = a
         for s in p:
-            d = (b - a) * syl(s) / tot; out.append(dict(t0=round(t0 + t, 3), t1=round(t0 + t + d, 3), text=s)); t += d
+            d = (b - a) * syl(s) / tot; out.append(dict(t0=round(t0 + t, 3), t1=round(t0 + t + d, 3), text=disp(s), say=s)); t += d
     for i in range(len(out) - 1):                        # 말하는 중엔 자막이 비지 않게(짧은 틈은 메움)
         if out[i + 1]['t0'] - out[i]['t1'] < 0.35: out[i]['t1'] = out[i + 1]['t0']
     return out
