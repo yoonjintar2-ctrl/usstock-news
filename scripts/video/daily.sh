@@ -102,6 +102,12 @@ top3d)
   python3 $X/top3d.py $S encode $OUTV/$D-$TAG.mp4 || exit 6
   python3 top8.py $S thumb $OUTV/$D-$TAG-thumb.jpg
   echo "top3d $(ffprobe -v error -show_entries format=duration -of csv=p=0 $OUTV/$D-$TAG.mp4) 초 · 검수 시트 $OUTV/$D-$TAG.mp4.sheet.jpg" ;;
+dissect)
+  # 12/13~ 템포 해부: 오늘 만든 영상(/home/claude/vid/D-*.mp4)마다 컷·자막 템포·효과음 수를 data/dissect/ 에 남긴다(분석 루틴용)
+  D=$1; mkdir -p $R/data/dissect
+  for f in $OUTV/$D-*.mp4; do [ -f "$f" ] || continue; b=$(basename $f .mp4); case $b in *thumb*|*.raw) continue;; esac
+    python3 $R/scripts/video/dissect.py $f /tmp/dis_$b --nosheet >/dev/null && cp /tmp/dis_$b/dissect.json $R/data/dissect/$b.json && echo "dissect $b $(python3 -c "import json;d=json.load(open('$R/data/dissect/$b.json'));print(d['avg_shot'],'초/컷', d['sub_tempo'],'초/자막', d.get('n_sfx','-'),'효과음')")"
+  done ;;
 sheet)
   F=$1; L=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $F); rm -rf /tmp/sh && mkdir -p /tmp/sh
   for i in $(seq 0 11); do T=$(python3 -c "print(round(0.3+($L-0.8)*$i/11,2))"); ffmpeg -loglevel error -y -ss $T -i $F -frames:v 1 -vf scale=270:480 /tmp/sh/$(printf %02d $i).jpg; done

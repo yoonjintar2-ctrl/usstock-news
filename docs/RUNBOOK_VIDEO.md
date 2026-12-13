@@ -57,6 +57,7 @@
 ## 마무리
 0. **어제 댓글 고르기(월~토) — API 로(12/3 D안).** yt-stats 를 dispatch → 끝나면 `gh run download $(gh run list -w yt-stats.yml -L 1 --json databaseId --jq '.[0].databaseId') -n yt-comments -D /tmp/yc` 로 댓글 원문을 받아(저장소엔 원문을 두지 않는다) 아래처럼 뜻만 남긴다. 권한이 없으면 건너뛴다. (전날 요약 영상 댓글을 읽어 '롱/숏' 같은 가장 많은 의견의 뜻을 한 줄로 → `data/comment_pick.json` = {"date": "어제 D", "gist": "…", "count": N}(아이디·원문 저장 금지, 욕설·권유성 글 제외). 댓글이 3개 미만이면 만들지 않는다. 다음 날 발행 작업이 요약 대본에 한 줄로 쓴다.
 1. (기록은 yt-upload 가 자동으로 uploaded.json 에 남긴다 — 사이트 '오늘의 영상' 칸에 자동으로 뜬다. 요약 영상은 variant 를 손으로 덧붙여 push.)
+1-1. **템포 해부(12/13 발행인: 분석 루틴에 추가):** `bash scripts/video/daily.sh dissect $D` → 오늘 만든 영상마다 `data/dissect/$D-<kind>.json`(평균 컷 길이·자막 바뀜 간격·효과음 수·전환 종류) → `git add data/dissect && git commit -m "템포 해부 $D" && git push`. 분석은 docs/ANALYSIS.md '템포 해부'대로 저녁 분석에서 한다.
 2. 보고 3줄: 편별 제목·공개 시각(유튜브), 문제와 조치, 검수 결과. 막힌 게 있으면 맨 앞에.
 4. **12/11(목) 실행에서만:** 업로드 뒤 스튜디오 분석으로 11/27~12/10 요약 짧은 판(화·목·토) vs 긴 판(수·금)의 평균 시청 비율·조회수·구독 전환을 비교해 보고에 덧붙인다.
 

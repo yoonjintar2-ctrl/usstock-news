@@ -8,6 +8,7 @@ import os, sys, json, subprocess, re, glob
 import numpy as np
 from PIL import Image, ImageDraw
 
+NOSHEET = '--nosheet' in sys.argv; sys.argv = [a for a in sys.argv if a != '--nosheet']
 src = sys.argv[1]; out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/dissect'; os.makedirs(out, exist_ok=True)
 dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src], capture_output=True, text=True).stdout)
 # 1) 컷
@@ -38,7 +39,7 @@ try:
 except Exception as e:
     print('소리 분석 실패:', e); onsets, tempo = [], None
 # 4) 시트
-step = 1.5; ts = np.arange(0, dur, step); ims = []
+step = 1.5; ts = [] if NOSHEET else np.arange(0, dur, step); ims = []
 for t in ts:
     p = os.path.join(out, 'c.jpg'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{t:.2f}', '-i', src, '-vframes', '1', '-vf', 'scale=216:384', p])
     im = Image.open(p).convert('RGB'); ImageDraw.Draw(im).text((4, 4), f'{t:.1f}s', fill='red'); ims.append(im)
@@ -49,5 +50,14 @@ for k in range(0, len(ims), 24):
 res = dict(src=os.path.basename(src), dur=round(dur, 2), cuts=cuts, n_cuts=len(cuts), avg_shot=round(dur / (len(cuts) + 1), 2),
            sub_band=best, sub_changes=subs_mid, sub_tempo=round(dur / max(1, len(subs_mid)), 2),
            sound_hits=onsets, n_sound_hits=len(onsets), bgm_bpm=tempo)
+# 우리 3D 영상이면 연출표(tl.json)에서 효과음 수·전환 종류도 같이 남긴다
+try:
+    import glob as _g
+    tlp = sorted(_g.glob('/home/claude/pixel_kit/top_*/out/tl.json'), key=os.path.getmtime)[-1]
+    tl = json.load(open(tlp)); here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(here, 'shorts'))
+    if abs(tl['total'] - dur) < 1.5:
+        res['engine'] = '3d'; res['transitions'] = [s_['tr'] for s_ in tl['scenes'] if s_['tr']]
+        res['n_sfx'] = tl.get('n_sfx')
+except Exception: pass
 json.dump(res, open(os.path.join(out, 'dissect.json'), 'w'), ensure_ascii=False, indent=1)
 print(json.dumps({k: v for k, v in res.items() if not isinstance(v, list)}, ensure_ascii=False), '\n시트:', sorted(glob.glob(out + '/sheet*.jpg')))

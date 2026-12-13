@@ -308,7 +308,7 @@ def encode(out):
     import soundfile as sf
     a, sr = sf.read(os.path.join(OUT, 'mix.wav'), dtype='float32'); fx = make_sfx(tl, len(a), sr)
     a = a + (fx[:, None] if a.ndim == 2 else fx); sf.write(os.path.join(OUT, 'mix_fx.wav'), a, sr)
-    print('효과음', len(sfx_events(tl)), '곳')
+    tl['n_sfx'] = len(sfx_events(tl)); json.dump(tl, open(TL, 'w'), ensure_ascii=False, indent=1); print('효과음', tl['n_sfx'], '곳')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '30', '-i', f'{px}/%05d.jpg', '-i', os.path.join(OUT, 'mix_fx.wav'),
                     '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p',
                     '-af', 'loudnorm=I=-17:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', out], check=True)
