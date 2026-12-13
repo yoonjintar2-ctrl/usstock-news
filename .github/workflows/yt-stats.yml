@@ -26,11 +26,8 @@ jobs:
       - name: 기록
         run: |
           git config user.name "stats-bot"; git config user.email "stats-bot@users.noreply.github.com"
-          git add data/yt_stats.json data/yt_ctx.json; if [ -f data/ref_shorts.json ]; then git add data/ref_shorts.json; fi
+          git add data/yt_stats.json data/yt_ctx.json; for f in data/ref_shorts.json data/ref_thumbs.jpg; do if [ -f $f ]; then git add $f; fi; done
           git diff --cached --quiet || (git commit -qm "유튜브 성적 기록 $(date -u +%F)" && for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done)
       - name: 댓글 원문은 저장소 대신 3일짜리 첨부로(영상 작업이 gh run download -n yt-comments 로 받아 뜻만 한 줄로)
         uses: actions/upload-artifact@v4
         with: {name: yt-comments, path: /tmp/yt_comments.json, retention-days: 3, if-no-files-found: ignore}
-      - name: 참고 쇼츠 썸네일 시트(3일 보관)
-        uses: actions/upload-artifact@v4
-        with: {name: ref-thumbs, path: /tmp/ref_thumbs.jpg, retention-days: 3, if-no-files-found: ignore}

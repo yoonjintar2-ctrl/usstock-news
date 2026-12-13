@@ -14,7 +14,7 @@ from yt_stats import token, API
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..'); OUT = os.path.join(ROOT, 'data', 'ref_shorts.json')
 Q = ['미국주식', '미장', '나스닥', '미국주식 쇼츠', '엔비디아 주가', '테슬라 주가', '반도체 주식', '샌디스크', '마이크론 주가', '메모리 반도체']
 KST = dt.timezone(dt.timedelta(hours=9))
-FIN = r'주식|주가|미장|미국장|나스닥|엔비디아|테슬라|반도체|메모리|하이닉스|삼성전자|마이크론|샌디스크|증시|ETF|S&P|금리|연준|브로드컴|애플|팔란티어|실적|코스피|투자'
+FIN = r'주식|주가|미장(?!재)|미국장|나스닥|엔비디아|테슬라|반도체|하이닉스|삼성전자|마이크론|샌디스크|증시|ETF|S&P|금리|연준|브로드컴|팔란티어|실적|코스피|수혜주|메모리 ?(?:값|가격|회사|업체|주|반도체|슈퍼)'
 
 def iso_sec(d):
     m = re.match(r'PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?', d or '')
@@ -79,7 +79,7 @@ def main(days=14):
             ImageDraw.Draw(c).text((4, 365), f"{r['views']:,} / sub {r['subs']:,} / {r['sec']}s", fill='black'); ims.append(c)
         g = Image.new('RGB', (360 * 4, 400 * 3), 'white')
         for i, im in enumerate(ims): g.paste(im, (360 * (i % 4), 400 * (i // 4)))
-        g.save('/tmp/ref_thumbs.jpg', quality=85); print('썸네일 시트 /tmp/ref_thumbs.jpg')
+        g.save(os.path.join(ROOT, 'data', 'ref_thumbs.jpg'), quality=80); print('썸네일 시트 data/ref_thumbs.jpg')
     except Exception as e: print('썸네일 시트 실패', e)
     print(json.dumps(pat, ensure_ascii=False))
 
