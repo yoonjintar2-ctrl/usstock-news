@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: 모으기
         run: |
-          pip install -q requests yfinance pytrends
+          pip install -q requests yfinance pytrends pillow
           python3 scripts/video/yt_stats.py 14 | tee /tmp/sum.txt
           python3 scripts/video/yt_ctx.py || true
           python3 scripts/video/yt_refs.py 14 || true   # 12/13: 잘된 미국주식 쇼츠(참고 영상) 찾기
@@ -31,3 +31,6 @@ jobs:
       - name: 댓글 원문은 저장소 대신 3일짜리 첨부로(영상 작업이 gh run download -n yt-comments 로 받아 뜻만 한 줄로)
         uses: actions/upload-artifact@v4
         with: {name: yt-comments, path: /tmp/yt_comments.json, retention-days: 3, if-no-files-found: ignore}
+      - name: 참고 쇼츠 썸네일 시트(3일 보관)
+        uses: actions/upload-artifact@v4
+        with: {name: ref-thumbs, path: /tmp/ref_thumbs.jpg, retention-days: 3, if-no-files-found: ignore}
