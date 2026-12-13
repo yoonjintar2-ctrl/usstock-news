@@ -1,5 +1,5 @@
 {
- "made": "2026-12-13T04:38:03Z",
+ "made": "2026-12-13T08:53:40Z",
  "range": [
   "2026-11-29",
   "2026-12-13"
@@ -16,7 +16,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 11,
+   "views_now": 27,
    "likes_now": 0,
    "comments_now": 0,
    "sources": {},
@@ -33,7 +33,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 264,
+   "views_now": 273,
    "likes_now": 1,
    "comments_now": 0,
    "sources": {},
@@ -50,7 +50,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 594,
+   "views_now": 604,
    "likes_now": 2,
    "comments_now": 0,
    "sources": {},
@@ -281,10 +281,10 @@
    "sources": {
     "NO_LINK_OTHER": 0,
     "YT_CHANNEL": 2,
-    "YT_SEARCH": 30,
+    "YT_SEARCH": 27,
     "YT_OTHER_PAGE": 9,
     "NOTIFICATION": 2,
-    "SHORTS": 306
+    "SHORTS": 305
    },
    "curve": [
     [
@@ -386,9 +386,9 @@
    "sources": {
     "NO_LINK_OTHER": 0,
     "YT_CHANNEL": 1,
-    "YT_SEARCH": 10,
+    "YT_SEARCH": 7,
     "NOTIFICATION": 1,
-    "SHORTS": 134
+    "SHORTS": 132
    },
    "curve": [
     [
@@ -492,7 +492,7 @@
     "YT_CHANNEL": 1,
     "YT_SEARCH": 6,
     "YT_OTHER_PAGE": 2,
-    "SHORTS": 172
+    "SHORTS": 171
    },
    "curve": [
     [
@@ -695,7 +695,7 @@
    "subs": 0,
    "likes": 3,
    "comments": 0,
-   "views_now": 995,
+   "views_now": 996,
    "likes_now": 3,
    "comments_now": 0,
    "sources": {
@@ -807,7 +807,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 64,
+   "views_now": 66,
    "likes_now": 0,
    "comments_now": 0,
    "sources": {
