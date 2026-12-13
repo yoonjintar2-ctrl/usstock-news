@@ -69,7 +69,7 @@ def chunks_of(narr, maxw=760):
     for ph in [p.strip() for p in re.split(r'(?<=[,.?!])\s+', narr) if p.strip()]:
         cur = []
         for u in units(ph):
-            if cur and (len(' '.join(cur).split()) + len(u.split()) > 4 + (len(u.split()) > 1) * 2 or text_w(' '.join(cur + [u])) > maxw):
+            if cur and (len(disp(' '.join(cur)).split()) + len(disp(u).split()) > 4 or text_w(disp(' '.join(cur + [u]))) > maxw):
                 out.append((' '.join(cur), False)); cur = []
             cur.append(u)
         if cur: out.append((' '.join(cur), True))      # True = 구절 끝(쉼 있음)
