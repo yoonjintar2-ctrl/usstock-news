@@ -1,10 +1,27 @@
 {
- "made": "2026-12-12T21:56:23Z",
+ "made": "2026-12-13T04:32:51Z",
  "range": [
-  "2026-11-28",
-  "2026-12-12"
+  "2026-11-29",
+  "2026-12-13"
  ],
  "videos": [
+  {
+   "id": "WuLdAeMcPwQ",
+   "title": "메모리 1분｜AI 칩 하나에 메모리 288GB? HBM이 뭐길래 1분 정리 #HBM #SK하이닉스 #마이크론 #메모리 #미국주식 #shorts",
+   "published": "2026-12-12T22:57:22Z",
+   "kind": "concept",
+   "views": 0,
+   "avg_pct": 0.0,
+   "avg_sec": 0.0,
+   "subs": 0,
+   "likes": 0,
+   "comments": 0,
+   "views_now": 16,
+   "likes_now": 0,
+   "comments_now": 0,
+   "sources": {},
+   "curve": []
+  },
   {
    "id": "x3ovFVIb0H8",
    "title": "12/12 미장 이슈｜마이크론(MU) +6.6% vs 샌디스크(SNDK) 제자리, 같은 메모리인데 왜 갈렸나 #샌디스크 #미국주식 #shorts",
@@ -16,7 +33,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 225,
+   "views_now": 260,
    "likes_now": 1,
    "comments_now": 0,
    "sources": {},
@@ -33,7 +50,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 541,
+   "views_now": 594,
    "likes_now": 2,
    "comments_now": 0,
    "sources": {},
@@ -50,7 +67,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 374,
+   "views_now": 383,
    "likes_now": 0,
    "comments_now": 0,
    "sources": {
@@ -154,7 +171,7 @@
    "subs": 1,
    "likes": 0,
    "comments": 0,
-   "views_now": 217,
+   "views_now": 218,
    "likes_now": 2,
    "comments_now": 0,
    "sources": {
@@ -258,7 +275,7 @@
    "subs": 0,
    "likes": 1,
    "comments": 0,
-   "views_now": 361,
+   "views_now": 362,
    "likes_now": 1,
    "comments_now": 0,
    "sources": {
@@ -580,89 +597,7 @@
     "YT_SEARCH": 10,
     "YT_OTHER_PAGE": 1,
     "SHORTS": 67
-   },
-   "curve": [
-    [
-     0.01,
-     1.03
-    ],
-    [
-     0.06,
-     0.76
-    ],
-    [
-     0.11,
-     0.58
-    ],
-    [
-     0.16,
-     0.42
-    ],
-    [
-     0.21,
-     0.37
-    ],
-    [
-     0.26,
-     0.37
-    ],
-    [
-     0.31,
-     0.37
-    ],
-    [
-     0.36,
-     0.34
-    ],
-    [
-     0.41,
-     0.34
-    ],
-    [
-     0.46,
-     0.34
-    ],
-    [
-     0.51,
-     0.34
-    ],
-    [
-     0.56,
-     0.34
-    ],
-    [
-     0.61,
-     0.34
-    ],
-    [
-     0.66,
-     0.29
-    ],
-    [
-     0.71,
-     0.29
-    ],
-    [
-     0.76,
-     0.32
-    ],
-    [
-     0.81,
-     0.26
-    ],
-    [
-     0.86,
-     0.26
-    ],
-    [
-     0.91,
-     0.11
-    ],
-    [
-     0.96,
-     0.05
-    ]
-   ]
+   }
   },
   {
    "id": "bMCKPIWpjcI",
@@ -697,7 +632,7 @@
    "subs": 0,
    "likes": 1,
    "comments": 0,
-   "views_now": 45,
+   "views_now": 46,
    "likes_now": 1,
    "comments_now": 0,
    "sources": {
@@ -1130,28 +1065,6 @@
     "NO_LINK_OTHER": 0,
     "NOTIFICATION": 1,
     "SHORTS": 14
-   }
-  },
-  {
-   "id": "Pmb3BWZ15FE",
-   "title": "연준 목표 2%는 CPI가 아니다? PCE 물가 1분 정리 #PCE #CPI #미국주식 #shorts",
-   "published": "2026-11-29T00:09:30Z",
-   "kind": "concept",
-   "views": 117,
-   "avg_pct": 218.5,
-   "avg_sec": 120.0,
-   "subs": 0,
-   "likes": 1,
-   "comments": 0,
-   "views_now": 117,
-   "likes_now": 1,
-   "comments_now": 0,
-   "sources": {
-    "NO_LINK_OTHER": 0,
-    "YT_SEARCH": 3,
-    "YT_OTHER_PAGE": 1,
-    "NOTIFICATION": 2,
-    "SHORTS": 111
    }
   }
  ]
