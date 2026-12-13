@@ -1,0 +1,77 @@
+{
+ "name": "0us1214_1sum",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_00_c1",
+   "text": "마이크론 매출이 일년 새 네 배 넘게 뛸 거라는데, 주가는 꼭대기보다 사십 퍼센트 아래입니다. 십이월 십사일 월요일, 출근길 미장입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_00_c1",
+   "text": "마이크론은 목요일 장 마감 뒤, 한국 시간 금요일 아침에 실적을 냅니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_01_c1",
+   "text": "예상 매출은 육백십팔억 달러, 약 팔십이조 원. 그런데 메모리 꼭대기 걱정에 주가는 육월보다 사십 퍼센트 낮아요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_00_c1",
+   "text": "다음 소식입니다. 오라클은 내일 아침 실적을 냅니다. 부도 보험료가 사상 가장 높아, 에이아이 빚 걱정의 시험대예요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_00_c1",
+   "text": "비트코인은 주말 내내 사만 팔천 달러, 약 육천삼백만 원 근처에서 맴돌았습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_00_c1",
+   "text": "이번 주 가장 큰 일정은 금요일 아침 마이크론 실적. 매출이 네 배 넘게 뛰면, 주가는 따라올까요? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_00_c1",
+   "text": "마이크론 실적에서 볼 숫자는 점심 열두 시 이슈 영상에서 풀어 드릴게요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_01_c1",
+   "text": "매일 아침 일곱 시, 내일도 들고 올게요. 구독! ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_02_c1",
+   "text": "투자 판단과 책임은 본인에게 있습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}

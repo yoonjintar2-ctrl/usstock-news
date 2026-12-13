@@ -1,0 +1,77 @@
+{
+ "name": "0us1214_2top",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "마이크론 매출이 일 년 새 네 배 넘게 뛸 거래요. 그런데 주가는 꼭대기보다 사십 퍼센트 아래. 답은 이번 주 실적에서 나와요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "직전 분기 매출이 오백사십이억 달러, 이번엔 육백십팔억 달러, 약 팔십이조 원이 예상돼요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "실적은 계속 최고인데, 주가는 유월보다 삼십구 점 칠 퍼센트 빠져 있어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "걱정은 메모리 꼭대기예요. 번스타인은 의견을 낮췄고, 머스크도 주가가 메모리값 하락을 말해 준다고 했죠. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "근데 말이죠, 머스크는 '시장은 자주 틀린다'고 덧붙였어요. 앞으로 벌 이익에 비해 주가는 약 네 배예요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_0_c1",
+   "text": "꼭대기라는 쪽과, 아직 싸다는 쪽이 팽팽해요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s06_0_c1",
+   "text": "목요일에 볼 건 세 가지. 매출 육백십팔억 달러, 이익률 팔십육 퍼센트대, 다음 분기 전망이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_0_c1",
+   "text": "네 배 매출에, 빠진 주가도 따라올까요? 댓글로 알려 주세요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_1_c1",
+   "text": "매일 아침 미장 이슈, 구독해 두세요! ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
