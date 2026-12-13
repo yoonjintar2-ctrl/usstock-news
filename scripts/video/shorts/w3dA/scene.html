@@ -91,8 +91,10 @@ const A={
 // ---------------- 상태
 let TL=null,ST=[];const bg=document.getElementById('bg').getContext('2d'),fg=document.getElementById('fg').getContext('2d');
 const IMG={};let ITEMS=[];
-function camFor(s,u){ // 장면 기본 카메라(+느린 흐름)
- const D=19.5*s.zoom*(1-.04*u),yaw=.42+.05*u;const t=new THREE.Vector3(s.k*STEP,1.25,0);
+function punch(s,T){ // 12/13: 줄이 바뀔 때마다 카메라가 살짝 '툭' 당겨졌다 돌아옴(컷 템포 올리기, 참고 영상 평균 2초 컷)
+ if(T===undefined||!s.lines)return 1;let z=1;s.lines.forEach((l,i)=>{if(i==0)return;const a=E.out(seg(T,l.t0-.05,l.t0+.18));z=i%2?lerp(z,.93,a):lerp(z,1,a)});return z}
+function camFor(s,u,T){ // 장면 기본 카메라(+느린 흐름)
+ const D=19.5*s.zoom*(1-.04*u)*punch(s,T),yaw=.42+.05*u;const t=new THREE.Vector3(s.k*STEP,1.25,0);
  return {pos:new THREE.Vector3(t.x+Math.sin(yaw)*D,t.y+D*.36,t.z+Math.cos(yaw)*D),tgt:t}}
 function setCam(p,t,roll=0){cam.position.copy(p);cam.up.set(Math.sin(roll),Math.cos(roll),0);cam.lookAt(t);cam.setViewOffset(W,H,50,150,W,H);cam.updateMatrixWorld();cam.updateProjectionMatrix()}
 function atScreen(s,sx,sy,depth=0){ // 장면 기본 카메라에서 화면 (sx,sy) 가 가리키는 점(타깃 평면 위)
@@ -244,7 +246,7 @@ async function loadImg(src){if(IMG[src]!==undefined)return IMG[src];return IMG[s
 // ---------------- 전환(에셋에 맞춰)
 const TR_IN=.45,TR_OUT=.35;
 function camAt(T){ // 장면/전환에 따른 카메라
- let k=ST.findIndex(s=>T<s.t1);if(k<0)k=ST.length-1;const s=ST[k];const u=seg(T,s.t0,s.t1);let c=camFor(s,u);let roll=0;
+ let k=ST.findIndex(s=>T<s.t1);if(k<0)k=ST.length-1;const s=ST[k];const u=seg(T,s.t0,s.t1);let c=camFor(s,u,T);let roll=0;
  const nx=ST[k+1],pv=ST[k-1];
  // 다음 장면으로 나가는 구간
  if(nx&&T>s.t1-TR_OUT){const w=seg(T,s.t1-TR_OUT,s.t1),tr=nx.tr;

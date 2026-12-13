@@ -258,9 +258,58 @@ def frames():
         if p.wait(): raise SystemExit('frames 실패')
     print('frames', len(os.listdir(px)), '/', n)
 
+
+# ------------------------------------------------------------ 효과음(12/13: 참고 영상 63초에 32곳 — 글자 뜰 때·장면 바뀔 때·강조)
+def _env(n, a=0.004, d=0.08, sr=44100):
+    t = np.arange(n) / sr; return np.minimum(1, t / a) * np.exp(-t / d)
+def sfx_bank(sr=44100):
+    r = np.random.default_rng(7); B = {}
+    n = int(0.09 * sr); t = np.arange(n) / sr
+    B['pop'] = np.sin(2 * np.pi * (700 * t + 4000 * t * t)) * _env(n, .002, .035, sr)
+    n = int(0.03 * sr); t = np.arange(n) / sr
+    B['tick'] = (np.sin(2 * np.pi * 2300 * t) + .4 * np.sin(2 * np.pi * 4100 * t)) * _env(n, .001, .008, sr)
+    n = int(0.42 * sr); t = np.arange(n) / sr; w = r.standard_normal(n)
+    from scipy.signal import butter, sosfilt
+    lo = sosfilt(butter(2, [300, 2500], 'bandpass', fs=sr, output='sos'), w); hi = sosfilt(butter(2, [1500, 7000], 'bandpass', fs=sr, output='sos'), w)
+    m = np.clip(t / t[-1], 0, 1); B['whoosh'] = (lo * (1 - m) + hi * m) * np.sin(np.pi * m) ** 2 * 0.9
+    n = int(0.55 * sr); t = np.arange(n) / sr
+    B['ding'] = (np.sin(2 * np.pi * 1568 * t) + .5 * np.sin(2 * np.pi * 2352 * t) + .25 * np.sin(2 * np.pi * 3136 * t)) * _env(n, .002, .16, sr)
+    for k in B: B[k] = B[k] / (np.abs(B[k]).max() + 1e-9)
+    return B
+def sfx_events(tl):
+    ev = []
+    for s in tl['scenes']:
+        if s['k'] and s['tr']: ev.append((s['t0'] - 0.22, 'whoosh', .55))
+        L = s['lines']; u0 = L[0]['t0'] if L else s['t0']; LL = (L[-1]['t1'] if L else s['t1']) - u0; ty = s['type']; raw = s['raw']
+        if ty == 'stage':
+            for l in L: ev.append((max(0.05, l['t0'] - 0.1), 'pop', .5))
+        elif ty in ('cards', 'react', 'names'):
+            n = min(len(raw.get('rows' if ty == 'names' else 'cards', [])), 4 if ty == 'react' else 3)
+            for i in range(n): ev.append((u0 + .1 + i * (.9 if ty == 'cards' else LL * .18), 'tick', .6))
+        elif ty == 'line':
+            n = len(raw.get('ys', [])) or 2
+            for j, (i, _) in enumerate(raw.get('labels', [])):
+                i = int(i); i = n + i if i < 0 else i; ev.append((u0 + .2 + LL * .5 * i / max(1, n - 1) + .3, 'ding' if j == len(raw['labels']) - 1 else 'tick', .45))
+        elif ty == 'compare': ev.append((u0 + LL * .45, 'pop', .55))
+        elif ty == 'bars':
+            for i in range(min(3, len(raw.get('items', [])))): ev.append((s['t0'] + .3 + i * .35, 'tick', .5))
+        m = s.get('mascot')
+        if m and m['mode'] == 'peek': ev.append((m['t0'], 'pop', .35))
+    return sorted(ev)
+def make_sfx(tl, n_samples, sr=44100, gain_db=-19):
+    B = sfx_bank(sr); out = np.zeros(n_samples, np.float32); g = 10 ** (gain_db / 20)
+    for t, k, v in sfx_events(tl):
+        i = int(t * sr); x = B[k] * v * g; j = min(n_samples, i + len(x))
+        if 0 <= i < n_samples: out[i:j] += x[:j - i]
+    return out
+
 def encode(out):
     tl = json.load(open(TL)); px = os.path.join(OUT, 'px3'); raw = out + '.raw.mp4'
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '30', '-i', f'{px}/%05d.jpg', '-i', os.path.join(OUT, 'mix.wav'),
+    import soundfile as sf
+    a, sr = sf.read(os.path.join(OUT, 'mix.wav'), dtype='float32'); fx = make_sfx(tl, len(a), sr)
+    a = a + (fx[:, None] if a.ndim == 2 else fx); sf.write(os.path.join(OUT, 'mix_fx.wav'), a, sr)
+    print('효과음', len(sfx_events(tl)), '곳')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '30', '-i', f'{px}/%05d.jpg', '-i', os.path.join(OUT, 'mix_fx.wav'),
                     '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p',
                     '-af', 'loudnorm=I=-17:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', out], check=True)
     # 최종 검수: 규격·길이·빈 화면
