@@ -1,10 +1,27 @@
 {
- "made": "2026-12-13T22:05:45Z",
+ "made": "2026-12-14T12:11:09Z",
  "range": [
-  "2026-11-29",
-  "2026-12-13"
+  "2026-11-30",
+  "2026-12-14"
  ],
  "videos": [
+  {
+   "id": "nwjxQfkWT5s",
+   "title": "12/14 미장 이슈｜마이크론(MU) 매출 +355% 예상, 주가는 -40% — 목요일 실적에서 볼 3가지 #마이크론 #미국주식 #shorts",
+   "published": "2026-12-14T03:10:38Z",
+   "kind": "issue",
+   "views": 0,
+   "avg_pct": 0.0,
+   "avg_sec": 0.0,
+   "subs": 0,
+   "likes": 0,
+   "comments": 0,
+   "views_now": 46,
+   "likes_now": 1,
+   "comments_now": 0,
+   "sources": {},
+   "curve": []
+  },
   {
    "id": "3D3_DtJfgx4",
    "title": "12/14 출근길 미장뉴스｜마이크론(MU) 매출 +355% 예상, 주가는 꼭대기보다 -40% — 이번 주 실적 #마이크론 #미국주식 #shorts",
@@ -16,8 +33,8 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 4,
-   "likes_now": 0,
+   "views_now": 197,
+   "likes_now": 2,
    "comments_now": 0,
    "sources": {},
    "curve": []
@@ -33,8 +50,8 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 58,
-   "likes_now": 0,
+   "views_now": 72,
+   "likes_now": 1,
    "comments_now": 0,
    "sources": {},
    "curve": []
@@ -50,8 +67,8 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 291,
-   "likes_now": 1,
+   "views_now": 304,
+   "likes_now": 2,
    "comments_now": 0,
    "sources": {
     "NO_LINK_OTHER": 0,
@@ -154,7 +171,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 624,
+   "views_now": 635,
    "likes_now": 2,
    "comments_now": 0,
    "sources": {
@@ -261,7 +278,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 383,
+   "views_now": 385,
    "likes_now": 0,
    "comments_now": 0,
    "sources": {
@@ -271,7 +288,7 @@
     "YT_SEARCH": 63,
     "YT_OTHER_PAGE": 4,
     "EXT_URL": 1,
-    "SHORTS": 284
+    "SHORTS": 283
    },
    "curve": [
     [
@@ -367,15 +384,14 @@
    "subs": 1,
    "likes": 2,
    "comments": 0,
-   "views_now": 231,
+   "views_now": 233,
    "likes_now": 2,
    "comments_now": 0,
    "sources": {
     "NO_LINK_OTHER": 0,
     "YT_CHANNEL": 6,
-    "YT_SEARCH": 103,
+    "YT_SEARCH": 102,
     "YT_OTHER_PAGE": 2,
-    "EXT_URL": 2,
     "NOTIFICATION": 1,
     "SHORTS": 99
    },
@@ -386,7 +402,7 @@
     ],
     [
      0.06,
-     1.16
+     1.17
     ],
     [
      0.11,
@@ -402,11 +418,11 @@
     ],
     [
      0.26,
-     0.71
+     0.72
     ],
     [
      0.31,
-     0.71
+     0.72
     ],
     [
      0.36,
@@ -418,7 +434,7 @@
     ],
     [
      0.46,
-     0.7
+     0.71
     ],
     [
      0.51,
@@ -438,7 +454,7 @@
     ],
     [
      0.71,
-     0.65
+     0.64
     ],
     [
      0.76,
@@ -446,7 +462,7 @@
     ],
     [
      0.81,
-     0.62
+     0.61
     ],
     [
      0.86,
@@ -467,22 +483,22 @@
    "title": "12/10 미장 이슈｜마이크론(MU) +11.1%, 2년 묶인 자사주 매입 풀렸다 #마이크론 #미국주식 #shorts",
    "published": "2026-12-10T03:10:21Z",
    "kind": "issue",
-   "views": 369,
+   "views": 365,
    "avg_pct": 41.8,
    "avg_sec": 24.0,
    "subs": 1,
    "likes": 1,
    "comments": 0,
-   "views_now": 362,
+   "views_now": 361,
    "likes_now": 1,
    "comments_now": 0,
    "sources": {
     "NO_LINK_OTHER": 0,
     "YT_CHANNEL": 7,
-    "YT_SEARCH": 29,
+    "YT_SEARCH": 28,
     "YT_OTHER_PAGE": 9,
     "NOTIFICATION": 2,
-    "SHORTS": 318
+    "SHORTS": 313
    },
    "curve": [
     [
@@ -572,13 +588,13 @@
    "title": "12/10 출근길 미장뉴스｜마이크론(MU) +11.1%, 자사주 매입 족쇄 풀리자 메모리주 반등 #마이크론 #미국주식 #shorts",
    "published": "2026-12-09T21:54:20Z",
    "kind": "summary",
-   "views": 157,
+   "views": 152,
    "avg_pct": 33.8,
    "avg_sec": 19.0,
    "subs": 0,
    "likes": 1,
    "comments": 0,
-   "views_now": 152,
+   "views_now": 153,
    "likes_now": 1,
    "comments_now": 0,
    "sources": {
@@ -587,96 +603,14 @@
     "YT_SEARCH": 10,
     "NOTIFICATION": 1,
     "SHORTS": 139
-   },
-   "curve": [
-    [
-     0.01,
-     1.02
-    ],
-    [
-     0.06,
-     0.97
-    ],
-    [
-     0.11,
-     0.8
-    ],
-    [
-     0.16,
-     0.61
-    ],
-    [
-     0.21,
-     0.44
-    ],
-    [
-     0.26,
-     0.39
-    ],
-    [
-     0.31,
-     0.32
-    ],
-    [
-     0.36,
-     0.31
-    ],
-    [
-     0.41,
-     0.31
-    ],
-    [
-     0.46,
-     0.27
-    ],
-    [
-     0.51,
-     0.27
-    ],
-    [
-     0.56,
-     0.25
-    ],
-    [
-     0.61,
-     0.24
-    ],
-    [
-     0.66,
-     0.24
-    ],
-    [
-     0.71,
-     0.22
-    ],
-    [
-     0.76,
-     0.2
-    ],
-    [
-     0.81,
-     0.14
-    ],
-    [
-     0.86,
-     0.07
-    ],
-    [
-     0.91,
-     0.05
-    ],
-    [
-     0.96,
-     0.03
-    ]
-   ]
+   }
   },
   {
    "id": "KbFv8gWO1Dc",
    "title": "12/09 미장 이슈｜마이크로소프트(MSFT) +4.0%, 소프트웨어·보안주 반등 이끌어 #마이크로소프트 #미국주식 #shorts",
    "published": "2026-12-09T03:10:20Z",
    "kind": "issue",
-   "views": 182,
+   "views": 181,
    "avg_pct": 77.4,
    "avg_sec": 43.0,
    "subs": 0,
@@ -888,7 +822,7 @@
     "YT_CHANNEL": 4,
     "YT_SEARCH": 47,
     "YT_OTHER_PAGE": 22,
-    "SHORTS": 939
+    "SHORTS": 938
    }
   },
   {
@@ -1121,48 +1055,6 @@
     "NO_LINK_OTHER": 0,
     "YT_SEARCH": 6,
     "SHORTS": 43
-   }
-  },
-  {
-   "id": "AakNmULtaq4",
-   "title": "11/30 미장 이슈②｜비트코인(BTC) 6만 달러 아래, ETF 유출 사상 최대 #비트코인 #미국주식 #shorts",
-   "published": "2026-11-29T23:39:47Z",
-   "kind": "issue",
-   "views": 111,
-   "avg_pct": 44.5,
-   "avg_sec": 26.0,
-   "subs": 0,
-   "likes": 0,
-   "comments": 0,
-   "views_now": 111,
-   "likes_now": 0,
-   "comments_now": 0,
-   "sources": {
-    "NO_LINK_OTHER": 0,
-    "YT_SEARCH": 5,
-    "YT_OTHER_PAGE": 1,
-    "SHORTS": 105
-   }
-  },
-  {
-   "id": "pkfsIxprOqc",
-   "title": "이번 주 미장 달력｜엔비디아(NVDA) 황 청문회·고용보고서… 11/30~12/4 #미국주식 #실적 #shorts",
-   "published": "2026-11-29T22:57:35Z",
-   "kind": "issue",
-   "views": 31,
-   "avg_pct": 255.0,
-   "avg_sec": 147.0,
-   "subs": 0,
-   "likes": 0,
-   "comments": 0,
-   "views_now": 31,
-   "likes_now": 0,
-   "comments_now": 0,
-   "sources": {
-    "NO_LINK_OTHER": 0,
-    "YT_SEARCH": 2,
-    "YT_OTHER_PAGE": 1,
-    "SHORTS": 28
    }
   }
  ]
