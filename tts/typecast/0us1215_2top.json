@@ -1,0 +1,77 @@
+{
+ "name": "0us1215_2top",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "샌디스크가 장중 십 점 사 퍼센트 뛰었어요. 그런데 마감은 영 점 칠 퍼센트. 무슨 일이 있었을까요? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "지난주에만 십육 점 오 퍼센트 빠졌어요. 메모리값 꼭대기 경고와 중국 새 공장 보도 탓이었죠. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "월요일 오전엔 반등이었어요. 하이닉스도 서울에서 삼 퍼센트 넘게 올랐죠. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "근데 말이죠, 오후에 반도체가 통째로 밀렸어요. 엔비디아는 일 년 중 가장 낮은 값. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "마이크론도 육 퍼센트 넘게 올랐다가 하락 마감. 하드디스크 쪽 두 곳만 버텼어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_0_c1",
+   "text": "꼭대기라는 쪽과, 계약 가격이 받쳐 준다는 쪽이 맞서요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s06_0_c1",
+   "text": "답은 금요일 아침 마이크론 실적. 매출 전망 육백십오억 달러, 약 팔십일조 원과 낸드값을 보세요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_0_c1",
+   "text": "장중 십 퍼센트, 다음엔 지켜낼까요? 댓글로 알려 주세요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_1_c1",
+   "text": "매일 아침 미장 이슈, 구독해 두세요! ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
