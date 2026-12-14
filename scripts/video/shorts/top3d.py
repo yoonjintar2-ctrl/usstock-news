@@ -139,7 +139,7 @@ def plan(fix=None):
                 m = dict(mode='peek', t0=round(a, 3), t1=round(b, 3), enter=rng.choice(['peek', 'slide', 'pop']), exit=rng.choice(['hide', 'slide', 'shrink']))
                 last_peek = st
         S.append(dict(k=k, type=ty, t0=round(st, 3), t1=round(st + dur, 3), raw=raw, lines=lines, assets=assets, kind=kind, tr=tr,
-                      mascot=m, zoom=fix.get(f'zoom{k}', 1.0), fs=fix.get(f'fs{k}', 1.0)))
+                      mascot=m, zoom=fix.get(f'zoom{k}', 1.0), fs=fix.get(f'fs{k}', 1.0), lite=bool(fix.get(f'lite{k}'))))
     d = datetime.date.fromisoformat(SP['date'])
     tl = dict(date=SP['date'], total=round(total, 3), header=f"{d.month}/{d.day} 미장 이슈 · 매일 아침", scenes=S,
               note='※ 투자 판단은 본인 책임', seed=SP['date'], mascot_dir=os.path.join(OUT, 'm3d'))
@@ -222,7 +222,7 @@ def summarize(bad):
     g = {}
     for T, w, y in bad: g.setdefault((w, y), []).append(T)
     return sorted(g.items(), key=lambda kv: kv[1][0])
-def qa(max_round=4):
+def qa(max_round=6):
     fix = {}; bad = []
     for rnd in range(max_round):
         tl = plan(fix)
@@ -242,7 +242,10 @@ def qa(max_round=4):
             k = max(s['k'] for s in tl['scenes'] if s['t0'] <= Ts[0]); sc = tl['scenes'][k]
             if '마스코트' in y and sc['mascot'] and sc['mascot']['mode'] == 'peek': fix[f'nopeek{k}'] = 1
             elif '소품' in y and ('zoom', k) not in done:
-                fix[f'zoom{k}'] = round(fix.get(f'zoom{k}', 1.0) * 1.1, 3); done.add(('zoom', k)); over |= fix[f'zoom{k}'] > 1.35
+                if fix.get(f'zoom{k}', 1.0) * 1.1 > 1.35:          # 카메라를 더 못 뺄 때: 꾸밈 소품을 빼고(가벼운 장면) 다시 — 영상 전체를 8비트로 넘기지 않게
+                    if fix.get(f'lite{k}'): over = True
+                    fix[f'lite{k}'] = 1; done.add(('zoom', k)); continue
+                fix[f'zoom{k}'] = round(fix.get(f'zoom{k}', 1.0) * 1.1, 3); done.add(('zoom', k))
             elif ('글자' in y or '상자' in y) and ('fs', k) not in done:
                 fix[f'fs{k}'] = round(fix.get(f'fs{k}', 1.0) * 0.93, 3); done.add(('fs', k)); over |= fix[f'fs{k}'] < 0.8
         if over: print('!! 보정 한도 초과'); break
