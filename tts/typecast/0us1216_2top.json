@@ -1,0 +1,77 @@
+{
+ "name": "0us1216_2top",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "샌디스크가 꼭대기보다 칠십이 퍼센트 빠졌어요. 그런데 제이피모건은 낸드가 먼저 꺾인대요. 왜 하필 낸드일까요? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "간밤에도 사 점 육 퍼센트 빠져 팔십이 달러, 약 십일만 원이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "값은 벌써 갈렸어요. 십일월 디램은 일 점 팔 퍼센트 올랐는데, 낸드는 이십삼 개월 만에 처음 내렸죠. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "제이피모건은 낸드가 먼저 꺾이고, 에이치비엠은 이천이십팔 년까지 오른다고 봤어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "근데 말이죠, 나쁘게만 본 건 아니에요. 값이 꺾여도 이익은 버틴다는 거죠. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_0_c1",
+   "text": "마이크론은 올랐지만, 화요일 서울에선 하이닉스가 장중 오 퍼센트 넘게 밀렸어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s06_0_c1",
+   "text": "답은 금요일 아침 마이크론 실적. 매출 예상 육백십팔억 달러, 약 팔십삼조 원과 낸드값을 보세요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_0_c1",
+   "text": "낸드가 먼저 꺾일까요, 이미 바닥일까요? 댓글로 알려 주세요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_1_c1",
+   "text": "매일 아침 미장 이슈, 구독해 두세요! ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
