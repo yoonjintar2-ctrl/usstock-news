@@ -82,7 +82,7 @@ const A={
   for(const a of[0,.6,-.6]){const r=new THREE.Mesh(new THREE.TorusGeometry(.95*Math.cos(a)+.005,.02,8,64),rm);r.rotation.x=Math.PI/2;r.position.y=1.1+.95*Math.sin(a);g.add(r)}
   const mer=new THREE.Mesh(new THREE.TorusGeometry(.96,.02,8,64),rm);mer.position.y=1.1;g.add(mer);const st=new THREE.Mesh(new THREE.CylinderGeometry(.35,.45,.12,32),M(HX.navy));g.add(st);g.userData.spin=s;g.userData.h=2.1;return g},
  magnifier(){const g=new THREE.Group();const q=new THREE.Group();const r=new THREE.Mesh(new THREE.TorusGeometry(.6,.1,16,48),M(HX.navy));q.add(r);
-  const gl=new THREE.Mesh(new THREE.CircleGeometry(.58,40),M(0xcfe3f5,{op:.55,r:.1}));q.add(gl);const h=rbox(.22,.9,.22,M(HX.coral),.08);h.rotation.z=Math.PI/2;h.position.set(.85,-.6,0);h.rotation.set(0,0,-2.4);q.add(h);
+  const gl=new THREE.Mesh(new THREE.CircleGeometry(.58,40),M(0xcfe3f5,{op:.55,r:.1}));q.add(gl);const h=rbox(.22,.9,.22,M(HX.coral),.08);h.rotation.z=Math.PI/2;h.position.set(.45,-.49,0);h.rotation.set(0,0,-2.4);q.add(h);
   q.position.y=1.2;q.rotation.y=-.3;g.add(q);g.userData.swing=q;g.userData.h=2.0;return g},
  pedestal(c=HX.light){return rbox(1.9,.35,1.9,M(c),.9)},
  card(w,h,c=HX.white){return rbox(w,.14,h,M(c,{r:.75}),.16)}
