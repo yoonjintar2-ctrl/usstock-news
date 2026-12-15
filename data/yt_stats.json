@@ -1,10 +1,27 @@
 {
- "made": "2026-12-14T22:03:18Z",
+ "made": "2026-12-15T12:11:04Z",
  "range": [
-  "2026-11-30",
-  "2026-12-14"
+  "2026-12-01",
+  "2026-12-15"
  ],
  "videos": [
+  {
+   "id": "ZIFBJ-feMfs",
+   "title": "12/15 미장 이슈｜샌디스크(SNDK) 장중 +10.4% → 마감 +0.7%, 메모리 반등은 왜 꺾였나 #샌디스크 #미국주식 #shorts",
+   "published": "2026-12-15T03:10:34Z",
+   "kind": "issue",
+   "views": 0,
+   "avg_pct": 0.0,
+   "avg_sec": 0.0,
+   "subs": 0,
+   "likes": 0,
+   "comments": 0,
+   "views_now": 27,
+   "likes_now": 0,
+   "comments_now": 0,
+   "sources": {},
+   "curve": []
+  },
   {
    "id": "H2JohbEsXaU",
    "title": "12/15 출근길 미장뉴스｜샌디스크(SNDK) 장중 +10% → 마감 +0.7%, 메모리 반등 다 반납 #샌디스크 #미국주식 #shorts",
@@ -16,7 +33,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 3,
+   "views_now": 189,
    "likes_now": 0,
    "comments_now": 0,
    "sources": {},
@@ -33,7 +50,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 112,
+   "views_now": 176,
    "likes_now": 2,
    "comments_now": 0,
    "sources": {},
@@ -50,7 +67,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 361,
+   "views_now": 451,
    "likes_now": 4,
    "comments_now": 0,
    "sources": {},
@@ -67,7 +84,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 78,
+   "views_now": 79,
    "likes_now": 1,
    "comments_now": 0,
    "sources": {
@@ -180,13 +197,12 @@
     "YT_CHANNEL": 4,
     "YT_SEARCH": 142,
     "YT_OTHER_PAGE": 3,
-    "EXT_URL": 1,
     "SHORTS": 128
    },
    "curve": [
     [
      0.01,
-     1.89
+     1.9
     ],
     [
      0.06,
@@ -202,7 +218,7 @@
     ],
     [
      0.21,
-     1.52
+     1.53
     ],
     [
      0.26,
@@ -230,7 +246,7 @@
     ],
     [
      0.56,
-     1.43
+     1.44
     ],
     [
      0.61,
@@ -262,7 +278,7 @@
     ],
     [
      0.96,
-     0.99
+     1.0
     ]
    ]
   },
@@ -286,22 +302,21 @@
     "YT_CHANNEL": 3,
     "YT_SEARCH": 79,
     "YT_OTHER_PAGE": 9,
-    "EXT_URL": 2,
     "NOTIFICATION": 1,
-    "SHORTS": 513
+    "SHORTS": 510
    },
    "curve": [
     [
      0.01,
-     1.1
+     1.09
     ],
     [
      0.06,
-     1.05
+     1.04
     ],
     [
      0.11,
-     0.86
+     0.85
     ],
     [
      0.16,
@@ -341,11 +356,11 @@
     ],
     [
      0.61,
-     0.42
+     0.41
     ],
     [
      0.66,
-     0.38
+     0.37
     ],
     [
      0.71,
@@ -357,11 +372,11 @@
     ],
     [
      0.81,
-     0.3
+     0.29
     ],
     [
      0.86,
-     0.23
+     0.22
     ],
     [
      0.91,
@@ -369,7 +384,7 @@
     ],
     [
      0.96,
-     0.12
+     0.11
     ]
    ]
   },
@@ -378,13 +393,13 @@
    "title": "12/11 미장 이슈｜샌디스크(SNDK) -8.6%, 중국 YMTC 새 공장 4곳 보도 #샌디스크 #미국주식 #shorts",
    "published": "2026-12-11T03:10:23Z",
    "kind": "issue",
-   "views": 386,
+   "views": 385,
    "avg_pct": 50.5,
    "avg_sec": 29.0,
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 387,
+   "views_now": 388,
    "likes_now": 0,
    "comments_now": 0,
    "sources": {
@@ -393,8 +408,7 @@
     "YT_CHANNEL": 8,
     "YT_SEARCH": 64,
     "YT_OTHER_PAGE": 7,
-    "EXT_URL": 1,
-    "SHORTS": 304
+    "SHORTS": 303
    },
    "curve": [
     [
@@ -407,7 +421,7 @@
     ],
     [
      0.11,
-     0.87
+     0.86
     ],
     [
      0.16,
@@ -439,7 +453,7 @@
     ],
     [
      0.51,
-     0.54
+     0.53
     ],
     [
      0.56,
@@ -451,11 +465,11 @@
     ],
     [
      0.66,
-     0.4
+     0.41
     ],
     [
      0.71,
-     0.37
+     0.38
     ],
     [
      0.76,
@@ -463,11 +477,11 @@
     ],
     [
      0.81,
-     0.34
+     0.35
     ],
     [
      0.86,
-     0.34
+     0.35
     ],
     [
      0.91,
@@ -475,7 +489,7 @@
     ],
     [
      0.96,
-     0.13
+     0.14
     ]
    ]
   },
@@ -484,7 +498,7 @@
    "title": "12/11 출근길 미장뉴스｜샌디스크(SNDK) -8.6%, 중국 YMTC 새 공장 보도에 급락 #샌디스크 #미국주식 #shorts",
    "published": "2026-12-10T21:54:31Z",
    "kind": "summary",
-   "views": 223,
+   "views": 220,
    "avg_pct": 67.8,
    "avg_sec": 92.0,
    "subs": 1,
@@ -500,102 +514,20 @@
     "YT_OTHER_PAGE": 2,
     "NOTIFICATION": 1,
     "SHORTS": 106
-   },
-   "curve": [
-    [
-     0.01,
-     1.42
-    ],
-    [
-     0.06,
-     1.14
-    ],
-    [
-     0.11,
-     0.89
-    ],
-    [
-     0.16,
-     0.76
-    ],
-    [
-     0.21,
-     0.74
-    ],
-    [
-     0.26,
-     0.69
-    ],
-    [
-     0.31,
-     0.69
-    ],
-    [
-     0.36,
-     0.69
-    ],
-    [
-     0.41,
-     0.69
-    ],
-    [
-     0.46,
-     0.69
-    ],
-    [
-     0.51,
-     0.68
-    ],
-    [
-     0.56,
-     0.67
-    ],
-    [
-     0.61,
-     0.68
-    ],
-    [
-     0.66,
-     0.65
-    ],
-    [
-     0.71,
-     0.62
-    ],
-    [
-     0.76,
-     0.61
-    ],
-    [
-     0.81,
-     0.59
-    ],
-    [
-     0.86,
-     0.59
-    ],
-    [
-     0.91,
-     0.51
-    ],
-    [
-     0.96,
-     0.44
-    ]
-   ]
+   }
   },
   {
    "id": "l8p2TnD7lIU",
    "title": "12/10 미장 이슈｜마이크론(MU) +11.1%, 2년 묶인 자사주 매입 풀렸다 #마이크론 #미국주식 #shorts",
    "published": "2026-12-10T03:10:21Z",
    "kind": "issue",
-   "views": 367,
-   "avg_pct": 41.8,
-   "avg_sec": 24.0,
+   "views": 361,
+   "avg_pct": 39.9,
+   "avg_sec": 23.0,
    "subs": 1,
    "likes": 1,
    "comments": 0,
-   "views_now": 361,
+   "views_now": 362,
    "likes_now": 1,
    "comments_now": 0,
    "sources": {
@@ -613,12 +545,12 @@
    "published": "2026-12-09T21:54:20Z",
    "kind": "summary",
    "views": 152,
-   "avg_pct": 33.8,
+   "avg_pct": 33.4,
    "avg_sec": 19.0,
    "subs": 0,
    "likes": 1,
    "comments": 0,
-   "views_now": 153,
+   "views_now": 154,
    "likes_now": 1,
    "comments_now": 0,
    "sources": {
@@ -657,8 +589,8 @@
    "published": "2026-12-08T21:53:32Z",
    "kind": "summary",
    "views": 82,
-   "avg_pct": 36.2,
-   "avg_sec": 52.0,
+   "avg_pct": 34.9,
+   "avg_sec": 50.0,
    "subs": 0,
    "likes": 0,
    "comments": 0,
@@ -832,7 +764,7 @@
    "title": "12/5 출근길 미장뉴스｜샌디스크(SNDK) +1.3%, 반도체 -6.4% 속 홀로 올라 #샌디스크 #미국주식 #shorts",
    "published": "2026-12-04T21:55:29Z",
    "kind": "summary",
-   "views": 1013,
+   "views": 1012,
    "avg_pct": 45.1,
    "avg_sec": 27.0,
    "subs": 5,
@@ -1018,67 +950,6 @@
     "YT_CHANNEL": 1,
     "YT_SEARCH": 6,
     "SHORTS": 30
-   }
-  },
-  {
-   "id": "UGdxnD2q96I",
-   "title": "12/01 미장 이슈①｜팔로알토(PANW) +10.1%, 'AI 암호 해독' 소문에 보안주 급등 #팔로알토 #크라우드스트라이크 #미국주식 #shorts",
-   "published": "2026-12-01T01:30:25Z",
-   "kind": "issue",
-   "views": 33,
-   "avg_pct": 33.9,
-   "avg_sec": 19.0,
-   "subs": 0,
-   "likes": 0,
-   "comments": 0,
-   "views_now": 33,
-   "likes_now": 0,
-   "comments_now": 0,
-   "sources": {
-    "NO_LINK_OTHER": 0,
-    "YT_SEARCH": 9,
-    "SHORTS": 24
-   }
-  },
-  {
-   "id": "1OR7QT_wEII",
-   "title": "12/01 미장 이슈②｜알파벳(GOOGL) +7.35%, 앤트로픽 +15.9%… AI 대형주로 돈이 돌아왔다 #알파벳 #구글 #미국주식 #shorts",
-   "published": "2026-12-01T01:03:38Z",
-   "kind": "issue",
-   "views": 58,
-   "avg_pct": 30.1,
-   "avg_sec": 16.0,
-   "subs": 0,
-   "likes": 0,
-   "comments": 0,
-   "views_now": 58,
-   "likes_now": 0,
-   "comments_now": 0,
-   "sources": {
-    "NO_LINK_OTHER": 0,
-    "YT_SEARCH": 2,
-    "YT_OTHER_PAGE": 1,
-    "SHORTS": 55
-   }
-  },
-  {
-   "id": "NUrkjubs5zg",
-   "title": "출근길 미장 1분｜12/01(화) 팔로알토 +10%, 알파벳 +7% 반등 #미국주식 #미장 #shorts",
-   "published": "2026-12-01T00:06:42Z",
-   "kind": "summary",
-   "views": 49,
-   "avg_pct": 50.0,
-   "avg_sec": 31.0,
-   "subs": 0,
-   "likes": 0,
-   "comments": 0,
-   "views_now": 49,
-   "likes_now": 0,
-   "comments_now": 0,
-   "sources": {
-    "NO_LINK_OTHER": 0,
-    "YT_SEARCH": 6,
-    "SHORTS": 43
    }
   }
  ]
