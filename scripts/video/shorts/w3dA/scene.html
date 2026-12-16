@@ -148,7 +148,7 @@ function build(s){
  }else if(ty=='compare'){
   const aA=assets_of(raw.a.join(' '))[0]||'dram',aB=assets_of(raw.b.join(' '))[0]||'nand';
   put(A.pedestal(),CX-170,1000,{id:'pedA',px:250});put(A.pedestal(HX.coral),CX+170,1000,{id:'pedB',px:250,delay:0});
-  const oa=A[aA]();const ob=A[aB]();put(oa,CX-170,1000,{px:210,id:'A'});put(ob,CX+170,1000,{px:210,id:'B'});
+  const oa=A[aA]();const ob=A[aB]();put(oa,CX-170,1000,{px:195,id:'A'});put(ob,CX+170,1000,{px:195,id:'B'});
   s.parts.forEach(p=>{if(p.id=='pedB'||p.id=='B')p.late=true});
   {const sp=s.parts.find(p=>p.id=='pedA').o;const hh=new THREE.Box3().setFromObject(sp,true).max.y;oa.position.y=hh;ob.position.y=hh;}s.parts.forEach(p=>p.base.copy(p.o.position));
  }else if(ty=='cards'||ty=='react'||ty=='names'){
