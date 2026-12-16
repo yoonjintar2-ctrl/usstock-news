@@ -55,7 +55,7 @@ try:
     import glob as _g
     tlp = sorted(_g.glob('/home/claude/pixel_kit/top_*/out/tl.json'), key=os.path.getmtime)[-1]
     tl = json.load(open(tlp)); here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(here, 'shorts'))
-    if abs(tl['total'] - dur) < 1.5:
+    if abs(tl['total'] - dur) < 1.5 and not re.search(r'summary', os.path.basename(src)):
         res['engine'] = '3d'; res['transitions'] = [s_['tr'] for s_ in tl['scenes'] if s_['tr']]
         res['n_sfx'] = tl.get('n_sfx')
 except Exception: pass
