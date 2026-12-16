@@ -1,0 +1,77 @@
+{
+ "name": "0us1217_2top",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "애플과 계약한 마이크론이 칠 점 구 퍼센트 올랐어요. 그런데 계약도 없는 샌디스크는 십일 점 구 퍼센트. 왜일까요? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "계약은 팔십오억 달러, 약 십일조 오천억 원. 애플이 미국에서 만든 디램을 사 가는 거예요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "근데 말이죠, 물건은 이천이십팔 년부터 나가요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "여러 해 치 계약인데, 마이크론 한 분기 예상 매출의 십사 퍼센트쯤이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "샌디스크는 디램이 아니라 낸드 회사예요. 계약보다, 많이 빠진 메모리주가 한꺼번에 반등한 거죠. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_0_c1",
+   "text": "씨게이트와 웨스턴디지털도 십일 퍼센트 넘게 뛰었어요. 중국에 칩을 더 판다는 기대도 겹쳤고요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s06_0_c1",
+   "text": "진짜 답은 내일 아침 마이크론 실적. 예상 매출은 육백십팔억 달러, 약 팔십사조 원이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_0_c1",
+   "text": "이번엔 진짜 반등일까요, 하루짜리일까요? 댓글로 알려 주세요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_1_c1",
+   "text": "매일 아침 미장 이슈, 구독해 두세요! ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
