@@ -203,7 +203,8 @@ function sceneText(s,T){const raw=s.raw,ty=s.type,fs=s.fs;
   return}
  headText(s,T);
  if(ty=='line'){const n=s.lineData.n;(raw.labels||[]).forEach(([i,txt],j)=>{i=+i;if(i<0)i=n+i;const Ti=s.u0+.2+s.L*.5*i/(n-1)+.3;if(T<Ti)return;const a=E.back(seg(T,Ti,Ti+.25));
-   const[px,py]=proj(s.dots[i].getWorldPosition(new THREE.Vector3()));const sz=fit(txt,40*fs,330,'PB');const w=tw(txt,sz,'PB')+44;let x=Math.min(Math.max(px,130+w/2),850-w/2);const y=py-(j%2?-78:78);
+   const[px,py]=proj(s.dots[i].getWorldPosition(new THREE.Vector3()));const sz=fit(txt,40*fs,330,'PB');const w=tw(txt,sz,'PB')+44;let x=Math.min(Math.max(px,130+w/2),850-w/2);let y=py-(j%2?-78:78);
+   {const hit=yy=>s.dots.some((d,m)=>{if(m===i)return false;const[qx,qy]=proj(d.getWorldPosition(new THREE.Vector3()));return Math.abs(qx-x)<w/2+16&&Math.abs(qy-yy)<(sz+30)/2+16});if(hit(y)){const d=Math.sign(py-y),c=[78,112].map(v=>py+d*v).find(v=>!hit(v));if(c)y=c}}// 이름표가 다른 날 점을 덮으면 반대쪽으로
    fg.save();fg.globalAlpha=Math.min(1,a);pill(x,y,w,sz+30,j%2?'#FFFFFF':C.navy,1,j%2?C.navy:null);fg.restore();text('lab'+j,'label',txt,x,y+2,sz,{f:'PB',c:j%2?C.navy:'#FFFFFF',a:Math.min(1,a),anchor:'chart'});if(a>=1)ITEMS.push({id:'labbox'+j,kind:'box',anchor:'chart',box:[x-w/2,y-(sz+30)/2,x+w/2,y+(sz+30)/2]})});
   if(raw.foot){const Tf=s.lines.length>1?s.lines[1].t0:s.u0+s.L*.72;if(T>Tf){const a=E.out(seg(T,Tf,Tf+.3));const sz=fit(raw.foot,42*fs,640,'PB');text('foot','text',raw.foot,CX,1205,sz,{f:'PB',c:C.coral,a})}}}
  if(ty=='compare'){const[a,b]=[raw.a,raw.b];const k=E.out(seg(T,s.t0+.3,s.t0+.7)),k2=E.out(seg(T,s.u0+s.L*.45,s.u0+s.L*.45+.35));
