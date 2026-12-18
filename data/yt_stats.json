@@ -1,10 +1,27 @@
 {
- "made": "2026-12-17T21:54:44Z",
+ "made": "2026-12-18T12:11:25Z",
  "range": [
-  "2026-12-03",
-  "2026-12-17"
+  "2026-12-04",
+  "2026-12-18"
  ],
  "videos": [
+  {
+   "id": "LlspjSjjVo0",
+   "title": "12/18 미장 이슈｜마이크론(MU) 매출 4.7배 신기록, 그런데 발표 직후 -5%… 왜? #마이크론 #샌디스크 #미국주식 #shorts",
+   "published": "2026-12-18T03:10:17Z",
+   "kind": "issue",
+   "views": 0,
+   "avg_pct": 0.0,
+   "avg_sec": 0.0,
+   "subs": 0,
+   "likes": 0,
+   "comments": 0,
+   "views_now": 67,
+   "likes_now": 1,
+   "comments_now": 0,
+   "sources": {},
+   "curve": []
+  },
   {
    "id": "kPUWKx7L46A",
    "title": "12/18 출근길 미장뉴스｜마이크론(MU) 시간외 -5%, 매출 4.7배 신기록인데 왜? #마이크론 #미국주식 #shorts",
@@ -16,7 +33,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 0,
+   "views_now": 84,
    "likes_now": 0,
    "comments_now": 0,
    "sources": {},
@@ -33,7 +50,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 19,
+   "views_now": 35,
    "likes_now": 1,
    "comments_now": 3,
    "sources": {},
@@ -50,7 +67,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 32,
+   "views_now": 33,
    "likes_now": 1,
    "comments_now": 0,
    "sources": {},
@@ -67,7 +84,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 177,
+   "views_now": 181,
    "likes_now": 0,
    "comments_now": 0,
    "sources": {
@@ -286,7 +303,6 @@
     "YT_CHANNEL": 4,
     "YT_SEARCH": 83,
     "YT_OTHER_PAGE": 1,
-    "EXT_URL": 3,
     "NOTIFICATION": 5,
     "SHORTS": 142
    },
@@ -301,19 +317,19 @@
     ],
     [
      0.11,
-     1.17
+     1.18
     ],
     [
      0.16,
-     1.07
+     1.09
     ],
     [
      0.21,
-     1.03
+     1.04
     ],
     [
      0.26,
-     0.97
+     0.98
     ],
     [
      0.31,
@@ -321,31 +337,31 @@
     ],
     [
      0.36,
-     0.88
+     0.89
     ],
     [
      0.41,
-     0.86
+     0.87
     ],
     [
      0.46,
-     0.85
+     0.86
     ],
     [
      0.51,
-     0.82
+     0.83
     ],
     [
      0.56,
-     0.8
-    ],
-    [
-     0.61,
      0.81
     ],
     [
+     0.61,
+     0.82
+    ],
+    [
      0.66,
-     0.79
+     0.8
     ],
     [
      0.71,
@@ -392,9 +408,8 @@
     "YT_CHANNEL": 1,
     "YT_SEARCH": 41,
     "YT_OTHER_PAGE": 7,
-    "EXT_URL": 1,
     "NOTIFICATION": 1,
-    "SHORTS": 327
+    "SHORTS": 325
    },
    "curve": [
     [
@@ -411,7 +426,7 @@
     ],
     [
      0.16,
-     0.74
+     0.73
     ],
     [
      0.21,
@@ -419,19 +434,19 @@
     ],
     [
      0.26,
-     0.59
+     0.58
     ],
     [
      0.31,
-     0.56
-    ],
-    [
-     0.36,
      0.55
     ],
     [
+     0.36,
+     0.54
+    ],
+    [
      0.41,
-     0.51
+     0.5
     ],
     [
      0.46,
@@ -447,7 +462,7 @@
     ],
     [
      0.61,
-     0.4
+     0.39
     ],
     [
      0.66,
@@ -455,7 +470,7 @@
     ],
     [
      0.71,
-     0.35
+     0.34
     ],
     [
      0.76,
@@ -484,7 +499,7 @@
    "title": "12/14 미장 이슈｜마이크론(MU) 매출 +355% 예상, 주가는 -40% — 목요일 실적에서 볼 3가지 #마이크론 #미국주식 #shorts",
    "published": "2026-12-14T03:10:38Z",
    "kind": "issue",
-   "views": 198,
+   "views": 197,
    "avg_pct": 72.2,
    "avg_sec": 40.0,
    "subs": 0,
@@ -499,98 +514,16 @@
     "YT_SEARCH": 28,
     "YT_OTHER_PAGE": 2,
     "NOTIFICATION": 1,
-    "SHORTS": 164
-   },
-   "curve": [
-    [
-     0.01,
-     1.3
-    ],
-    [
-     0.06,
-     1.24
-    ],
-    [
-     0.11,
-     1.06
-    ],
-    [
-     0.16,
-     0.99
-    ],
-    [
-     0.21,
-     0.93
-    ],
-    [
-     0.26,
-     0.8
-    ],
-    [
-     0.31,
-     0.76
-    ],
-    [
-     0.36,
-     0.74
-    ],
-    [
-     0.41,
-     0.71
-    ],
-    [
-     0.46,
-     0.71
-    ],
-    [
-     0.51,
-     0.66
-    ],
-    [
-     0.56,
-     0.65
-    ],
-    [
-     0.61,
-     0.65
-    ],
-    [
-     0.66,
-     0.64
-    ],
-    [
-     0.71,
-     0.69
-    ],
-    [
-     0.76,
-     0.64
-    ],
-    [
-     0.81,
-     0.57
-    ],
-    [
-     0.86,
-     0.57
-    ],
-    [
-     0.91,
-     0.54
-    ],
-    [
-     0.96,
-     0.38
-    ]
-   ]
+    "SHORTS": 162
+   }
   },
   {
    "id": "3D3_DtJfgx4",
    "title": "12/14 출근길 미장뉴스｜마이크론(MU) 매출 +355% 예상, 주가는 꼭대기보다 -40% — 이번 주 실적 #마이크론 #미국주식 #shorts",
    "published": "2026-12-13T21:53:11Z",
    "kind": "summary",
-   "views": 477,
-   "avg_pct": 48.5,
+   "views": 474,
+   "avg_pct": 48.6,
    "avg_sec": 27.0,
    "subs": 1,
    "likes": 4,
@@ -602,9 +535,9 @@
     "NO_LINK_OTHER": 0,
     "SUBSCRIBER": 1,
     "YT_SEARCH": 16,
-    "YT_OTHER_PAGE": 9,
+    "YT_OTHER_PAGE": 10,
     "NOTIFICATION": 1,
-    "SHORTS": 447
+    "SHORTS": 445
    }
   },
   {
@@ -640,7 +573,7 @@
    "subs": 0,
    "likes": 2,
    "comments": 0,
-   "views_now": 316,
+   "views_now": 317,
    "likes_now": 2,
    "comments_now": 0,
    "sources": {
@@ -703,9 +636,9 @@
    "title": "12/11 출근길 미장뉴스｜샌디스크(SNDK) -8.6%, 중국 YMTC 새 공장 보도에 급락 #샌디스크 #미국주식 #shorts",
    "published": "2026-12-10T21:54:31Z",
    "kind": "summary",
-   "views": 244,
-   "avg_pct": 65.2,
-   "avg_sec": 89.0,
+   "views": 245,
+   "avg_pct": 66.0,
+   "avg_sec": 90.0,
    "subs": 2,
    "likes": 2,
    "comments": 0,
@@ -986,52 +919,6 @@
     "YT_SEARCH": 48,
     "YT_OTHER_PAGE": 22,
     "SHORTS": 938
-   }
-  },
-  {
-   "id": "J_IqX1e36Uk",
-   "title": "12/04 미장 이슈｜샌디스크(SNDK) +12.4%, 골드만 '메모리 부족 2027년까지' #샌디스크 #마이크론 #미국주식 #shorts",
-   "published": "2026-12-03T23:07:09Z",
-   "kind": "issue",
-   "views": 298,
-   "avg_pct": 52.7,
-   "avg_sec": 31.0,
-   "subs": 2,
-   "likes": 0,
-   "comments": 0,
-   "views_now": 298,
-   "likes_now": 0,
-   "comments_now": 0,
-   "sources": {
-    "NO_LINK_OTHER": 0,
-    "YT_CHANNEL": 2,
-    "YT_SEARCH": 86,
-    "YT_OTHER_PAGE": 6,
-    "NOTIFICATION": 2,
-    "SHORTS": 202
-   }
-  },
-  {
-   "id": "AEthi35bOzQ",
-   "title": "샌디스크(SNDK) +12.4%, 골드만 메모리 전망에 반등｜12/4 출근길 미장 #샌디스크 #미국주식 #shorts",
-   "published": "2026-12-03T21:56:59Z",
-   "kind": "summary",
-   "views": 66,
-   "avg_pct": 35.2,
-   "avg_sec": 48.0,
-   "subs": 0,
-   "likes": 0,
-   "comments": 0,
-   "views_now": 66,
-   "likes_now": 0,
-   "comments_now": 0,
-   "sources": {
-    "NO_LINK_OTHER": 0,
-    "SUBSCRIBER": 1,
-    "YT_CHANNEL": 3,
-    "YT_SEARCH": 19,
-    "YT_OTHER_PAGE": 2,
-    "SHORTS": 41
    }
   }
  ]
