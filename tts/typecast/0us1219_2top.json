@@ -1,0 +1,77 @@
+{
+ "name": "0us1219_2top",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "신기록 실적 다음 날, 마이크론이 육 점 이 퍼센트 빠졌어요. 나스닥은 올랐는데, 왜일까요? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "장중엔 십일 퍼센트까지 밀렸다가 절반쯤 되찾았어요. 종가는 팔백육 달러, 약 백팔만 원. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "같은 날 나스닥은 일 점 구 퍼센트 올랐어요. 메모리만 거꾸로 간 거죠. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "실적은 역대 최대였지만, 기대가 너무 높았고 이익률 걱정이 나왔다는 보도예요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "근데 말이죠, 우리 샌디스크도 같이 빠졌어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_0_c1",
+   "text": "샌디스크는 사 점 사 퍼센트 빠진 구십이 달러, 약 십이만 사천 원. 웨스턴디지털과 씨게이트도 내렸어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s06_0_c1",
+   "text": "그래도 마이크론은 이번 주 월요일보다 아직 팔 점 오 퍼센트 위예요. 한 주로 보면 오른 셈이죠. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_0_c1",
+   "text": "메모리만 빠진 하루, 쉬어 가기일까요, 방향이 바뀐 걸까요? 댓글로 알려 주세요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_1_c1",
+   "text": "매일 아침 미장 이슈, 구독해 두세요! ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
