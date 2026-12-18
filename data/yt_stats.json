@@ -1,10 +1,27 @@
 {
- "made": "2026-12-18T12:11:25Z",
+ "made": "2026-12-18T21:53:35Z",
  "range": [
   "2026-12-04",
   "2026-12-18"
  ],
  "videos": [
+  {
+   "id": "UNoNs2MMul8",
+   "title": "12/19 출근길 미장뉴스｜마이크론(MU) -6.2%, 신기록 실적 다음 날 메모리만 빠졌다 #마이크론 #미국주식 #shorts",
+   "published": "2026-12-18T21:53:04Z",
+   "kind": "summary",
+   "views": 0,
+   "avg_pct": 0.0,
+   "avg_sec": 0.0,
+   "subs": 0,
+   "likes": 0,
+   "comments": 0,
+   "views_now": 0,
+   "likes_now": 0,
+   "comments_now": 0,
+   "sources": {},
+   "curve": []
+  },
   {
    "id": "LlspjSjjVo0",
    "title": "12/18 미장 이슈｜마이크론(MU) 매출 4.7배 신기록, 그런데 발표 직후 -5%… 왜? #마이크론 #샌디스크 #미국주식 #shorts",
@@ -16,7 +33,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 67,
+   "views_now": 105,
    "likes_now": 1,
    "comments_now": 0,
    "sources": {},
@@ -33,7 +50,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 84,
+   "views_now": 89,
    "likes_now": 0,
    "comments_now": 0,
    "sources": {},
@@ -44,16 +61,21 @@
    "title": "12/17 미장 이슈｜마이크론(MU) +7.9%, 애플과 85억 달러 계약… 왜 샌디스크가 더 뛰었나 #마이크론 #샌디스크 #미국주식 #shorts",
    "published": "2026-12-17T03:10:03Z",
    "kind": "issue",
-   "views": 0,
-   "avg_pct": 0.0,
-   "avg_sec": 0.0,
+   "views": 12,
+   "avg_pct": 108.9,
+   "avg_sec": 65.0,
    "subs": 0,
-   "likes": 0,
-   "comments": 0,
-   "views_now": 35,
+   "likes": 1,
+   "comments": 1,
+   "views_now": 38,
    "likes_now": 1,
    "comments_now": 3,
-   "sources": {},
+   "sources": {
+    "NO_LINK_OTHER": 0,
+    "YT_CHANNEL": 2,
+    "YT_SEARCH": 5,
+    "SHORTS": 5
+   },
    "curve": []
   },
   {
@@ -61,121 +83,208 @@
    "title": "12/17 출근길 미장뉴스｜샌디스크(SNDK) +11.9%, 애플 계약은 마이크론이 땄는데 더 뛰었다 #샌디스크 #미국주식 #shorts",
    "published": "2026-12-16T21:56:07Z",
    "kind": "summary",
-   "views": 0,
-   "avg_pct": 0.0,
-   "avg_sec": 0.0,
+   "views": 31,
+   "avg_pct": 45.5,
+   "avg_sec": 26.0,
    "subs": 0,
-   "likes": 0,
+   "likes": 1,
    "comments": 0,
-   "views_now": 33,
+   "views_now": 34,
    "likes_now": 1,
    "comments_now": 0,
-   "sources": {},
-   "curve": []
+   "sources": {
+    "NO_LINK_OTHER": 0,
+    "YT_CHANNEL": 1,
+    "YT_SEARCH": 4,
+    "YT_OTHER_PAGE": 1,
+    "SHORTS": 25
+   },
+   "curve": [
+    [
+     0.01,
+     1.1
+    ],
+    [
+     0.06,
+     1.0
+    ],
+    [
+     0.11,
+     0.81
+    ],
+    [
+     0.16,
+     0.76
+    ],
+    [
+     0.21,
+     0.76
+    ],
+    [
+     0.26,
+     0.62
+    ],
+    [
+     0.31,
+     0.52
+    ],
+    [
+     0.36,
+     0.52
+    ],
+    [
+     0.41,
+     0.48
+    ],
+    [
+     0.46,
+     0.43
+    ],
+    [
+     0.51,
+     0.43
+    ],
+    [
+     0.56,
+     0.43
+    ],
+    [
+     0.61,
+     0.43
+    ],
+    [
+     0.66,
+     0.43
+    ],
+    [
+     0.71,
+     0.38
+    ],
+    [
+     0.76,
+     0.38
+    ],
+    [
+     0.81,
+     0.24
+    ],
+    [
+     0.86,
+     0.1
+    ],
+    [
+     0.91,
+     0.1
+    ],
+    [
+     0.96,
+     0.1
+    ]
+   ]
   },
   {
    "id": "ykuMstX0HVw",
    "title": "12/16 미장 이슈｜샌디스크(SNDK) 고점 대비 -72%, JP모건은 왜 '낸드가 먼저 꺾인다' 했나 #샌디스크 #미국주식 #shorts",
    "published": "2026-12-16T03:10:15Z",
    "kind": "issue",
-   "views": 34,
-   "avg_pct": 69.0,
-   "avg_sec": 41.0,
+   "views": 170,
+   "avg_pct": 164.9,
+   "avg_sec": 98.0,
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 181,
+   "views_now": 184,
    "likes_now": 0,
    "comments_now": 0,
    "sources": {
     "NO_LINK_OTHER": 0,
-    "YT_CHANNEL": 1,
-    "YT_SEARCH": 16,
+    "YT_CHANNEL": 3,
+    "YT_SEARCH": 77,
     "YT_OTHER_PAGE": 2,
     "EXT_URL": 1,
-    "NOTIFICATION": 1,
-    "SHORTS": 13
+    "NOTIFICATION": 2,
+    "SHORTS": 85
    },
    "curve": [
     [
      0.01,
-     1.16
+     2.1
     ],
     [
      0.06,
-     0.95
+     1.99
     ],
     [
      0.11,
-     0.95
+     1.92
     ],
     [
      0.16,
-     0.89
+     1.86
     ],
     [
      0.21,
-     0.68
+     1.78
     ],
     [
      0.26,
-     0.63
+     1.7
     ],
     [
      0.31,
-     0.68
+     1.7
     ],
     [
      0.36,
-     0.74
+     1.7
     ],
     [
      0.41,
-     0.74
+     1.68
     ],
     [
      0.46,
-     0.74
+     1.66
     ],
     [
      0.51,
-     0.74
+     1.66
     ],
     [
      0.56,
-     0.74
+     1.65
     ],
     [
      0.61,
-     0.74
+     1.63
     ],
     [
      0.66,
-     0.74
+     1.63
     ],
     [
      0.71,
-     0.63
+     1.59
     ],
     [
      0.76,
-     0.63
+     1.62
     ],
     [
      0.81,
-     0.58
+     1.59
     ],
     [
      0.86,
-     0.58
+     1.56
     ],
     [
      0.91,
-     0.42
+     1.47
     ],
     [
      0.96,
-     0.32
+     1.27
     ]
    ]
   },
@@ -184,27 +293,27 @@
    "title": "12/16 출근길 미장뉴스｜샌디스크(SNDK) -4.6%, 고점 대비 -72%… JP모건 '낸드가 먼저 꺾인다' #샌디스크 #미국주식 #shorts",
    "published": "2026-12-15T21:54:06Z",
    "kind": "summary",
-   "views": 162,
-   "avg_pct": 75.0,
-   "avg_sec": 45.0,
+   "views": 268,
+   "avg_pct": 64.8,
+   "avg_sec": 38.0,
    "subs": 1,
-   "likes": 1,
+   "likes": 2,
    "comments": 1,
    "views_now": 271,
    "likes_now": 2,
    "comments_now": 2,
    "sources": {
     "NO_LINK_OTHER": 0,
-    "YT_CHANNEL": 9,
-    "YT_SEARCH": 57,
-    "YT_OTHER_PAGE": 4,
+    "YT_CHANNEL": 10,
+    "YT_SEARCH": 75,
+    "YT_OTHER_PAGE": 6,
     "EXT_URL": 1,
-    "SHORTS": 91
+    "SHORTS": 176
    },
    "curve": [
     [
      0.01,
-     1.17
+     1.15
     ],
     [
      0.06,
@@ -212,75 +321,75 @@
     ],
     [
      0.11,
-     1.04
+     0.97
     ],
     [
      0.16,
-     0.89
+     0.82
     ],
     [
      0.21,
-     0.89
+     0.8
     ],
     [
      0.26,
-     0.89
+     0.8
     ],
     [
      0.31,
-     0.87
-    ],
-    [
-     0.36,
-     0.85
-    ],
-    [
-     0.41,
-     0.84
-    ],
-    [
-     0.46,
      0.77
     ],
     [
+     0.36,
+     0.74
+    ],
+    [
+     0.41,
+     0.7
+    ],
+    [
+     0.46,
+     0.65
+    ],
+    [
      0.51,
-     0.73
+     0.63
     ],
     [
      0.56,
-     0.73
+     0.61
     ],
     [
      0.61,
-     0.71
+     0.58
     ],
     [
      0.66,
-     0.7
+     0.57
     ],
     [
      0.71,
-     0.71
+     0.57
     ],
     [
      0.76,
-     0.7
+     0.56
     ],
     [
      0.81,
-     0.62
+     0.5
     ],
     [
      0.86,
-     0.48
+     0.37
     ],
     [
      0.91,
-     0.44
+     0.33
     ],
     [
      0.96,
-     0.43
+     0.32
     ]
    ]
   },
@@ -289,9 +398,9 @@
    "title": "12/15 미장 이슈｜샌디스크(SNDK) 장중 +10.4% → 마감 +0.7%, 메모리 반등은 왜 꺾였나 #샌디스크 #미국주식 #shorts",
    "published": "2026-12-15T03:10:34Z",
    "kind": "issue",
-   "views": 238,
-   "avg_pct": 86.5,
-   "avg_sec": 49.0,
+   "views": 251,
+   "avg_pct": 83.4,
+   "avg_sec": 47.0,
    "subs": 0,
    "likes": 4,
    "comments": 0,
@@ -304,88 +413,88 @@
     "YT_SEARCH": 83,
     "YT_OTHER_PAGE": 1,
     "NOTIFICATION": 5,
-    "SHORTS": 142
+    "SHORTS": 155
    },
    "curve": [
     [
      0.01,
-     1.4
+     1.38
     ],
     [
      0.06,
-     1.31
+     1.29
     ],
     [
      0.11,
-     1.18
+     1.17
     ],
     [
      0.16,
-     1.09
-    ],
-    [
-     0.21,
      1.04
     ],
     [
+     0.21,
+     0.99
+    ],
+    [
      0.26,
-     0.98
+     0.94
     ],
     [
      0.31,
-     0.91
+     0.88
     ],
     [
      0.36,
-     0.89
+     0.85
     ],
     [
      0.41,
-     0.87
-    ],
-    [
-     0.46,
-     0.86
-    ],
-    [
-     0.51,
      0.83
     ],
     [
-     0.56,
-     0.81
-    ],
-    [
-     0.61,
+     0.46,
      0.82
     ],
     [
-     0.66,
-     0.8
+     0.51,
+     0.79
     ],
     [
-     0.71,
-     0.77
-    ],
-    [
-     0.76,
+     0.56,
      0.78
     ],
     [
-     0.81,
+     0.61,
+     0.79
+    ],
+    [
+     0.66,
      0.77
     ],
     [
-     0.86,
+     0.71,
+     0.74
+    ],
+    [
+     0.76,
      0.75
     ],
     [
-     0.91,
+     0.81,
+     0.74
+    ],
+    [
+     0.86,
      0.72
     ],
     [
+     0.91,
+     0.7
+    ],
+    [
      0.96,
-     0.5
+     0.47
     ]
    ]
   },
@@ -394,8 +503,8 @@
    "title": "12/15 출근길 미장뉴스｜샌디스크(SNDK) 장중 +10% → 마감 +0.7%, 메모리 반등 다 반납 #샌디스크 #미국주식 #shorts",
    "published": "2026-12-14T21:53:09Z",
    "kind": "summary",
-   "views": 378,
-   "avg_pct": 47.1,
+   "views": 389,
+   "avg_pct": 46.1,
    "avg_sec": 27.0,
    "subs": 1,
    "likes": 0,
@@ -409,97 +518,15 @@
     "YT_SEARCH": 41,
     "YT_OTHER_PAGE": 7,
     "NOTIFICATION": 1,
-    "SHORTS": 325
-   },
-   "curve": [
-    [
-     0.01,
-     1.08
-    ],
-    [
-     0.06,
-     1.05
-    ],
-    [
-     0.11,
-     0.91
-    ],
-    [
-     0.16,
-     0.73
-    ],
-    [
-     0.21,
-     0.65
-    ],
-    [
-     0.26,
-     0.58
-    ],
-    [
-     0.31,
-     0.55
-    ],
-    [
-     0.36,
-     0.54
-    ],
-    [
-     0.41,
-     0.5
-    ],
-    [
-     0.46,
-     0.47
-    ],
-    [
-     0.51,
-     0.43
-    ],
-    [
-     0.56,
-     0.41
-    ],
-    [
-     0.61,
-     0.39
-    ],
-    [
-     0.66,
-     0.35
-    ],
-    [
-     0.71,
-     0.34
-    ],
-    [
-     0.76,
-     0.31
-    ],
-    [
-     0.81,
-     0.26
-    ],
-    [
-     0.86,
-     0.21
-    ],
-    [
-     0.91,
-     0.14
-    ],
-    [
-     0.96,
-     0.1
-    ]
-   ]
+    "SHORTS": 336
+   }
   },
   {
    "id": "nwjxQfkWT5s",
    "title": "12/14 미장 이슈｜마이크론(MU) 매출 +355% 예상, 주가는 -40% — 목요일 실적에서 볼 3가지 #마이크론 #미국주식 #shorts",
    "published": "2026-12-14T03:10:38Z",
    "kind": "issue",
-   "views": 197,
+   "views": 199,
    "avg_pct": 72.2,
    "avg_sec": 40.0,
    "subs": 0,
@@ -511,7 +538,7 @@
    "sources": {
     "NO_LINK_OTHER": 0,
     "YT_CHANNEL": 2,
-    "YT_SEARCH": 28,
+    "YT_SEARCH": 30,
     "YT_OTHER_PAGE": 2,
     "NOTIFICATION": 1,
     "SHORTS": 162
@@ -567,19 +594,19 @@
    "title": "12/12 미장 이슈｜마이크론(MU) +6.6% vs 샌디스크(SNDK) 제자리, 같은 메모리인데 왜 갈렸나 #샌디스크 #미국주식 #shorts",
    "published": "2026-12-12T03:10:04Z",
    "kind": "issue",
-   "views": 311,
-   "avg_pct": 127.6,
-   "avg_sec": 74.0,
+   "views": 316,
+   "avg_pct": 126.5,
+   "avg_sec": 73.0,
    "subs": 0,
    "likes": 2,
    "comments": 0,
-   "views_now": 317,
+   "views_now": 319,
    "likes_now": 2,
    "comments_now": 0,
    "sources": {
     "NO_LINK_OTHER": 0,
     "YT_CHANNEL": 4,
-    "YT_SEARCH": 164,
+    "YT_SEARCH": 169,
     "YT_OTHER_PAGE": 3,
     "SHORTS": 140
    }
@@ -619,7 +646,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 390,
+   "views_now": 391,
    "likes_now": 0,
    "comments_now": 0,
    "sources": {
@@ -636,7 +663,7 @@
    "title": "12/11 출근길 미장뉴스｜샌디스크(SNDK) -8.6%, 중국 YMTC 새 공장 보도에 급락 #샌디스크 #미국주식 #shorts",
    "published": "2026-12-10T21:54:31Z",
    "kind": "summary",
-   "views": 245,
+   "views": 249,
    "avg_pct": 66.0,
    "avg_sec": 90.0,
    "subs": 2,
@@ -649,7 +676,7 @@
     "NO_LINK_OTHER": 0,
     "SUBSCRIBER": 1,
     "YT_CHANNEL": 6,
-    "YT_SEARCH": 129,
+    "YT_SEARCH": 133,
     "YT_OTHER_PAGE": 2,
     "NOTIFICATION": 1,
     "SHORTS": 106
@@ -794,7 +821,7 @@
    "title": "12/07 미장 이슈｜비트코인(BTC) 4만 833달러, 주말 -12.3% 보안 공포 #비트코인 #미국주식 #shorts",
    "published": "2026-12-07T03:10:25Z",
    "kind": "issue",
-   "views": 294,
+   "views": 295,
    "avg_pct": 55.9,
    "avg_sec": 33.0,
    "subs": 0,
@@ -806,7 +833,7 @@
    "sources": {
     "NO_LINK_OTHER": 0,
     "YT_CHANNEL": 3,
-    "YT_SEARCH": 7,
+    "YT_SEARCH": 8,
     "YT_OTHER_PAGE": 4,
     "SHORTS": 280
    }
@@ -866,7 +893,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 12,
+   "views_now": 13,
    "likes_now": 0,
    "comments_now": 0,
    "sources": {
