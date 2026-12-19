@@ -1,0 +1,77 @@
+{
+ "name": "0us1220_3concept",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "매출이 일 년 새 네 배 넘게 뛴 샌디스크, 근데 디램은 하나도 안 만들어요. 그럼 메모리 회사일까요? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "디램은 일하는 책상이라 전원을 끄면 지워지고, 낸드는 서랍이라 꺼도 남아요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "휴대폰 사진, 컴퓨터 에스에스디, 유에스비가 전부 낸드예요. 샌디스크가 파는 게 이거죠. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "근데 말이죠, 샌디스크는 작년 이월 웨스턴디지털에서 갈라져 나와 낸드만 만들어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "낸드 매출로는 삼성, 에스케이, 키옥시아, 마이크론 다음 세계 오 위, 점유율 약 십일 퍼센트예요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_0_c1",
+   "text": "분기 매출은 일 년 전 이십삼억 달러에서 백십억 달러, 약 십오조 원으로 사 점 팔 배가 됐어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s06_0_c1",
+   "text": "에이아이가 쓰는 데이터를 쌓는 창고, 데이터센터 에스에스디가 매출의 절반 가까이가 됐거든요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_0_c1",
+   "text": "다만 낸드 하나에 기대는 만큼, 낸드 값이 꺾이면 주가도 더 크게 흔들릴 수 있어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s08_0_c1",
+   "text": "그래서 답은, 네! 낸드 전문 메모리 회사예요. 다음엔 뭐가 궁금하세요? 매일 아침 일곱 시, 구독! ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
