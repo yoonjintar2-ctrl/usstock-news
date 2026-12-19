@@ -1,1 +1,1 @@
-{"fetched_utc": "2026-12-18T23:40:59", "last_session": "2026-12-18", "missing": [], "via": "cnbc", "fail": {}}
+{"fetched_utc": "2026-12-19T00:29:41", "last_session": "2026-12-18", "missing": ["GC=F", "GLD", "HOOD", "IBIT"], "via": "cnbc", "fail": {"GC=F": "yahoo 429", "GLD": "yahoo 429", "HOOD": "yahoo 429", "IBIT": "yahoo 429", "TMO": "yahoo 429", "CAT": "yahoo 429", "AMAT": "yahoo 429", "GS": "yahoo 429"}}

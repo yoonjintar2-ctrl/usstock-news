@@ -1,3 +1,11 @@
+FAIL GC=F yahoo 429
+FAIL GC=F yahoo 429
+FAIL GLD yahoo 429
+FAIL GLD yahoo 429
+FAIL HOOD yahoo 429
+FAIL HOOD yahoo 429
+FAIL IBIT yahoo 429
+FAIL IBIT yahoo 429
 당일 봉 보충 AAPL 2026-12-18
 당일 봉 보충 ADBE 2026-12-18
 당일 봉 보충 AMD 2026-12-18
@@ -16,11 +24,7 @@
 당일 봉 보충 CRWD 2026-12-18
 당일 봉 보충 CVX 2026-12-18
 당일 봉 보충 DIS 2026-12-18
-당일 봉 보충 GC=F 2026-12-18
-당일 봉 보충 GLD 2026-12-18
 당일 봉 보충 GOOGL 2026-12-18
-당일 봉 보충 HOOD 2026-12-18
-당일 봉 보충 IBIT 2026-12-18
 당일 봉 보충 INTC 2026-12-18
 당일 봉 보충 IONQ 2026-12-18
 당일 봉 보충 JNJ 2026-12-18
@@ -76,6 +80,14 @@
 당일 봉 보충 ^IXIC 2026-12-18
 당일 봉 보충 ^RUT 2026-12-18
 당일 봉 보충 ^SOX 2026-12-18
+FAIL TMO yahoo 429
+FAIL TMO yahoo 429
+FAIL CAT yahoo 429
+FAIL CAT yahoo 429
+FAIL AMAT yahoo 429
+FAIL AMAT yahoo 429
+FAIL GS yahoo 429
+FAIL GS yahoo 429
 당일 봉 보충 GOOG 2026-12-18
 당일 봉 보충 CSCO 2026-12-18
 당일 봉 보충 ABBV 2026-12-18
@@ -88,13 +100,9 @@
 당일 봉 보충 TXN 2026-12-18
 당일 봉 보충 RTX 2026-12-18
 당일 봉 보충 MS 2026-12-18
-당일 봉 보충 TMO 2026-12-18
 당일 봉 보충 IBM 2026-12-18
-당일 봉 보충 CAT 2026-12-18
-당일 봉 보충 AMAT 2026-12-18
 당일 봉 보충 AMGN 2026-12-18
 당일 봉 보충 LRCX 2026-12-18
-당일 봉 보충 GS 2026-12-18
 당일 봉 보충 WFC 2026-12-18
 당일 봉 보충 LIN 2026-12-18
 당일 봉 보충 DELL 2026-12-18
@@ -111,8 +119,8 @@
 당일 봉 보충 TMUS 2026-12-18
 당일 봉 보충 NEE 2026-12-18
 당일 봉 보충 BLK 2026-12-18
-당일 봉 보충 UNP 2026-12-18
 당일 봉 보충 DE 2026-12-18
+당일 봉 보충 UNP 2026-12-18
 당일 봉 보충 DHR 2026-12-18
 당일 봉 보충 APP 2026-12-18
 당일 봉 보충 SCHW 2026-12-18
@@ -138,4 +146,4 @@
 당일 봉 보충 MDT 2026-12-18
 /home/runner/work/usstock-news/usstock-news/scripts/fetch_market.py:251: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump({'fetched_utc': dt.datetime.utcnow().isoformat(timespec='seconds'), 'last_session': last,
-마지막 거래일 2026-12-18 빠진 종목 []
+마지막 거래일 2026-12-18 빠진 종목 ['GC=F', 'GLD', 'HOOD', 'IBIT']
