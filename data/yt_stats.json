@@ -1,10 +1,27 @@
 {
- "made": "2026-12-19T21:53:35Z",
+ "made": "2026-12-19T23:31:42Z",
  "range": [
   "2026-12-05",
   "2026-12-19"
  ],
  "videos": [
+  {
+   "id": "CDHdqAT9tZY",
+   "title": "샌디스크 매출 1년 새 4.8배, 그런데 디램은 안 만든다? 메모리 회사 맞나｜메모리 1분 #샌디스크 #낸드 #메모리 #미국주식 #shorts",
+   "published": "2026-12-19T22:25:44Z",
+   "kind": "concept",
+   "views": 0,
+   "avg_pct": 0.0,
+   "avg_sec": 0.0,
+   "subs": 0,
+   "likes": 0,
+   "comments": 0,
+   "views_now": 18,
+   "likes_now": 0,
+   "comments_now": 0,
+   "sources": {},
+   "curve": []
+  },
   {
    "id": "qjUD6PlUCi4",
    "title": "12/19 미장 이슈｜마이크론(MU) -6.2%, 나스닥은 올랐는데 메모리만 왜? #마이크론 #샌디스크 #미국주식 #shorts",
@@ -16,7 +33,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 128,
+   "views_now": 192,
    "likes_now": 2,
    "comments_now": 0,
    "sources": {},
@@ -33,7 +50,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 212,
+   "views_now": 220,
    "likes_now": 2,
    "comments_now": 0,
    "sources": {},
@@ -154,7 +171,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 112,
+   "views_now": 119,
    "likes_now": 0,
    "comments_now": 0,
    "sources": {
@@ -571,7 +588,7 @@
    "subs": 1,
    "likes": 2,
    "comments": 1,
-   "views_now": 272,
+   "views_now": 274,
    "likes_now": 2,
    "comments_now": 2,
    "sources": {
@@ -581,89 +598,7 @@
     "YT_OTHER_PAGE": 6,
     "EXT_URL": 0,
     "SHORTS": 179
-   },
-   "curve": [
-    [
-     0.01,
-     1.15
-    ],
-    [
-     0.06,
-     1.11
-    ],
-    [
-     0.11,
-     0.96
-    ],
-    [
-     0.16,
-     0.82
-    ],
-    [
-     0.21,
-     0.79
-    ],
-    [
-     0.26,
-     0.79
-    ],
-    [
-     0.31,
-     0.76
-    ],
-    [
-     0.36,
-     0.73
-    ],
-    [
-     0.41,
-     0.69
-    ],
-    [
-     0.46,
-     0.65
-    ],
-    [
-     0.51,
-     0.62
-    ],
-    [
-     0.56,
-     0.6
-    ],
-    [
-     0.61,
-     0.56
-    ],
-    [
-     0.66,
-     0.56
-    ],
-    [
-     0.71,
-     0.56
-    ],
-    [
-     0.76,
-     0.55
-    ],
-    [
-     0.81,
-     0.49
-    ],
-    [
-     0.86,
-     0.37
-    ],
-    [
-     0.91,
-     0.33
-    ],
-    [
-     0.96,
-     0.31
-    ]
-   ]
+   }
   },
   {
    "id": "ZIFBJ-feMfs",
@@ -1047,50 +982,6 @@
     "YT_CHANNEL": 2,
     "YT_OTHER_PAGE": 4,
     "SHORTS": 136
-   }
-  },
-  {
-   "id": "TRMFSFzPXGc",
-   "title": "샌디스크 매출이 1년 새 5배? 메모리 사이클 1분 정리 #샌디스크 #메모리 #미국주식 #shorts",
-   "published": "2026-12-05T22:21:32Z",
-   "kind": "concept",
-   "views": 998,
-   "avg_pct": 45.3,
-   "avg_sec": 26.0,
-   "subs": 0,
-   "likes": 3,
-   "comments": 0,
-   "views_now": 998,
-   "likes_now": 3,
-   "comments_now": 0,
-   "sources": {
-    "NO_LINK_OTHER": 0,
-    "YT_CHANNEL": 4,
-    "YT_SEARCH": 71,
-    "YT_OTHER_PAGE": 17,
-    "EXT_URL": 1,
-    "SHORTS": 905
-   }
-  },
-  {
-   "id": "ucFuQXa5VRo",
-   "title": "주간 미장 정리｜11/30~12/5 이번 주 큰 이슈 10개 #미국주식 #미장",
-   "published": "2026-12-05T22:01:25Z",
-   "kind": "week",
-   "views": 12,
-   "avg_pct": 29.5,
-   "avg_sec": 174.0,
-   "subs": 0,
-   "likes": 0,
-   "comments": 0,
-   "views_now": 13,
-   "likes_now": 0,
-   "comments_now": 0,
-   "sources": {
-    "NO_LINK_OTHER": 1,
-    "YT_CHANNEL": 2,
-    "YT_SEARCH": 1,
-    "RELATED_VIDEO": 8
    }
   }
  ]
