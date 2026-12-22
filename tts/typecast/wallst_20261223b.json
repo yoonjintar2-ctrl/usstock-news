@@ -1,0 +1,70 @@
+{
+ "name": "wallst_20261223b",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "엔비디아 전망엔 중국 데이터센터 매출이 없어요. 그런데 왜 사 점 육 퍼센트나 내렸을까요? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "새 법안은 칩뿐 아니라, 칩 만드는 장비까지 조여요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_1_c1",
+   "text": "중국 매출이 삼분의 일인 램리서치는 오 점 팔 퍼센트 빠졌죠. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "같은 날 신용평가사는 내부 통제를 문제 삼아, 엔비디아 등급을 한 단계 내렸어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "반대로 보면, 이번 분기 전망 천삼백억 달러, 약 백칠십사조 원은 중국 없이 잡은 숫자고요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_1_c1",
+   "text": "장비 회사 에이에스엠엘도 당장 바뀌는 건 없다고 했어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "이제 남은 건 대통령 서명, 법안을 받으면 일요일 빼고 열흘 안에 정해요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_1_c1",
+   "text": "여러분은 서명할 것 같으세요? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
