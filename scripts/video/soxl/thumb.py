@@ -10,7 +10,7 @@ def line(y, t, size, c, maxw=880):
     while d.textlength(t, font=f) > maxw: size -= 4; f = ImageFont.truetype(FD, size)
     d.text((W / 2, y), t, font=f, fill=c, anchor='mm')
 if st == 'c':
-    d.rounded_rectangle((70, 330, W - 70, 1010), 40, fill=(255, 247, 232)); [d.line((110 + i * 30, 560, 125 + i * 30, 560), fill=(150, 165, 180), width=5) for i in range(29)]
+    d.rounded_rectangle((70, 330, W - 70, 1010), 40, fill=(255, 247, 232)); [d.line((110 + i * 30, 482, 125 + i * 30, 482), fill=(206, 178, 132), width=5) for i in range(29)]
 line(400, T['top'], 118, P[1])
 big = T['big']; f = 420                                           # 숫자를 화면 폭 꽉 차게(안전 폭 940)
 while d.textlength(big, font=ImageFont.truetype(FD, f)) > 940: f -= 4
