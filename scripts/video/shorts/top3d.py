@@ -31,7 +31,7 @@ rng = random.Random(int(hashlib.md5(SP['date'].encode()).hexdigest()[:8], 16))
 
 # ------------------------------------------------------------ 에셋 고르기(장면 글자 → 3D 소품)
 KEYS = [  # (정규식, 에셋)
-    (r'HBM|에이치비엠', 'hbm'), (r'낸드|NAND|SSD|플래시', 'nand'), (r'디램|DRAM|메모리', 'dram'),
+    (r'하드디스크|하드\s|HDD', 'hdd'), (r'HBM|에이치비엠', 'hbm'), (r'SSD|에스에스디', 'ssd'), (r'낸드|NAND|플래시', 'nand'), (r'디램|DRAM|메모리', 'dram'),
     (r'서버|AI|데이터센터|엔비디아|GPU', 'rack'), (r'공장|팹|증설|생산|캐파', 'factory'), (r'웨이퍼|반도체|칩|파운드리', 'wafer'),
     (r'값|가격|단가|하락 전망|오른다|내린다', 'tag'), (r'계약|물량|장기|협약', 'doc'), (r'실적|매출|이익|EPS|가이던스', 'bars'),
     (r'자사주|매입|배당|현금|보조금|달러', 'coins'), (r'일정|발표|\d+/\d+|날짜|분기', 'cal'), (r'반응|의견|전망|분석|걱정|반론', 'bubble'),
@@ -44,7 +44,7 @@ def assets_for(*texts, n=2):
 
 # 장면 성격 → 어울리는 전환 후보(앞에 있을수록 우선). 같은 전환을 연속으로 쓰지 않는다.
 TRANS = {
-    'nand': ['chipslide', 'dive', 'circle'], 'dram': ['chipslide', 'dive', 'circle'], 'hbm': ['stack', 'dive', 'chipslide'],
+    'nand': ['chipslide', 'dive', 'circle'], 'dram': ['chipslide', 'dive', 'circle'], 'ssd': ['dive', 'circle', 'shutter'], 'hdd': ['spin', 'circle', 'dolly'], 'hbm': ['stack', 'dive', 'chipslide'],
     'rack': ['dive', 'shutter', 'dolly'], 'factory': ['drop', 'dolly', 'shutter'], 'wafer': ['spin', 'circle', 'dive'],
     'tag': ['swing', 'drop', 'circle'], 'doc': ['cardwipe', 'swing', 'drop'], 'bars': ['dolly', 'rise', 'shutter'],
     'coins': ['drop', 'spin', 'circle'], 'cal': ['cardwipe', 'flip', 'swing'], 'bubble': ['cardwipe', 'circle', 'swing'],
@@ -253,7 +253,36 @@ def qa(max_round=6):
     if bad: print('!! 자동 보정 후에도 레이아웃 문제가 남음 → 8비트로 대체'); raise SystemExit(5)
     print('QA 통과', fix)
 
+def blank_runs(px, n, lim=6):
+    """단색·흐린 화면이 lim 프레임(0.2초)보다 길게 이어지는 구간 [(시작, 끝)]. 12/22: 0.5초마다 한 장만 보던 것 → 전 프레임을 보고 '길이'로 판단"""
+    from PIL import Image, ImageStat
+    out = []; a = None
+    for i in range(n + 1):
+        f = f'{px}/{i:05d}.jpg'; b = False
+        if i < n and os.path.exists(f):
+            im = Image.open(f); im.draft('L', (270, 480)); b = max(ImageStat.Stat(im.convert('L').resize((108, 192))).stddev) < 6
+        if b and a is None: a = i
+        if not b and a is not None:
+            if i - a > lim: out.append((a, i))
+            a = None
+    return out
+
 def frames():
+    render_px(); tl = json.load(open(TL)); n = int(tl['total'] * 30); px = os.path.join(OUT, 'px3')
+    # 전환 때문에 빈 화면이 길면 그 전환만 'dolly'(항상 화면이 차 있음)로 바꿔 그 구간만 다시 그린다 — 영상 전체를 8비트로 넘기지 않게
+    redo = set()
+    for a, b in blank_runs(px, n):
+        for s in tl['scenes'][1:]:
+            if a / 30 < s['t0'] + 0.5 and b / 30 > s['t0'] - 0.4 and s['tr'] != 'dolly': redo.add(s['k'])
+    if redo:
+        for k in redo:
+            s = tl['scenes'][k]; print('전환 자동 교체', k, s['tr'], '→ dolly'); s['tr'] = 'dolly'
+            for i in range(max(0, int((s['t0'] - 0.5) * 30)), min(n, int((s['t0'] + 1.0) * 30))):
+                f = f'{px}/{i:05d}.jpg'
+                if os.path.exists(f): os.remove(f)
+        json.dump(tl, open(TL, 'w'), ensure_ascii=False, indent=1); render_px()
+
+def render_px():
     tl = json.load(open(TL)); n = int(tl['total'] * 30); px = os.path.join(OUT, 'px3'); os.makedirs(px, exist_ok=True)
     half = n // 2
     ps = [subprocess.Popen(['node', os.path.join(W3, 'shoot.mjs'), 'range', TL, px, str(a), str(b)], cwd=W3) for a, b in ((0, half), (half, n))]
@@ -319,11 +348,8 @@ def encode(out):
     pr = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_name,width,height,r_frame_rate:format=duration', '-of', 'json', out], capture_output=True, text=True).stdout)
     v = [s for s in pr['streams'] if s['codec_name'] == 'h264'][0]; dur = float(pr['format']['duration'])
     ok = v['width'] == 1080 and v['height'] == 1920 and v['r_frame_rate'] == '30/1' and dur <= 60.5
-    from PIL import Image, ImageStat
-    blanks = []
-    for i in range(0, int(dur * 30), 15):
-        f = f'{px}/{i:05d}.jpg'
-        if os.path.exists(f) and max(ImageStat.Stat(Image.open(f).convert('L').resize((108, 192))).stddev) < 6: blanks.append(round(i / 30, 1))
+    from PIL import Image
+    blanks = [(round(a / 30, 1), round(b / 30, 1)) for a, b in blank_runs(px, int(dur * 30))]
     # 시트(시작·중간·끝 포함 12컷) — 사람이/Claude 가 눈으로 본다
     ts = [0.3, 1.5] + [round(s['t0'] + (s['t1'] - s['t0']) * 0.6, 1) for s in tl['scenes']] + [round(dur - 0.5, 1)]
     ts = sorted(set(ts))[:12]; ims = [Image.open(f'{px}/{min(int(t * 30), int(dur * 30) - 1):05d}.jpg').resize((270, 480)) for t in ts]
@@ -331,7 +357,7 @@ def encode(out):
     for i, im in enumerate(ims): g.paste(im, (270 * (i % 6), 480 * (i // 6)))
     g.save(out + '.sheet.jpg', quality=82)
     print('encode', out, f'{dur:.1f}s', '규격 OK' if ok else '!! 규격 문제', '빈 화면:', blanks or '없음', '· 시트', out + '.sheet.jpg')
-    if not ok or len(blanks) > 2: raise SystemExit(6)
+    if not ok or blanks: raise SystemExit(6)
 
 if __name__ == '__main__':
     A = sys.argv

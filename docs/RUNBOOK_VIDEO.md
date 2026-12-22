@@ -26,6 +26,7 @@
 1. `bash scripts/video/daily.sh fetch 0us${M}_2top /tmp/c_top` .
 2-3D. **백그라운드(timeout 7200000)** `bash scripts/video/daily.sh top3d $D /tmp/c_top` (약 40분: 레이아웃 자동 검수 → 마스코트 → 프레임 → 인코딩). 대본 형식은 8비트와 같다(video/top/D.json).
    - exit 5(자동 보정 뒤에도 레이아웃 문제) · 6(규격·빈 화면) · 그 밖의 오류면 → 아래 2번 `daily.sh top`(8비트)로 대체하고 보고에 이유(qa.json 문제 목록)를 적는다.
+   - (12/22) 로그에 '전환 자동 교체'가 보이면 정상 복구된 것이다 — 그대로 올리고 보고에 한 줄만 적는다. encode 의 '빈 화면'은 0.2초 넘게 이어진 구간(시작, 끝)이다.
    - **(12/14) 8비트로 대체했으면 반드시:** 보고 첫 줄에 '⚠ 점심 영상 3D 실패 → 8비트 대체: <qa.json 문제 한 줄>'을 적고, `cp $K/top_<vid>/out/qa.json data/qa_fail/$D.json` 을 commit·push 한다(저녁 분석에서 원인을 엔진에서 고친다). 3D 가 실패한 채로 넘어가 발행인이 먼저 알게 되는 일이 없게.
    - **꼼꼼 검수(발행인 12/12 요구, 건너뛰지 않음):** ① `/home/claude/vid/$D-top.mp4.sheet.jpg` 를 Read 로 열어 장면마다 겹침·잘림·빈 화면·마스코트가 내용을 가리는지 본다 ② 이상한 장면이 있으면 그 구간 정지 컷을 크게 본다: `cd scripts/video/shorts/w3dA && node shoot.mjs stills $K/top_<vid>/out/tl.json /tmp/chk <초,초,...>` ③ 문제면 scene.html/대본을 고쳐 qa→frames→encode 다시(이미 그린 마스코트는 재사용). 고친 점은 보고에 적는다.
    - 전환은 장면 에셋에 맞춰 자동으로 고르고(같은 전환 반복 피함), 마스코트는 stage 장면 전신·다른 장면 구석 등장(가리면 자동으로 뺌).
