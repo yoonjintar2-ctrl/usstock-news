@@ -1,0 +1,49 @@
+{
+ "name": "wallst_20261223test",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "구글이 하루에 이 점 칠 퍼센트 올랐어요. 월요일 월가 소식, 세 가지예요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "첫째, 구글과 애플, 아마존이 지수를 끌어올렸어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "둘째, 트럼프 대통령은 최근 증시 하락을 민주당 탓으로 돌렸어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_1_c1",
+   "text": "연준은 내년에 금리를 두 번 더 올릴 수 있다고 봤고요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "셋째, 이번 주엔 물가와 지디피 발표가 있어요. 내일 아침에 또 만나요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
