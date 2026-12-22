@@ -1,13 +1,13 @@
-"""인텔 올인 유튜브 업로드·연결 확인 (YouTube Data API v3)
-시크릿: YT_CLIENT_ID, YT_CLIENT_SECRET(샌디스크 올인과 같은 앱) + YT_REFRESH_TOKEN_INTEL(인텔 올인 채널로 승인한 것)
+"""월가 늬우스 유튜브 업로드·연결 확인 (YouTube Data API v3)
+시크릿: YT_CLIENT_ID, YT_CLIENT_SECRET(샌디스크 올인과 같은 앱) + YT_REFRESH_TOKEN_INTEL(월가 늬우스 채널로 승인한 것)
 
-python3 yt_intel.py check                       → 연결된 채널 이름·권한 확인, video/intel/channel.json 기록(업로드 없음)
-python3 yt_intel.py upload <폴더>                → 폴더의 video.mp4·thumb.jpg·spec.json·job.json 업로드
+python3 yt_wallst.py check                       → 연결된 채널 이름·권한 확인, video/wallst/channel.json 기록(업로드 없음)
+python3 yt_wallst.py upload <폴더>                → 폴더의 video.mp4·thumb.jpg·spec.json·job.json 업로드
 안전장치: 연결된 채널이 샌디스크 올인이면 무조건 멈춘다. 처음 확인한 채널 id 와 달라져도 멈춘다."""
 import json, os, sys, time, requests
 SANDISK, SOXL = 'UCo6ElL75cjvYJwELcYpaFyg', 'UCj3jTJCDoApsD4K8JC0BDQg'
-INTEL = 'UCxzQEP6YbNCJ1XladblIJmA'      # INTEL올인 (2026-12-23 스튜디오에서 확인)
-R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'video', 'intel')
+OURS = 'UCxzQEP6YbNCJ1XladblIJmA'      # 월가 늬우스 (2026-12-23 스튜디오에서 확인, 처음 이름은 INTEL올인이라 시크릿 이름이 _INTEL)
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'video', 'wallst')
 LOG, CH = os.path.join(R, 'uploaded.json'), os.path.join(R, 'channel.json')
 API = 'https://www.googleapis.com/youtube/v3'; UP = 'https://www.googleapis.com/upload/youtube/v3'
 
@@ -24,7 +24,7 @@ def auth():
     it = q.json().get('items') or sys.exit('연결된 계정에 채널이 없음')
     c = dict(id=it[0]['id'], title=it[0]['snippet']['title'], handle=it[0]['snippet'].get('customUrl'), subs=it[0]['statistics'].get('subscriberCount'), missing=miss)
     print('연결된 채널:', c['title'], c['handle'], c['id'], '· 빠진 권한:', miss or '없음')
-    if c['id'] != INTEL: sys.exit(f"!! 다른 채널({c['title']})로 승인된 토큰 — 승인할 때 인텔 올인 채널을 골라야 함")
+    if c['id'] != OURS: sys.exit(f"!! 다른 채널({c['title']})로 승인된 토큰 — 승인할 때 월가 늬우스 채널을 골라야 함")
     if os.path.exists(CH):
         old = json.load(open(CH, encoding='utf-8'))
         if old['id'] != c['id']: sys.exit(f"!! 처음 연결한 채널({old['title']})과 다름 — 멈춤")

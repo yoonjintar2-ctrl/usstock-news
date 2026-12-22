@@ -1,7 +1,7 @@
-"""인텔 올인 마스코트 — 파란 CPU 칩 + 검은 유리 화면 얼굴 (2026-12-23 발행인 'B안' 확정)
+"""월가 늬우스 마스코트 — 파란 CPU 칩 + 검은 유리 화면 얼굴 (2026-12-23 발행인 'B안' 확정)
 샌디스크 올인 마스코트(usb_mascot.py)의 뼈대·동작·립싱크를 쓰고 몸·얼굴만 바꾼다.
-intel.sh setup 이 mascot3d 를 mascot3d_intel 로 복사해 원본을 usb_base.py, 이 파일을 usb_mascot.py 로 둔다.
-회사 로고·회사 글자는 넣지 않는다. 배 글자는 '올인'만."""
+wallst.sh setup 이 mascot3d 를 mascot3d_wallst 로 복사해 원본을 usb_base.py, 이 파일을 usb_mascot.py 로 둔다.
+회사 로고·회사 글자는 넣지 않는다. 배 글자는 '월가'만(2026-12-23 채널을 인텔 올인 → 월가 늬우스로 바꾸며 교체)."""
 import sys, os, math, bpy, bmesh
 import usb_base as B
 from mathutils import Vector, Euler
@@ -12,7 +12,7 @@ B.FRONT = -(BD + 0.052)
 B.EYE_X, B.EYE_Z = 0.235, 0.20 + CZ
 B.MOUTH_Z, B.MOUTH_HW = -0.105 + CZ, 0.150
 B.SHOULDER = (0.70, 0.0, -0.14)
-FONT = os.environ.get('INTEL_FONT', '/home/claude/usstock-news/assets/fonts/Pretendard-ExtraBold.otf')
+FONT = os.environ.get('WALLST_FONT', '/home/claude/usstock-news/assets/fonts/Pretendard-ExtraBold.otf')
 
 def _link(name, me, m, pa, smooth=True):
     ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob)
@@ -47,7 +47,7 @@ def build():
     for i in range(7): pinbox(f'pin_t{i}', (i - 3) * 0.162, CZ + BH + 0.05, 0.047, 0.062, M['gold'], body)
     for sx, nm in ((-1, 'L'), (1, 'R')):
         for k, z in enumerate((0.42, 0.26, 0.10, -0.40)): pinbox(f'pin_{nm}{k}', sx * (BW + 0.05), CZ + z, 0.066, 0.046, M['gold'], body)
-    cu = bpy.data.curves.new('allin', 'FONT'); cu.font = bpy.data.fonts.load(FONT); cu.body = '올인'; cu.size = 0.235; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
+    cu = bpy.data.curves.new('allin', 'FONT'); cu.font = bpy.data.fonts.load(FONT); cu.body = '월가'; cu.size = 0.235; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
     cu.extrude = 0.010; cu.bevel_depth = 0.0015; cu.materials.append(txt)
     t = bpy.data.objects.new('allin', cu); bpy.context.scene.collection.objects.link(t); t.parent = body; t.location = (0, -(BD + 0.008), CZ - 0.475); t.rotation_euler = (math.pi / 2, 0, 0); P['allin'] = t
     for sx, nm in ((-1, 'L'), (1, 'R')):
@@ -108,7 +108,7 @@ def mouth_curves(o, smile=1.0):
     top, bot = _curves(o, smile); return [(x, z + 0.010) for x, z in top], [(x, z - 0.008) for x, z in bot]
 _setup = B.setup_render
 def setup_render(*a, **k):
-    _setup(*a, **k); v = bpy.context.scene.view_settings; v.view_transform = 'Khronos PBR Neutral'; v.look = 'None'; v.exposure = float(os.environ.get('INTEL_EXPO', '-0.55'))
+    _setup(*a, **k); v = bpy.context.scene.view_settings; v.view_transform = 'Khronos PBR Neutral'; v.look = 'None'; v.exposure = float(os.environ.get('WALLST_EXPO', '-0.55'))
 B.build = build; B._arm = _arm; B.stage_light_v4 = stage_light_v4; B.pose = pose; B.setup_render = setup_render; B.mouth_curves = mouth_curves
 os.environ.setdefault('HOST_LENS', '86'); os.environ.setdefault('HOST_TZ', '1.16')
 sys.modules[__name__] = B

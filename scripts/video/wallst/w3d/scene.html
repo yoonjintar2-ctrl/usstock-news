@@ -141,7 +141,7 @@ function build(s){
   s.parts.push({o,base:o.position.clone(),rot:o.rotation.clone(),sc:o.scale.x,delay:opt.delay||0,id:opt.id||('obj'+s.parts.length)});return o};
  const L0=s.lines[0]?s.lines[0].t0:s.t0;s.L=(s.lines.length?s.lines[s.lines.length-1].t1:s.t1)-L0;s.u0=L0;
  if(ty=='stage'){ // 마스코트 전신 + 좌우 소품
-  /* 인텔: 칩 마스코트가 넓어 좌우 소품을 두지 않는다 */
+  /* 칩 마스코트가 넓어 좌우 소품을 두지 않는다 */
  }else if(ty=='line'){
   const ys=raw.ys.map(Number),lo=Math.min(...ys),hi=Math.max(...ys),n=ys.length;
   s.pts=ys.map((v,i)=>{const sx=CX-290+580*i/(n-1),sy=900-((v-lo)/((hi-lo)||1))*320;return {sx,sy}});

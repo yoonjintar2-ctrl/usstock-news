@@ -34,7 +34,7 @@ KEYS = [  # (정규식, 에셋)
     (r'18A|14A|공정|파운드리|웨이퍼', 'wafer'), (r'HBM|에이치비엠', 'hbm'), (r'낸드|NAND|SSD|플래시', 'nand'), (r'디램|DRAM|메모리', 'dram'),
     (r'서버|AI|데이터센터|엔비디아|GPU', 'rack'), (r'공장|팹|증설|생산|캐파', 'factory'), (r'웨이퍼|반도체|칩|파운드리', 'wafer'),
     (r'값|가격|단가|하락 전망|오른다|내린다', 'tag'), (r'계약|물량|장기|협약', 'doc'), (r'실적|매출|이익|EPS|가이던스', 'bars'),
-    (r'자사주|매입|배당|현금|보조금|달러', 'coins'), (r'일정|발표|\d+/\d+|날짜|분기', 'cal'), (r'반응|의견|전망|분석|걱정|반론', 'bubble'),
+    (r'자사주|매입|배당|현금|보조금|달러', 'coins'), (r'트럼프|연준|의장|대통령|CEO|발언|말했', 'bubble'), (r'일정|발표|\d+/\d+|날짜|분기', 'cal'), (r'반응|의견|전망|분석|걱정|반론', 'bubble'),
     (r'중국|미국|일본|대만|한국|관세|수출', 'globe'), (r'왜|이유|무엇|\?', 'magnifier')]
 def assets_for(*texts, n=2):
     s = ' '.join(t for t in texts if t); out = []
@@ -145,7 +145,7 @@ def plan(fix=None):
         S.append(dict(k=k, type=ty, t0=round(st, 3), t1=round(st + dur, 3), raw=raw, lines=lines, assets=assets, kind=kind, tr=tr,
                       mascot=m, zoom=fix.get(f'zoom{k}', 1.0), fs=fix.get(f'fs{k}', 1.0), lite=bool(fix.get(f'lite{k}'))))
     d = datetime.date.fromisoformat(SP['date'])
-    tl = dict(date=SP['date'], total=round(total, 3), header=SP.get('badge') or '인텔 올인', scenes=S,
+    tl = dict(date=SP['date'], total=round(total, 3), header=SP.get('badge') or '월가 늬우스', scenes=S,
               note='※ 투자 판단은 본인 책임', seed=SP['date'], mascot_dir=os.path.join(OUT, 'm3d'))
     json.dump(tl, open(TL, 'w'), ensure_ascii=False, indent=1)
     print('plan', len(S), 'scenes', round(total, 1), 's · 전환', [s['tr'] for s in S], '· 마스코트', [s['mascot']['mode'] if s['mascot'] else '-' for s in S])
@@ -154,7 +154,7 @@ def plan(fix=None):
 # ------------------------------------------------------------ 마스코트(bpy)
 def mascot():
     tl = json.load(open(TL)); md = tl['mascot_dir']; os.makedirs(md, exist_ok=True)
-    m3 = os.environ.get('MASCOT3D', '/home/claude/mascot3d_intel'); wav = os.path.join(OUT, 'mix_narr.wav')
+    m3 = os.environ.get('MASCOT3D', '/home/claude/mascot3d_wallst'); wav = os.path.join(OUT, 'mix_narr.wav')
     for s in tl['scenes']:
         m = s['mascot']
         if not m: continue
