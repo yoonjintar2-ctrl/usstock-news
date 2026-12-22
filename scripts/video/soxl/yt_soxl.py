@@ -48,11 +48,26 @@ def upload(d):
     vid = r.json()['id']; print('업로드', vid, V['title'])
     log.insert(0, dict(key=key, id=vid, title=V['title'], at=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), publishAt=pa))
     json.dump(log[:800], open(LOG, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    t = requests.post(UP + f'/thumbnails/set?videoId={vid}', headers={**H, 'Content-Type': 'image/jpeg'}, data=open(d + '/thumb.jpg', 'rb').read(), timeout=120)
-    print('썸네일', t.status_code, '' if t.status_code == 200 else t.text[:200] + ' (전화번호 인증이 필요할 수 있음)')
+    if not set_thumb(H, vid, d + '/thumb.jpg'):             # 못 넣은 썸네일은 보관 → 다음 check·upload 때 다시 넣는다
+        os.makedirs(TH, exist_ok=True); open(f'{TH}/{vid}.jpg', 'wb').write(open(d + '/thumb.jpg', 'rb').read())
+
+TH = os.path.join(R, 'thumbs')
+def set_thumb(H, vid, path):
+    t = requests.post(UP + f'/thumbnails/set?videoId={vid}', headers={**H, 'Content-Type': 'image/jpeg'}, data=open(path, 'rb').read(), timeout=120)
+    print('썸네일', vid, t.status_code, '' if t.status_code == 200 else t.text[:200].replace('\n', ' ') + ' (전화번호 인증이 필요할 수 있음)')
+    return t.status_code == 200
+def pending(H):
+    for f in sorted(os.listdir(TH)) if os.path.isdir(TH) else []:
+        if not set_thumb(H, f[:-4], f'{TH}/{f}'): break
+        os.remove(f'{TH}/{f}')
+def status(H):
+    ids = [x['id'] for x in (json.load(open(LOG, encoding='utf-8')) if os.path.exists(LOG) else [])[:10]]
+    if not ids: return
+    for v in requests.get(API + '/videos', headers=H, params=dict(part='status,processingDetails,statistics', id=','.join(ids)), timeout=30).json().get('items', []):
+        a = v['status']; print('영상', v['id'], a.get('uploadStatus'), a.get('privacyStatus'), a.get('rejectionReason') or a.get('failureReason') or '', v.get('processingDetails', {}).get('processingStatus'), '조회', v.get('statistics', {}).get('viewCount'))
 
 if __name__ == '__main__':
     os.makedirs(R, exist_ok=True)
     if sys.argv[1] == 'check':
-        _, c = auth(); json.dump({**c, 'checked': time.strftime('%F')}, open(CH, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        H, c = auth(); pending(H); status(H); json.dump({**c, 'checked': time.strftime('%F')}, open(CH, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     else: upload(sys.argv[2].rstrip('/'))
