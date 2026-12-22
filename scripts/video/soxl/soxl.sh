@@ -11,7 +11,7 @@ setup)
   (cd $X/w3d && npm i --silent --no-save three@0.160.0 >/dev/null 2>&1); ls $X/w3d/node_modules/three/build/three.min.js ;;
 job)
   python3 $R/scripts/video/top_job.py $S $J $R/tts/typecast/$J.json
-  cd $R && find tts/typecast -name 'soxl_*.json' -mtime +4 -delete; git add tts/typecast video/soxl && git commit -qm "SOXL 목소리 작업 $KEY" && git pull -q --rebase && git push -q && echo "$J" ;;
+  cd $R && find tts/typecast -name 'soxl_*.json' -mtime +4 -delete; git add tts/typecast video/soxl && git commit -qm "SOXL 목소리 작업 $KEY" && git pull -q --rebase --autostash && git push -q && echo "$J" ;;
 fetch) bash $R/scripts/video/daily.sh fetch $J /tmp/c_$J ;;
 make)
   cp $R/scripts/video/shorts/top8.py $R/scripts/video/narr_prep.py $K/; cd $K; C=/tmp/c_$J; export PIXEL_KIT=$K MASCOT3D=/home/claude/mascot3d_chip
