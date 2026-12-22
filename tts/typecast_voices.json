@@ -1,5 +1,246 @@
 [
  {
+  "voice_id": "tc_6b10f1fc5fcb7ce4de3c04f1",
+  "voice_name": {
+   "eng": "Felix",
+   "kor": "펠릭스"
+  },
+  "voice_type": "original",
+  "models": [
+   {
+    "version": "ssfm-v30",
+    "emotions": [
+     "angry",
+     "happy",
+     "normal",
+     "sad",
+     "tonedown",
+     "toneup",
+     "whisper"
+    ]
+   },
+   {
+    "version": "ssfm-v31",
+    "emotions": [
+     "angry",
+     "happy",
+     "normal",
+     "sad",
+     "tonedown",
+     "toneup",
+     "whisper"
+    ]
+   }
+  ],
+  "gender": "male",
+  "age": "middle_age",
+  "use_cases": [
+   "Conversational"
+  ],
+  "preview_url": "https://static2.typecast.ai/c/261203_felix/felix_mixdown.mp3"
+ },
+ {
+  "voice_id": "tc_6b10f20be4467966f0f4780e",
+  "voice_name": {
+   "eng": "Hoseong",
+   "kor": "호성"
+  },
+  "voice_type": "original",
+  "models": [
+   {
+    "version": "ssfm-v30",
+    "emotions": [
+     "angry",
+     "happy",
+     "normal",
+     "sad",
+     "tonedown",
+     "toneup",
+     "whisper"
+    ]
+   },
+   {
+    "version": "ssfm-v31",
+    "emotions": [
+     "angry",
+     "happy",
+     "normal",
+     "sad",
+     "tonedown",
+     "toneup",
+     "whisper"
+    ]
+   }
+  ],
+  "gender": "male",
+  "age": "middle_age",
+  "use_cases": [
+   "Conversational"
+  ],
+  "preview_url": "https://static2.typecast.ai/c/261203_hoseong/hoseong_mixdown.mp3"
+ },
+ {
+  "voice_id": "tc_6b07919e4836891f11b76a1c",
+  "voice_name": {
+   "eng": "Hyojoo",
+   "kor": "효주"
+  },
+  "voice_type": "original",
+  "models": [
+   {
+    "version": "ssfm-v30",
+    "emotions": [
+     "angry",
+     "happy",
+     "normal",
+     "sad",
+     "tonedown",
+     "toneup",
+     "whisper"
+    ]
+   },
+   {
+    "version": "ssfm-v31",
+    "emotions": [
+     "angry",
+     "happy",
+     "normal",
+     "sad",
+     "tonedown",
+     "toneup",
+     "whisper"
+    ]
+   }
+  ],
+  "gender": "female",
+  "age": "young_adult",
+  "use_cases": [
+   "Voicemail/Voice Assistant"
+  ],
+  "preview_url": "https://static2.typecast.ai/c/261126_hyojoo/hyojoo_mixdown.mp3"
+ },
+ {
+  "voice_id": "tc_6b0791c34c3f2c057a9cf199",
+  "voice_name": {
+   "eng": "Darren",
+   "kor": "대런"
+  },
+  "voice_type": "original",
+  "models": [
+   {
+    "version": "ssfm-v30",
+    "emotions": [
+     "angry",
+     "happy",
+     "normal",
+     "sad",
+     "tonedown",
+     "toneup",
+     "whisper"
+    ]
+   },
+   {
+    "version": "ssfm-v31",
+    "emotions": [
+     "angry",
+     "happy",
+     "normal",
+     "sad",
+     "tonedown",
+     "toneup",
+     "whisper"
+    ]
+   }
+  ],
+  "gender": "male",
+  "age": "elder",
+  "use_cases": [
+   "Conversational"
+  ],
+  "preview_url": "https://static2.typecast.ai/c/261126_darren/darren_mixdown.mp3"
+ },
+ {
+  "voice_id": "tc_6afe5f8ac518e33d612f2e3f",
+  "voice_name": {
+   "eng": "Vesper",
+   "kor": "베스퍼"
+  },
+  "voice_type": "original",
+  "models": [
+   {
+    "version": "ssfm-v30",
+    "emotions": [
+     "angry",
+     "happy",
+     "normal",
+     "sad",
+     "tonedown",
+     "toneup",
+     "whisper"
+    ]
+   },
+   {
+    "version": "ssfm-v31",
+    "emotions": [
+     "angry",
+     "happy",
+     "normal",
+     "sad",
+     "tonedown",
+     "toneup",
+     "whisper"
+    ]
+   }
+  ],
+  "gender": "male",
+  "age": "middle_age",
+  "use_cases": [
+   "Game"
+  ],
+  "preview_url": "https://static2.typecast.ai/c/261119_vesper/vesper_mixdown.mp3"
+ },
+ {
+  "voice_id": "tc_6afe5f98176d7a1ba4cde0d0",
+  "voice_name": {
+   "eng": "Heesu",
+   "kor": "희수"
+  },
+  "voice_type": "original",
+  "models": [
+   {
+    "version": "ssfm-v30",
+    "emotions": [
+     "angry",
+     "happy",
+     "normal",
+     "sad",
+     "tonedown",
+     "toneup",
+     "whisper"
+    ]
+   },
+   {
+    "version": "ssfm-v31",
+    "emotions": [
+     "angry",
+     "happy",
+     "normal",
+     "sad",
+     "tonedown",
+     "toneup",
+     "whisper"
+    ]
+   }
+  ],
+  "gender": "female",
+  "age": "young_adult",
+  "use_cases": [
+   "Conversational",
+   "TikTok/Reels/Shorts"
+  ],
+  "preview_url": "https://static2.typecast.ai/c/261119_heesu/heesu_mixdown.mp3"
+ },
+ {
   "voice_id": "tc_6af54d6a6b24a08feffb40b4",
   "voice_name": {
    "eng": "Ozzie",
