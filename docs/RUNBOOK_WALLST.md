@@ -34,6 +34,7 @@
 4. 순위 매기고 notes 작성(위 두 절).
 5. 대본 `video/wallst/D-a.json`, `D-b.json`. 본보기 `video/wallst/2026-12-23-test.json`(형식만 참고, 올리지 않는다).
    - 30~42초(내레이션 270자 안쪽). 첫 줄은 1위 이슈의 '종목/인물 + 숫자'로 2초 안에. 장면 5~6개. stage(마스코트)는 처음과 끝만, 둘을 합쳐 13초 안쪽(1초에 렌더 약 2분).
+   - stage 에는 `small`+`big` 을 꼭 넣는다(말풍선은 없앰, 마스코트가 크게 나옴). react 는 마이크, 등락률 카드는 막대 소품이 자동으로 붙는다.
    - 장면: 발언 react(최대 4) · 영향력 순위 names/bars/cards(최대 3) · 전후 비교 compare · 흐름 line. 같은 장면 순서를 이틀 연속 쓰지 않는다.
    - vid 는 `wallst` + MMDD + a|b. `badge` = '월가 늬우스 · 12월 24일'. `gest` 는 mascot3d/gestures.py 이름(상승 rise·cheer, 하락 fall·panic).
    - 내레이션은 한글로 읽는 대로(시각·세는 말은 고유어), 자막 key 는 숫자·영문 표기. 달러엔 원화.
