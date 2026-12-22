@@ -1,0 +1,63 @@
+{
+ "name": "soxl_20261223a",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "속슬 일억이 하룻밤 새, 팔천육백삼십이만 원이 됐어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "반도체 이티에프는 사 점 칠 퍼센트, 속슬은 십삼 점 칠 퍼센트 빠졌어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "미국 의회가 중국으로 가는 에이아이 칩과 장비를, 더 조이는 법안을 통과시켰거든요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "지난주엔 삼십 달러에서 사십오 달러까지 뛰었는데,. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_1_c1",
+   "text": "지금은 삼십팔 달러, 약 오만 천 원이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "전날 값으로 돌아가려면, 십오 점 팔 퍼센트가 올라야 해요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_1_c1",
+   "text": "여러분 속슬은 어젯밤 괜찮았나요? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
