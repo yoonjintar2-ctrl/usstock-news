@@ -7,7 +7,7 @@ cmd=$1; KEY=$2; S=$R/video/wallst/$KEY.json; J=wallst_${KEY//-/}
 case $cmd in
 setup)
   bash $R/scripts/video/daily.sh setup $R/kit/daily_kit.tgz
-  M=/home/claude/mascot3d_wallst; rm -rf $M; cp -r /home/claude/mascot3d $M; mv $M/usb_mascot.py $M/usb_base.py; cp $X/glass_mascot.py $M/usb_mascot.py
+  M=/home/claude/mascot3d_wallst; rm -rf $M; cp -r /home/claude/mascot3d $M; mv $M/usb_mascot.py $M/usb_base.py; cp $X/news_mascot.py $M/usb_mascot.py
   (cd $X/w3d && npm i --silent --no-save three@0.160.0 >/dev/null 2>&1); ls $X/w3d/node_modules/three/build/three.min.js ;;
 job)
   python3 $R/scripts/video/top_job.py $S $J $R/tts/typecast/$J.json

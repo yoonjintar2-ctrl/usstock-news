@@ -56,5 +56,5 @@
 - 14편이 쌓인 뒤부터. 조회수·끝까지 본 비율·구독 전환을 이슈 종류별(발언·실적·지표·규제)로 비교해 `docs/WALLST_INSIGHTS.md` 맨 위에 '배운 것 3줄 + 다음 주 바꿀 것 1개'. 한 번에 하나만 바꾼다.
 
 ## 채널 꾸미기
-- 원본: `video/wallst/brand/profile.png`, `banner.png`. 마스코트는 파란 칩 + 검은 유리 화면, 배 글자 '월가'(`scripts/video/wallst/glass_mascot.py`).
+- 원본: `video/wallst/brand/profile.png`, `banner.png`. 마스코트는 네이비 정장에 뉴스보이 캡을 쓴 황소 기자(모자 카드 글자 '월가', `scripts/video/wallst/news_mascot.py`, KIND=bull).
 - 이름·배너는 발행인의 맥 크롬이 연결된 대화에서만 바꾼다(채널 id 먼저 확인). 매일 무인 실행에서는 하지 않는다.
