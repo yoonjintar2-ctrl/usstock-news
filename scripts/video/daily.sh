@@ -24,6 +24,7 @@ setup)
   pip install -q bpy==5.2.3 librosa soundfile scipy --break-system-packages 2>/dev/null || pip install -q librosa soundfile scipy --break-system-packages
   mkdir -p /home/claude/yt2   # d1121_thumbs 가 import 때 여기에 예시 그림을 저장함
   cp $R/scripts/video/shorts/top8.py $R/scripts/video/shorts/d1121_video.py $R/scripts/video/shorts/d1121_thumbs.py $R/scripts/video/narr_prep.py $R/scripts/video/pitch_check.py $R/scripts/video/prep_sum.py $K/ 2>/dev/null || true
+  V5=$R/scripts/video/mascot_v5; if [ -f $V5/ON ]; then M5=/home/claude/mascot3d_v5; rm -rf $M5; cp -r /home/claude/mascot3d $M5; mv $M5/usb_mascot.py $M5/usb_base.py; cp $V5/*.py $M5/; cp $V5/host_A.png /home/claude/mascot3d/ev/host_A.png; echo "마스코트 v5"; fi
   echo "setup ok" ;;
 jobs)
   D=$1; M=$(mmdd $D); mkdir -p $R/tts/typecast
@@ -89,7 +90,7 @@ top3d)
   D=$1; C=$2; S=${3:-$R/video/top/$D.json}; S=$(readlink -f $S); TAG=$(basename $S .json | sed "s/^$D//; s/^-//"); TAG=${TAG:-top}; cd $K
   cp $R/scripts/video/shorts/top8.py $R/scripts/video/narr_prep.py $K/
   VNAME=$(python3 -c "import json;s=json.load(open('$S'));print(s.get('vid') or 'top'+s['date'][5:7]+s['date'][8:10])")
-  O=$K/top_$VNAME/out; X=$R/scripts/video/shorts; export PIXEL_KIT=$K MASCOT3D=/home/claude/mascot3d
+  O=$K/top_$VNAME/out; X=$R/scripts/video/shorts; export PIXEL_KIT=$K MASCOT3D=$([ -f $R/scripts/video/mascot_v5/ON ] && [ -d /home/claude/mascot3d_v5 ] && echo /home/claude/mascot3d_v5 || echo /home/claude/mascot3d)
   [ -d $X/w3dA/node_modules/three ] || (cd $X/w3dA && npm i --silent --no-save three@0.160.0 >/dev/null 2>&1)
   python3 $R/scripts/video/pitch_check.py $C | tail -5 || true
   TOP8_SPEC=$S python3 narr_prep.py $C - top8 | tail -2
