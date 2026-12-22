@@ -1,0 +1,70 @@
+{
+ "name": "soxl_20261223b",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "속슬 일억이 삼천팔백구십사만 원, 반도체가 오르내리기만 해도 그래요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "반도체가 십 퍼센트 내리면, 속슬은 삼십 퍼센트 빠져 칠천만 원. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_1_c1",
+   "text": "다음 날 똑같이 올라도, 구천백만 원이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "이걸 열 번 반복하면 삼천팔백구십사만 원. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_1_c1",
+   "text": "같은 길을 간 반도체는, 구천사십사만 원이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "실제로 사월 말부터 지금까지, 반도체 이티에프는 제자리인데 속슬은 육십일 퍼센트 빠졌어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "쭉 오를 땐 유리하지만, 출렁일수록 녹는 구조예요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_1_c1",
+   "text": "여러분은 속슬, 며칠째 들고 계세요? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
