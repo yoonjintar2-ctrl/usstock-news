@@ -61,6 +61,7 @@ def disp(t):
     def bare(m):
         n = m.group(1); v = sino(n)
         if v is None or not re.search('[십백천만억조]', n) or len(n) < 2: return m.group(0)
+        if n[0] in '조억': return m.group(0)                          # '조이는'(더 조이다)이 '1조 2는' 이 되던 문제(2026-12-23)
         if re.fullmatch(r'\d{1},\d{3}', v) and 1900 <= int(v.replace(',', '')) <= 2100: v = v.replace(',', '')
         return v + m.group(2)
     t = re.sub(rf'(?<![가-힣\d])({NUM}?)({JOSA})(?![가-힣])', bare, t)
