@@ -63,7 +63,11 @@ def units(ph):
     for w in ph.split():
         if out and NUMW.match(out[-1].split()[-1]) and (NUMW.match(w.rstrip(',.?!')) or UNITW.match(w)): out[-1] += ' ' + w
         else: out.append(w)
-    return out
+    res = []                                             # SOXL: '약'만 따로 뜨지 않게 뒤 숫자와 묶음
+    for w in out:
+        if res and res[-1] == '약': res[-1] += ' ' + w
+        else: res.append(w)
+    return res
 def chunks_of(narr, maxw=760):
     out = []
     for ph in [p.strip() for p in re.split(r'(?<=[,.?!])\s+', narr) if p.strip()]:

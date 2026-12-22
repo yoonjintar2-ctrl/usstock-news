@@ -46,6 +46,12 @@ const A={
  chip(label='NAND'){const g=new THREE.Group();g.add(rbox(1.8,.18,1.15,M(HX.chip,{r:.55}),.07));const d=decal(word(label,'#E8EDF3',118),1.3,.65);d.position.y=.22;g.add(d);
   const pm=M(HX.pin,{m:.85,r:.3});for(let i=0;i<8;i++)for(const s of[-1,1]){const p=new THREE.Mesh(new THREE.BoxGeometry(.1,.05,.2),pm);p.position.set(-.7+i*.2,.05,s*.66);p.castShadow=true;g.add(p)}
   g.userData.h=.25;return g},
+ poker(n=1){const g=new THREE.Group();const cr=M(0xEFE6D2,{r:.6}),bl=M(0x1E5BD0,{r:.5}),dk=M(0x222A34,{r:.5});const r=.95,h=.3;
+  for(let i=0;i<n;i++){const base=i%2?dk:bl;const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,72),base);c.position.y=h/2+i*(h+.03);c.castShadow=true;c.receiveShadow=true;g.add(c);
+   for(let j=0;j<8;j++){const a=j*Math.PI/4+i*.25;const w=new THREE.Mesh(new THREE.CylinderGeometry(r+.012,r+.012,h+.012,12,1,false,a,.36),cr);w.position.y=c.position.y;g.add(w)}
+   const t=new THREE.Mesh(new THREE.CylinderGeometry(r*.68,r*.68,h+.03,60),cr);t.position.y=c.position.y;g.add(t)}
+  const d=decal(word(n>1?'×3':'×1','#14202E',150),1.1,.55);d.position.y=n*(h+.03)+.03;g.add(d);g.userData.h=n*.33;return g},
+ poker1(){return A.poker(1)},poker3(){return A.poker(3)},
  nand(){return A.chip('NAND')},dram(){return A.chip('DRAM')},
  hbm(){const g=new THREE.Group();g.add(rbox(2.0,.12,1.4,M(HX.light),.06));for(let i=0;i<5;i++){const c=rbox(1.5,.16,1.0,M(i%2?0x3a4756:HX.chip,{r:.5}),.05);c.position.y=.14+i*.19;g.add(c)}
   const d=decal(word('HBM','#E8EDF3',120),1.0,.5);d.position.y=.14+5*.19+.02;g.add(d);g.userData.h=1.2;return g},
@@ -135,7 +141,7 @@ function build(s){
   s.parts.push({o,base:o.position.clone(),rot:o.rotation.clone(),sc:o.scale.x,delay:opt.delay||0,id:opt.id||('obj'+s.parts.length)});return o};
  const L0=s.lines[0]?s.lines[0].t0:s.t0;s.L=(s.lines.length?s.lines[s.lines.length-1].t1:s.t1)-L0;s.u0=L0;
  if(ty=='stage'){ // 마스코트 전신 + 좌우 소품
-  const a=s.assets;if(a[0])put(A[a[0]](),200,1120,{px:170,id:'prop0',delay:.15});if(a[1])put(A[a[1]](),790,1120,{px:160,id:'prop1',delay:.3});
+  /* SOXL: 칩 마스코트가 넓어 좌우 소품을 두지 않는다 */
  }else if(ty=='line'){
   const ys=raw.ys.map(Number),lo=Math.min(...ys),hi=Math.max(...ys),n=ys.length;
   s.pts=ys.map((v,i)=>{const sx=CX-290+580*i/(n-1),sy=900-((v-lo)/((hi-lo)||1))*320;return {sx,sy}});
@@ -144,7 +150,7 @@ function build(s){
   s.tube=new THREE.Mesh(new THREE.TubeGeometry(curve,160,.07,12,false),M(HX.coral,{r:.5}));s.tube.castShadow=true;g.add(s.tube);
   s.dots=s.pts.map((p,i)=>{const d=new THREE.Mesh(new THREE.SphereGeometry(.15,24,16),M(i==n-1?HX.coral:HX.navy,{r:.5}));d.position.copy(curve.getPoint(i/(n-1)));d.castShadow=true;g.add(d);return d});
   s.tubeLen=s.tube.geometry.index.count;
-  put(A[s.assets.find(x=>x!='bars')||'tag'](),CX+250,1150,{px:120,id:'lineprop',delay:.2});
+  
  }else if(ty=='compare'){
   const aA=assets_of(raw.a.join(' '))[0]||'dram',aB=assets_of(raw.b.join(' '))[0]||'nand';
   put(A.pedestal(),CX-170,1000,{id:'pedA',px:250});put(A.pedestal(HX.coral),CX+170,1000,{id:'pedB',px:250,delay:0});
@@ -161,9 +167,9 @@ function build(s){
   items.forEach((it,i)=>{const h=2.8*(+it[1])/mx;const b=rbox(.95,1,.95,M(i==items.length-1?HX.coral:0xC9D3DE),.12);b.userData.h=Math.max(.05,h);put(b,CX-(items.length-1)*115+i*230,1110,{id:'bar'+i,px:130});});
  }
  // 빈 장면 방지: 소품이 하나도 없으면 대표 에셋 하나
- if(!s.parts.length&&ty!='line'){put(A[s.assets[0]](),CX,1100,{px:360,id:'prop0'})}
+ if(!s.parts.length&&ty!='line'&&ty!='stage'){put(A[s.assets[0]](),CX,1100,{px:360,id:'prop0'})}
 }
-function assets_of(t){const K=[[/HBM|에이치비엠/i,'hbm'],[/낸드|NAND|SSD/i,'nand'],[/디램|DRAM/i,'dram'],[/서버|AI|데이터센터|GPU/i,'rack'],[/공장|팹|증설|생산/,'factory'],[/웨이퍼|반도체|칩/,'wafer'],[/값|가격|단가|하락|오른|내린/,'tag'],[/계약|물량|장기/,'doc'],[/실적|매출|이익/,'bars'],[/자사주|매입|배당|현금|달러/,'coins'],[/일정|발표|날짜|\d+\/\d+/,'cal'],[/반응|의견|분석|걱정|싸|위험|꺾/,'bubble'],[/중국|미국|일본|대만|한국|관세/,'globe']];
+function assets_of(t){const K=[[/속슬|SOXL|3배/i,'poker3'],[/SOXX|반도체 ETF|지수|1배/i,'poker1'],[/HBM|에이치비엠/i,'hbm'],[/낸드|NAND|SSD/i,'nand'],[/디램|DRAM/i,'dram'],[/서버|AI|데이터센터|GPU/i,'rack'],[/공장|팹|증설|생산/,'factory'],[/웨이퍼|반도체|칩/,'wafer'],[/값|가격|단가|하락|오른|내린/,'tag'],[/계약|물량|장기/,'doc'],[/실적|매출|이익/,'bars'],[/자사주|매입|배당|현금|달러/,'coins'],[/일정|발표|날짜|\d+\/\d+/,'cal'],[/반응|의견|분석|걱정|싸|위험|꺾/,'bubble'],[/중국|미국|일본|대만|한국|관세/,'globe']];
  const o=[];for(const[r,a]of K)if(r.test(t)&&!o.includes(a))o.push(a);return o}
 
 // ---------------- 장면 안 움직임 + 글자
@@ -208,16 +214,16 @@ function sceneText(s,T){const raw=s.raw,ty=s.type,fs=s.fs;
    fg.save();fg.globalAlpha=Math.min(1,a);pill(x,y,w,sz+30,j%2?'#FFFFFF':C.navy,1,j%2?C.navy:null);fg.restore();text('lab'+j,'label',txt,x,y+2,sz,{f:'PB',c:j%2?C.navy:'#FFFFFF',a:Math.min(1,a),anchor:'chart'});if(a>=1)ITEMS.push({id:'labbox'+j,kind:'box',anchor:'chart',box:[x-w/2,y-(sz+30)/2,x+w/2,y+(sz+30)/2]})});
   if(raw.foot){const Tf=s.lines.length>1?s.lines[1].t0:s.u0+s.L*.72;if(T>Tf){const a=E.out(seg(T,Tf,Tf+.3));const sz=fit(raw.foot,42*fs,640,'PB');text('foot','text',raw.foot,CX,1205,sz,{f:'PB',c:C.coral,a})}}}
  if(ty=='compare'){const[a,b]=[raw.a,raw.b];const k=E.out(seg(T,s.t0+.3,s.t0+.7)),k2=E.out(seg(T,s.u0+s.L*.45,s.u0+s.L*.45+.35));
-  const col=(side,arr,al,x)=>{text('cmp'+side+'0','text',arr[0],x,1122,fit(arr[0],54*fs,320),{a:al});if(arr[1])text('cmp'+side+'1','text',arr[1],x,1186,fit(arr[1],38*fs,320,'PB'),{f:'PB',c:C.gray,a:al})};
+  const col=(side,arr,al,x)=>{text('cmp'+side+'0','text',arr[0],x,1126,fit(arr[0],42*fs,320,'PB'),{f:'PB',c:C.gray,a:al});if(arr[1])text('cmp'+side+'1','text',arr[1],x,1196,fit(arr[1],78*fs,320),{c:side=='B'?C.coral:C.navy,a:al,ls:-2})};
   col('A',a,k,CX-175);if(k2>.01)col('B',b,k2,CX+175);
   if(k2>.01){const r=50*E.back(seg(T,s.u0+s.L*.45,s.u0+s.L*.45+.3));fg.save();fg.fillStyle=C.coral;fg.beginPath();fg.arc(CX,760,Math.max(0,r),0,7);fg.fill();fg.restore();if(r>40)text('vs','label','VS',CX,762,44,{c:'#FFFFFF'})}}
  if(ty=='cards'||ty=='react'||ty=='names'){const{top,gap,hh}=s.cardGeo;s.items.forEach((it,i)=>{const ta=s.u0+.1+i*(ty=='cards'?.9:s.L*.18);if(T<ta)return;const a=E.out(seg(T,ta,ta+.35));
    const y0=top+i*gap,x0=320+(1-a)*80,x1=840+(1-a)*80;const lx=x0+38;const rx=x1-34;
    fg.save();fg.globalAlpha=a;rrect(x0,y0,x1,y0+hh,34,'#FFFFFF',1);fg.fillStyle=i%2?C.blue:C.coral;fg.fillRect(x0,y0+26,8,hh-52);fg.restore();
-   const t1=String(it[0]),t2=String(it[1]||'');const mw=rx-lx;const s1=fit(t1,(ty=='react'?32:40)*fs,mw,ty=='react'?'PS':'PX'),s2=fit(t2,(ty=='react'?42:38)*fs,mw,'PB');
+   const t1=String(it[0]),t2=String(it[1]||'');const mw=rx-lx;const s1=fit(t1,(ty=='react'?32:36)*fs,mw,ty=='react'?'PS':'PX'),s2=fit(t2,(ty=='react'?42:52)*fs,mw,'PB');
    const al='left';const xx=al=='right'?rx:lx;
    text('c'+i+'a','text',t1,xx,y0+hh*.36,s1,{f:ty=='react'?'PS':'PX',c:ty=='react'?C.gray:(i%2?C.blue:C.coral),a,al});
-   text('c'+i+'b','text',t2,xx,y0+hh*.7,s2,{f:'PB',a,al});
+   text('c'+i+'b','text',t2,xx,y0+hh*.7,s2,{f:'PX',a,al});
    if(a>.95)ITEMS.push({id:'card'+i,kind:'box',box:[x0,y0,x1,y0+hh]});})}
  if(ty=='bars'){s.items.forEach((it,i)=>{const p=s.parts[i];if(!p)return;const b=boxOf(p.o);if(!b)return;const a=seg(T,s.t0+1.3+i*.35,s.t0+1.6+i*.35);
    text('bn'+i,'label',it[0],(b[0]+b[2])/2,Math.min(1215,b[3]+40),fit(it[0],38*fs,200,'PB'),{f:'PB',anchor:'bar'+i});if(it[2]&&a>0)text('bv'+i,'label',it[2],(b[0]+b[2])/2,b[1]-40,fit(it[2],40*fs,220,'PB'),{f:'PB',c:i==s.items.length-1?C.coral:C.navy,a,anchor:'bar'+i})});

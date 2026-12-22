@@ -11,7 +11,10 @@
 - 매수·매도 권유, 목표가, "지금이 기회" 금지. 댓글 평단 계산은 '본전까지 몇 배'까지만 하고 살지 팔지는 말하지 않는다.
 
 ## 매일 순서 (D = 한국 날짜)
-1. 저장소 pull. `video/soxl/channel.json` 이 없으면 채널 연결 전이므로 **영상을 만들지 말고** 한 줄 보고 후 끝. `video/soxl/uploaded.json` 에 `D-a`·`D-b` 가 있으면 그 편은 건너뛴다.
+1. 저장소 pull. `video/soxl/channel.json` 이 없으면 `soxl.sh check` 를 부르고 2분 뒤 pull 한다.
+   - 여전히 없으면 채널 연결 전: `gh run view` 로그에서 이유 한 줄만 보고하고 끝낸다. **영상·목소리를 만들지 않는다.**
+   - 이번에 처음 생겼으면(연결 첫날): soxl-queue 에 미리 넣어 둔 1편(`2026-12-22-s01`)을 `gh api -X POST repos/yoonjintar2-ctrl/usstock-news/actions/workflows/soxl-upload.yml/dispatches -f ref=main -f 'inputs[mode]=upload'` 로 바로 공개하고, 그날은 b 편만 만든다.
+   - `video/soxl/uploaded.json` 에 `D-a`·`D-b` 가 있으면 그 편은 건너뛴다.
 2. 읽기: 이 문서, `docs/SOXL_TOPICS.md`, `docs/SOXL_INSIGHTS.md` 맨 위 2주치.
 3. 시세: `data/soxl/SOXL.csv` 마지막 날짜가 전날 미국 거래일인지 확인. 아니면 soxl-data 를 dispatch 하고 기다린다. 휴장이면 상시 주제로 간다.
 4. 주제 2개: a(07:40 공개) = 어젯밤 움직임과 이어지는 계산 또는 양말 경보, b(20:30 공개) = SOXL_TOPICS.md 의 [ ] 맨 위. 최근 14일 제목과 겹치지 않게.
