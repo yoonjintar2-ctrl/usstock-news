@@ -208,6 +208,8 @@ def stage_light_v4(scene='neutral'):
 _setup = B.setup_render
 def setup_render(*a, **k):
     _setup(*a, **k); v = bpy.context.scene.view_settings; v.view_transform = 'Khronos PBR Neutral'; v.look = 'None'; v.exposure = float(os.environ.get('WALLST_EXPO', '-0.75'))
+    sc = bpy.context.scene; sc.render.use_persistent_data = True; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = .05     # 장면을 다시 안 올려 장당 9.5초 → 약 4초
+    if sc.cycles.samples <= 16: sc.cycles.denoising_quality = 'FAST'; sc.cycles.max_bounces = 4
 for f in ('build', '_arm', 'stage_light_v4', 'pose', 'setup_render', 'make_strip', 'set_strip', 'update_mouth', 'mouth_curves'): setattr(B, f, globals()[f])
 os.environ.setdefault('HOST_LENS', '80'); os.environ.setdefault('HOST_TZ', '1.18')
 sys.modules[__name__] = B
