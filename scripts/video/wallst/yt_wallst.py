@@ -49,18 +49,12 @@ def upload(d):
     vid = r.json()['id']; print('업로드', vid, V['title'])
     log.insert(0, dict(key=key, id=vid, title=V['title'], at=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), publishAt=pa))
     json.dump(log[:800], open(LOG, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    if not set_thumb(H, vid, d + '/thumb.jpg'):             # 못 넣은 썸네일은 보관 → 다음 check·upload 때 다시 넣는다
-        os.makedirs(TH, exist_ok=True); open(f'{TH}/{vid}.jpg', 'wb').write(open(d + '/thumb.jpg', 'rb').read())
+    set_thumb(H, vid, d + '/thumb.jpg')                      # 올릴 때 한 번만. 실패해도 나중에 다시 넣지 않는다(발행인 2026-12-23: 한번 올린 건 수정하지 않는다)
 
-TH = os.path.join(R, 'thumbs')
 def set_thumb(H, vid, path):
     t = requests.post(UP + f'/thumbnails/set?videoId={vid}', headers={**H, 'Content-Type': 'image/jpeg'}, data=open(path, 'rb').read(), timeout=120)
     print('썸네일', vid, t.status_code, '' if t.status_code == 200 else t.text[:200].replace('\n', ' ') + ' (전화번호 인증이 필요할 수 있음)')
     return t.status_code == 200
-def pending(H):
-    for f in sorted(os.listdir(TH)) if os.path.isdir(TH) else []:
-        if not set_thumb(H, f[:-4], f'{TH}/{f}'): break
-        os.remove(f'{TH}/{f}')
 def status(H):
     ids = [x['id'] for x in (json.load(open(LOG, encoding='utf-8')) if os.path.exists(LOG) else [])[:10]]
     if not ids: return
@@ -70,5 +64,5 @@ def status(H):
 if __name__ == '__main__':
     os.makedirs(R, exist_ok=True)
     if sys.argv[1] == 'check':
-        H, c = auth(); pending(H); status(H); json.dump({**c, 'checked': time.strftime('%F')}, open(CH, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        H, c = auth(); status(H); json.dump({**c, 'checked': time.strftime('%F')}, open(CH, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     else: upload(sys.argv[2].rstrip('/'))
