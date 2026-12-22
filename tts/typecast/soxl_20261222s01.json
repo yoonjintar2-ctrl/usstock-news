@@ -1,0 +1,56 @@
+{
+ "name": "soxl_20261222s01",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "속슬 고점에 일억 샀다면, 지금 천사백칠십일만 원이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "유월엔 삼백 달러, 약 사십만 원이었는데,. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_1_c1",
+   "text": "지금은 사십사 달러, 약 오만 구천 원이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "같은 기간 반도체 이티에프는 삼십이 퍼센트, 속슬은 팔십오 퍼센트 빠졌어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "반토막이면 두 배가 돼야 본전인데, 팔십오 퍼센트 빠지면 육 점 팔 배가 돼야 해요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "여러분 평단은 얼마예요? 댓글로 남기면, 본전까지 몇 배인지 계산해 볼게요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
