@@ -6,6 +6,7 @@ python3 yt_intel.py upload <폴더>                → 폴더의 video.mp4·thum
 안전장치: 연결된 채널이 샌디스크 올인이면 무조건 멈춘다. 처음 확인한 채널 id 와 달라져도 멈춘다."""
 import json, os, sys, time, requests
 SANDISK, SOXL = 'UCo6ElL75cjvYJwELcYpaFyg', 'UCj3jTJCDoApsD4K8JC0BDQg'
+INTEL = 'UCxzQEP6YbNCJ1XladblIJmA'      # INTEL올인 (2026-12-23 스튜디오에서 확인)
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'video', 'intel')
 LOG, CH = os.path.join(R, 'uploaded.json'), os.path.join(R, 'channel.json')
 API = 'https://www.googleapis.com/youtube/v3'; UP = 'https://www.googleapis.com/upload/youtube/v3'
@@ -23,7 +24,7 @@ def auth():
     it = q.json().get('items') or sys.exit('연결된 계정에 채널이 없음')
     c = dict(id=it[0]['id'], title=it[0]['snippet']['title'], handle=it[0]['snippet'].get('customUrl'), subs=it[0]['statistics'].get('subscriberCount'), missing=miss)
     print('연결된 채널:', c['title'], c['handle'], c['id'], '· 빠진 권한:', miss or '없음')
-    if c['id'] in (SANDISK, SOXL): sys.exit(f"!! 다른 채널({c['title']})로 승인된 토큰 — 승인할 때 인텔 올인 채널을 골라야 함")
+    if c['id'] != INTEL: sys.exit(f"!! 다른 채널({c['title']})로 승인된 토큰 — 승인할 때 인텔 올인 채널을 골라야 함")
     if os.path.exists(CH):
         old = json.load(open(CH, encoding='utf-8'))
         if old['id'] != c['id']: sys.exit(f"!! 처음 연결한 채널({old['title']})과 다름 — 멈춤")

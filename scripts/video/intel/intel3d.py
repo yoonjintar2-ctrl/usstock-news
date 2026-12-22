@@ -137,7 +137,7 @@ def plan(fix=None):
         if ty == 'stage':
             m = dict(mode='full', t0=round(st, 3), t1=round(st + dur, 3), enter=rng.choice(['pop', 'rise', 'drop']) if k else 'pop',
                      exit=rng.choice(['sink', 'shrink', 'slide']))
-        elif dur >= 7 and st - last_peek > 14 and not fix.get(f'nopeek{k}'):
+        elif ty == 'cards' and dur >= 7 and st - last_peek > 14 and not fix.get(f'nopeek{k}'):
             a = st + dur * 0.55; b = min(st + dur - 0.45, a + 2.6)
             if b - a > 1.6:
                 m = dict(mode='peek', t0=round(a, 3), t1=round(b, 3), enter=rng.choice(['peek', 'slide', 'pop']), exit=rng.choice(['hide', 'slide', 'shrink']))
