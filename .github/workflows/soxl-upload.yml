@@ -1,0 +1,34 @@
+name: soxl-upload
+# SOXL 올인 채널 전용. mode=check: 연결 확인만(업로드 없음) · mode=upload: soxl-queue 브랜치 대기열을 올리고 비움
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: 'check 또는 upload', default: 'check', required: true}
+permissions:
+  contents: write
+concurrency: {group: soxl-upload, cancel-in-progress: false}
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN_SOXL: ${{ secrets.YT_REFRESH_TOKEN_SOXL }}
+      MODE: ${{ github.event.inputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: |
+          set -o pipefail
+          pip install -q requests
+          git config user.name "yt-bot"; git config user.email "yt-bot@users.noreply.github.com"
+          if [ "$MODE" != "upload" ]; then python3 scripts/video/soxl/yt_soxl.py check; else
+            git fetch -q origin soxl-queue && git worktree add -q /tmp/q origin/soxl-queue; FAIL=0
+            for d in /tmp/q/q/*/; do [ -f "$d/job.json" ] || continue
+              if python3 scripts/video/soxl/yt_soxl.py upload "$d"; then rm -rf "$d"; else FAIL=1; fi
+            done
+            (cd /tmp/q && git add -A && (git diff --cached --quiet || git commit -qm "업로드 완료분 비움") && git push -q origin HEAD:soxl-queue)
+          fi
+          git add video/soxl && (git diff --cached --quiet || (git commit -qm "SOXL 올인 업로드 기록" && for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 5; done))
+          exit ${FAIL:-0}
