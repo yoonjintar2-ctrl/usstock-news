@@ -1,10 +1,27 @@
 {
- "made": "2026-12-21T21:54:43Z",
+ "made": "2026-12-22T13:17:56Z",
  "range": [
-  "2026-12-07",
-  "2026-12-21"
+  "2026-12-08",
+  "2026-12-22"
  ],
  "videos": [
+  {
+   "id": "Nqq5jOl1T4s",
+   "title": "샌디스크 석 달 -61%, 그래도 데이터센터는 왜 SSD를 찾나? 낸드·SSD 1분 정리 #샌디스크 #메모리 #미국주식 #shorts",
+   "published": "2026-12-22T03:10:03Z",
+   "kind": "concept",
+   "views": 0,
+   "avg_pct": 0.0,
+   "avg_sec": 0.0,
+   "subs": 0,
+   "likes": 0,
+   "comments": 0,
+   "views_now": 33,
+   "likes_now": 1,
+   "comments_now": 0,
+   "sources": {},
+   "curve": []
+  },
   {
    "id": "QlAUdfsbBpI",
    "title": "12/22 출근길 미장뉴스｜샌디스크(SNDK) -0.5%, 장중 -5%에서 거의 회복 #샌디스크 #미국주식 #shorts",
@@ -16,8 +33,8 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 0,
-   "likes_now": 0,
+   "views_now": 78,
+   "likes_now": 2,
    "comments_now": 0,
    "sources": {},
    "curve": []
@@ -33,7 +50,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 191,
+   "views_now": 233,
    "likes_now": 2,
    "comments_now": 0,
    "sources": {},
@@ -50,7 +67,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 102,
+   "views_now": 119,
    "likes_now": 0,
    "comments_now": 0,
    "sources": {},
@@ -67,7 +84,7 @@
    "subs": 0,
    "likes": 4,
    "comments": 0,
-   "views_now": 1004,
+   "views_now": 1010,
    "likes_now": 4,
    "comments_now": 0,
    "sources": {
@@ -172,7 +189,7 @@
    "subs": 3,
    "likes": 3,
    "comments": 0,
-   "views_now": 343,
+   "views_now": 344,
    "likes_now": 3,
    "comments_now": 0,
    "sources": {
@@ -277,7 +294,7 @@
    "subs": 0,
    "likes": 3,
    "comments": 0,
-   "views_now": 329,
+   "views_now": 330,
    "likes_now": 3,
    "comments_now": 0,
    "sources": {
@@ -285,8 +302,7 @@
     "YT_CHANNEL": 1,
     "YT_SEARCH": 23,
     "YT_OTHER_PAGE": 5,
-    "EXT_URL": 1,
-    "SHORTS": 274
+    "SHORTS": 273
    },
    "curve": [
     [
@@ -323,7 +339,7 @@
     ],
     [
      0.41,
-     0.74
+     0.73
     ],
     [
      0.46,
@@ -335,7 +351,7 @@
     ],
     [
      0.56,
-     0.71
+     0.7
     ],
     [
      0.61,
@@ -367,7 +383,7 @@
     ],
     [
      0.96,
-     0.26
+     0.27
     ]
    ]
   },
@@ -382,16 +398,16 @@
    "subs": 0,
    "likes": 1,
    "comments": 0,
-   "views_now": 150,
+   "views_now": 151,
    "likes_now": 1,
    "comments_now": 0,
    "sources": {
     "NO_LINK_OTHER": 0,
     "YT_CHANNEL": 3,
-    "YT_SEARCH": 25,
+    "YT_SEARCH": 24,
     "YT_OTHER_PAGE": 1,
     "NOTIFICATION": 1,
-    "SHORTS": 120
+    "SHORTS": 121
    },
    "curve": [
     [
@@ -493,90 +509,8 @@
    "sources": {
     "NO_LINK_OTHER": 0,
     "YT_SEARCH": 17,
-    "SHORTS": 103
-   },
-   "curve": [
-    [
-     0.01,
-     1.32
-    ],
-    [
-     0.06,
-     1.32
-    ],
-    [
-     0.11,
-     1.07
-    ],
-    [
-     0.16,
-     0.91
-    ],
-    [
-     0.21,
-     0.91
-    ],
-    [
-     0.26,
-     0.82
-    ],
-    [
-     0.31,
-     0.8
-    ],
-    [
-     0.36,
-     0.73
-    ],
-    [
-     0.41,
-     0.7
-    ],
-    [
-     0.46,
-     0.7
-    ],
-    [
-     0.51,
-     0.66
-    ],
-    [
-     0.56,
-     0.64
-    ],
-    [
-     0.61,
-     0.61
-    ],
-    [
-     0.66,
-     0.61
-    ],
-    [
-     0.71,
-     0.61
-    ],
-    [
-     0.76,
-     0.52
-    ],
-    [
-     0.81,
-     0.41
-    ],
-    [
-     0.86,
-     0.39
-    ],
-    [
-     0.91,
-     0.39
-    ],
-    [
-     0.96,
-     0.34
-    ]
-   ]
+    "SHORTS": 102
+   }
   },
   {
    "id": "zWlmTmubccI",
@@ -589,7 +523,7 @@
    "subs": 0,
    "likes": 1,
    "comments": 1,
-   "views_now": 43,
+   "views_now": 44,
    "likes_now": 1,
    "comments_now": 3,
    "sources": {
@@ -612,7 +546,7 @@
    "subs": 0,
    "likes": 1,
    "comments": 0,
-   "views_now": 34,
+   "views_now": 35,
    "likes_now": 1,
    "comments_now": 0,
    "sources": {
@@ -635,7 +569,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 245,
+   "views_now": 255,
    "likes_now": 0,
    "comments_now": 0,
    "sources": {
@@ -658,7 +592,7 @@
    "subs": 1,
    "likes": 2,
    "comments": 1,
-   "views_now": 275,
+   "views_now": 276,
    "likes_now": 2,
    "comments_now": 2,
    "sources": {
@@ -681,7 +615,7 @@
    "subs": 0,
    "likes": 4,
    "comments": 0,
-   "views_now": 255,
+   "views_now": 257,
    "likes_now": 4,
    "comments_now": 0,
    "sources": {
@@ -795,7 +729,7 @@
    "subs": 0,
    "likes": 2,
    "comments": 0,
-   "views_now": 330,
+   "views_now": 331,
    "likes_now": 2,
    "comments_now": 0,
    "sources": {
@@ -864,7 +798,7 @@
    "subs": 2,
    "likes": 2,
    "comments": 0,
-   "views_now": 251,
+   "views_now": 252,
    "likes_now": 2,
    "comments_now": 0,
    "sources": {
@@ -956,7 +890,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 82,
+   "views_now": 83,
    "likes_now": 0,
    "comments_now": 0,
    "sources": {
@@ -966,49 +900,6 @@
     "YT_OTHER_PAGE": 1,
     "NOTIFICATION": 1,
     "SHORTS": 67
-   }
-  },
-  {
-   "id": "bMCKPIWpjcI",
-   "title": "12/08 미장 이슈｜샌디스크(SNDK) -11.3%, 번스타인 '메모리 값 정점' 경고에 급락 #샌디스크 #마이크론 #미국주식 #shorts",
-   "published": "2026-12-08T03:10:17Z",
-   "kind": "issue",
-   "views": 215,
-   "avg_pct": 305.7,
-   "avg_sec": 177.0,
-   "subs": 1,
-   "likes": 0,
-   "comments": 0,
-   "views_now": 215,
-   "likes_now": 0,
-   "comments_now": 0,
-   "sources": {
-    "NO_LINK_OTHER": 0,
-    "YT_CHANNEL": 4,
-    "YT_SEARCH": 9,
-    "YT_OTHER_PAGE": 4,
-    "SHORTS": 198
-   }
-  },
-  {
-   "id": "U2h0rEh59no",
-   "title": "12/8 출근길 미장뉴스｜샌디스크(SNDK) -11.3%, 번스타인 '메모리 값 정점' 경고 #샌디스크 #미국주식 #shorts",
-   "published": "2026-12-07T22:04:51Z",
-   "kind": "summary",
-   "views": 46,
-   "avg_pct": 53.8,
-   "avg_sec": 32.0,
-   "subs": 0,
-   "likes": 1,
-   "comments": 0,
-   "views_now": 46,
-   "likes_now": 1,
-   "comments_now": 0,
-   "sources": {
-    "NO_LINK_OTHER": 0,
-    "YT_CHANNEL": 1,
-    "YT_SEARCH": 32,
-    "SHORTS": 13
    }
   }
  ]
