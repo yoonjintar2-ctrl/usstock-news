@@ -2,7 +2,7 @@
 @font-face{font-family:PX;src:url(../../../../assets/fonts/Pretendard-ExtraBold.otf)}
 @font-face{font-family:PB;src:url(../../../../assets/fonts/Pretendard-Bold.otf)}
 @font-face{font-family:PS;src:url(../../../../assets/fonts/Pretendard-SemiBold.otf)}
-html,body{margin:0;background:#EAF3FB;overflow:hidden}
+html,body{margin:0;background:#FFF7E8;overflow:hidden}
 canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
 </style></head><body>
 <canvas id="bg" width="1080" height="1920"></canvas>
@@ -14,8 +14,8 @@ canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
    window.setTL(tl) → window.renderAt(T) (async, 마스코트 PNG 로드) → window.layout(T) (검수용 상자 목록)
    좌표: 화면 픽셀 기준으로 배치(atScreen) → 3D 소품은 그 자리에서 깊이를 가짐. 글자는 2D 캔버스에 투영 위치로 그림. */
 const W=1080,H=1920,CX=490,STEP=9;   // CX: 본문 중심(오른쪽 버튼 열 피해서 왼쪽으로 50px)
-const C={bg1:'#EAF3FB',bg2:'#C7DCEE',navy:'#14202E',coral:'#1E5BD0',blue:'#B07A16',gray:'#6B7A8A',line:'#D9CFBF'};
-const HX={navy:0x102A43,chip:0x2E3A48,pin:0xD9B25B,light:0xF1F5F9,white:0xFFFFFF,coral:0x2A62D8,blue:0xD9A23A,silver:0xC9CED6,gold:0xE2B654,sky:0xA9C3DE};
+const C={bg1:'#FFF7E8',bg2:'#F6D9A4',navy:'#231A12',coral:'#B35F00',blue:'#6B4A1E',gray:'#7D6A52',line:'#D9CFBF'};
+const HX={navy:0x231A12,chip:0x3A2C1E,pin:0xD9B25B,light:0xF1F5F9,white:0xFFFFFF,coral:0xE9A13B,blue:0x6B4A1E,silver:0xC9CED6,gold:0xE2B654,sky:0xF0CF95};
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),seg=(T,a,b)=>cl((T-a)/(b-a)),lerp=(a,b,u)=>a+(b-a)*u;
 const E={out:t=>1-Math.pow(1-cl(t),3),io:t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2},back:t=>{t=cl(t);const c=1.6;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)},
  bounce:t=>{t=cl(t);const n=7.5625,d=2.75;if(t<1/d)return n*t*t;if(t<2/d)return n*(t-=1.5/d)*t+.75;if(t<2.5/d)return n*(t-=2.25/d)*t+.9375;return n*(t-=2.625/d)*t+.984375}};
@@ -43,18 +43,18 @@ function decal(t,w,h){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new TH
 
 // ---------------- 3D 소품 라이브러리 (높이 대략 1~2.4, 바닥 y=0)
 const A={
- chip(label='NAND'){const g=new THREE.Group();g.add(rbox(1.8,.18,1.15,M(HX.chip,{r:.55}),.07));const d=decal(word(label,'#E8EDF3',118),1.3,.65);d.position.y=.22;g.add(d);
+ chip(label='NAND'){const g=new THREE.Group();g.add(rbox(1.8,.18,1.15,M(HX.chip,{r:.55}),.07));const d=decal(word(label,'#F8EBD2',118),1.3,.65);d.position.y=.22;g.add(d);
   const pm=M(HX.pin,{m:.85,r:.3});for(let i=0;i<8;i++)for(const s of[-1,1]){const p=new THREE.Mesh(new THREE.BoxGeometry(.1,.05,.2),pm);p.position.set(-.7+i*.2,.05,s*.66);p.castShadow=true;g.add(p)}
   g.userData.h=.25;return g},
- poker(n=1){const g=new THREE.Group();const cr=M(0xEFE6D2,{r:.6}),bl=M(0x1E5BD0,{r:.5}),dk=M(0x222A34,{r:.5});const r=.95,h=.3;
+ poker(n=1){const g=new THREE.Group();const cr=M(0xEFE6D2,{r:.6}),bl=M(0x2A1F15,{r:.5}),dk=M(0xE9A13B,{r:.5});const r=.95,h=.3;
   for(let i=0;i<n;i++){const base=i%2?dk:bl;const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,72),base);c.position.y=h/2+i*(h+.03);c.castShadow=true;c.receiveShadow=true;g.add(c);
    for(let j=0;j<8;j++){const a=j*Math.PI/4+i*.25;const w=new THREE.Mesh(new THREE.CylinderGeometry(r+.012,r+.012,h+.012,12,1,false,a,.36),cr);w.position.y=c.position.y;g.add(w)}
    const t=new THREE.Mesh(new THREE.CylinderGeometry(r*.68,r*.68,h+.03,60),cr);t.position.y=c.position.y;g.add(t)}
-  const d=decal(word(n>1?'×3':'×1','#14202E',150),1.1,.55);d.position.y=n*(h+.03)+.03;g.add(d);g.userData.h=n*.33;return g},
+  const d=decal(word(n>1?'×3':'×1','#231A12',150),1.1,.55);d.position.y=n*(h+.03)+.03;g.add(d);g.userData.h=n*.33;return g},
  poker1(){return A.poker(1)},poker3(){return A.poker(3)},
  nand(){return A.chip('NAND')},dram(){return A.chip('DRAM')},
  hbm(){const g=new THREE.Group();g.add(rbox(2.0,.12,1.4,M(HX.light),.06));for(let i=0;i<5;i++){const c=rbox(1.5,.16,1.0,M(i%2?0x3a4756:HX.chip,{r:.5}),.05);c.position.y=.14+i*.19;g.add(c)}
-  const d=decal(word('HBM','#E8EDF3',120),1.0,.5);d.position.y=.14+5*.19+.02;g.add(d);g.userData.h=1.2;return g},
+  const d=decal(word('HBM','#F8EBD2',120),1.0,.5);d.position.y=.14+5*.19+.02;g.add(d);g.userData.h=1.2;return g},
  rack(){const g=new THREE.Group();g.add(rbox(1.7,2.7,1.2,M(HX.light,{r:.6}),.1));const sm=M(0x3b4756,{r:.6});const leds=[];
   for(let i=0;i<5;i++){const s=new THREE.Mesh(new THREE.BoxGeometry(1.45,.32,.04),sm);s.position.set(0,.4+i*.46,.62);g.add(s);
    const l=new THREE.Mesh(new THREE.BoxGeometry(.38,.06,.03),new THREE.MeshBasicMaterial({color:0x5aa2ff}));l.position.set(.42,.4+i*.46,.65);g.add(l);leds.push(l)}
@@ -73,14 +73,14 @@ const A={
   const ho=new THREE.Path();ho.absarc(.62,0,.1,0,Math.PI*2,true);s.holes.push(ho);const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:.08,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:2}),M(HX.coral));
   m.castShadow=true;const p=new THREE.Group();p.add(m);const d=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.55),new THREE.MeshBasicMaterial({map:word('₩','#FFFDF8',190),transparent:true,toneMapped:false}));d.position.set(-.22,0,.13);p.add(d);
   p.position.y=1.0;p.rotation.z=-.25;g.add(p);g.userData.swing=p;g.userData.h=1.7;return g},
- doc(){const g=new THREE.Group();const p=rbox(1.5,.05,2.0,M(HX.white),.05);const q=new THREE.Group();q.add(p);const lm=M(0xC9D3DE);
+ doc(){const g=new THREE.Group();const p=rbox(1.5,.05,2.0,M(HX.white),.05);const q=new THREE.Group();q.add(p);const lm=M(0xE9DCC4);
   for(let i=0;i<5;i++){const l=new THREE.Mesh(new THREE.BoxGeometry(i==0?.9:1.1,.012,.1),i==0?M(HX.navy):lm);l.position.set(i==0?-.1:0,.07,-.7+i*.3);q.add(l)}
   const st=new THREE.Mesh(new THREE.CylinderGeometry(.26,.26,.03,32),M(HX.coral));st.position.set(.4,.08,.68);q.add(st);q.rotation.x=1.15;q.position.set(0,1.05,0);g.add(q);g.userData.h=2.0;return g},
- bars(){const g=new THREE.Group();[.8,1.3,2.1].forEach((h,i)=>{const b=rbox(.55,h,.55,M(i==2?HX.coral:0xC9D3DE),.08);b.position.x=-.7+i*.7;b.userData.h=h;g.add(b)});g.userData.grow=true;g.userData.h=2.1;return g},
+ bars(){const g=new THREE.Group();[.8,1.3,2.1].forEach((h,i)=>{const b=rbox(.55,h,.55,M(i==2?HX.coral:0xE9DCC4),.08);b.position.x=-.7+i*.7;b.userData.h=h;g.add(b)});g.userData.grow=true;g.userData.h=2.1;return g},
  coins(){const g=new THREE.Group();const m=M(HX.gold,{m:.5,r:.35});for(let s=0;s<3;s++){const n=[5,8,3][s];for(let i=0;i<n;i++){const c=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.13,40),m);c.position.set(-.95+s*.95,.07+i*.14,s==1?-.2:0);c.castShadow=true;g.add(c)}}g.userData.h=1.2;return g},
  cal(){const g=new THREE.Group();const b=rbox(1.6,1.5,.35,M(HX.white),.1);b.rotation.x=0;g.add(b);const top=rbox(1.6,.4,.36,M(HX.coral),.1);top.position.y=1.15;g.add(top);
   const rm=M(HX.navy);for(const x of[-.4,.4]){const r=new THREE.Mesh(new THREE.TorusGeometry(.1,.035,8,20),rm);r.position.set(x,1.6,0);g.add(r)}
-  const d=new THREE.Mesh(new THREE.PlaneGeometry(1.0,.7),new THREE.MeshBasicMaterial({map:word('D-DAY','#102A43',120),transparent:true,toneMapped:false}));d.position.set(0,.55,.2);g.add(d);g.userData.h=1.7;return g},
+  const d=new THREE.Mesh(new THREE.PlaneGeometry(1.0,.7),new THREE.MeshBasicMaterial({map:word('D-DAY','#231A12',120),transparent:true,toneMapped:false}));d.position.set(0,.55,.2);g.add(d);g.userData.h=1.7;return g},
  bubble(){const g=new THREE.Group();const b=rbox(1.9,1.0,.3,M(HX.white),.4);b.rotation.x=Math.PI/2;b.position.set(0,1.3,.15);g.add(b);
   const t=new THREE.Mesh(new THREE.ConeGeometry(.2,.45,3),M(HX.white));t.position.set(-.5,.65,0);t.rotation.z=Math.PI;t.castShadow=true;g.add(t);
   const dm=M(HX.navy);for(let i=0;i<3;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.1,16,12),dm);d.position.set(-.35+i*.35,1.3,.33);g.add(d)}g.userData.h=1.9;return g},
@@ -164,7 +164,7 @@ function build(s){
    put(ic,212,cy+hh*.22,{px:100,id:'icon'+i,delay:i*.9});});
  }else if(ty=='bars'){
   const items=raw.items.slice(0,3),mx=Math.max(...items.map(i=>+i[1]))||1;s.items=items;
-  items.forEach((it,i)=>{const h=2.8*(+it[1])/mx;const b=rbox(.95,1,.95,M(i==items.length-1?HX.coral:0xC9D3DE),.12);b.userData.h=Math.max(.05,h);put(b,CX-(items.length-1)*115+i*230,1110,{id:'bar'+i,px:130});});
+  items.forEach((it,i)=>{const h=2.8*(+it[1])/mx;const b=rbox(.95,1,.95,M(i==items.length-1?HX.coral:0xE9DCC4),.12);b.userData.h=Math.max(.05,h);put(b,CX-(items.length-1)*115+i*230,1110,{id:'bar'+i,px:130});});
  }
  // 빈 장면 방지: 소품이 하나도 없으면 대표 에셋 하나
  if(!s.parts.length&&ty!='line'&&ty!='stage'){put(A[s.assets[0]](),CX,1100,{px:360,id:'prop0'})}
@@ -275,11 +275,11 @@ function overlay(T){ // 2D 전환 막(원·셔터·카드·칩)
   const w=T<b?seg(T,b-TR_OUT,b):1+seg(T,b,b+TR_IN);// 0→1 덮기, 1→2 걷기
   if(tr=='circle'||tr=='dive'){const p=T<b?proj(focal(ST[k-1])):proj(focal(s));const r=(w<1?E.io(w):1-E.io(w-1))*2300;if(tr=='dive'&&w<1&&w<.6)continue;
    fg.save();fg.fillStyle=C.coral;fg.beginPath();fg.arc(p[0],p[1],r,0,7);fg.fill();fg.restore()}
-  else if(tr=='shutter'){const n=6;for(let i=0;i<n;i++){const ww=W/n;const e=w<1?E.io(cl(w*1.4-i*.07)):1-E.io(cl((w-1)*1.4-i*.07));fg.fillStyle=i%2?C.navy:'#1E5BD0';fg.fillRect(i*ww,0,ww+1,H*e)}}
+  else if(tr=='shutter'){const n=6;for(let i=0;i<n;i++){const ww=W/n;const e=w<1?E.io(cl(w*1.4-i*.07)):1-E.io(cl((w-1)*1.4-i*.07));fg.fillStyle=i%2?C.navy:'#B35F00';fg.fillRect(i*ww,0,ww+1,H*e)}}
   else if(tr=='cardwipe'||tr=='swing'&&false){const e=w<1?E.io(w):1+E.io(w-1);const y=H*(1.05-e*1.1);fg.save();fg.translate(540,y+H/2);fg.rotate(-.06);rrect(-700,-H/2-60,700,H/2+60,90,'#FFFFFF',1);fg.restore()}
   else if(tr=='chipslide'||tr=='stack'){const mem=s.assets.find(x=>['nand','dram','hbm'].includes(x))||'nand';const lab=mem.toUpperCase();const e=w<1?E.io(w):1+E.io(w-1);const x=W*(1.6-e*1.6);
    fg.save();fg.translate(x,960);fg.rotate(-.12);fg.fillStyle='#2E3A48';fg.beginPath();fg.roundRect(-760,-1250,1520,2500,80);fg.fill();fg.fillStyle='#D9B25B';
-   for(let i=0;i<14;i++){fg.fillRect(-640+i*92,-1320,44,80);fg.fillRect(-640+i*92,1240,44,80)}fg.font='300px PX';fg.textAlign='center';fg.textBaseline='middle';fg.fillStyle='#E8EDF3';fg.fillText(lab,0,0);fg.restore()}
+   for(let i=0;i<14;i++){fg.fillRect(-640+i*92,-1320,44,80);fg.fillRect(-640+i*92,1240,44,80)}fg.font='300px PX';fg.textAlign='center';fg.textBaseline='middle';fg.fillStyle='#F8EBD2';fg.fillText(lab,0,0);fg.restore()}
   else if(tr=='drop'||tr=='flip'||tr=='swing'){ /* 3D 쪽 움직임으로 처리 + 짧은 흰 페이드 */ const a=.82*(w<1?E.io(seg(w,.5,1)):1-E.io(seg(w-1,0,.5)));fg.fillStyle=`rgba(234,243,251,${a})`;fg.fillRect(0,0,W,H)}
   else if(tr=='spin'||tr=='rise'||tr=='dolly'){ if(tr!='dolly'){const a=.82*(w<1?E.io(seg(w,.6,1)):1-E.io(seg(w-1,0,.4)));fg.fillStyle=`rgba(234,243,251,${a})`;fg.fillRect(0,0,W,H)}}
  }}

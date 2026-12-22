@@ -1,4 +1,4 @@
-"""SOXL 올인 마스코트 — 파란 양말 신은 반도체 칩 (2026-12-22 발행인 확정)
+"""SOXL 올인 마스코트 — 머스타드 반도체 칩 (2026-12-23 발행인 지시: 토스 속슬 아이콘 색 #E9A140 톤, 이전 검정 몸·파란 양말을 대체)
 샌디스크 올인 USB 마스코트(usb_mascot.py)의 뼈대·표정·동작·조명을 그대로 쓰고 몸·팔 길이·양말만 바꾼다.
 soxl.sh setup 이 mascot3d 를 mascot3d_chip 으로 복사하고 원본을 usb_base.py, 이 파일을 usb_mascot.py 로 둔다.
 → talk_render2.py 등 기존 스크립트가 'import usb_mascot as M' 그대로 칩을 그린다.
@@ -14,6 +14,7 @@ B.FRONT = -(BD + 0.030)
 B.EYE_X, B.EYE_Z = 0.255, 0.120 + CZ
 B.MOUTH_Z, B.MOUTH_HW = -0.215 + CZ, 0.165
 B.SHOULDER = (0.70, 0.0, -0.10)
+MUSTARD = (0.80, 0.42, 0.05)                  # 화면에서 #E9A140 근처로 보이게 맞춘 값
 DROP = float(os.environ.get('SOCK_DROP', 0))
 
 def _link(name, me, m, pa, smooth=True):
@@ -176,13 +177,14 @@ def stage_light_v4(scene='neutral'):
     def col(n, c, **k):
         b = bpy.data.materials[n].node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (*c, 1)
         for a, v in k.items(): b.inputs[a.replace('_', ' ')].default_value = v
-    col('Charcoal', (0.0125, 0.0125, 0.0135), Roughness=0.62, Coat_Weight=0.04)
-    col('Glove', (0.0115, 0.0115, 0.0125), Roughness=0.55)
-    col('RedPlastic', (0.008, 0.060, 0.36), Roughness=0.42, Coat_Weight=0.12)
-    col('Silver', (0.42, 0.42, 0.43), Metallic=0.9, Roughness=0.34)
-    col('Gold', (0.86, 0.46, 0.10), Metallic=1.0, Roughness=0.24)
-    col('EyeWhite', (0.80, 0.77, 0.70)); col('Iris', (0.062, 0.022, 0.008)); col('MouthCavity', (0.05, 0.004, 0.006)); col('Tongue', (0.62, 0.13, 0.14))
-    col('KnitBlue', (0.010, 0.060, 0.30)); col('KnitCream', (0.62, 0.52, 0.36))
+    col('Charcoal', MUSTARD, Roughness=0.55, Coat_Weight=0.06)             # 몸
+    col('Glove', (0.0125, 0.0115, 0.0110), Roughness=0.55)                  # 팔다리
+    col('RedPlastic', (0.80, 0.70, 0.50), Roughness=0.45, Coat_Weight=0.10) # 손목 밴드 크림
+    col('Silver', (0.016, 0.014, 0.013), Metallic=0.0, Roughness=0.40)      # 얼굴 테
+    col('Gold', (0.016, 0.014, 0.013), Metallic=0.0, Roughness=0.36)        # 핀
+    col('EyeWhite', (0.86, 0.84, 0.78)); col('Iris', (0.062, 0.022, 0.008)); col('MouthCavity', (0.05, 0.004, 0.006)); col('Tongue', (0.62, 0.13, 0.14))
+    col('Brow2', (0.014, 0.012, 0.011)); col('MouthInk', (0.014, 0.012, 0.011))
+    col('KnitBlue', (0.80, 0.70, 0.50)); col('KnitCream', (0.016, 0.014, 0.013))   # 양말: 크림 바탕에 검정 줄
 _pose = B.pose
 def pose(**k):
     k['blush'] = 0; k['brow_tilt'] = -1.5 * k.get('brow_tilt', 0); _pose(**k)      # 눈썹 안쪽이 올라가야 걱정하는 얼굴
@@ -190,8 +192,7 @@ def pose(**k):
 _setup = B.setup_render
 def setup_render(*a, **k):
     _setup(*a, **k)
-    try: bpy.context.scene.view_settings.look = 'AgX - High Contrast'
-    except Exception: pass
+    v = bpy.context.scene.view_settings; v.view_transform = 'Standard'; v.look = 'None'; v.exposure = float(os.environ.get('CHIP_EXP', -0.72))   # AgX 는 머스타드가 살구색으로 바래서 Standard
 B.build = build; B._arm = _arm; B.stage_light_v4 = stage_light_v4; B.pose = pose; B.setup_render = setup_render
 os.environ.setdefault('HOST_LENS', '78'); os.environ.setdefault('HOST_TZ', '1.52')
 sys.modules[__name__] = B
