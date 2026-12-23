@@ -1,29 +1,20 @@
-FAIL TSLA yahoo 429
-FAIL TSLA yahoo 429
 당일 봉 보충 BAC 2026-12-22
 당일 봉 보충 BRK-B 2026-12-22
 당일 봉 보충 CL=F 2026-12-22
+당일 봉 보충 TSLA 2026-12-22
 당일 봉 보충 TSM 2026-12-22
-당일 봉 보충 UNH 2026-12-22
 당일 봉 보충 ^DJI 2026-12-22
-당일 봉 보충 ^IXIC 2026-12-22
 당일 봉 보충 ^RUT 2026-12-22
-당일 봉 보충 ^SOX 2026-12-22
 당일 봉 보충 PG 2026-12-22
-당일 봉 보충 GE 2026-12-22
-당일 봉 보충 MRK 2026-12-22
 당일 봉 보충 ANET 2026-12-22
 당일 봉 보충 RTX 2026-12-22
 당일 봉 보충 TXN 2026-12-22
 당일 봉 보충 IBM 2026-12-22
 당일 봉 보충 PGR 2026-12-22
 당일 봉 보충 VRTX 2026-12-22
-당일 봉 보충 ETN 2026-12-22
 당일 봉 보충 MO 2026-12-22
 당일 봉 보충 PLD 2026-12-22
-당일 봉 보충 MCK 2026-12-22
 당일 봉 보충 PH 2026-12-22
-당일 봉 보충 MDT 2026-12-22
 /home/runner/work/usstock-news/usstock-news/scripts/fetch_market.py:251: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump({'fetched_utc': dt.datetime.utcnow().isoformat(timespec='seconds'), 'last_session': last,
-마지막 거래일 2026-12-22 빠진 종목 ['TSLA']
+마지막 거래일 2026-12-22 빠진 종목 []
