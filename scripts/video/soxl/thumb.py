@@ -15,8 +15,9 @@ if st == 'c':
 datestamp.pill(d, S, S.get('thumb_label') or 'AI 투자기록', FD, P[1], P[0])      # 날짜표: 오늘 소식임을 한눈에
 line(400, T['top'], 118, P[1])
 big = T['big']; f = 420                                           # 숫자를 화면 폭 꽉 차게(안전 폭 940)
-while d.textlength(big, font=ImageFont.truetype(FD, f)) > 940: f -= 4
-line(640, big, f, P[2], 940); line(850, T['small'], 104, P[1])
+bb = lambda: d.textbbox((0, 0), big, font=ImageFont.truetype(FD, f), anchor='ls')
+while d.textlength(big, font=ImageFont.truetype(FD, f)) > 940 or bb()[3] - bb()[1] > 285: f -= 4      # 폭뿐 아니라 높이도(한글은 키가 커서 위아래 줄과 겹침)
+b_ = bb(); d.text((W / 2, 630 - (b_[1] + b_[3]) / 2), big, font=ImageFont.truetype(FD, f), fill=P[2], anchor='ms'); line(850, T['small'], 104, P[1])
 fs = sorted(glob.glob(O + '/m3d/m00/*.png')) or sorted(glob.glob(O + '/m3d/*/*.png')); lib = f"{os.environ.get('PIG_ACTIONS', '/home/claude/pig_actions')}/stills/{T.get('act')}.png"; m = Image.open(os.environ.get('THUMB_MASCOT') or (lib if os.path.exists(lib) else fs[int(len(fs) * .45)]))      # thumb.act = 미리 렌더한 동작 이름(없으면 영상 첫 장면)
 m = m.convert('RGBA'); m = m.crop(m.getbbox())
 w = 1000; h = int(m.height * w / m.width); top = max(925, min(990, 1920 - int(h * .93))); m = m.resize((w, h), Image.LANCZOS); im.paste(m, ((W - w) // 2, top), m)   # 크게 잘라 넣어 얼굴이 먼저 보이게
