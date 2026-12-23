@@ -78,7 +78,7 @@ def prices():
         now = dt.datetime.now(NY)
         if t != 'KRW' and now.time() < dt.time(16, 5) and str(now.date()) in h.index: h = h.drop(str(now.date()))     # 장중 미완성 봉은 버린다
         if t != 'KRW' and len(h) and h['Close'].isna().iloc[-1]:                       # 장 시작 전엔 야후가 어제 종가를 비워 준다 → 정규장 마지막 가격으로 채움
-            m = T.history_metadata; ts = dt.datetime.fromtimestamp(m['regularMarketTime'], NY)
+            m = T.history_metadata; q = m['regularMarketTime']; ts = q.to_pydatetime().astimezone(NY) if hasattr(q, 'to_pydatetime') else dt.datetime.fromtimestamp(q, NY)
             if str(ts.date()) == h.index[-1] and ts.time() >= dt.time(12, 59): h.loc[h.index[-1], 'Close'] = m['regularMarketPrice']
         for c in ('Dividends', 'Splits'):
             if c not in h: h[c] = 0
