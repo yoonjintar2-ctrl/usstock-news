@@ -5,6 +5,7 @@ python3 yt_soxl.py check                       → 연결된 채널 이름·권�
 python3 yt_soxl.py upload <폴더>                → 폴더의 video.mp4·thumb.jpg·spec.json·job.json 업로드
 안전장치: 연결된 채널이 샌디스크 올인이면 무조건 멈춘다. 처음 확인한 채널 id 와 달라져도 멈춘다."""
 import json, os, sys, time, requests
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import datestamp
 SANDISK = 'UCo6ElL75cjvYJwELcYpaFyg'
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'video', 'soxl')
 LOG, CH = os.path.join(R, 'uploaded.json'), os.path.join(R, 'channel.json')
@@ -33,6 +34,7 @@ def upload(d):
     H, c = auth()
     if not os.path.exists(CH): sys.exit('먼저 check 로 채널을 확정해야 함')
     J = json.load(open(d + '/job.json')); V = json.load(open(d + '/spec.json', encoding='utf-8')); key, pa = J['key'], J.get('publish_at') or None
+    V['title'] = datestamp.title(V, key, evergreen_b=True)     # 뉴스 편은 제목 앞에 오늘 날짜
     log = json.load(open(LOG, encoding='utf-8')) if os.path.exists(LOG) else []
     if any(x['key'] == key for x in log): return print('이미 올림 — 건너뜀', key)
     st = dict(privacyStatus='private' if pa else 'public', selfDeclaredMadeForKids=False, containsSyntheticMedia=True)
