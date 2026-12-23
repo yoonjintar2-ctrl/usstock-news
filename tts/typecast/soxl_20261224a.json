@@ -1,0 +1,56 @@
+{
+ "name": "soxl_20261224a",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "꿀꿀개미가 백만 원을 굴리면 얼마가 될까요? 일일차, 지금 구십구만 칠천 원. 마이너스 영 점 삼 퍼센트예요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "간밤엔 아마존이 플러스 영 점 이 퍼센트, 메타가 마이너스 영 점 이 퍼센트였어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "이번엔 꿀꿀개미가 틀렸어요. 피했던 엔비디아가 사 점 사 퍼센트 반등했고, 메타는 산 뒤에 밀렸거든요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "간밤에 꿀꿀개미는 메타를 삼십오 퍼센트 사고, 아마존을 이십오 퍼센트 샀어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "전날 반도체가 급락할 때 이 둘은 올랐어요. 물가 발표도 있어서 현금을 남겼고요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_0_c1",
+   "text": "오늘 밤엔 본전을 찾을까요? 내일 이 시간에 그대로 공개할게요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
