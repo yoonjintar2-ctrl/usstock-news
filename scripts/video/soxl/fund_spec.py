@@ -21,8 +21,9 @@ line0 = [f'AI 모의투자 {day}\n{{{pct(ret)}}}', f'백만 원으로 시작한 
 sc.append(dict(type='stage', big='100만 원으로 시작', small='100만 원으로 시작한 AI 모의투자', score=head, gest=['cheer' if ret > 0 else 'wave' if ret == 0 else 'sad'], lines=[line0]))
 if n:
     rows = [[h['name'], f"{h['weight']:.0f}%", f"{won(h['krw'])} · 간밤 {pct(h['day'])}"] for t, h in sorted(L['hold'].items(), key=lambda x: -x[1]['krw'])] + ([['현금', f"{L['cash'] / val * 100:.0f}%", won(L['cash']), 'cash']] if L['cash'] > val * .005 else [])
-    hs = ', '.join(f"{rd(h['name'])} {spct(h['day'])}" for t, h in sorted(L['hold'].items(), key=lambda x: -x[1]['krw'])) or '전부 현금'
-    sc.append(dict(type='react', mode='hold', small=f"{int(L['date'][5:7])}/{int(L['date'][8:])} 미국장 마감 기준", big='지금 보유 종목', cards=rows[:4], lines=[[f"하루 {pct(L['day_ret'])}", f"간밤엔 {hs}. 계좌는 하루 새 {spct(L['day_ret'])}, 지금 잔고는 {swon(val)}이에요."]]))
+    H = sorted(L['hold'].values(), key=lambda h: -h['day']); g = lambda w: '이' if (ord(w[-1]) - 0xAC00) % 28 else '가'
+    hs = '전부 현금이라 그대로였고' if not H else f"간밤엔 {rd(H[0]['name'])}{g(rd(H[0]['name']))} {spct(H[0]['day'])}" + (f", {rd(H[-1]['name'])}{g(rd(H[-1]['name']))} {spct(H[-1]['day'])}" if len(H) > 1 else '')
+    sc.append(dict(type='react', mode='hold', small=f"{int(L['date'][5:7])}/{int(L['date'][8:])} 미국장 마감 기준", big='지금 보유 종목', cards=rows[:4], lines=[[f"하루 {pct(L['day_ret'])}", f"{hs}. 지금 잔고는 {swon(val)}이에요."]]))
     if say.get('why_result'): sc.append(dict(type='react', small='간밤 성적의 이유', big=say.get('why_result_big', '왜 이렇게 됐나'), cards=say['why_result_cards'][:3], lines=[[say.get('why_result_key', '{이유}'), say['why_result']]]))
 mv = []
 for t in sorted(set(old) | set(new), key=lambda t: -new.get(t, 0)):
@@ -33,7 +34,7 @@ co, cn = (L['cash'] / val * 100 if L else 100), 100 - sum(new.values())
 if len(mv) < 4 and abs(cn - co) >= 2: mv.append(['현금', f'{co:.0f}%', f'{cn:.0f}%', 'up' if cn > co else 'down', '늘림' if cn > co else '줄임'])
 sc.append(dict(type='react', mode='move', small='오늘 밤 미국장 시작 때 바꾼다', big=f"포지션 {c['stance']}", cards=mv[:4], lines=[[say.get('move_key', '{포지션 변경}'), say['move']]]))
 sc.append(dict(type='react', small='AI가 바꾼 이유', big=say.get('why_change_big', '이렇게 판단했다'), cards=say['why_change_cards'][:3], lines=[[say.get('why_change_key', '{이유}'), say['why_change']]]))
-if n >= 2: sc.append(dict(type='compare', small='가만히 있었다면?', big='AI vs 가만히', a=['S&P500에 가만히', pct(b)], b=['AI가 매일 매매', pct(ret)], lines=[[f'가만히 {pct(b)}\nAI {{{pct(ret)}}}', f'같은 백만 원을 에스앤피 오백에 넣고 가만히 있었다면 {spct(b)}, 에이아이는 {spct(ret)}예요.']]))
+if n >= 2 and n % 2 == 0: sc.append(dict(type='compare', stack=[6, 5] if b > ret else [5, 6], small='가만히 있었다면?', big='AI vs 가만히', a=['S&P500에 가만히', pct(b)], b=['AI가 매일 매매', pct(ret)], lines=[[f'가만히 {pct(b)}\nAI {{{pct(ret)}}}', f'같은 백만 원을 에스앤피 오백에 넣고 가만히 있었다면 {spct(b)}, 에이아이는 {spct(ret)}예요.']]))
 sc.append(dict(type='stage', big='내일 결과 공개', small=say.get('outro_small', '이 선택, 맞을까요?'), gest=['ask'], note='가상 계좌 · 투자 권유 아님', lines=[[say.get('outro_key', '맞았는지\n{내일 공개}'), say['outro']]]))
 tn = say.get('title') or f"100만 원 AI 모의투자 {n}일차 {pct(ret)}, {say['title_tail']}"
 desc = [f'AI에게 가상의 100만 원을 맡기고 매일 포지션을 바꾸는 모의투자 기록입니다. 실제 돈이나 실제 주문은 없습니다.', '', f'■ {day} 성적(미국장 {L["date"]} 마감)' if L else '■ 시작', f'· 잔고 {won(val)} ({pct(ret, 2)}), 하루 {pct(L["day_ret"], 2)}' if L else '· 잔고 1,000,000원']
