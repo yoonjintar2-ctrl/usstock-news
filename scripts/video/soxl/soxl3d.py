@@ -145,7 +145,7 @@ def plan(fix=None):
         S.append(dict(k=k, type=ty, t0=round(st, 3), t1=round(st + dur, 3), raw=raw, lines=lines, assets=assets, kind=kind, tr=tr,
                       mascot=m, zoom=fix.get(f'zoom{k}', 1.0), fs=fix.get(f'fs{k}', 1.0), lite=bool(fix.get(f'lite{k}'))))
     d = datetime.date.fromisoformat(SP['date'])
-    tl = dict(date=SP['date'], total=round(total, 3), header=SP.get('badge') or 'AI 모의투자 · 100만 원 시작', scenes=S,
+    tl = dict(date=SP['date'], total=round(total, 3), header=SP.get('badge') or 'AI 투자기록 · 100만 원 시작', scenes=S,
               note='※ 가상 계좌입니다 · 투자 권유 아님', seed=SP['date'], mascot_dir=os.path.join(OUT, 'm3d'))
     json.dump(tl, open(TL, 'w'), ensure_ascii=False, indent=1)
     print('plan', len(S), 'scenes', round(total, 1), 's · 전환', [s['tr'] for s in S], '· 마스코트', [s['mascot']['mode'] if s['mascot'] else '-' for s in S])
@@ -154,7 +154,7 @@ def plan(fix=None):
 # ------------------------------------------------------------ 마스코트(bpy)
 def mascot():
     tl = json.load(open(TL)); md = tl['mascot_dir']; os.makedirs(md, exist_ok=True)
-    m3 = os.environ.get('MASCOT3D', '/home/claude/mascot3d_pig'); wav = os.path.join(OUT, 'mix_narr.wav')
+    m3 = os.environ.get('MASCOT3D', '/home/claude/mascot3d_cute'); wav = os.path.join(OUT, 'mix_narr.wav')
     for s in tl['scenes']:
         m = s['mascot']
         if not m: continue

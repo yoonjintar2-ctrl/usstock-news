@@ -12,7 +12,7 @@ def line(y, t, size, c, maxw=880):
     d.text((W / 2, y), t, font=f, fill=c, anchor='mm')
 if st == 'c':
     d.rounded_rectangle((70, 330, W - 70, 1010), 40, fill=(255, 255, 255)); [d.line((110 + i * 30, 482, 125 + i * 30, 482), fill=(230, 190, 206), width=5) for i in range(29)]
-datestamp.pill(d, S, S.get('thumb_label') or 'AI 모의투자', FD, P[1], P[0])      # 날짜표: 오늘 소식임을 한눈에
+datestamp.pill(d, S, S.get('thumb_label') or 'AI 투자기록', FD, P[1], P[0])      # 날짜표: 오늘 소식임을 한눈에
 line(400, T['top'], 118, P[1])
 big = T['big']; f = 420                                           # 숫자를 화면 폭 꽉 차게(안전 폭 940)
 while d.textlength(big, font=ImageFont.truetype(FD, f)) > 940: f -= 4

@@ -1,4 +1,4 @@
-"""AI 투자기록 채널 마스코트 시안 (2026-12-23 발행인: 더 작고 귀엽게, 모니터 없이). KIND: pig(아기 저금통 돼지) | sprout(새싹 찹쌀떡) | chick(동전지갑 병아리)
+"""AI 투자기록 채널 마스코트 (2026-12-23 발행인 A안 pig 확정: 모니터 없는 말랑한 아기 저금통). KIND: pig(아기 저금통 돼지) | sprout(새싹 찹쌀떡) | chick(동전지갑 병아리)
 usb_base 의 뼈대·동작·립싱크를 쓰고 모양은 모두 새로 만든 창작 캐릭터."""
 import sys, os, math, bpy, bmesh
 import usb_base as B
@@ -90,7 +90,7 @@ def build():
     for sx, n in ((-1, 'L'), (1, 'R')):
         ex, ez = sx * B.EYE_X, B.EYE_Z; y = front(ex, ez); d = .02; nx = (front(ex + d, ez) - front(ex - d, ez)) / (2 * d); nz = (front(ex, ez + d) - front(ex, ez - d)) / (2 * d)
         e = B.empty(f'eye_{n}', (ex, y, ez), body); e.rotation_euler = (-math.atan(nz), 0, math.atan(nx)); B.sphere(f'eye_ink_{n}', (0, -.004, 0), (ew, .022, eh), X['ink'], pa=e); B.sphere(f'eye_white_{n}', (0, -.003, 0), (ew * .9, .018, eh * .9), X['ink'], pa=e)
-        lk = B.empty(f'look_{n}', (0, 0, 0), e); B.sphere(f'hi1_{n}', (.013, -.026, .025), (.021, .006, .023), X['hi'], pa=lk); B.sphere(f'hi2_{n}', (-.014, -.026, -.022), (.0105, .005, .0115), X['hi'], pa=lk)
+        lk = B.empty(f'look_{n}', (0, 0, 0), e); B.sphere(f'hi1_{n}', (.012, -.024, .026), (.0195, .007, .0215), X['hi'], pa=lk); B.sphere(f'hi2_{n}', (-.013, -.024, -.024), (.0095, .006, .0105), X['hi'], pa=lk)
         br = B.empty(f'brow_{n}', (ex * .95, front(ex * .95, ez + CFG['brow']) - .006, ez + CFG['brow']), body); br.rotation_euler = e.rotation_euler; br['rz'] = e.rotation_euler.z; B.tube_curve(f'brow_tube_{n}', [(-.036, .002, -.004), (0, -.002, .006), (.036, .002, -.004)], .0115, X['brow'], pa=br)
         for k in ('lid', 'lidlow', 'lash'): B.sphere(f'{k}_{n}', (0, 0, 0), (.001,) * 3, X['ink'], pa=e)
         bx, bz = sx * (B.EYE_X + .125), ez - .105; B.sphere(f'blush_{n}', (bx, front(bx, bz) + .006, bz), (.070, .014, .040), X['pink'], pa=body); P[f'blush_{n}'].rotation_euler.z = math.atan((front(bx + .02, bz) - front(bx - .02, bz)) / .04)
@@ -130,6 +130,7 @@ def pose(**k):
     lk = k.get('look', (0, 0)); k['brow_tilt'] = -1.3 * k.get('brow_tilt', 0); _pose(**k)
     for sx, n in ((-1, 'L'), (1, 'R')):
         e = P[f'eye_{n}']; x = sx * B.EYE_X + .020 * lk[0]; e.location.x = x; e.location.z += .012 * lk[1]; e.location.y = front(x, B.EYE_Z)
+        q = P[f'look_{n}']; q.location = (.008 * lk[0], 0, .006 * lk[1]); q.scale = (1, 1, 1)      # 반짝임이 작은 눈 안에 머물게
         b = P[f'brow_{n}']; bz = B.EYE_Z + CFG['brow'] + .05 * k.get('brow', 0); b.location = (sx * B.EYE_X * .95, front(sx * B.EYE_X * .95, bz) - .008, bz); b.rotation_euler.z = b['rz']; P[f'blush_{n}'].hide_render = False
     if KIND == 'chick': P['mouth_ink'].hide_render = k.get('open', 0) < .05
     if KIND == 'sprout':                                                        # 새싹: 오르면 쫑긋, 내리면 시든다(SOCK_DROP 0~1)
@@ -144,5 +145,5 @@ def setup_render(*a, **k):
     sc = bpy.context.scene; sc.render.use_persistent_data = True; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = .05     # 장면을 다시 안 올려 장당 9.5초 → 약 4초
     if sc.cycles.samples <= 16: sc.cycles.denoising_quality = 'FAST'; sc.cycles.max_bounces = 4
 for f in ('build', '_arm', 'stage_light_v4', 'pose', 'setup_render', 'make_strip', 'set_strip', 'update_mouth', 'mouth_curves'): setattr(B, f, globals()[f])
-os.environ.setdefault('HOST_LENS', '92'); os.environ.setdefault('HOST_TZ', '.98')
+os.environ.setdefault('HOST_LENS', '88'); os.environ.setdefault('HOST_TZ', '1.36')
 sys.modules[__name__] = B

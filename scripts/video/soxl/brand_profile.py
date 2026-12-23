@@ -1,19 +1,19 @@
 import sys, os, math
 os.environ['SOCK_DROP']=os.environ.get('SOCK_DROP','0')
-sys.path.insert(0,'/home/claude/mascot3d_chip')
+sys.path.insert(0,'/home/claude/mascot3d_cute')
 import bpy, bmesh, usb_mascot as M, gestures as G
 from mathutils import Vector
 out, pct, spp = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 M.build(); M.setup_render('host',600,spp); M.stage_light_v4('neutral')
 L,R,ex=G.gest('wave',0.85,1)
-M.pose(open=.75,smile=1.2,brow=.45,look=(0,-.05),lean=-3,nod=2,arm_l=(-.13,-.42,-.10,0),arm_r=(-.13,-.42,-.10,0))
+M.pose(open=.6,smile=1.2,brow=.3,look=(0,0),lean=-3,arm_l=(0,0,0),arm_r=tuple(G.gest('wave',.85,1)[1]))
 S=bpy.context.scene
 for o in list(bpy.data.objects):
     if o.type in('LIGHT','CAMERA') or (o not in list(M.P.values())): bpy.data.objects.remove(o,do_unlink=True)
 def mat(n,c,r=.5,coat=0,sheen=0):
     m=bpy.data.materials.new(n); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value=(*c,1); b.inputs['Roughness'].default_value=r; b.inputs['Coat Weight'].default_value=coat; return m
-BLUE=mat('set',(0.80,0.415,0.048),.85); CREAM=mat('cream',(0.90,0.90,0.86),.38,.15); INK=mat('ink2',(0.015,0.013,0.012),.4,.2)
+BLUE=mat('set',(0.93,0.235,0.385),.85); CREAM=mat('cream',(0.93,0.88,0.90),.38,.15); INK=mat('ink2',(0.015,0.013,0.012),.4,.2)
 COB=mat('cob',(0.78,0.295,0.026),.4,.2); GOLD=bpy.data.materials['Gold']
 def add(ob,m): ob.data.materials.append(m); return ob
 def link(n,me,m,bev=0,seg=5):
@@ -57,8 +57,7 @@ def chip(n,loc,rad,thick,rot=(math.pi/2,0,0),hole=True,spin=0):
     ring(n+'r',rad*(.44 if hole else .0005),rad*.67,0,t,thick*.86,CREAM,.03,96)
     if hole is None: pass
     return e
-for i in range(3): chip(f'st{i}',(.03*(i%2)-.01,-.98,.13+.235*i),.76,.222,rot=(0,0,i*.26+.1),hole=False)
-M.P['root'].location=(0,0,1.27)
+M.P['root'].location=(0,0,.69)
 # 무대: 바닥→벽 이어진 세트
 bm=bmesh.new(); prof=[(-30,0),(.9,0)]+[(.9+.9*math.sin(a),.9-.9*math.cos(a)) for a in [math.pi/2*i/24 for i in range(1,25)]]+[(1.8,40)]
 V=[[bm.verts.new((sx,y,z)) for sx in (-60,60)] for y,z in prof]
@@ -79,7 +78,7 @@ bg=[n for n in w.node_tree.nodes if n.type=='BACKGROUND'][0]
 for l in list(bg.inputs['Color'].links): w.node_tree.links.remove(l)
 bg.inputs['Color'].default_value=(.85,.93,1,1); bg.inputs['Strength'].default_value=.22
 c=bpy.data.cameras.new('cam'); cam=bpy.data.objects.new('cam',c); S.collection.objects.link(cam); S.camera=cam
-dist=11; c.sensor_width=36; c.lens=36*dist/2.78; el=math.radians(9); tgt=Vector((.0,-.3,1.06))
+dist=11; c.sensor_width=36; c.lens=36*dist/2.05; el=math.radians(9); tgt=Vector((.0,-.2,.76))
 cam.location=tgt+Vector((-1.1,-dist*math.cos(el),dist*math.sin(el))); cam.rotation_euler=(tgt-cam.location).to_track_quat('-Z','Y').to_euler()
 S.render.film_transparent=False; S.render.resolution_x=1024; S.render.resolution_y=1024; S.render.resolution_percentage=pct
 if len(sys.argv)>4: 
