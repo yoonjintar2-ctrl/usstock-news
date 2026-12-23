@@ -1,5 +1,5 @@
 name: soxl-data
-# AI 모의투자 채널 계산용 일봉. 화~토 06:12 KST 자동, 필요하면 직접 실행.
+# AI 100만원 굴리기 채널 계산용 일봉. 화~토 06:12 KST 자동, 필요하면 직접 실행.
 on:
   workflow_dispatch:
   push:
@@ -17,4 +17,4 @@ jobs:
       - run: pip install -q yfinance && python3 scripts/video/soxl/fund.py prices
       - run: |
           git config user.name "market-bot"; git config user.email "market-bot@users.noreply.github.com"
-          git add data/fund && (git diff --cached --quiet || (git commit -qm "모의투자 시세 $(date -u +%F)" && for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done))
+          git add data/fund && (git diff --cached --quiet || (git commit -qm "AI 100만원 굴리기 시세 $(date -u +%F)" && for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done))

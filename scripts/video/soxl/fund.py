@@ -1,4 +1,4 @@
-"""AI 모의투자 가상 계좌 (2026-12-23 시작, 원금 100만 원)  — 실제 돈·실제 주문 없음
+"""AI 100만원 굴리기 — 가상 계좌 (2026-12-23 시작, 원금 100만 원)  — 실제 돈·실제 주문 없음
   python3 fund.py prices                    후보 종목 일봉 받기(Actions 에서만, yfinance) → data/fund/T.csv
   python3 fund.py decide 결정.json           다음 미국 정규장 시초가에 체결할 목표 비중을 기록(장 열리기 전에만)
   python3 fund.py settle                    기록된 결정을 시초가로 체결하고 종가로 평가 → ledger.json, 화면용 요약 출력
@@ -8,7 +8,7 @@
 비교: 같은 날 같은 시초가에 100만 원으로 SPY 를 사서 가만히 둔 계좌."""
 import json, os, sys, csv, datetime as dt
 from zoneinfo import ZoneInfo
-R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'); D = os.path.join(R, 'data', 'fund'); L = os.path.join(R, 'video', 'soxl', 'fund', 'ledger.json')
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'); D = os.path.join(R, 'data', 'fund'); L = os.environ.get('FUND_LEDGER') or os.path.join(R, 'video', 'soxl', 'fund', 'ledger.json')
 START, FEE, NY = 1_000_000, 0.0015, ZoneInfo('America/New_York')
 LEV3 = {'SOXL', 'SOXS', 'TQQQ', 'SQQQ', 'UPRO', 'SPXU'}
 UNI = dict(SPY='S&P500 ETF', QQQ='나스닥100 ETF', SOXX='반도체 ETF', TQQQ='나스닥 3배', SQQQ='나스닥 하락 3배', SOXL='반도체 3배', SOXS='반도체 하락 3배', UPRO='S&P500 3배', SPXU='S&P500 하락 3배',

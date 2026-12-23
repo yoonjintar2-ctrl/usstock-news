@@ -1,5 +1,5 @@
 #!/bin/bash
-# AI 투자기록 채널(옛 SOXL 올인) 영상 실행기 — docs/RUNBOOK_SOXL.md 순서대로 부른다. KEY 예: 2026-12-24-a (a=아침, b=저녁), 대본 = video/soxl/KEY.json
+# AI 투자기록 채널(옛 SOXL 올인) 영상 실행기 — docs/RUNBOOK_SOXL.md 순서대로 부른다. KEY 예: 2026-12-24-a (하루 1편, 끝은 항상 a), 대본 = video/soxl/KEY.json
 #   setup | job KEY | fetch KEY | make KEY | queue KEY [공개시각 ISO] | check
 set -e
 R=$(cd "$(dirname "$0")/../../.." && pwd); X=$R/scripts/video/soxl; K=/home/claude/pixel_kit; OUTV=/home/claude/vid; REPO=yoonjintar2-ctrl/usstock-news; mkdir -p $OUTV
