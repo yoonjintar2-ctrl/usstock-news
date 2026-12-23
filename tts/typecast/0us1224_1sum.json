@@ -1,0 +1,98 @@
+{
+ "name": "0us1224_1sum",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_00_c1",
+   "text": "엔비디아가 사 점 사 퍼센트 올랐습니다. 물가는 뜨거웠는데도요? 십이월 이십사일 목요일, 출근길 미장입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_00_c1",
+   "text": "그저께 수출 규제 법안에 사 점 육 퍼센트 빠졌던 엔비디아,. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_01_c1",
+   "text": "하루 만에 거의 다 되돌렸어요. 백사십달러, 약 십팔만 팔천 원. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_02_c1",
+   "text": "다만 석 달로 보면 아직 삼십칠 퍼센트 아래예요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_00_c1",
+   "text": "그런데 물가 지표 피씨이는 삼 점 팔 퍼센트로 뜨거웠어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_01_c1",
+   "text": "그래도 기술주 반등이 더 셌다는 보도예요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_00_c1",
+   "text": "반도체 세 배 상품은 오 퍼센트 올랐고, 웨스턴디지털 삼 점 이 퍼센트, 샌디스크는 일 점 일 퍼센트 올랐어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_01_c1",
+   "text": "오늘은 일찍 닫고, 내일은 크리스마스라 쉬어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_00_c1",
+   "text": "법안 충격, 이걸로 끝일까요? 댓글로 알려 주세요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_01_c1",
+   "text": "점심 열두 시엔 반도체 세 배 상품 일분 정리예요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_02_c1",
+   "text": "내일도 들고 올게요. 구독! ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_03_c1",
+   "text": "투자 판단과 책임은 본인에게 있습니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}

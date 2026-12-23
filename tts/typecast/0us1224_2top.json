@@ -1,0 +1,49 @@
+{
+ "name": "0us1224_2top",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "반도체 지수 상품은 일 년 새 사십일 퍼센트 올랐는데, 세 배 상품은 팔 퍼센트 손해예요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "반도체 회사를 한 번에 담은 상품과, 그 하루 움직임의 세 배를 따르는 상품이죠. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "십 퍼센트 빠졌다 다시 오르면 지수는 구십구 원, 세 배는 구십일 원이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "유월 꼭대기보다 지수는 삼십사 퍼센트, 세 배는 팔십칠 퍼센트 빠졌어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "어제는 세 배가 오 퍼센트 올랐죠. 여러분은 일 배, 세 배? 댓글로! 구독! ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
