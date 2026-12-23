@@ -1,0 +1,56 @@
+{
+ "name": "wallst_20261224b",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "엔비디아 내년 매출의 삼분의 일이, 머스크 회사 한 곳에서 나올 수 있대요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "내년 매출 전망이 약 구백칠십삼조 원인데, 스페이스엑스가 살 칩이 삼백삼십사조 원이라는 보도예요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "트럼프 대통령이 중국 칩 규제법은 큰 무역전쟁을 부를 거라고 한 것도, 반등을 도왔다는 해석이 나와요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "걱정도 있어요. 지금까지 알려진 융자와 임대 계약은 약 백이십이조 원뿐이거든요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "한 손님에게 너무 기댄다고 걱정하는 분석가도 있고요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_0_c1",
+   "text": "대통령이 법안을 정할 기한은 미국 시각 일월 일일이에요. 여러분은 호재로 보세요, 쏠림으로 보세요? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
