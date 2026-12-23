@@ -1,0 +1,63 @@
+{
+ "name": "wallst_20261224a",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "엔비디아가 사 점 사 퍼센트 반등했어요. 머스크 회사가 칩을 크게 산다는 보도가 나왔거든요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "첫째, 스페이스엑스가 내년에 엔비디아 칩을 약 삼백삼십사조 원어치 살 거래요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_1_c1",
+   "text": "두 회사가 공식 확인한 건 아니고요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "지수를 가장 많이 끌어올린 종목도 엔비디아였죠. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "둘째, 이틀 내리 빠졌던 앤트로픽은 증권사 호평에 십 점 구 퍼센트 뛰었어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "셋째, 트럼프 대통령이 이란에 당장 새 공격 계획은 없다고 하자, 유가가 삼 점 육 퍼센트 내렸어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_0_c1",
+   "text": "오늘 밤 장은 새벽 세 시에 일찍 끝나요. 머스크의 칩 이야기는 저녁에 더 할게요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
