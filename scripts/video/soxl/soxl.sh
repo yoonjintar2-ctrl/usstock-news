@@ -1,5 +1,5 @@
 #!/bin/bash
-# SOXL 올인 영상 실행기 — docs/RUNBOOK_SOXL.md 순서대로 부른다. KEY 예: 2026-12-24-a (a=아침, b=저녁), 대본 = video/soxl/KEY.json
+# AI 모의투자 채널(옛 SOXL 올인) 영상 실행기 — docs/RUNBOOK_SOXL.md 순서대로 부른다. KEY 예: 2026-12-24-a (a=아침, b=저녁), 대본 = video/soxl/KEY.json
 #   setup | job KEY | fetch KEY | make KEY | queue KEY [공개시각 ISO] | check
 set -e
 R=$(cd "$(dirname "$0")/../../.." && pwd); X=$R/scripts/video/soxl; K=/home/claude/pixel_kit; OUTV=/home/claude/vid; REPO=yoonjintar2-ctrl/usstock-news; mkdir -p $OUTV
@@ -7,14 +7,14 @@ cmd=$1; KEY=$2; S=$R/video/soxl/$KEY.json; J=soxl_${KEY//-/}
 case $cmd in
 setup)
   bash $R/scripts/video/daily.sh setup $R/kit/daily_kit.tgz
-  M=/home/claude/mascot3d_chip; rm -rf $M; cp -r /home/claude/mascot3d $M; mv $M/usb_mascot.py $M/usb_base.py; cp $X/chip_mascot.py $M/usb_mascot.py
+  M=/home/claude/mascot3d_pig; rm -rf $M; cp -r /home/claude/mascot3d $M; mv $M/usb_mascot.py $M/usb_base.py; cp $X/pig_mascot.py $M/usb_mascot.py
   (cd $X/w3d && npm i --silent --no-save three@0.160.0 >/dev/null 2>&1); ls $X/w3d/node_modules/three/build/three.min.js ;;
 job)
   python3 $R/scripts/video/top_job.py $S $J $R/tts/typecast/$J.json
   cd $R && find tts/typecast -name 'soxl_*.json' -mtime +4 -delete; git add tts/typecast video/soxl && git commit -qm "SOXL 목소리 작업 $KEY" && git pull -q --rebase --autostash && git push -q && echo "$J" ;;
 fetch) bash $R/scripts/video/daily.sh fetch $J /tmp/c_$J ;;
 make)
-  cp $R/scripts/video/shorts/top8.py $R/scripts/video/narr_prep.py $K/; cd $K; C=/tmp/c_$J; export PIXEL_KIT=$K MASCOT3D=/home/claude/mascot3d_chip
+  cp $R/scripts/video/shorts/top8.py $R/scripts/video/narr_prep.py $K/; cd $K; C=/tmp/c_$J; export PIXEL_KIT=$K MASCOT3D=/home/claude/mascot3d_pig
   O=$K/top_$(python3 -c "import json;print(json.load(open('$S'))['vid'])")/out
   python3 $R/scripts/video/pitch_check.py $C | tail -5 || true
   TOP8_SPEC=$S python3 narr_prep.py $C - top8 | tail -2; python3 top8.py $S times
