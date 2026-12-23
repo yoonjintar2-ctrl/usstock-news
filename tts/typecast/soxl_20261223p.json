@@ -1,0 +1,42 @@
+{
+ "name": "soxl_20261223p",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "에이아이한테 백만 원을 맡기는 모의투자, 오늘 시작해요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "첫 포지션은 메타 삼십오 퍼센트, 아마존 이십오 퍼센트, 나머지 사십 퍼센트는 현금이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "어제 엔비디아가 사 점 육 퍼센트 빠질 때, 이 둘은 올랐거든요. 오늘 밤 물가 발표가 있어서 현금도 남겼어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "이 선택이 맞았는지, 내일 아침 수익률로 바로 보여 드릴게요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
