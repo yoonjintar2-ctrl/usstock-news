@@ -172,7 +172,7 @@ function build(s){
  // 빈 장면 방지: 소품이 하나도 없으면 대표 에셋 하나
  if(!s.parts.length&&ty!='line'&&ty!='stage'){put(A[s.assets[0]](),CX,1100,{px:360,id:'prop0'})}
 }
-function assets_of(t){const K=[[/현금|가만히/,'coins'],[/^AI( |$)|저금통/,'rack'],[/속슬|SOXL|3배/i,'poker3'],[/SOXX|반도체 ETF|지수|1배/i,'poker1'],[/HBM|에이치비엠/i,'hbm'],[/낸드|NAND|SSD/i,'nand'],[/디램|DRAM/i,'dram'],[/서버|AI|데이터센터|GPU/i,'rack'],[/공장|팹|증설|생산/,'factory'],[/웨이퍼|반도체|칩/,'wafer'],[/값|가격|단가|하락|오른|내린/,'tag'],[/계약|물량|장기/,'doc'],[/실적|매출|이익/,'bars'],[/자사주|매입|배당|현금|달러/,'coins'],[/일정|발표|날짜|\d+\/\d+/,'cal'],[/반응|의견|분석|걱정|싸|위험|꺾/,'bubble'],[/중국|미국|일본|대만|한국|관세/,'globe']];
+function assets_of(t){const K=[[/현금|가만히/,'coins'],[/^AI( |$)|꿀꿀개미|저금통/,'rack'],[/속슬|SOXL|3배/i,'poker3'],[/SOXX|반도체 ETF|지수|1배/i,'poker1'],[/HBM|에이치비엠/i,'hbm'],[/낸드|NAND|SSD/i,'nand'],[/디램|DRAM/i,'dram'],[/서버|AI|데이터센터|GPU/i,'rack'],[/공장|팹|증설|생산/,'factory'],[/웨이퍼|반도체|칩/,'wafer'],[/값|가격|단가|하락|오른|내린/,'tag'],[/계약|물량|장기/,'doc'],[/실적|매출|이익/,'bars'],[/자사주|매입|배당|현금|달러/,'coins'],[/일정|발표|날짜|\d+\/\d+/,'cal'],[/반응|의견|분석|걱정|싸|위험|꺾/,'bubble'],[/중국|미국|일본|대만|한국|관세/,'globe']];
  const o=[];for(const[r,a]of K)if(r.test(t)&&!o.includes(a))o.push(a);return o}
 
 // ---------------- 장면 안 움직임 + 글자

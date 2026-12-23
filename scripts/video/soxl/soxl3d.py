@@ -145,8 +145,8 @@ def plan(fix=None):
         S.append(dict(k=k, type=ty, t0=round(st, 3), t1=round(st + dur, 3), raw=raw, lines=lines, assets=assets, kind=kind, tr=tr,
                       mascot=m, zoom=fix.get(f'zoom{k}', 1.0), fs=fix.get(f'fs{k}', 1.0), lite=bool(fix.get(f'lite{k}'))))
     d = datetime.date.fromisoformat(SP['date'])
-    tl = dict(date=SP['date'], total=round(total, 3), header=SP.get('badge') or 'AI 투자기록 · 100만 원 시작', scenes=S,
-              note='※ 가상 계좌입니다 · 투자 권유 아님', seed=SP['date'], mascot_dir=os.path.join(OUT, 'm3d'))
+    tl = dict(date=SP['date'], total=round(total, 3), header=SP.get('badge') or '꿀꿀개미의 100만 원', scenes=S,
+              note='※ AI가 굴리는 가상 계좌 · 투자 권유 아님', seed=SP['date'], mascot_dir=os.path.join(OUT, 'm3d'))
     json.dump(tl, open(TL, 'w'), ensure_ascii=False, indent=1)
     print('plan', len(S), 'scenes', round(total, 1), 's · 전환', [s['tr'] for s in S], '· 마스코트', [s['mascot']['mode'] if s['mascot'] else '-' for s in S])
     return tl
