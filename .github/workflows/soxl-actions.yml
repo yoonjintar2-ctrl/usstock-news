@@ -1,0 +1,49 @@
+name: 꿀꿀개미 동작 렌더
+on:
+  workflow_dispatch:
+    inputs:
+      width: {description: 가로 픽셀, default: '1080'}
+      samples: {description: 샘플 수, default: '32'}
+concurrency: {group: soxl-actions, cancel-in-progress: false}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: {n: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1, sparse-checkout: "scripts/video/soxl\nkit\nassets/fonts\n"}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 fonts-dejavu-core >/dev/null
+          pip install -q bpy==5.2.3 numpy
+          mkdir -p /tmp/k && tar xzf kit/daily_kit.tgz -C /tmp/k mascot3d
+          mv /tmp/k/mascot3d /tmp/k/m && mv /tmp/k/m/usb_mascot.py /tmp/k/m/usb_base.py && cp scripts/video/soxl/cute_mascot.py /tmp/k/m/usb_mascot.py
+      - env: {MASCOT3D: /tmp/k/m, WALLST_FONT: '${{ github.workspace }}/assets/fonts/Pretendard-ExtraBold.otf'}
+        run: |
+          python scripts/video/soxl/actions.py shard ${{ matrix.n }}/16 > /tmp/list; cat /tmp/list
+          while read k a b; do python scripts/video/soxl/actions.py render $k /tmp/out/$k ${{ inputs.width }} ${{ inputs.samples }} $a $b 2>&1 | grep -v cycles; done < /tmp/list
+          test "$(find /tmp/out -name '*.png' | wc -l)" = "$(awk '{s+=$3-$2} END{print s}' /tmp/list)"
+      - uses: actions/upload-artifact@v4
+        with: {name: 'act-${{ matrix.n }}', path: /tmp/out, retention-days: 3, compression-level: 0}
+  pack:
+    needs: render
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1, sparse-checkout: "scripts/video/soxl\n"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: act-*, path: /tmp/f, merge-multiple: true}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          mkdir -p /tmp/lib/clips /tmp/lib/stills
+          for d in /tmp/f/*/; do k=$(basename $d); n=$(ls $d | wc -l)
+            ffmpeg -v error -y -framerate 30 -i $d/%05d.png -c:v libvpx-vp9 -pix_fmt yuva420p -crf 16 -b:v 0 -row-mt 1 -cpu-used 2 -auto-alt-ref 0 /tmp/lib/clips/$k.webm </dev/null
+            cp $d/$(printf %05d $((n*42/100))).png /tmp/lib/stills/$k.png; echo $k $n; done | tee /tmp/lib/frames.txt
+          cd /tmp/lib && git init -q -b soxl-actions && git config user.name bot && git config user.email bot@users.noreply.github.com && git add -A && git commit -qm "꿀꿀개미 동작 클립" && du -sh clips stills
+          git push -q -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git soxl-actions
