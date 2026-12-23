@@ -46,6 +46,13 @@
 ## 매주 일요일
 - 7편이 쌓인 뒤부터 조회수·끝까지 본 비율·구독을 보고 `docs/SOXL_INSIGHTS.md` 맨 위에 '배운 것 3줄 + 다음 주 바꿀 것 1개'. 먼저 볼 것: 금액 숨긴 날과 공개한 날 비교.
 
+## 꿀꿀개미 동작 모음 (미리 렌더, 투명 배경 1080×1440 30fps)
+- `soxl.sh setup` 이 `/home/claude/pig_actions` 에 받는다: `clips/이름.webm`, `stills/이름.png`(대표 한 장). 원본은 저장소 `soxl-actions` 가지. 받지 못해도 영상은 그냥 만들어진다.
+- 썸네일: 손익에 맞는 표정이 자동으로 들어간다. 바꾸려면 say 에 `"act": "이름"`. 이긴 날 우는 표정처럼 내용과 어긋나지 않게 한다.
+- 영상: **말하는 장면은 지금처럼 gest**(입 모양이 목소리에 맞음). 말 없는 장면에만 장면에 `"clip": ["이름", …]` 를 쓴다. 모든 동작은 같은 자세로 시작하고 끝나서 이어 붙일 수 있다.
+- 이름: 기본·반복: idle(가만히 숨쉬기) / 인사: wave(손 흔들기), bow(꾸벅 인사) / 수익: cheer(만세), jump(폴짝), clap(박수), pump(좋았어), dance(흔들흔들 춤), laugh(깔깔 웃기), proud(뿌듯), rise(올랐다) / 매수·수익: coin_in(동전 쏙) / 굴리기·전환: roll(데굴 구르기) / 손실: fall(떨어졌다), sad(시무룩), cry(엉엉), panic(허둥지둥), shiver(덜덜), facepalm(이마 짚기), dizzy(어질어질) / 매도·손실: coin_out(동전 튀어나감) / 고민: think(생각 중), around(두리번) / 질문: ask(갸웃) / 비교: weigh(저울질) / 궁금증: peek(빼꼼) / 내일 공개: shh(쉿 비밀) / 놀람: wow(깜짝) / 부정: no(절레절레) / 긍정: yes(끄덕) / 소개: present(짜잔), side(옆 가리키기) / 설명: point(콕 짚기), open(두 손 펼치기), explain(설명하기), count(하나 둘 셋) / 시작: salute(경례) / 아침: stretch(기지개) / 휴장: doze(꾸벅꾸벅)
+- 동작을 고치거나 더하려면 actions.py 를 고치고 Actions 'soxl-actions.yml' 을 돌린다(공개 저장소라 무료, 16대로 나눠 렌더).
+
 ## 채널 꾸미기
 - 원본 `video/soxl/brand/`(profile.png, banner.jpg), 렌더는 scripts/video/soxl/brand_*.py. 색: 분홍 #FF7FA0 계열, 짙은 보라 #24163A, 강조 #D01F5B. 마스코트 = 아기 저금통 돼지(cute_mascot.py).
 - 로고·배너·소개글은 발행인의 맥 크롬이 연결된 대화에서만 바꾼다. 무인 실행에서는 하지 않는다.

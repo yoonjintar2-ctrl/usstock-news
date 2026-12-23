@@ -11,7 +11,7 @@
  · 전환은 장면에 쓰인 에셋에 맞춰 매번 다르게(같은 전환 연속 금지, 날짜 시드로 변주)
  · 마스코트: stage 장면은 전신, 다른 장면은 가끔 왼쪽 구석에 잠깐 걸침, 내용을 가리면 숨김. 등장·퇴장 효과를 다양하게
  · 레이아웃 꼬임은 qa 단계가 잡는다(실패가 남으면 exit 5 → daily.sh 가 8비트로 대체)"""
-import os, sys, json, re, math, random, hashlib, datetime, subprocess
+import shutil, os, sys, json, re, math, random, hashlib, datetime, subprocess
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from subdisp import disp     # 12/13: 자막은 숫자·영문 표기(내레이션은 한글 읽기 그대로)
@@ -162,6 +162,15 @@ def mascot():
         need = int(dur * 30)
         if os.path.isdir(d) and len(os.listdir(d)) >= need: continue
         # SOXL: 장면의 "sock"(0 끌어올림~1 흘러내림)·"gest"(줄마다 동작 이름, gestures.py)
+        clip = [f"{os.environ.get('PIG_ACTIONS', '/home/claude/pig_actions')}/clips/{c}.webm" for c in ([s['raw']['clip']] if isinstance(s['raw'].get('clip'), str) else s['raw'].get('clip', []))]
+        if clip and all(map(os.path.exists, clip)):                 # "clip": 말 없는 장면은 미리 렌더한 동작을 이어 붙임(입 모양은 말과 맞지 않으니 말하는 장면엔 gest 를 쓴다)
+            shutil.rmtree(d, ignore_errors=True); os.makedirs(d); n = 0
+            for c in clip + [os.path.join(os.path.dirname(clip[0]), 'idle.webm')] * 9:
+                if n >= need + 2: break
+                w = d + '_x'; shutil.rmtree(w, ignore_errors=True); os.makedirs(w); subprocess.run(['ffmpeg', '-v', 'error', '-c:v', 'libvpx-vp9', '-i', c, '-vf', 'scale=510:680:flags=lanczos', w + '/%05d.png'], check=True)
+                for f in sorted(os.listdir(w)): os.rename(f'{w}/{f}', f'{d}/{n:05d}.png'); n += 1
+                shutil.rmtree(w)
+            continue
         g = s['raw'].get('gest', []); cue = os.path.join(OUT, f"cue{s['k']:02d}.json")
         json.dump([dict(t=max(m['t0'], l['t0']), kind=k_, force=True, side=1 if i % 2 == 0 else -1) for i, (l, k_) in enumerate(zip(s['lines'], g)) if k_], open(cue, 'w'))
         subprocess.run(f"SOCK_DROP={s['raw'].get('sock', 0)} CUES={cue} LIGHT=v4_neutral MODE=host STEP=1 python3 talk_render2.py {wav} {d} {m['t0']} {dur:.3f} 510 10 --resume > {d}.log 2>&1", shell=True, cwd=m3, check=True)

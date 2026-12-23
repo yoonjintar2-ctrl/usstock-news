@@ -17,6 +17,7 @@ line(400, T['top'], 118, P[1])
 big = T['big']; f = 420                                           # 숫자를 화면 폭 꽉 차게(안전 폭 940)
 while d.textlength(big, font=ImageFont.truetype(FD, f)) > 940: f -= 4
 line(640, big, f, P[2], 940); line(850, T['small'], 104, P[1])
-fs = sorted(glob.glob(O + '/m3d/m00/*.png')) or sorted(glob.glob(O + '/m3d/*/*.png')); m = Image.open(os.environ.get('THUMB_MASCOT') or fs[int(len(fs) * .45)]).convert('RGBA'); m = m.crop(m.getbbox())
-w = 1000; m = m.resize((w, int(m.height * w / m.width)), Image.LANCZOS); im.paste(m, ((W - w) // 2, 990), m)   # 크게 잘라 넣어 얼굴이 먼저 보이게
+fs = sorted(glob.glob(O + '/m3d/m00/*.png')) or sorted(glob.glob(O + '/m3d/*/*.png')); lib = f"{os.environ.get('PIG_ACTIONS', '/home/claude/pig_actions')}/stills/{T.get('act')}.png"; m = Image.open(os.environ.get('THUMB_MASCOT') or (lib if os.path.exists(lib) else fs[int(len(fs) * .45)]))      # thumb.act = 미리 렌더한 동작 이름(없으면 영상 첫 장면)
+m = m.convert('RGBA'); m = m.crop(m.getbbox())
+w = 1000; h = int(m.height * w / m.width); top = max(925, min(990, 1920 - int(h * .93))); m = m.resize((w, h), Image.LANCZOS); im.paste(m, ((W - w) // 2, top), m)   # 크게 잘라 넣어 얼굴이 먼저 보이게
 im.save(out, quality=93)
