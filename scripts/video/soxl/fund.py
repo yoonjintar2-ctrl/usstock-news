@@ -69,7 +69,7 @@ def settle():
 def show(s=None):
     s = s or load(); print(json.dumps(dict(last=s['days'][-1] if s['days'] else None, pending=s['pending'], 최고=max((x['value'] for x in s['days']), default=START), 최저=min((x['value'] for x in s['days']), default=START)), ensure_ascii=False, indent=1))
 def prices():
-    import yfinance as yf
+    import yfinance as yf, pandas as pd
     os.makedirs(D, exist_ok=True)
     for t in ['KRW'] + list(UNI):
         T = yf.Ticker('KRW=X' if t == 'KRW' else t); h = T.history(period='7mo', auto_adjust=False)
@@ -82,5 +82,10 @@ def prices():
             if str(ts.date()) == h.index[-1] and ts.time() >= dt.time(12, 59): h.loc[h.index[-1], 'Close'] = m['regularMarketPrice']
         for c in ('Dividends', 'Splits'):
             if c not in h: h[c] = 0
-        h[['Open', 'High', 'Low', 'Close', 'Volume', 'Dividends', 'Splits']].dropna(subset=['Close']).round(6).to_csv(f'{D}/{t}.csv', index_label='Date'); print(t, h.index[-1], round(h['Close'].iloc[-1], 2))
+        h = h[['Open', 'High', 'Low', 'Close', 'Volume', 'Dividends', 'Splits']].dropna(subset=['Close']).round(6); f = f'{D}/{t}.csv'
+        if os.path.exists(f):                                                          # 야후가 가운데 하루를 빼먹고 줄 때가 있다(2026-12-22) → 전에 받아 둔 날은 살린다(그 뒤 주식분할이 있으면 제외)
+            o = pd.read_csv(f, index_col='Date'); o = o[(o.index > h.index[0]) & (o.index < h.index[-1]) & ~o.index.isin(h.index)]; sp = h.index[h['Splits'] != 0]
+            o = o[[not any(x > d for x in sp) for d in o.index]] if len(o) else o
+            if len(o): print('빠진 날 되살림', t, list(o.index)); h = pd.concat([h, o]).sort_index()
+        h.to_csv(f, index_label='Date'); print(t, h.index[-1], round(h['Close'].iloc[-1], 2))
 if __name__ == '__main__': dict(prices=prices, settle=settle, show=show).get(sys.argv[1], lambda: decide(sys.argv[2]))()

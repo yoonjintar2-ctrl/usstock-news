@@ -1,0 +1,19 @@
+{
+ "target": {
+  "AMZN": 0.25,
+  "META": 0.25,
+  "QQQ": 0.2
+ },
+ "stance": "중립",
+ "reason": [
+  "메타를 35%에서 25%로 줄인다: 12/24 암스테르담 법원의 스마트안경 판매 중단 판결이 예정돼 있고, 2027년 비용이 예상보다 클 수 있다는 증권사 분석이 나왔다",
+  "반도체를 전부 피한 것은 틀렸다. 다만 수출 규제 법안의 대통령 서명이 남아 있어 한 종목 대신 나스닥100 ETF로 20%만 담는다",
+  "근원 물가가 3.4%로 높아 1월 금리 인상 가능성이 크고 오늘은 오후 1시에 끝나는 짧은 장이라 현금 30%를 남긴다"
+ ],
+ "wrong_if": "수출 규제 법안 서명이나 금리 걱정으로 큰 기술주가 함께 밀리면 틀린 판단",
+ "sources": [
+  "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-23-dow-sp-500-nasdaq-090642629.html",
+  "https://www.benzinga.com/trading-ideas/movers/26/12/64406793/meta-stock-flattens-whats-going-on",
+  "https://www.stocktitan.net/articles/stock-market-today-live-december-23-2026"
+ ]
+}

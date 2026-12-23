@@ -1,0 +1,48 @@
+{
+ "title_q": "엔비디아를 피했더니",
+ "thumb_small": "엔비디아를 피했더니",
+ "why_result_big": "피한 종목이 올랐다",
+ "why_result_key": "엔비디아 +4.4%\n{판단이 빗나갔다}",
+ "why_result": "이번엔 꿀꿀개미가 틀렸어요. 피했던 엔비디아가 사 점 사 퍼센트 반등했고, 메타는 산 뒤에 밀렸거든요.",
+ "why_result_cards": [
+  [
+   "엔비디아 +4.4%",
+   "전날 급락 뒤 반등"
+  ],
+  [
+   "메타, 산 뒤 -0.7%",
+   "장 시작 가격과 비교"
+  ],
+  [
+   "가만히 S&P500 +0.7%",
+   "첫날은 꿀꿀개미가 졌다"
+  ]
+ ],
+ "move_key": "첫날 산 것\n{메타 · 아마존}",
+ "why_big": "왜 반도체를 뺐나",
+ "why_key": "떨어지는 반도체 대신\n{버틴 종목}",
+ "why": "전날 반도체가 급락할 때 이 둘은 올랐어요. 물가 발표도 있어서 현금을 남겼고요.",
+ "why_cards": [
+  [
+   "반도체는 피한다",
+   "중국 수출 규제 법안 통과"
+  ],
+  [
+   "메타·아마존",
+   "급락한 날에도 1%대 상승"
+  ],
+  [
+   "현금 40%",
+   "물가 발표를 앞두고"
+  ]
+ ],
+ "outro_small": "다음 결과도 그대로 공개",
+ "outro_key": "본전 찾을까?\n{내일 공개}",
+ "outro": "오늘 밤엔 본전을 찾을까요? 내일 이 시간에 그대로 공개할게요.",
+ "sources": [
+  "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-23-dow-sp-500-nasdaq-090642629.html",
+  "https://bloomingbit.io/feed/news/127238",
+  "https://www.news1.kr/world/international-economy/6395823",
+  "https://www.etoday.co.kr/news/view/2664257"
+ ]
+}
