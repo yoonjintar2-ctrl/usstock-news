@@ -72,11 +72,14 @@ def prices():
     import yfinance as yf
     os.makedirs(D, exist_ok=True)
     for t in ['KRW'] + list(UNI):
-        h = yf.Ticker('KRW=X' if t == 'KRW' else t).history(period='7mo', auto_adjust=False)
+        T = yf.Ticker('KRW=X' if t == 'KRW' else t); h = T.history(period='7mo', auto_adjust=False)
         if len(h) < 20: print('!! 부족', t, len(h)); continue
         h.index = h.index.strftime('%Y-%m-%d'); h = h.rename(columns={'Stock Splits': 'Splits'})
         now = dt.datetime.now(NY)
         if t != 'KRW' and now.time() < dt.time(16, 5) and str(now.date()) in h.index: h = h.drop(str(now.date()))     # 장중 미완성 봉은 버린다
+        if t != 'KRW' and len(h) and h['Close'].isna().iloc[-1]:                       # 장 시작 전엔 야후가 어제 종가를 비워 준다 → 정규장 마지막 가격으로 채움
+            m = T.history_metadata; ts = dt.datetime.fromtimestamp(m['regularMarketTime'], NY)
+            if str(ts.date()) == h.index[-1] and ts.time() >= dt.time(12, 59): h.loc[h.index[-1], 'Close'] = m['regularMarketPrice']
         for c in ('Dividends', 'Splits'):
             if c not in h: h[c] = 0
         h[['Open', 'High', 'Low', 'Close', 'Volume', 'Dividends', 'Splits']].dropna(subset=['Close']).round(6).to_csv(f'{D}/{t}.csv', index_label='Date'); print(t, h.index[-1], round(h['Close'].iloc[-1], 2))
