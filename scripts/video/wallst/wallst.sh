@@ -10,10 +10,12 @@ setup)
   M=/home/claude/mascot3d_wallst; rm -rf $M; cp -r /home/claude/mascot3d $M; mv $M/usb_mascot.py $M/usb_base.py; cp $X/news_mascot.py $M/usb_mascot.py
   (cd $X/w3d && npm i --silent --no-save three@0.160.0 >/dev/null 2>&1); ls $X/w3d/node_modules/three/build/three.min.js ;;
 job)
+  python3 $X/dated.py $S || exit 7
   python3 $R/scripts/video/top_job.py $S $J $R/tts/typecast/$J.json
   cd $R && find tts/typecast -name 'wallst_*.json' -mtime +4 -delete; git add tts/typecast video/wallst && git commit -qm "월가 목소리 작업 $KEY" && git pull -q --rebase --autostash && git push -q && echo "$J" ;;
 fetch) bash $R/scripts/video/daily.sh fetch $J /tmp/c_$J ;;
 make)
+  python3 $X/dated.py $S || exit 7
   cp $R/scripts/video/shorts/top8.py $R/scripts/video/narr_prep.py $K/; cd $K; C=/tmp/c_$J; export PIXEL_KIT=$K MASCOT3D=/home/claude/mascot3d_wallst
   O=$K/top_$(python3 -c "import json;print(json.load(open('$S'))['vid'])")/out
   python3 $R/scripts/video/pitch_check.py $C | tail -5 || true
@@ -24,6 +26,7 @@ make)
   python3 $X/wallst3d.py $S encode $OUTV/wallst-$KEY.mp4 || exit 6
   python3 $X/thumb.py $S $O $OUTV/wallst-$KEY-thumb.jpg; echo "완성 $OUTV/wallst-$KEY.mp4" ;;
 queue)
+  python3 $X/dated.py $S || exit 7
   PA=$3; W=/tmp/iq_$$; cd $R; git fetch -q origin wallst-queue 2>/dev/null && git worktree add -q --detach $W origin/wallst-queue || { git worktree add -q --detach $W; (cd $W && git checkout -q --orphan wallst-queue && git rm -rqf . ); }
   D=$W/q/$KEY; mkdir -p $D; cp $OUTV/wallst-$KEY.mp4 $D/video.mp4; cp $OUTV/wallst-$KEY-thumb.jpg $D/thumb.jpg; cp $S $D/spec.json
   python3 -c "import json;json.dump({'key':'$KEY','publish_at':'$PA'},open('$D/job.json','w'))"
