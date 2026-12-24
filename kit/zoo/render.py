@@ -5,7 +5,7 @@ import act,cv2
 def fill():                                           # 정면 아래 따뜻한 보조광(턱 밑·배 그늘)
     l=bpy.data.lights.new('f','AREA');l.energy=330;l.size=6;l.color=(1,.90,.78);o=bpy.data.objects.new('f',l);bpy.context.collection.objects.link(o);o.location=(0,-11,-4.6);o.rotation_euler=(Vector((0,0,-2.2))-o.location).to_track_quat('-Z','Y').to_euler()
 nm,ac,W,spp,out=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]),sys.argv[5];FPS=15;os.makedirs(out,exist_ok=True);tmp=f'/tmp/fr_{nm}_{ac}';os.makedirs(tmp,exist_ok=True)
-m=importlib.import_module(nm);reset();stage(W,W*3//2,spp);bpy.context.scene.view_settings.exposure=.38;fill();g=m.Char(1.);D=act.ACTS[ac][0];N=round(D*FPS);fn=getattr(act,ac);t0=time.time()
+m=importlib.import_module(nm);reset();stage(W,W*3//2,spp);bpy.context.scene.view_settings.exposure=.38;fill();bpy.context.scene.camera.data.lens*=.96 if nm=='deer' else 1;g=m.Char(1.);D=act.ACTS[ac][0];N=round(D*FPS);fn=getattr(act,ac);t0=time.time()
 for i in range(-6,N):
     for k in (1,0): t=(i-k/2)/FPS;T=max(0,t);g.pose(act.base(T,**fn(T,D)),T=t,dt=.5/FPS)
     if i>=0: shot(f'{tmp}/{i:03d}.png')

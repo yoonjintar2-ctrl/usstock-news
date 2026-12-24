@@ -26,8 +26,8 @@ def laugh(T,D):
     a=io(D)(T);h=a*(.5+.5*S(T*26));n=e(0,.1,T)*(1-e(.12,.25,T))
     return dict(z=.05*h,sq=-.06*n+.035*h-.02*a,pitch=.12*n-.24*a+.05*h,roll=.06*S(T*5.2)*a,yaw=.06*S(T*3)*a,jaw=.05+.80*a*(.75+.25*h),smile=.75+.45*a,brow=(.6*a,)*2,tilt=(.25*a,)*2,puff=.35*a,lu=-.30+1.42*a,ll=(-.55+1.75*a,)*2,cu=(.95*a,)*2,ear=.25*a+.12*h,tail=.8*S(T*5),hands=hands(a,(-.45,-1.22,-2.15+.06*h),(.52,-1.20,-2.45+.06*h)))
 def shock(T,D):
-    a=back(.12,.32,T,2.4)*(1-e(D-.4,D-.1,T));n=e(0,.10,T)*(1-e(.12,.22,T));t=e(.3,.45,T)*a;j=.012*S(T*46)*t
-    return dict(x=j,z=.24*max(0,S(math.pi*min(1,max(0,(T-.12)/.30)))),sq=-.09*n+.05*a,pitch=.10*n-.08*a,yaw=j*2,jaw=.05+.62*a,smile=.75-1.15*a,brow=(1.25*a,)*2,tilt=(.35*a,)*2,lu=-.30-.95*a,ll=(-.55-.45*a,)*2,pup=1-.42*a,ear=-.35*a+.05*S(T*40)*t,tail=.25*a,hands=hands(a,(-1.18,-1.35,-1.28),(1.18,-1.35,-1.28)))
+    a=back(.12,.44,T,2.0)*(1-e(D-.4,D-.1,T));n=e(0,.10,T)*(1-e(.12,.22,T));t=e(.3,.45,T)*a;j=.012*S(T*46)*t
+    return dict(bl=(9,),x=j,z=.24*max(0,S(math.pi*min(1,max(0,(T-.12)/.30)))),sq=-.09*n+.05*a,pitch=.10*n-.08*a,yaw=j*2,jaw=.05+.62*a,smile=.75-1.15*a,brow=(1.25*a,)*2,tilt=(.35*a,)*2,lu=-.30-.95*a,ll=(-.55-.45*a,)*2,pup=1-.42*a,ear=-.35*a+.05*S(T*40)*t,tail=.25*a,hands=hands(a,(-1.18,-1.35,-1.28),(1.18,-1.35,-1.28)))
 def whisper(T,D):
     a=io(D,.45,.8)(T);g=e(.05,.2,T)*(1-e(.40,.6,T));m=a*(.5+.5*S(T*17))*(.6+.4*S(T*5));lk=S((T-.05)*12)*g
     return dict(twist=-.10*a,lean=.05*a,roll=.13*a,yaw=.45*lk-.16*a,pitch=.10*a,hz=-.06*a,jaw=.05+.22*m,smile=.75-.25*m,brow=(.5*a,.15*a),lu=(-.30+.30*a+.2*g,-.30+.45*a+.2*g),gx=.45*lk+.12*a,ear=.15*a,tail=.6*S(T*3),hands=hands(a,None,(.98,-1.82,-.98)),hrot=((0,0,0),(0,0,.5)))
@@ -66,13 +66,13 @@ def shiver(T,D):
 def think(T,D):
     a=io(D,.15,.5)(T);t=S(T*3)*a;return dict(roll=.15*a,yaw=.16*a,pitch=-.10*a,jaw=.05-.03*a,smile=.75-.65*a,brow=(.75*a,.05*a),tilt=(.1*a,-.25*a),lu=(-.30+.05*a,-.30+.35*a),gx=-.42*a+.12*t,gz=.42*a,ear=.12*t,tail=.8*S(T*2.2),hands=hands(a,(-.36,-1.64,-1.30+.03*S(T*9)*a),(.40,-1.10,-2.22)))
 def oops(T,D):
-    r=e(.25,.42,T)*(1-e(.44,.50,T));h=e(.44,.50,T)*(1-e(D-.45,D-.1,T));k=max(r,h);b=math.exp(-max(0,T-.5)*9)*h;return dict(pitch=-.05*r+.12*h-.22*b,sq=-.05*b,jaw=.05+.30*h,smile=.75-.75*h,brow=(.9*k,)*2,tilt=(.7*h,)*2,lu=-.30-.4*r+1.25*h*(1-e(.95,1.2,T)),ll=(-.55+.6*h*(1-e(.95,1.2,T)),)*2,ear=.4*h-.3*b,tail=.4*S(T*3),hands=(L(RH,L((-1.35,-1.35,.10),(-.42,-1.62,.28),h),max(r,h)),None))
+    r=e(.25,.42,T)*(1-e(.44,.60,T));h=e(.44,.60,T)*(1-e(D-.45,D-.1,T));k=max(r,h);b=math.exp(-max(0,T-.58)*9)*h;return dict(pitch=-.05*r+.12*h-.22*b,sq=-.05*b,jaw=.05+.30*h,smile=.75-.75*h,brow=(.9*k,)*2,tilt=(.7*h,)*2,lu=-.30-.4*r+1.25*h*(1-e(.95,1.2,T)),ll=(-.55+.6*h*(1-e(.95,1.2,T)),)*2,ear=.4*h-.3*b,tail=.4*S(T*3),hands=(L(RH,L((-1.35,-1.35,.10),(-.42,-1.62,.28),h),max(r,h)),None))
 def wavno(T,D):
     a=io(D)(T);b=S(T*13)*a;return dict(yaw=.14*S(T*6.5)*a,twist=.05*b,pitch=-.05*a,hz=.02*a,jaw=.05+.22*a*(.5+.5*S(T*13)),smile=.75-.35*a,brow=(.7*a,)*2,tilt=(.6*a,)*2,lu=-.30+.10*a,ear=.15*a,tail=.6*S(T*4),hands=hands(a,(-.72+.24*b,-1.62,-1.42),(.72+.24*b,-1.62,-1.42)),hrot=((0,.25*b,0),(0,.25*b,0)))
 def clap(T,D):
     a=io(D)(T);b=(.5+.5*S(T*19))*a;return dict(z=.03*b,sq=.015*b,roll=.06*S(T*4.7)*a,pitch=-.05*a,jaw=.05+.30*a,smile=.75+.4*a,brow=(.6*a,)*2,lu=-.30+.95*a,ll=(-.55+1.2*a,)*2,cu=(.85*a,)*2,puff=.2*a,ear=.1*b,tail=1.1*S(T*6),hands=hands(a,(-.17-.42*b,-1.48,-1.72),(.17+.42*b,-1.48,-1.72)),hrot=((0,-.6*a,.9*a),(0,.6*a,-.9*a)))
 def cheer(T,D):
-    a=back(.18,.42,T,1.8)*(1-e(D-.4,D-.1,T));n=e(0,.14,T)*(1-e(.16,.26,T));b=abs(S(T*7.5))*a;return dict(z=.28*b,sq=-.10*n+.05*a-.05*(1-b)*a,pitch=-.14*a,jaw=.05+.70*a,smile=.75+.45*a,brow=(1.0*a,)*2,lu=-.30+.8*a*b,ll=(-.55+.9*a*b,)*2,cu=(.7*a*b,)*2,ear=.25*b,tail=1.2*S(T*7),leg=((.12*b,0),(-.12*b,0)),hands=hands(a,(-1.62,-.62,-.12+.12*b),(1.62,-.62,-.12+.12*b)),hrot=((.0,.0,0),(0,0,0)))
+    a=back(.16,.50,T,1.6)*(1-e(D-.4,D-.1,T));n=e(0,.14,T)*(1-e(.16,.26,T));b=abs(S(T*7.5))*a;return dict(z=.28*b,sq=-.10*n+.05*a-.05*(1-b)*a,pitch=-.14*a,jaw=.05+.70*a,smile=.75+.45*a,brow=(1.0*a,)*2,lu=-.30+.8*a*b,ll=(-.55+.9*a*b,)*2,cu=(.7*a*b,)*2,ear=.25*b,tail=1.2*S(T*7),leg=((.12*b,0),(-.12*b,0)),hands=hands(a,(-1.62,-.62,-.12+.12*b),(1.62,-.62,-.12+.12*b)),hrot=((.0,.0,0),(0,0,0)))
 def hello(T,D):
     a=io(D)(T);b=S(T*12)*a;return dict(roll=.11*a+.03*b,yaw=.05*a,pitch=-.03*a,z=.02*abs(b),jaw=.05+.24*a,smile=.75+.35*a,brow=(.6*a,)*2,lu=-.30+.1*a,cu=(.2*a,)*2,ear=.12*b,tail=1.0*S(T*5),hands=hands(a,(-1.55+.20*b,-1.12,-.72),None),hrot=((0,-.35*b,0),(0,0,0)))
 def walk(T,D):
@@ -82,6 +82,6 @@ def sneak(T,D):
 def yawn(T,D):
     a=e(.3,.95,T)*(1-e(1.5,1.9,T));d=e(1.7,2.1,T)*(1-e(D-.3,D-.05,T));return dict(pitch=-.26*a+.24*d,roll=.10*a+.10*d,sq=.05*a-.03*d,hz=.03*a-.05*d,breath=1.8*a,jaw=.05+.95*a,smile=.75-.85*max(a,d),brow=(.5*a,)*2,tilt=(.45*a,)*2,lu=-.30+1.25*a+.95*d,ll=(-.55+1.1*a+.3*d,)*2,ear=.55*a+.4*d,tail=.3*S(T*2),fx=(('tear','h',.62,-.90,.02,.6*e(1.1,1.4,T)*(1-e(2.1,2.3,T)),0),),hands=hands(a,(-.42,-1.95,-.90),None))
 def point(T,D):
-    a=back(.18,.40,T,2)*(1-e(D-.45,D-.1,T));b=S(T*9)*.5*a;return dict(twist=-.16*a,yaw=-.10*a,roll=-.06*a,pitch=-.02*a,jaw=.05+.34*a*(.5+.5*S(T*15)),smile=.75+.1*a,brow=(.8*a,.4*a),lu=-.30-.10*a,gx=-.30*a,tail=.8*S(T*4),hands=hands(a,(-1.95,-1.15,-.95+.06*b),(.62,-1.05,-2.35)),hrot=((-.2,0,0),(0,0,0)))
+    a=back(.16,.48,T,1.7)*(1-e(D-.45,D-.1,T));b=S(T*9)*.5*a;return dict(twist=-.16*a,yaw=-.10*a,roll=-.06*a,pitch=-.02*a,jaw=.05+.34*a*(.5+.5*S(T*15)),smile=.75+.1*a,brow=(.8*a,.4*a),lu=-.30-.10*a,gx=-.30*a,tail=.8*S(T*4),hands=hands(a,(-1.95,-1.15,-.95+.06*b),(.62,-1.05,-2.35)),hrot=((-.2,0,0),(0,0,0)))
 def idle(T,D): return dict(bl=(.9,2.3))
 ACTS=dict(laugh=(2.4,'박장대소'),shock=(1.8,'충격'),whisper=(2.8,'귓속말'),sigh=(2.4,'한숨'),explain=(3.0,'설명하기'),suspect=(2.2,'의심 눈초리'),nod=(2.0,'끄덕끄덕'),no=(2.0,'절레절레'),cry=(2.4,'눈물'),angry=(2.2,'버럭'),sulk=(2.2,'삐짐'),shy=(2.4,'부끄러움'),flutter=(2.4,'설렘'),belly=(2.4,'배 아픔'),chest=(2.4,'가슴 부여잡기'),knee=(2.2,'무릎 통증'),dizzy=(2.4,'어지러움'),shiver=(2.0,'오들오들'),think=(2.4,'생각하기'),oops=(1.8,'아차'),wavno=(2.0,'손사래'),clap=(2.0,'박수'),cheer=(2.0,'만세'),hello=(2.0,'인사'),walk=(1.6,'걷기'),sneak=(1.43,'살금살금'),yawn=(2.6,'하품'),point=(2.0,'가리키기'),idle=(3.0,'가만히 숨쉬기'))
