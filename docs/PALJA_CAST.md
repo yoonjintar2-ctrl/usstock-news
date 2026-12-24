@@ -3,6 +3,7 @@
 
 - 캐릭터: `tiger` 호랑이 아저씨 · `magpie` 까치 아주머니 · `bear` 곰 아저씨 · `deer` 고라니 언니. 부부와 첫사랑처럼 다른 인물은 반드시 다른 동물로 쓴다.
 - 동작 29개: `kit/zoo/act.py`의 `ACTS`(laugh shock whisper sigh explain suspect nod no cry angry sulk shy flutter belly chest knee dizzy shiver think oops wavno clap cheer hello walk sneak yawn point idle)
+- 상태(2026-12-25): 네 캐릭터 × 29동작 = 116개 모두 완성, 눈으로 확인함.
 - 완성 클립: 릴리스 `zoo-clips`의 `캐릭터_동작.webm`(투명, 720×1080, 15fps)과 확인용 `.jpg`. `palja.sh setup`이 `video/palja/clips/`로 받는다. 받은 목록에 없는 클립은 쓰지 않는다.
 - 다시 렌더: Actions `zoo-render`(chars, acts). 클립 하나 약 20분, 한꺼번에 15개씩.
 - 장면에 넣기: `"cast":[{"c":"tiger","a":"laugh","x":0.32,"y":0.70,"h":780,"line":0,"flip":0}]`. x·y는 발 위치(화면 비율), h는 키(px), line은 그 줄이 시작될 때 등장. `img`와 함께 쓰면 그림 위에, 없으면 단색 장면 위에 선다. 배경 그림에 이미 동물이 있으면 겹치지 않게 한다. 처음 쓸 때는 `still`로 자막과 겹치는지 꼭 본다.
