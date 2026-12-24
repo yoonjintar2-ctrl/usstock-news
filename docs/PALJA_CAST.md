@@ -1,24 +1,11 @@
-# 소곤수첩 등장 동물 · 감정 동작 프리셋 (2026-12-24 시작)
-방식: 캔바 기준 그림(단색 배경 전신) → 캔바 영상 h3max 15초(감정 5개 × 3초, 9:16, 768p) → 내려받아 배경 제거 → 3초 투명 클립으로 잘라 프리셋.
+# 소곤수첩 등장인물 3D 프리셋
+직접 짠 코드(Blender Cycles, `kit/zoo`)로 만든다. Canva·유료 서비스는 쓰지 않는다.
 
-| 동물 | 캔바 미디어 ID | 배경색 |
-|---|---|---|
-| 호랑이 | MAHeph_FdI8 | 파랑 |
-| 까치 | MAHepn0q2SM | 미리보기에선 흰/투명으로 보임, 확인 필요 |
-| 곰 | MAHeptGszbk | 초록 |
-| 고라니 | MAHepjSdtkM | 초록 |
-| 여우·너구리·오소리·곰 부부 | 아직 없음 (12/24 캔바 이미지 한도 초과) | |
-
-원본 참고: duo MAHeptPrVHc, profile MAHeppyrins, heart MAHepgAX4M4, picnic MAHepjRpYAY
-
-## 감정 목록 (한 편에 5개씩, 동물마다 6편 = 30개)
-1. 박장대소 · 충격 · 귓속말 · 근심 한숨 · 설명하기
-2. 놀람 · 의심 눈초리 · 끄덕끄덕 맞장구 · 절레절레 · 엄지 척
-3. 눈물 · 버럭 화 · 삐짐 · 부끄러움 · 설렘
-4. 배 아픔 · 가슴 부여잡기 · 무릎 통증 · 어지러움 · 오들오들 떨기
-5. 생각하기 · 깜빡했다 이마 치기 · 손사래 · 박수 · 만세
-6. 인사 · 걷기 · 살금살금 · 졸음 하품 · 가리키기
-
-## 상태 (2026-12-24 23:35)
-- canva.com 접속 허용됨(발행인). 네 마리 그림을 모은 캔바 디자인 DAHepjAU46U(2쪽). 디자인 내보내기는 'Not allowed to access' 로 거절됨 → 발행인이 PNG 로 내려받아 대화에 올려 주면 `video/palja/cast/` 에 넣는다.
-- 캔바 AI 한도 초과(이미지·디자인). 한도가 돌아오면 여우·너구리·오소리·곰 부부 그림과 동작 영상을 만든다. 영상은 발행인이 카드에서 이미지 권리 확인을 눌러야 시작된다(대신 하지 않는다).
+- 캐릭터: `tiger` 호랑이 아저씨 · `magpie` 까치 아주머니 · `bear` 곰 아저씨 · `deer` 고라니 언니. 부부와 첫사랑처럼 다른 인물은 반드시 다른 동물로 쓴다.
+- 동작 29개: `kit/zoo/act.py`의 `ACTS`(laugh shock whisper sigh explain suspect nod no cry angry sulk shy flutter belly chest knee dizzy shiver think oops wavno clap cheer hello walk sneak yawn point idle)
+- 완성 클립: 릴리스 `zoo-clips`의 `캐릭터_동작.webm`(투명, 720×1080, 15fps)과 확인용 `.jpg`. `palja.sh setup`이 `video/palja/clips/`로 받는다. 받은 목록에 없는 클립은 쓰지 않는다.
+- 다시 렌더: Actions `zoo-render`(chars, acts). 클립 하나 약 20분, 한꺼번에 15개씩.
+- 장면에 넣기: `"cast":[{"c":"tiger","a":"laugh","x":0.32,"y":0.70,"h":780,"line":0,"flip":0}]`. x·y는 발 위치(화면 비율), h는 키(px), line은 그 줄이 시작될 때 등장. `img`와 함께 쓰면 그림 위에, 없으면 단색 장면 위에 선다. 배경 그림에 이미 동물이 있으면 겹치지 않게 한다. 처음 쓸 때는 `still`로 자막과 겹치는지 꼭 본다.
+- 자막이 화면 75% 높이에 있으니 한 명은 y 0.70·h 780, 두 명은 x 0.30·0.72, y 0.70·h 620 정도가 알맞다. 어두운 바탕보다 밝은 bg(cream, teal)가 잘 보인다.
+- 실사풍 사람(`kit/zoo/human`)은 비교용 시제품. 사용자가 쓰자고 하기 전에는 영상에 넣지 않는다.
+- 다음 후보: 여우, 너구리, 오소리, 아내 곰.

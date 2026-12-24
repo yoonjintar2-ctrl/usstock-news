@@ -38,7 +38,7 @@
 | sign / signdark | 띠·사주·그 시절 | 옛날 간판 그림(본보기 `2026-12-24-a.json`) |
 | ink | 관상·풍속·옛말 | 민화 수첩 그림 |
 
-- **그림 구하기 순서**: ① `video/palja/art/*.jpg` 재사용(한 편에 새 구성으로, 같은 그림을 3일 안에 첫 장면으로 다시 쓰지 않는다) ② `props` 소품(파일 이름 = 이모지 코드, `ls video/palja/props`. bg: night danger teal must cream plum forest rose · m: float shake beat rock walk grow · line = 몇 번째 줄에서 나올지) ③ 캔바 `generate-image`(9:16, 글자 없음, 위 40%는 빈 바탕). 원본 주소(media.canva.com)를 셸에서 받을 수 있을 때만 쓴다. (2026-12-24 발행인이 canva.com 을 허용함. 막히면 우회하지 말고 ①②로 만든다. 월 이미지 한도가 있어 '한도 초과'가 나오면 그날은 멈춘다.) 런웨이 남은 크레딧은 쓰지 않는다.
+- **그림 구하기 순서**: ① `video/palja/art/*.jpg` 재사용(한 편에 새 구성으로, 같은 그림을 3일 안에 첫 장면으로 다시 쓰지 않는다) ② `props` 소품(파일 이름 = 이모지 코드, `ls video/palja/props`. bg: night danger teal must cream plum forest rose · m: float shake beat rock walk grow · line = 몇 번째 줄에서 나올지) ③ **3D 동물 클립 `cast`**(움직이는 등장인물, 감정 29가지. 쓰는 법 `docs/PALJA_CAST.md`). 이야기 편은 사람마다 다른 동물을 정하고 대사 감정에 맞는 동작을 넣는다. 캔바 이미지 생성은 쓰지 않는다(2026-12-25 발행인: 유료 말고 직접 만들기). 런웨이 남은 크레딧은 쓰지 않는다.
 - 소품은 제목(y 480 아래)과 자막(y 1360 위) 사이에 둔다: y .37~.60, s 260~760, x .28~.72. 서로 겹치지 않게.
 - 자막은 크게: 조각 하나가 10자 안쪽(엔진이 자동으로 136px 까지). 숫자·영문은 화면에 숫자로, 읽는 말은 한글로. 조각 '|' 수가 같아야 한다.
 - 빨간 방사형 줄무늬·햇살 배경 금지. 실제 사람 얼굴 사진 금지.
