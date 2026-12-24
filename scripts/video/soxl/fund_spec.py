@@ -1,7 +1,7 @@
 """하루치 영상 대본 뼈대: 장부(ledger.json)의 숫자로 화면·내레이션·제목 숫자를 채운다. 결과가 나온 뒤에만 만든다(settle 다음).
 python3 fund_spec.py D  → video/soxl/D-a.json   (D = 한국 공개일)
 흐름: 얼마가 됐나(수익 인증) → 지금 보유 → 간밤에 바꾼 것과 이유(이미 체결된 것만) → 가만히와 비교 → 오늘 밤 바꿀 것은 말하지 않고 내일 공개
-say/D.json: {hook(선택), why, why_key, why_big, why_cards[[제목,내용]…3], why_result(선택), why_result_key, why_result_cards, outro(선택), title_q(제목 뒤 궁금증 한 구절), thumb_small, sources[]}
+say/D.json: {hook(선택), why, why_key, why_big, why_cards[[제목,내용]…3], why_result(선택), why_result_key, why_result_cards, outro(선택), outro_big(선택: 다음 장이 며칠 뒤일 때), title_q(제목 뒤 궁금증 한 구절), thumb_small, sources[]}
 **say 에 오늘 밤 바꿀 종목을 쓰지 않는다.**"""
 import json, sys, os, re
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '..')]
@@ -15,7 +15,7 @@ def won(v): return f'{v:,}원'
 def swon(v):                                        # 만 원 아래는 천 원까지만 읽는다(화면에는 정확한 금액)
     m, r = divmod(round(v / 1000), 10); return (K.sino(m) + '만' if m else '') + (f' {"" if r == 1 else K.sino(r)}천' if r else '') + ' 원'
 if not s['days']: sys.exit('아직 체결된 날이 없음 — settle 먼저')
-L = s['days'][-1]; P = s['days'][-2] if len(s['days']) > 1 else None; n = L['n']; val = L['value']; ret = L['ret']; b = L['bench_ret']; nm = F.UNI
+L = s['days'][-1]; P = s['days'][-2] if len(s['days']) > 1 else None; n = L['n']; val = L['value']; ret = (val / F.START - 1) * 100; b = (L['bench'] / F.START - 1) * 100; nm = F.UNI; dret = (val / (P['value'] if P else F.START) - 1) * 100   # 금액에서 바로 계산(두 번 반올림하면 -0.153%가 -0.1%로 보인다)
 c = s['decisions'][-1] if s['decisions'] and s['decisions'][-1]['filled'] == L['date'] else None                      # 간밤에 체결된 결정(없으면 그대로 들고 간 날)
 old = {t: h['weight'] for t, h in (P['hold'] if P else {}).items()}; new = {t: round(w * 100) for t, w in c['target'].items()} if c else {}
 day = f'{n}일차'; diff = val - F.START; dw = ('+' if diff > 0 else '-' if diff < 0 else '') + won(abs(diff)); sc = []
@@ -26,7 +26,7 @@ sc.append(dict(type='stage', big='100만 원, 지금 얼마?', small='꿀꿀개�
 rows = [[h['name'], f"{h['weight']:.0f}%", f"{won(h['krw'])} · 간밤 {pct(h['day'])}"] for t, h in sorted(L['hold'].items(), key=lambda x: -x[1]['krw'])] + ([['현금', f"{L['cash'] / val * 100:.0f}%", won(L['cash']), 'cash']] if L['cash'] > val * .005 else [])
 H = sorted(L['hold'].values(), key=lambda h: -h['day']); g = lambda w: '이' if (ord(w[-1]) - 0xAC00) % 28 else '가'
 hs = '전부 현금이라 그대로예요' if not H else f"간밤엔 {rd(H[0]['name'])}{g(rd(H[0]['name']))} {spct(H[0]['day'])}" + (f", {rd(H[-1]['name'])}{g(rd(H[-1]['name']))} {spct(H[-1]['day'])}" if len(H) > 1 else '')
-sc.append(dict(type='react', mode='hold', small=f"{int(L['date'][5:7])}/{int(L['date'][8:])} 미국장 마감 기준", big='꿀꿀개미가 지금 가진 것', cards=rows[:4], lines=[[f"하루 {pct(L['day_ret'])}", f"{hs}{'' if not H else '였어요'}."]]))
+sc.append(dict(type='react', mode='hold', small=f"{int(L['date'][5:7])}/{int(L['date'][8:])} 미국장 마감 기준", big='꿀꿀개미가 지금 가진 것', cards=rows[:4], lines=[[f"하루 {pct(dret)}", f"{hs}{'' if not H else '였어요'}."]]))
 if say.get('why_result'): sc.append(dict(type='react', small='간밤 성적의 이유', big=say.get('why_result_big', '왜 이렇게 됐나'), cards=say['why_result_cards'][:3], lines=[[say.get('why_result_key', '{이유}'), say['why_result']]]))
 if c:
     mv = []
@@ -42,11 +42,11 @@ if c:
         sc.append(dict(type='react', mode='move', small='간밤 미국장 시작 때', big='꿀꿀개미가 바꾼 것', cards=mv[:4], lines=[[say.get('move_key', '간밤에\n{이렇게 바꿨다}'), say.get('move') or f'간밤에 꿀꿀개미는 {txt}.']]))
 sc.append(dict(type='react', small='꿀꿀개미의 생각', big=say.get('why_big', '왜 이렇게 골랐나'), cards=say['why_cards'][:3], lines=[[say.get('why_key', '{이유}'), say['why']]]))
 if n >= 2 and n % 2 == 0: sc.append(dict(type='compare', stack=[6, 5] if b > ret else [5, 6], small='가만히 있었다면?', big='꿀꿀개미 vs 가만히', a=['S&P500에 가만히', pct(b)], b=['꿀꿀개미가 매일 매매', pct(ret)], lines=[[f'가만히 {pct(b)}\n꿀꿀개미 {{{pct(ret)}}}', f'에스앤피 오백에 넣고 가만히 뒀다면 {spct(b)}, 꿀꿀개미는 {spct(ret)}예요.']]))
-sc.append(dict(type='stage', big='내일은 얼마일까?', small=say.get('outro_small', '오늘 밤 꿀꿀개미는 또 바꾼다'), gest=['ask'], note='AI가 굴리는 가상 계좌 · 투자 권유 아님', lines=[[say.get('outro_key', '뭘로 바꿨는지\n{내일 공개}'), say.get('outro') or '오늘 밤 또 바꿔요. 뭘 골랐고 얼마가 됐는지는, 내일 이 시간에 공개할게요.']]))
+sc.append(dict(type='stage', big=say.get('outro_big', '내일은 얼마일까?'), small=say.get('outro_small', '오늘 밤 꿀꿀개미는 또 바꾼다'), gest=['ask'], note='AI가 굴리는 가상 계좌 · 투자 권유 아님', lines=[[say.get('outro_key', '뭘로 바꿨는지\n{내일 공개}'), say.get('outro') or '오늘 밤 또 바꿔요. 뭘 골랐고 얼마가 됐는지는, 내일 이 시간에 공개할게요.']]))
 HIDE = n % 2 == 1                                                          # 홀수 날은 제목·썸네일에서 금액을 숨기고(지금 얼마?), 짝수 날은 보여 준다 → 어느 쪽이 잘 되는지 비교
 tn = say.get('title') or (f"꿀꿀개미가 100만 원 굴렸더니 {day}, 지금 얼마? {say['title_q']}" if HIDE else f"꿀꿀개미가 100만 원 굴렸더니 {day} {won(val)}, {say['title_q']}")
 ACT = (['peek', 'ask', 'shh', 'think'] if HIDE else ['cheer', 'coin_in', 'dance', 'jump', 'proud'] if ret > 0 else ['cry', 'panic', 'facepalm', 'coin_out', 'sad'])[n // 2 % (4 if HIDE else 5)]      # 썸네일 동작(actions.py 이름). 손익·날마다 바뀜
-desc = ['꿀꿀개미가 100만 원을 매일 굴리면 얼마가 되는지 기록합니다. 꿀꿀개미는 AI가 종목을 고르는 캐릭터이고, 가상 계좌라서 실제 돈이나 실제 주문은 없습니다.', '', f'■ {day} 수익 인증(가상 계좌, 미국장 {L["date"]} 마감)', f'· 잔고 {won(val)} ({dw}, {pct(ret, 2)}), 하루 {pct(L["day_ret"], 2)}',
+desc = ['꿀꿀개미가 100만 원을 매일 굴리면 얼마가 되는지 기록합니다. 꿀꿀개미는 AI가 종목을 고르는 캐릭터이고, 가상 계좌라서 실제 돈이나 실제 주문은 없습니다.', '', f'■ {day} 수익 인증(가상 계좌, 미국장 {L["date"]} 마감)', f'· 잔고 {won(val)} ({dw}, {pct(ret, 2)}), 하루 {pct(dret, 2)}',
     f'· 비교: 같은 날 S&P500 ETF(SPY)를 사서 가만히 둔 100만 원 = {won(L["bench"])} ({pct(b, 2)})'] + [f"· 보유 {h['name']}({t}) {h['weight']}% · {won(h['krw'])}" for t, h in L['hold'].items()] + [f'· 현금 {won(L["cash"])}']
 if c: desc += ['', '■ 간밤에 바꾼 것(미국장 시초가 기준)'] + [f'· {nm[t]}({t}) {w}%' for t, w in new.items()] + [f'· 현금 {cn}%', '', '■ 결정할 때 적어 둔 이유'] + ['· ' + x for x in c['reason']]
 desc += ['', '■ 계산 규칙', '· 결정은 미국장이 열리기 전에 기록하고 시초가에 체결한 것으로 계산. 수수료·환전 비용 0.15% 반영, 양도세 제외, 환율은 그날 종가.', '· 최대 3종목, 한 종목 최대 60%, 3배 상품 합계 최대 50%.', '', '참고: ' + ' '.join(say.get('sources', [])[:4]), '시세: Yahoo Finance', '', '※ 가상 계좌의 실험 기록이며 투자 권유나 자문이 아닙니다. 따라 사지 마세요. 투자 판단과 책임은 본인에게 있습니다. 운영자가 영상에 나온 종목을 보유하고 있을 수 있습니다. AI 음성·그래픽으로 만든 영상입니다.', '', '#꿀꿀개미 #미국주식 #AI투자 #100만원']
