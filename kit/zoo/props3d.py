@@ -42,6 +42,7 @@ class Props:
         ho=s.hand(1-i).matrix_world.translation
         if k in('cup','money'): P=(h.translation+ho)/2+Vector((0,-.34,.20) if k=='cup' else (-.05,-.26,.16))*S0
         elif k=='kimbap': P=h.translation+q@Vector((0,0,-.42))*S0+Vector((0,-.10,.16))*S0
+        if k=='phone' and hasattr(s.g,'wg') and h.translation.x<-.7: P=P+Vector((-.34,.12,-.10))
         if k=='phone':                                   # 화면이 얼굴 쪽을 보게, 세워서 든다
             up=q@Vector((0,0,-1));up=(up+Vector((0,0,1.6))).normalized();y=Vector((0,1,0.25));x=y.cross(up).normalized();y=up.cross(x);M=Matrix((x,y,up)).transposed()
         elif k=='kimbap': M=Matrix.Rotation(.25,3,'Z')
