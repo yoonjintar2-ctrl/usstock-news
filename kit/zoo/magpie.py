@@ -255,7 +255,7 @@ class Char:
             P_=np.concatenate(P_);v=s.blade(F,P_,0,0);pr=add_mesh('primary',v,FA,s.fm,col=np.concatenate(CO),parent=s.root);addfu(pr,np.concatenate(FU));s.wg.append(dict(sd=sd,F0=F,core=co,u=u,th=th,v0=s.wsurf(F,u,th),fur=fr,ti=ti,cov=cov,cu=cu,ch=ch,cth=cth,cA=cvA,cp=cvp,pr=pr,P=P_,sp=Spr()))
     def blade(s,F,P,sp,T): c,Tt,B,N=s.at(F,P[:,0]);b=P[:,1]*(1-sp)+P[:,2]*sp;rb,rn=s.wr_(P[:,0]);h=P[:,3]+.018*np.sin(T*6.5+P[:,5])*P[:,4]**2+.92*rn*np.sqrt(np.clip(1-(b/(rb+.06))**2,.0,1));return c+B*b[:,None]+N*h[:,None]
     def wingpose(s,w,tg,roll,T,dt,M,sp,up=0.):
-        sd=w['sd'];F=s.wingcurve(sd,tg,roll,np.zeros(3),up);lag=w['sp'].step((M[:3,:3]@F[1][-1]+M[:3,3]),dt)@M[:3,:3];F=s.wingcurve(sd,tg,roll,lag,up);v=s.wsurf(F,w['u'],w['th']);setv(w['core'],v);setv(w['cov'],s.wsurf(F,w['cu'],w['cth'],w['ch']+.010*np.sin(T*5+w['cp'])*w['cA']**2+.25*np.linalg.norm(lag)*.12*w['cA']));setv(w['pr'],s.blade(F,w['P'],sp,T))
+        sd=w['sd'];F=s.wingcurve(sd,tg,roll,np.zeros(3),up);lag=w['sp'].step((M[:3,:3]@F[1][-1]+M[:3,3]),dt)@M[:3,:3];F=s.wingcurve(sd,tg,roll,lag,up);w['F']=F;v=s.wsurf(F,w['u'],w['th']);setv(w['core'],v);setv(w['cov'],s.wsurf(F,w['cu'],w['cth'],w['ch']+.010*np.sin(T*5+w['cp'])*w['cA']**2+.25*np.linalg.norm(lag)*.12*w['cA']));setv(w['pr'],s.blade(F,w['P'],sp,T))
         a0=s.at(w['F0'],w['u']);a1=s.at(F,w['u']);ti=w['ti'];X0=np.stack(a0[1:],1)[ti];X1=np.stack(a1[1:],1)[ti];R=np.einsum('nki,nkj->nij',X1,X0);fr=w['fur'];P=v[ti]+np.einsum('nij,nj->ni',R,fr.P-w['v0'][ti]);return P,lambda D:np.einsum('nij,nkj->nki',R,D)
     # ---------- 꼬리
     def tailmake(s):

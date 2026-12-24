@@ -39,7 +39,9 @@ def headlen(P):
     x=np.abs(P[:,0]);y,z=P[:,1],P[:,2];L=np.full(len(P),.17);L+=.33*ss(.60,.98,x)*ss(.35,-.1,z)*ss(-.7,-.2,y);L+=.20*ss(-.62,-.95,z);L*=1-.62*ss(-.45,-.95,y)*ss(-.75,-.35,z);e=np.hypot(x-EY[0],z-EY[2]);L*=1-.62*ss(.40,.27,e)*ss(-.3,-.5,y)
     L*=1-.35*ss(.36,.2,x)*ss(-.5,-.8,y);return np.maximum(L,.032)
 def headflow(P): s=np.sign(P[:,0]);x=np.abs(P[:,0]);c=np.array([0,-1.15,-.02]);F=P-c;F[:,0]*=1.25;F[:,2]+=-.35*ss(.5,.9,x);lo=ss(-.45,-.7,P[:,2]);F[:,2]-=.8*lo;return F
-HS=1.03;FT=5.20                                    # 머리 배율 · 발바닥 깊이(캔바 기준 그림 비율: 머리 35%, 상의 38%, 다리 27%)
+HS=.97;FT=6.45;SC=.865;DL=1.25
+def legz(z): return np.interp(z,[-5.95,-3.7,9],[-4.70,-3.7,9])-np.clip(-5.95-z,0,None)   # 늘인 다리 → 원래 좌표
+#                                   # 머리 배율 · 발바닥 깊이(캔바 기준 그림 비율: 머리 35%, 상의 38%, 다리 27%)
 class Tiger:
     def __init__(s,q=1.):
         s.root=empty('root');s.hip=empty('hip',(0,.1,-2.75),s.root);s.neck=empty('neck',(0,.12,-.98),s.root);s.neck.scale=(HS,)*3
@@ -150,13 +152,13 @@ class Tiger:
         def vest(v): a=np.arctan2(v[:,1],v[:,0]);f_=np.exp(-((np.abs(a+np.pi/2)*1.2-.02)/.05)**2);k=1-.0*f_;v=v.copy();v[:,0]*=k;v[:,1]=v[:,1]*.86*k+.1-.018*(np.abs(v[:,0]-.05)<.045)*(v[:,1]<0);fr_=(v[:,1]<0);vn=ss(.05,-.05,(-1.86+1.55*np.abs(v[:,0]))-v[:,2]);v[:,1]+=.34*vn*fr_;v[:,2]+=.02*noise(v,3,3)-.16*ss(.34,.12,np.abs(np.abs(v[:,0])-.16)+.0)*ss(-3.1,-3.5,v[:,2])*fr_;return v
         zz=np.linspace(-1.05,zb-.02,60);R_=np.array([float(prof(np.array([z]))[0]) for z in zz])-.105;vv,vf=lathe(np.c_[R_,zz],200,vest);s.vv=vv;s.ve=add_mesh('vest',vv,[x[::-1] for x in vf],vm,parent=s.root);bm=mat('단추',(.10,.05,.02),.25,coat=.8)
         for z in np.linspace(-2.02,-3.28,4): y=float(np.interp(-z,-zz,(-(R_)*.86+.1)));dv,df=mesh_sdf(lambda P:smax(ell(P,(0,0,0),(.062,.030,.062)),-np.minimum.reduce([ell(P,(a,-.03,b),(.010,.03,.010)) for a in (-.018,.018) for b in (-.018,.018)]),.004),(-.09,-.05,-.09),(.09,.05,.09),.007);add_mesh('btn',dv+np.array([.0,y-.02,z]),df,bm,parent=s.root)
-        cv_,cf_=mesh_sdf(lambda P:ell(P,(0,-.20,-1.42),(.50,.56,.62)),(-.6,-.9,-2.2),(.6,.5,-.7),.035);add_mesh('chest',cv_,cf_,mat('가슴',(.45,.38,.30),.8),parent=s.root);s.cf=Fur('cfur',cv_,cf_,int(30000*q),lambda P:.20+0*P[:,0],lambda P:WH*(1+.12*noise(P,4,6))[:,None],lambda P:np.array([0,-.25,-1.])+.25*P*np.array([1,0,0]),s.root,mask=lambda P:1.*(P[:,1]<-.1),rad=.0045/q**.5,seed=71,lie=.7)
+        cv_,cf_=mesh_sdf(lambda P:ell(P,(0,-.20,-1.42),(.50,.56,.62)),(-.6,-.9,-2.2),(.6,.5,-.7),.035);add_mesh('chest',cv_,cf_,mat('가슴',(.70,.60,.47),.8),parent=s.root);s.cf=Fur('cfur',cv_,cf_,int(30000*q),lambda P:.20+0*P[:,0],lambda P:np.clip(WH*(1.10+.10*noise(P,4,6))[:,None],0,.99),lambda P:np.array([0,-.25,-1.])+.25*P*np.array([1,0,0]),s.root,mask=lambda P:1.*(P[:,1]<-.1),rad=.0045/q**.5,seed=71,lie=.7)
         for sd in (-1,1):
             zz2=np.linspace(-1.12,zb+.04,70);uu=(zt-zz2)/(zt-zb);gp=.10+.34*uu**.8+.0;Rz=np.array([float(prof(np.array([z]))[0]) for z in zz2])+.02;an=1.5*np.pi+sd*gp/Rz;c=np.c_[np.cos(an)*Rz,np.sin(an)*Rz*.84+.085,zz2];v,f=tube(c,np.full(70,.017),8);add_mesh('zip',v,f,me,parent=s.root)
         # 팔
         s.arms=[];s.rib=rib
         for sd in (-1,1):
-            v,f=s.armv(sd,np.array([sd*1.78,-.25,-3.15]));a=add_mesh('arm',v,f,s.jm,parent=s.root);cv,cf=s.cuffv(sd,s._w);cu=add_mesh('cuff',cv,cf,rib,parent=s.root);h=empty('hand',(0,0,0),s.root);PS=1.22
+            v,f=s.armv(sd,np.array([sd*1.78,-.25,-3.15]));a=add_mesh('arm',v,f,s.jm,parent=s.root);cv,cf=s.cuffv(sd,s._w);cu=add_mesh('cuff',cv,cf,rib,parent=s.root);h=empty('hand',(0,0,0),s.root);PS=1.36
             pw=lambda P,sd=sd:PS*pw0(P/PS,sd)
             pw0=lambda P,sd:smin(smin(ell(P,(0,0,-.17),(.215,.155,.22)),np.minimum.reduce([ell(P,(x,-.02,-.36+abs(x)*.22),(.078,.10,.115)) for x in (-.155,-.052,.052,.155)]),.055),ell(P,(-sd*.20,-.05,-.13),(.075,.085,.13),(0,sd*.55,0)),.05)
             v2,f2=mesh_sdf(pw,(-.5,-.38,-.74),(.5,.38,.2),.022);pc0=lambda P:(lambda k:OR*1.05+(WH-OR*1.05)*k[:,None])(ss(-.38,-.47,P[:,2]))*(1-.93*(ss(.25,.6,np.sin(P[:,2]*30+2*noise(P,4,2)))*ss(-.20,-.10,P[:,2])*ss(-.02,.05,np.abs(P[:,0])))[:,None])
@@ -164,10 +166,10 @@ class Tiger:
             add_mesh('paw',v2,f2,mat('발바닥',rough=.55,attr='Col',spec=.3,sss=.1),col=pc(v2)*(1-pad(v2))[:,None]*.6+np.array([.20,.085,.065])*pad(v2)[:,None],parent=h);fr=Fur('pfur',v2,f2,int(20000*q),lambda P:.055+0*P[:,0],pc,lambda P:np.array([0,0,-1.])+0*P,h,mask=lambda P:1-pad(P),rad=.0042/q**.5,seed=20+sd,lie=.75);s.arms.append((a,cu,h,fr,sd))
         # 다리·발
         s.legs=[]
-        def legc(P): n1=noise(P,3,31);k=ss(.0,.25,np.sin(P[:,2]*15+1.1*n1-3.4*np.abs(P[:,0]))-.55+.25*n1+.75*ss(.45,1.1,np.abs(P[:,0]))-.9*ss(.62,.40,np.abs(P[:,0])))*ss(-4.95,-4.75,P[:,2]);b=OR+(WH-OR)*np.maximum(ss(-4.80,-5.0,P[:,2]),ss(.50+.10*ss(-4.3,-3.7,P[:,2]),.30,np.abs(P[:,0]))*ss(-4.75,-4.2,P[:,2])*.95)[:,None];return b+(BK-b)*k[:,None]
+        def legc(P): zr=P[:,2];P=np.c_[P[:,0],P[:,1],legz(P[:,2])];n1=noise(P,3,31);k=ss(.0,.25,np.sin(zr*14+1.1*n1-3.4*np.abs(P[:,0]))-.55+.25*n1+.75*ss(.45,1.1,np.abs(P[:,0]))-.9*ss(.42,.22,np.abs(P[:,0])))*ss(-4.95,-4.75,P[:,2]);b=OR+(WH-OR)*np.maximum(ss(-4.80,-5.0,P[:,2]),ss(.30+.16*ss(-4.3,-3.7,P[:,2]),.12,np.abs(P[:,0]))*ss(-4.75,-4.2,P[:,2])*.9)[:,None];return b+(BK-b)*k[:,None]
         for sd in (-1,1):
-            g=lambda P,sd=sd:smin(smin(ell(P,(sd*.60,.1,-4.05),(.58,.56,1.0)),ell(P,(sd*.66,-.14,-5.03),(.46,.62,.23)),.25),np.minimum.reduce([ell(P,(sd*.66+x,-.62+.25*abs(x),-5.05),(.14,.20,.175)) for x in (-.31,-.105,.105,.31)]),.05);cut=lambda P,g=g:smax(smax(g(P),-(P[:,2]+FT),.03),P[:,2]+3.35,.02)
-            v2,f2=mesh_sdf(cut,(-1.45,-1.0,-5.3),(1.45,.85,-3.25),.038);lp=empty('lp',(0,0,0),s.root);add_mesh('leg',v2,f2,mat('다리',rough=.7,attr='Col',spec=.2),col=legc(v2)*.55,parent=lp);fr=Fur('lfur',v2,f2,int(60000*q),lambda P:.15-.08*ss(-4.75,-4.95,P[:,2]),legc,lambda P:np.array([0,.0,-1.])+.3*P*np.array([1,1,0]),lp,mask=lambda P:ss(-FT,-FT+.03,P[:,2]),rad=.0045/q**.5,seed=30+sd);s.legs.append((lp,fr))
+            g=lambda P,sd=sd:smin(smin(ell(P,(sd*.60,.1,-4.05),(.58,.56,1.0)),ell(P,(sd*.66,-.14,-5.03),(.46,.62,.23)),.25),np.minimum.reduce([ell(P,(sd*.66+x,-.62+.25*abs(x),-5.05),(.14,.20,.175)) for x in (-.31,-.105,.105,.31)]),.05);cut=lambda P,g=g,sd=sd:(lambda Q:smax(smax(g(Q),-(Q[:,2]+5.20),.03),Q[:,2]+3.35,.02))((lambda k:np.c_[sd*.60+(P[:,0]-sd*(.60+.05*ss(-4.6,-5.9,P[:,2])))*k,.1+(P[:,1]-.1)*k,legz(P[:,2])])(1.02+.17*np.exp(-((P[:,2]+5.55)/.42)**2)+.05*np.exp(-((P[:,2]+4.75)/.3)**2)))
+            v2,f2=mesh_sdf(cut,(-1.45,-1.0,-6.55),(1.45,.85,-3.25),.038);lp=empty('lp',(0,0,0),s.root);add_mesh('leg',v2,f2,mat('다리',rough=.7,attr='Col',spec=.2),col=legc(v2)*.55,parent=lp);fr=Fur('lfur',v2,f2,int(60000*q),lambda P:.13-.06*ss(-6.0,-6.2,P[:,2]),legc,lambda P:np.array([0,.0,-1.])+.3*P*np.array([1,1,0]),lp,mask=lambda P:ss(-FT,-FT+.03,P[:,2]),rad=.0045/q**.5,seed=30+sd);s.legs.append((lp,fr))
         # 꼬리
         s.tn=60;v,f=tube(s.tailc(0,0),s.tailr(),20);s.tl=add_mesh('tail',v,f,mat('꼬리',(.25,.09,.02),.8),parent=s.root);tr=np.array([(a,b,c) for a,b,c,d in f[:-2]]+[(a,c,d) for a,b,c,d in f[:-2]]);tc=lambda P:s.tcol(P);s.tv0=v
         ti=np.repeat(np.arange(60),20);s.tcolv=ti/59.
@@ -179,7 +181,7 @@ class Tiger:
     def armv(s,sd,hand,bend=1.):
         sh=np.array([sd*1.0,.08,-1.66]);d=hand-sh;L=np.linalg.norm(d);l=1.95;el=sh+d*.5+(lambda n:n/np.linalg.norm(n))(np.cross(d,np.array([0,1.,0]))*(-sd)*.30+np.array([sd*.42,.45,-.45]))*math.sqrt(max(.02,(l/2)**2*1.25-(L/2)**2))*bend if L<l*1.1 else sh+d*.5
         if hand[2]<-2.95 and abs(hand[0])>1.15: el=sh+d*.52+np.array([sd*.24,.10,.0])
-        n=110;c=bez([sh-np.array([sd*.30,0,-.10]),sh+(el-sh)*.95,el+(hand-el)*.10,hand],n);u=np.linspace(0,1,n);nb=5.;fr=u*nb-np.floor(np.minimum(u*nb,nb-1e-6));pf=np.sin(np.pi*fr)**.42;base=.45-.14*u;seg=44;a=np.linspace(0,2*np.pi,seg,endpoint=False);R=(base+.075*pf-.03)[:,None]*np.ones(seg);R=R+(.017*np.sin(a*7+u[:,None]*19)+.011*np.sin(a*13-u[:,None]*31+1))*pf[:,None];R*=np.clip(np.sqrt(np.clip(1-(1-u/.10)**2*(u<.10),0,1))+.12,0,1)[:,None];v,f=tube(c,R,seg);t=c[-1]-c[-6];s._w=(c[-1],t/np.linalg.norm(t));return v,f
+        n=110;c=bez([sh-np.array([sd*.36,0,.02]),sh+(el-sh)*.95,el+(hand-el)*.10,hand],n);u=np.linspace(0,1,n);nb=5.;fr=u*nb-np.floor(np.minimum(u*nb,nb-1e-6));pf=np.sin(np.pi*fr)**.42*(.35+.65*ss(.05,.26,u));base=.45-.14*u-.13*ss(.24,0,u);seg=44;a=np.linspace(0,2*np.pi,seg,endpoint=False);R=(base+.075*pf-.03)[:,None]*np.ones(seg);R=R+(.017*np.sin(a*7+u[:,None]*19)+.011*np.sin(a*13-u[:,None]*31+1))*pf[:,None];R*=np.clip(np.sqrt(np.clip(1-(1-u/.10)**2*(u<.10),0,1))+.12,0,1)[:,None];v,f=tube(c,R,seg);t=c[-1]-c[-6];s._w=(c[-1],t/np.linalg.norm(t));return v,f
     def cuffv(s,sd,w):
         p,t=w;c=p+t*np.linspace(-.07,.17,14)[:,None];a=np.linspace(0,2*np.pi,72,endpoint=False);R=np.interp(np.linspace(0,1,14),[0,.15,.85,1],[.24,.285,.255,.20])[:,None]*(1+.035*np.sin(a*18));return tube(c,R,72)
     def fxmake(s):
@@ -199,12 +201,12 @@ class Tiger:
             o=s.fxo[k][i];use[k]+=1;o.hide_render=False;o.parent=s.hd if par=='h' else s.root;x,y,z,sc=(x*1.12,y-.36,z-.04,sc*1.5) if k=='tear' and abs(x)<.6 else (.98,-1.42,1.02,sc*1.5) if k=='vein' else (x,y,z,sc);o.location=(x,y,z);o.scale=(sc,)*3;o.rotation_euler=(0,rz,0)
         for k,l in s.fxo.items():
             for o in l[use[k]:]: o.hide_render=True
-    HM=dict(z=([-3.1,-2.5,-2.0,-1.5,-1.0,-.54,.33,1.0],[-4.05,-2.85,-2.35,-1.75,-1.12,-.72,.02,.55]),head=.80)
+    HM=dict(z=([-3.1,-2.5,-2.0,-1.5,-1.0,-.54,.33,1.0],[-4.05,-2.85,-2.35,-1.62,-.94,-.58,.05,.55]),head=.80)
     def hmap(s,p):
         x,y,z=p;z2=float(np.interp(z,*s.HM['z']));low=float(ss(-1.7,-2.4,z));out=float(ss(.65,1.2,abs(x)));hd=float(ss(-1.5,-1.0,z));x2=x*(1.05+.20*out*low);y2=y*(1+(s.HM['head']-1)*hd)-.30*(1-hd)*(1-out*low);return np.array([x2,y2+.12*out*low,z2-.46*out*low])
     def pose(s,q,T=0.,dt=1/24):
         q={**dict(x=0,z=0,sq=0,lean=0,twist=0,yaw=0,pitch=0,roll=0,hx=0,hz=0,jaw=.0,smile=.8,brow=(0,0),tilt=(0,0),puff=0,lu=(-.30,-.30),ll=(-.55,-.55),cu=(0,0),gx=0,gz=0,pup=1,ear=0,tail=0,breath=0,wind=.012,leg=((0,0),(0,0)),fx=(),hands=(None,None),hrot=((0,0,0),(0,0,0))),**q}
-        k=1+q['sq'];s.root.location=(q['x'],0,q['z']-FT*(1-k));s.root.scale=(1/math.sqrt(k),1/math.sqrt(k),k);s.root.rotation_euler=(0,q['lean'],q['twist'])
+        k=1+q['sq'];s.root.location=(q['x'],0,q['z']-5.20+FT*SC*k);s.root.scale=(SC/math.sqrt(k),SC/math.sqrt(k),SC*k);s.root.rotation_euler=(0,q['lean'],q['twist'])
         for (lp,fr),(rx,lz) in zip(s.legs,q['leg']): M=Matrix.Translation((0,.1,-3.6+lz))@Matrix.Rotation(rx,4,'X')@Matrix.Translation((0,-.1,3.6));lp.matrix_basis=M
         s.fxpose(q['fx']);s.neck.location=(q['hx'],.05,-1.14+q['hz']);s.neck.rotation_euler=(q['pitch'],q['roll'],q['yaw']);s.jaw.rotation_euler=(JC+q['jaw']*.56,0,0)
         setv(s.head,face(s.hv,q,s.hw));[setattr(o_,'scale',(1,1,max(.02,float(ss(.10,.28,q['jaw']))))) for o_ in s.tee]
@@ -212,7 +214,7 @@ class Tiger:
         for i,(e,fr,sd) in enumerate(s.ears): e.rotation_euler=(q['ear']*.5,sd*q['ear']*.55,0)
         b=1+.022*q['breath'];v=s.bv.copy();m=ss(-3.5,-2.8,v[:,2])*ss(-1.05,-1.6,v[:,2]);v[:,0]*=1+(b-1)*m;v[:,1]*=1+(b-1)*1.6*m;setv(s.bo,v)
         for i,(a,cu,h,fr,sd) in enumerate(s.arms):
-            hd=q['hands'][i];hd=s.hmap(np.array([sd*1.22,-.42,-2.42]) if hd is None else np.array(hd,float));v,_=s.armv(sd,hd);setv(a,v);c,_=s.cuffv(sd,s._w);setv(cu,c);p,t=s._w;z=-Vector(t);y=Vector((0,1,0));x=y.cross(z).normalized();y=z.cross(x);M=Matrix((x,y,z)).transposed()@Euler(q['hrot'][i]).to_matrix();h.matrix_basis=Matrix.Translation(Vector(p+t*.10))@M.to_4x4()
+            hd=q['hands'][i];hd=s.hmap(np.array([sd*1.22,-.42,-2.42]) if hd is None else np.array(hd,float));v,_=s.armv(sd,hd);setv(a,v);c,_=s.cuffv(sd,s._w);setv(cu,c);p,t=s._w;z=-Vector(t);y=Vector((0,1,0));x=y.cross(z).normalized();y=z.cross(x);tn=math.pi*float(ss(.15,.65,t[2]))*(-sd);M=Matrix((x,y,z)).transposed()@Matrix.Rotation(tn,3,'Z')@Euler(q['hrot'][i]).to_matrix();h.matrix_basis=Matrix.Translation(Vector(p+t*.10))@M.to_4x4()
         tc=s.tailc(q['tail'],T);v,_=tube(tc,s.tailr(),20);setv(s.tl,v);bpy.context.view_layer.update();W=lambda o:np.array(o.matrix_world)
         w=s.fw;a=(JC+q['jaw']*.56)
         def rd(D): c,n=np.cos(a*w)[:,None],np.sin(a*w)[:,None];o=D.copy();o[...,1]=c*D[...,1]-n*D[...,2];o[...,2]=n*D[...,1]+c*D[...,2];return o
