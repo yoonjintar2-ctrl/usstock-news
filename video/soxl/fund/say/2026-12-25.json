@@ -21,7 +21,7 @@
  ],
  "why_big": "왜 메타를 줄였나",
  "why_key": "판결 앞두고 줄이고\n{나스닥으로 나눴다}",
- "why": "판결이 걱정돼 메타를 덜고, 반도체도 섞인 묶음을 골랐어요.",
+ "why": "판결이 걱정돼 메타를 덜고, 나스닥으로 나눴어요.",
  "why_cards": [
   [
    "메타 35% → 25%",
@@ -39,12 +39,12 @@
  "outro_big": "다음엔 본전 찾을까?",
  "outro_small": "미국장은 성탄절·주말 휴장",
  "outro_key": "다음 결과는\n{화요일 아침 공개}",
- "outro": "본전을 찾을지, 화요일 아침에 공개할게요.",
+ "outro": "본전일지, 화요일 아침에 공개할게요.",
  "sources": [
   "https://www.aljazeera.com/news/2026/12/24/dutch-court-orders-meta-to-halt-sales-of-smart-glasses-over-privacy-fears",
   "https://en.oninvest.com/article/u-s-stocks-rose-for-the-second-week-in-a-row-for-the-first-time-since-september",
   "https://www.stocktitan.net/articles/stock-market-today-live-december-24-2026"
  ],
  "hook": "꿀꿀개미의 백만 원, 이일차인 지금 구십구만 팔천 원. 마이너스 영 점 이 퍼센트예요.",
- "move": "꿀꿀개미는 메타를 이십오 퍼센트로 줄이고, 나스닥 묶음을 이십 퍼센트 샀어요."
+ "move": "꿀꿀개미는 메타를 이십오 퍼센트로 줄이고, 나스닥을 이십 퍼센트 샀어요."
 }
