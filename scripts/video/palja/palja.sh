@@ -1,0 +1,16 @@
+#!/bin/bash
+# 팔자수첩: job KEY(목소리 요청) → fetch KEY → make KEY → queue KEY [공개시각 ISO] · KEY = 2026-12-25-a
+set -e; R=$(cd "$(dirname "$0")/../../.." && pwd); X=$R/scripts/video/palja; KEY=$2; S=$R/video/palja/$KEY.json; J=palja_${KEY//-/}${3:+}; OUTV=/home/claude/vid; mkdir -p $OUTV; REPO=yoonjintar2-ctrl/usstock-news
+case $1 in
+setup) bash $R/scripts/video/daily.sh setup $R/kit/daily_kit.tgz ;;
+job) python3 $X/job.py $S $R/tts/typecast/$J.json; cd $R; git add tts/typecast video/palja; git commit -qm "팔자수첩 목소리 작업 $KEY" --no-renames 2>/dev/null || git commit -qm "팔자수첩 목소리 작업 $KEY"; git pull -q --rebase --autostash; git push -q; sleep 5
+  gh api -X POST repos/$REPO/actions/workflows/typecast.yml/dispatches -f ref=main -f "inputs[job]=tts/typecast/$J.json"; echo "$J" ;;
+fetch) bash $R/scripts/video/daily.sh fetch $J /tmp/c_$J ;;
+still) python3 $X/palja.py $S /tmp/c_$J $OUTV/palja-$KEY.mp4 still $3 ;;
+make) python3 $X/palja.py $S /tmp/c_$J $OUTV/palja-$KEY.mp4 ;;
+queue) PA=$3; W=/tmp/pq_$$; cd $R; git fetch -q origin wallst-queue:refs/remotes/origin/wallst-queue; git worktree add -q --detach $W origin/wallst-queue
+  D=$W/q/palja-$KEY; mkdir -p $D; cp $OUTV/palja-$KEY.mp4 $D/video.mp4; cp $OUTV/palja-$KEY-thumb.jpg $D/thumb.jpg; cp $S $D/spec.json
+  python3 -c "import json;json.dump({'key':'palja-$KEY','publish_at':'$PA'},open('$D/job.json','w'))"
+  (cd $W; git add -A q; git commit -qm "대기 palja-$KEY"; git push -q origin HEAD:wallst-queue); git worktree remove --force $W
+  gh api -X POST repos/$REPO/actions/workflows/wallst-upload.yml/dispatches -f ref=main -f 'inputs[mode]=upload'; echo "업로드 요청 palja-$KEY ${PA:-바로 공개}" ;;
+esac
