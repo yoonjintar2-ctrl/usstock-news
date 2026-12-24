@@ -236,7 +236,7 @@ if __name__ == '__main__':
         while len(fs) % 5: fs.append(np.full_like(fs[0], 255))
         Image.fromarray(np.vstack([np.hstack(fs[i:i + 5]) for i in range(0, len(fs), 5)])).save(base + '-still.png'); print([(round(s['t0'], 2), s.get('img') or 'props') for s in S]); sys.exit()
     mix(base + '.wav'); n = int(TOT * FPS)
-    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', base + '.wav', '-af', 'loudnorm=I=-17:TP=-1.5:LRA=9', '-ar', '48000', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '176k', '-t', f'{n / FPS:.3f}', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', base + '.wav', '-af', 'loudnorm=I=-17:TP=-1.5:LRA=9', '-ar', '48000', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'medium', '-crf', '18', '-maxrate', '9M', '-bufsize', '18M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '176k', '-t', f'{n / FPS:.3f}', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
     sh = []; pick = set(int(x) for x in np.linspace(0, n - 1, 15))
     for i in range(n):
         f = frame(i / FPS); p.stdin.write(f.tobytes()); 
