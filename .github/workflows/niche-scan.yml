@@ -1,0 +1,18 @@
+name: niche-scan
+# 소곤수첩과 비슷한 채널의 공개 쇼츠 목록 모으기(읽기 전용, 약 1,700단위). 손으로만 돌린다.
+on: {workflow_dispatch: }
+permissions: {contents: write}
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN_INTEL: ${{ secrets.YT_REFRESH_TOKEN_INTEL }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q requests && python3 scripts/video/palja/niche.py
+          git config user.name "yt-bot"; git config user.email "yt-bot@users.noreply.github.com"
+          git add data/niche && (git diff --cached --quiet || (git commit -qm "비슷한 채널 목록" && for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 4; done))
