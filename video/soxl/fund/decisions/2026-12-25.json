@@ -1,0 +1,19 @@
+{
+ "target": {
+  "AMZN": 0.25,
+  "META": 0.25,
+  "SPY": 0.25
+ },
+ "stance": "중립",
+ "reason": [
+  "나스닥100 ETF 20%를 S&P500 ETF 25%로 바꾼다: 대통령이 대중 AI 반도체 수출 규제 법안에 서명하겠다고 했고 중국의 맞대응도 걱정돼, 반도체 비중이 낮은 쪽으로 옮긴다",
+  "12/24 오른 종목이 넓게 퍼졌고(종목을 똑같이 담은 S&P500 ETF +0.8%), 현금이 많아 가만히 둔 계좌에 뒤졌다. 현금은 30%에서 25%로 조금만 줄인다",
+  "메타는 스마트안경 판결에도 올라 25%를 유지한다. 1월 금리 인상 확률이 85%로 높고 연말이라 거래가 얇아 크게 바꾸지 않는다"
+ ],
+ "wrong_if": "법안 서명이나 중국 보복에도 반도체와 나스닥이 S&P500보다 더 오르거나, 금리 걱정으로 시장 전체가 밀리면 틀린 판단",
+ "sources": [
+  "https://www.stocktitan.net/articles/stock-market-today-live-december-24-2026",
+  "https://longbridge.com/en/news/309705981",
+  "https://pro.thestreet.com/market-commentary/sp-500-heads-into-the-santa-rally-window-at-a-three-week-high"
+ ]
+}

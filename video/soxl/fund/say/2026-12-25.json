@@ -1,0 +1,49 @@
+{
+ "title_q": "스마트안경 판매 금지에도 메타는 올랐다",
+ "thumb_small": "메타 줄였더니 올랐다",
+ "act": "facepalm",
+ "why_result_big": "나쁜 판결에도 올랐다",
+ "why_result_key": "스마트안경 판매 중단\n{그래도 메타 +0.9%}",
+ "why_result": "네덜란드 법원이 메타 스마트안경 판매를 막았는데도 주가는 올랐어요. 미리 줄인 게 아쉽죠.",
+ "why_result_cards": [
+  [
+   "네덜란드 판매 중단",
+   "법원 명령, 메타는 항소"
+  ],
+  [
+   "그래도 메타 +0.9%",
+   "S&P500은 +0.8%"
+  ],
+  [
+   "줄인 건 아쉬웠다",
+   "판 뒤에 0.8% 더 올랐다"
+  ]
+ ],
+ "why_big": "왜 메타를 줄였나",
+ "why_key": "판결 앞두고 줄이고\n{나스닥으로 나눴다}",
+ "why": "판결이 걱정돼 메타를 덜고, 반도체는 나스닥 묶음으로 조금만 담았거든요.",
+ "why_cards": [
+  [
+   "메타 35% → 25%",
+   "판매 중단 판결을 앞두고"
+  ],
+  [
+   "나스닥100 20%",
+   "반도체를 전부 피한 건 실수"
+  ],
+  [
+   "현금 30%",
+   "금리 걱정, 짧은 장"
+  ]
+ ],
+ "outro_big": "다음엔 본전 찾을까?",
+ "outro_small": "미국장은 성탄절·주말 휴장",
+ "outro_key": "다음 결과는\n{화요일 아침 공개}",
+ "outro": "다음 장은 월요일 밤. 본전을 찾을지 화요일 아침에 공개할게요.",
+ "sources": [
+  "https://www.aljazeera.com/news/2026/12/24/dutch-court-orders-meta-to-halt-sales-of-smart-glasses-over-privacy-fears",
+  "https://en.oninvest.com/article/u-s-stocks-rose-for-the-second-week-in-a-row-for-the-first-time-since-september",
+  "https://www.stocktitan.net/articles/stock-market-today-live-december-24-2026"
+ ],
+ "hook": "꿀꿀개미의 백만 원 굴리기 이일차, 지금 구십구만 팔천 원. 마이너스 영 점 이 퍼센트예요."
+}
