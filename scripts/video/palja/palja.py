@@ -115,7 +115,7 @@ def cached(k, fn):
     if k not in _c: _c[k] = fn()
     return _c[k]
 def badge(st):
-    bg, fg = STY[st]['badge']; f = PF('ExtraBold', 42); im = Image.new('RGBA', (250, 84), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle((8, 6, 242, 78), 36, fill=bg); d.text((125, 41), '팔자수첩', font=f, fill=fg, anchor='mm'); return np.asarray(im)
+    bg, fg = STY[st]['badge']; f = PF('ExtraBold', 42); im = Image.new('RGBA', (250, 84), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle((8, 6, 242, 78), 36, fill=bg); d.text((125, 41), '소곤수첩', font=f, fill=fg, anchor='mm'); return np.asarray(im)
 def caption(t):
     return layer(t, fit(t, lambda s: PF('Black', s), 136, 815), C['white'], 15, C['navy'])
 def cardtag(t, serif=True):
