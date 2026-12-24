@@ -19,4 +19,4 @@ jobs:
           sudo apt-get update -qq; sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null
           pip install -q bpy==5.2.3 numpy scipy scikit-image
           gh release view zoo-sets >/dev/null 2>&1 || gh release create zoo-sets -t "소곤수첩 3D 무대" -n "1188x2112 배경"
-          cd kit/zoo; for s in $S; do [[ $s =~ ^[a-z_]+$ ]] || continue; python3 sets.py $s 1188 $SPP /tmp/$s.jpg | grep -E "rror" ; gh release upload zoo-sets /tmp/$s.jpg --clobber; done
+          cd kit/zoo; for s in $S; do [[ $s =~ ^[a-z_]+$ ]] || continue; python3 sets.py $s 1188 $SPP /tmp/$s.jpg | grep -E "rror" || true; gh release upload zoo-sets /tmp/$s.jpg --clobber; done

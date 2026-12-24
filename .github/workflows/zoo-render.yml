@@ -22,7 +22,7 @@ jobs:
           python3 - <<'P' >> $GITHUB_OUTPUT
           import os,re,json
           a=re.findall(r"(\w+)=\([\d.]+,'",open('kit/zoo/act.py').read()+open('kit/zoo/act2.py').read()); A=a if os.environ['A']=='all' else [x for x in os.environ['A'].split(',') if x in a]
-          C=[c for c in os.environ['C'].split(',') if re.fullmatch(r'\w+',c)]
+          C=[c for c in os.environ['C'].split(',') if re.fullmatch(r'[a-z_]+',c)]
           j=[(c,x) for c in C for x in A]; n=int(os.environ['N']) if len(j)>10 else 1
           print('m='+json.dumps([' '.join(f'{c}:{x}' for c,x in j[i:i+n]) for i in range(0,len(j),n)]))
           P
