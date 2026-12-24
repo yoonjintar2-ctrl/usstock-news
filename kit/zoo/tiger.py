@@ -203,7 +203,7 @@ class Tiger:
             for o in l[use[k]:]: o.hide_render=True
     HM=dict(z=([-3.1,-2.5,-2.0,-1.5,-1.0,-.54,.33,1.0],[-4.05,-2.85,-2.35,-1.62,-.94,-.58,.05,.55]),head=.80)
     def hmap(s,p):
-        x,y,z=p;z2=float(np.interp(z,*s.HM['z']));low=float(ss(-1.7,-2.4,z));out=float(ss(.65,1.2,abs(x)));hd=float(ss(-1.5,-1.0,z));x2=x*(1.05+.20*out*low);y2=y*(1+(s.HM['head']-1)*hd)-.30*(1-hd)*(1-out*low);return np.array([x2,y2+.12*out*low,z2-.46*out*low])
+        x,y,z=p;z2=float(np.interp(z,*s.HM['z']));low=float(ss(-1.7,-2.4,z));out=float(ss(.65,1.2,abs(x)));hd=float(ss(-1.5,-1.0,z));x2=x*(1.05+.20*out*low);y2=y*(1+(s.HM['head']-1)*hd)-.44*(1-hd)*(1-out*low);return np.array([x2,y2+.12*out*low,z2-.46*out*low])
     def pose(s,q,T=0.,dt=1/24):
         q={**dict(x=0,z=0,sq=0,lean=0,twist=0,yaw=0,pitch=0,roll=0,hx=0,hz=0,jaw=.0,smile=.8,brow=(0,0),tilt=(0,0),puff=0,lu=(-.30,-.30),ll=(-.55,-.55),cu=(0,0),gx=0,gz=0,pup=1,ear=0,tail=0,breath=0,wind=.012,leg=((0,0),(0,0)),fx=(),hands=(None,None),hrot=((0,0,0),(0,0,0))),**q}
         k=1+q['sq'];s.root.location=(q['x'],0,q['z']-5.20+FT*SC*k);s.root.scale=(SC/math.sqrt(k),SC/math.sqrt(k),SC*k);s.root.rotation_euler=(0,q['lean'],q['twist'])

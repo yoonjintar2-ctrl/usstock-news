@@ -9,7 +9,7 @@ home=nm.endswith('_home');m=importlib.import_module(nm.replace('_home',''));rese
 if home: homewear.apply(g,nm.replace('_home',''))
 D=act.ACTS[ac][0];N=round(D*FPS);fn=getattr(act,ac);t0=time.time()
 for i in range(-6,N):
-    for k in (1,0): t=(i-k/2)/FPS;T=max(0,t);q=act.base(T,**fn(T,D));g.pose(q,T=t,dt=.5/FPS);PR.set(q.get('prop') if .12<T<D-.12 else None)
+    for k in (1,0): t=(i-k/2)/FPS;T=max(0,t);q=act.base(T,**fn(T,D));q['twist']=q.get('twist',0)+(.50 if nm.startswith('magpie') and ac in('walk','run') else 0);g.pose(q,T=t,dt=.5/FPS);PR.set(q.get('prop') if .12<T<D-.12 else None)
     if i>=0: shot(f'{tmp}/{i:03d}.png')
 print('장당',round((time.time()-t0)/N,1),'초',N,'장')
 subprocess.run(['ffmpeg','-v','error','-y','-framerate',str(FPS),'-i',f'{tmp}/%03d.png','-c:v','libvpx-vp9','-pix_fmt','yuva420p','-crf','20','-b:v','0','-auto-alt-ref','0',f'{out}/{nm}_{ac}.webm'],check=True)

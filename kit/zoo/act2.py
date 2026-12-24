@@ -26,7 +26,7 @@ def doze(T,D):
 def cough(T,D):
     a=io(D)(T);c=max(math.exp(-((T-x)/.09)**2) for x in (.62,.92,1.45,1.72));return dict(sq=-.03*a-.05*c,hz=-.05*a-.05*c,pitch=.14*a+.22*c,lean=.03*c,jaw=.08+.42*c,smile=.75-1.0*a,brow=(.1*a,)*2,tilt=(.9*a,)*2,lu=-.30+.45*a+.8*c,ll=(-.55+.4*a+.9*c,)*2,puff=.4*max(0,a-c),ear=.5*a+.3*c,tail=-.2,hands=hands(a,(-.30,-1.72,-1.32),(.20,-1.24,-1.98)),curl=(.9,.2))
 def backache(T,D):
-    a=io(D,.15,.5)(T);p=max(0,S(T*4.5))*a;return dict(sq=-.04*a,lean=-.07*a,twist=.45*a,hz=-.05*a,pitch=-.10*a+.08*p,roll=.08*a,yaw=-.35*a,jaw=.05+.12*a+.14*p,smile=.75-1.45*a,tilt=(1.2*a,)*2,brow=(.1*a,)*2,lu=-.30+(.6+.4*p)*a,ll=(-.55+(.7+.4*p)*a,)*2,ear=.6*a,tail=.1,fx=(sweat_(T,a),),hands=hands(a,(-.95,.35,-2.28),(.72,-1.00,-2.55+.04*p)))
+    a=io(D,.15,.5)(T);p=max(0,S(T*4.5))*a;return dict(sq=-.04*a,lean=-.07*a,twist=.45*a,hz=-.05*a,pitch=-.10*a+.08*p,roll=.08*a,yaw=-.35*a,jaw=.05+.12*a+.14*p,smile=.75-1.45*a,tilt=(1.2*a,)*2,brow=(.1*a,)*2,lu=-.30+(.6+.4*p)*a,ll=(-.55+(.7+.4*p)*a,)*2,ear=.6*a,tail=.1,fx=(sweat_(T,a),),hands=hands(a,(-1.22,-.12,-2.12),(.72,-1.00,-2.55+.04*p)))
 def nervous(T,D):
     a=io(D)(T);j=S(T*40)*a;return dict(bl=(.7,1.0,1.3),x=.006*j,yaw=.10*S(T*7)*a,hz=-.05*a,pitch=.04*a,jaw=.05+.12*a*(.5+.5*S(T*30)),smile=.75-.35*a,brow=(.5*a,)*2,tilt=(.9*a,)*2,lu=-.30-.15*a,pup=1-.28*a,gx=.55*S(T*5.5)*a,ear=.5*a,tail=.15*j,fx=(sweat_(T,a),('tear','h',-.70,-.86,.20-.36*((T*.7+.5)%1),.7*a*(1-e(.8,1,(T*.7+.5)%1)),0)),hands=hands(a,(-.16,-1.28,-2.02+.02*j),(.16,-1.32,-2.10-.02*j)),curl=(.5,.5))
 def wink(T,D):
@@ -38,7 +38,7 @@ def eat(T,D):
 def drink(T,D):
     a=io(D,.12,.45)(T);u=e(.6,.95,T)*(1-e(1.5,1.85,T));h=e(1.85,2.05,T)*(1-e(2.3,2.5,T));return dict(bl=(9,),pitch=.05*a-.16*u,hz=.02*h,jaw=.05+.12*u+.25*h,smile=.75-.2*u+.35*h,brow=(.3*u+.4*h,)*2,lu=-.30+1.1*u+.8*h,ll=(-.55+.5*u+1.0*h,)*2,cu=(.2*u+.7*h,)*2,breath=1.2*h,ear=.15*u,tail=.6*S(T*2.4),hands=hands(a,(-.22,-1.74,-1.86+.46*u),(.22,-1.70,-1.90+.46*u)),curl=(.6,.6),prop=('cup',0,1))
 def look(T,D):
-    l=e(.15,.4,T)*(1-e(.95,1.2,T));r_=e(1.2,1.45,T)*(1-e(D-.45,D-.15,T));k=max(l,r_);d=r_-l;return dict(bl=(1.08,),twist=.16*d,yaw=.62*d,gx=.45*d,hz=.04*k,pitch=-.03*k,lean=.03*d,jaw=.05+.06*k,smile=.75-.7*k,brow=(.7*k,.7*k),tilt=(.3*k,)*2,lu=-.30-.2*k,ear=-.2*k,tail=.4*S(T*3),hands=hands(k,(-.62,-1.25,-2.10),(.62,-1.25,-2.10)))
+    l=e(.15,.4,T)*(1-e(.95,1.2,T));r_=e(1.2,1.45,T)*(1-e(D-.45,D-.15,T));k=max(l,r_);d=r_-l;return dict(bl=(1.08,),twist=.16*d,yaw=.46*d,gx=.55*d,hz=.04*k,pitch=-.03*k,lean=.03*d,jaw=.05+.06*k,smile=.75-.7*k,brow=(.7*k,.7*k),tilt=(.3*k,)*2,lu=-.30-.2*k,ear=-.2*k,tail=.4*S(T*3),hands=hands(k,(-.62,-1.25,-2.10),(.62,-1.25,-2.10)))
 def gasp(T,D):
     a=back(.10,.34,T,1.8)*(1-e(D-.45,D-.1,T));j=S(T*44)*.008*a;return dict(bl=(9,),x=j,sq=.03*a,hz=.03*a,pitch=-.06*a,roll=.03*S(T*3)*a,jaw=.05+.34*a,smile=.75-.9*a,brow=(1.2*a,)*2,tilt=(.7*a,)*2,lu=-.30-.7*a,ll=(-.55-.35*a,)*2,pup=1-.35*a,ear=-.3*a,tail=.2*a,hands=hands(a,(-.17,-1.92,-1.16),(.17,-1.98,-1.24)),curl=(.05,.05))
 def proud(T,D):
