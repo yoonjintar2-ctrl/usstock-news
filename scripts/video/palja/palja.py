@@ -133,7 +133,7 @@ def spr(kind, col, z=72):
     return np.asarray(im.resize((z, z), Image.LANCZOS))
 def parts(s, k):
     st = s['style']; r = random.Random(k * 7 + 1)
-    if s.get('props') or s.get('rows'): return []
+    if s.get('props') or s.get('rows') or s.get('cast'): return []
     kd = 'heart' if s['img'] in ('heart', 'hand', 'summit') else dict(sign='coin', signdark='petal', ink='petal', photo='leaf')[st]
     if s['img'] == 'next' or s['img'] == 'advice': return []
     cl = dict(heart=[(232, 62, 74), (244, 120, 130)], coin=[(246, 190, 52)], leaf=[(214, 84, 36), (232, 140, 44), (190, 48, 34)], petal=[(236, 150, 140), (250, 236, 214)])[kd]
@@ -174,6 +174,25 @@ def rowcard(s, T, fr):
         a = s['ls'][li][0][0]; b = s['ls'][s['rl'][i + 1]][0][0] if i + 1 < len(s['rl']) else 1e9
         if a <= T < b: ya, yb = int(top + h * i) + 4, int(top + h * (i + 1)) - 4; q = fr[ya:yb, x0 + 14:x1 - 14]; fr[ya:yb, x0 + 14:x1 - 14] = cv2.multiply(q, np.full_like(q, (255, 226, 120)), scale=1 / 255)
     return fr
+# 3D 동물 클립(cast): video/palja/clips/캐릭터_동작.webm (투명, 15fps, releases/zoo-clips). {"c":"tiger","a":"laugh","x":.5,"y":.72,"h":900,"line":0,"flip":0,"loop":1}  y = 발바닥 위치
+CLIPS = os.path.join(R, 'video', 'palja', 'clips')
+def clip(c, a, h):
+    k = ('clip', c, a, h)
+    if k not in IMG:
+        f = f'{CLIPS}/{c}_{a}.webm'
+        if not os.path.exists(f): sys.exit('!! 클립 없음: ' + f)
+        w0, h0 = map(int, subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', f]).decode().strip().split(',')[:2]); w = int(h * w0 / h0) // 2 * 2; h2 = h // 2 * 2
+        b = subprocess.check_output(['ffmpeg', '-v', 'error', '-c:v', 'libvpx-vp9', '-i', f, '-vf', f'scale={w}:{h2}:flags=lanczos', '-pix_fmt', 'rgba', '-f', 'rawvideo', '-']); IMG[k] = np.frombuffer(b, 'uint8').reshape(-1, h2, w, 4)
+    return IMG[k]
+def castdraw(fr, s, T):
+    for i, p in enumerate(s.get('cast', [])):
+        b = s['ls'][p['line']][0][0] - .1 if 'line' in p else s['t0']
+        if T < b: continue
+        h = int(p.get('h', 1000) * 1.25); q = clip(p['c'], p['a'], h); n = int((T - b) * 15); n = n % len(q) if p.get('loop', 1) else min(n, len(q) - 1); im = q[n]; im = im[:, ::-1] if p.get('flip') else im; x, y = p['x'] * W, p['y'] * H
+        sw = int(h * .20); y0, y1, x0, x1 = int(max(0, y - 60)), int(min(H, y + 60)), int(max(0, x - sw * 1.3)), int(min(W, x + sw * 1.3))      # 바닥 그림자
+        if y1 > y0: yy, xx = np.mgrid[y0:y1, x0:x1].astype('float32'); g = np.clip(1 - np.hypot((xx - x) / (sw * 1.2), (yy - y) / 44), 0, 1) ** 1.3 * .45; fr[y0:y1, x0:x1] = (fr[y0:y1, x0:x1] * (1 - g[..., None])).astype('uint8')
+        paste(fr, im, x, y - h * .5 + h * .105, s=max(.05, back((T - b) / .3)) if 'line' in p else 1.)
+    return fr
 def propscene(s, T):
     fr = backdrop(s.get('bg', 'night')).copy(); dk = s.get('bg') not in ('cream', 'must'); t0 = s['t0']
     if s.get('disc', 1): r = int(400 + 14 * math.sin(T * 1.6)); o = fr.copy(); cv2.circle(o, (CX, 960), r, (255, 255, 255) if dk else (214, 150, 60), -1, cv2.LINE_AA); fr = cv2.addWeighted(o, .10 if dk else .22, fr, .90 if dk else .78, 0)
@@ -190,8 +209,9 @@ def propscene(s, T):
         elif m == 'grow': z = 1 + .10 * min(1, u / 3)
         paste(fr, prop(p['e'], int(p.get('s', 520))), x, y, s=max(.03, k * z), rot=ro)
     return fr
-def cam(s, T):
-    if s.get('props') or s.get('rows'): return propscene(dict(s, props=s.get('props', []), disc=0) if s.get('rows') else s, T)
+def cam(s, T): return castdraw(cam0(s, T).copy(), s, T) if s.get('cast') else cam0(s, T)
+def cam0(s, T):
+    if s.get('props') or s.get('rows') or (s.get('cast') and not s.get('img')): return propscene(dict(s, props=s.get('props', []), disc=0) if s.get('rows') else dict(s, props=s.get('props', [])), T)
     g = art(s['img']); L = min(s['t1'], TOT) - s['t0']; u = seg(T, s['t0'], s['t0'] + L); tt = T - s['t0']; m = s.get('move', 'in'); z, dx, dy, ro = 1.04, 0, 0, 0
     if m == 'in': z = 1.03 + .07 * u
     elif m == 'out': z = 1.12 - .09 * u
