@@ -59,7 +59,7 @@ def status(H):
     ids = [x['id'] for x in (json.load(open(LOG, encoding='utf-8')) if os.path.exists(LOG) else [])[:10]]
     if not ids: return
     for v in requests.get(API + '/videos', headers=H, params=dict(part='status,processingDetails,statistics', id=','.join(ids)), timeout=30).json().get('items', []):
-        a = v['status']; print('영상', v['id'], a.get('uploadStatus'), a.get('privacyStatus'), a.get('rejectionReason') or a.get('failureReason') or '', v.get('processingDetails', {}).get('processingStatus'), '조회', v.get('statistics', {}).get('viewCount'))
+        a = v['status']; print('영상', v['id'], a.get('uploadStatus'), a.get('privacyStatus'), a.get('rejectionReason') or a.get('failureReason') or '', v.get('processingDetails', {}).get('processingStatus'), '조회', v.get('statistics', {}).get('viewCount'), '공개예약', a.get('publishAt') or '없음')
 
 if __name__ == '__main__':
     os.makedirs(R, exist_ok=True)
