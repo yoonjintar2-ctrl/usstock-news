@@ -133,7 +133,7 @@ def spr(kind, col, z=72):
     return np.asarray(im.resize((z, z), Image.LANCZOS))
 def parts(s, k):
     st = s['style']; r = random.Random(k * 7 + 1)
-    if s.get('props') or s.get('rows') or s.get('cast'): return []
+    if s.get('props') or s.get('rows') or s.get('cast') or s.get('shots'): return []
     kd = 'heart' if s['img'] in ('heart', 'hand', 'summit') else dict(sign='coin', signdark='petal', ink='petal', photo='leaf')[st]
     if s['img'] == 'next' or s['img'] == 'advice': return []
     cl = dict(heart=[(232, 62, 74), (244, 120, 130)], coin=[(246, 190, 52)], leaf=[(214, 84, 36), (232, 140, 44), (190, 48, 34)], petal=[(236, 150, 140), (250, 236, 214)])[kd]
@@ -184,15 +184,42 @@ def clip(c, a, h):
         w0, h0 = map(int, subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', f]).decode().strip().split(',')[:2]); w = int(h * w0 / h0) // 2 * 2; h2 = h // 2 * 2
         b = subprocess.check_output(['ffmpeg', '-v', 'error', '-c:v', 'libvpx-vp9', '-i', f, '-vf', f'scale={w}:{h2}:flags=lanczos', '-pix_fmt', 'rgba', '-f', 'rawvideo', '-']); IMG[k] = np.frombuffer(b, 'uint8').reshape(-1, h2, w, 4)
     return IMG[k]
-def castdraw(fr, s, T):
-    for i, p in enumerate(s.get('cast', [])):
-        b = s['ls'][p['line']][0][0] - .1 if 'line' in p else s['t0']
+LOOP = ('walk', 'run', 'sneak', 'idle', 'dance', 'doze')
+def clipframe(q, a, u):
+    """감정이 풀려 멍하게 서는 구간 없이: 시작 동작 뒤에는 가운데 구간을 오가며 유지. 걷기류는 그대로 반복"""
+    L = len(q); n = int(u * 15)
+    if a in LOOP: return q[n % L]
+    e0, e1 = int(L * .34), int(L * .78)
+    if n < e1: return q[n]
+    m = (n - e1) % (2 * (e1 - e0)); return q[e1 - m if m <= e1 - e0 else e0 + m - (e1 - e0)]
+def castdraw(fr, s, T, items=None, tb=None):
+    for i, p in enumerate(items if items is not None else s.get('cast', [])):
+        b = (s['ls'][p['line']][0][0] - .1 if 'line' in p else s['t0']) if tb is None else tb + p.get('at', 0)
         if T < b: continue
-        h = int(p.get('h', 1000) * 1.25); q = clip(p['c'], p['a'], h); n = int((T - b) * 15); n = n % len(q) if p.get('loop', 1) else min(n, len(q) - 1); im = q[n]; im = im[:, ::-1] if p.get('flip') else im; x, y = p['x'] * W, p['y'] * H
+        u = T - b; h = int(p.get('h', 1000) * 1.25); q = clip(p['c'], p['a'], h); im = clipframe(q, p['a'], u + p.get('skip', 0)); im = im[:, ::-1] if p.get('flip') else im; x, y = (p['x'] + p.get('dx', 0) * u) * W, p['y'] * H
+        if p.get('tint'): im = im.copy(); im[..., :3] = cv2.transform(im[..., :3], np.diag(p['tint']).astype('float32'))
         sw = int(h * .20); y0, y1, x0, x1 = int(max(0, y - 60)), int(min(H, y + 60)), int(max(0, x - sw * 1.3)), int(min(W, x + sw * 1.3))      # 바닥 그림자
-        if y1 > y0: yy, xx = np.mgrid[y0:y1, x0:x1].astype('float32'); g = np.clip(1 - np.hypot((xx - x) / (sw * 1.2), (yy - y) / 44), 0, 1) ** 1.3 * .45; fr[y0:y1, x0:x1] = (fr[y0:y1, x0:x1] * (1 - g[..., None])).astype('uint8')
-        paste(fr, im, x, y - h * .5 + h * .105, s=max(.05, back((T - b) / .3)) if 'line' in p else 1.)
+        if y1 > y0 and x1 > x0: yy, xx = np.mgrid[y0:y1, x0:x1].astype('float32'); g = np.clip(1 - np.hypot((xx - x) / (sw * 1.2), (yy - y) / 44), 0, 1) ** 1.3 * (.62 if items is not None else .45); fr[y0:y1, x0:x1] = (fr[y0:y1, x0:x1] * (1 - g[..., None])).astype('uint8')
+        paste(fr, im, x, y - h * .5 + h * .105, s=max(.05, back(u / .3)) if 'line' in p and tb is None else 1.)
     return fr
+# 무대 연출(shots): 장면 안에서 줄마다 무대·인물·카메라를 바꾼다. {"line":0,"set":"hall","cast":[…],"z":[1,1.06],"c":[.5,.45],"shake":0,"ov":[소품]}  무대 그림은 releases/zoo-sets
+SETS = os.path.join(R, 'video', 'palja', 'sets'); TINT = dict(hall=(.80, .80, .98), room=(1.0, .90, .80), living=(1.03, 1.0, .95))
+def setimg(n, blur):
+    k = ('set', n, blur)
+    if k not in IMG:
+        g = cv2.imread(f'{SETS}/{n}.jpg')
+        if g is None: sys.exit('!! 무대 없음: ' + n)
+        g = cv2.cvtColor(cv2.resize(g, (W, H), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB); IMG[k] = cv2.GaussianBlur(g, (0, 0), blur) if blur else g
+    return IMG[k]
+def shotdraw(s, T):
+    L = s['shots']; tb = [s['t0'] if i == 0 else s['ls'][p['line']][0][0] - .10 for i, p in enumerate(L)]; i = max(k for k in range(len(L)) if tb[k] <= T + 1e-6 or k == 0); p = L[i]; b = tb[i]; e = tb[i + 1] if i + 1 < len(L) else min(s['t1'], TOT); u = seg(T, b, e); big = max([c['h'] for c in p.get('cast', [])] or [1000])
+    fr = setimg(p['set'], round(max(0, (big - 1150) / 110), 1)).copy(); bz = 1 + max(0, big - 1100) / 1100 * .55                                                     # 가까이 잡을수록 배경도 커지고 흐려진다
+    if bz > 1.01: M = np.float32([[bz, 0, W * .5 * (1 - bz)], [0, bz, H * .52 * (1 - bz)]]); fr = cv2.warpAffine(fr, M, (W, H), borderMode=cv2.BORDER_REPLICATE)
+    for o in p.get('ov0', []): paste(fr, prop(o['e'], int(o['s'])), o['x'] * W, o['y'] * H)
+    fr = castdraw(fr, s, T, [dict(c, tint=c.get('tint', TINT.get(p['set'], (1, 1, 1)))) for c in p.get('cast', [])], b)
+    for k, o in enumerate(p.get('ov', [])): w = T - b - o.get('at', .12); paste(fr, prop(o['e'], int(o['s'])), o['x'] * W, o['y'] * H + 10 * math.sin(T * 2.2 + k), s=max(.02, back(w / .3)) if w > 0 else 0, rot=o.get('r', 0) + 3 * math.sin(T * 2 + k))
+    z0, z1 = p.get('z', (1, 1.05)); z = z0 + (z1 - z0) * (u * u * (3 - 2 * u)); cx, cy = p.get('c', (.5, .42)); a = T - b; sh = 14 * math.exp(-a * 5) if p.get('shake') else 0
+    M = np.float32([[z, 0, cx * W * (1 - z) + sh * math.sin(a * 70)], [0, z, cy * H * (1 - z) + sh * math.cos(a * 61)]]); return cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 def propscene(s, T):
     fr = backdrop(s.get('bg', 'night')).copy(); dk = s.get('bg') not in ('cream', 'must'); t0 = s['t0']
     if s.get('disc', 1): r = int(400 + 14 * math.sin(T * 1.6)); o = fr.copy(); cv2.circle(o, (CX, 960), r, (255, 255, 255) if dk else (214, 150, 60), -1, cv2.LINE_AA); fr = cv2.addWeighted(o, .10 if dk else .22, fr, .90 if dk else .78, 0)
@@ -209,7 +236,7 @@ def propscene(s, T):
         elif m == 'grow': z = 1 + .10 * min(1, u / 3)
         paste(fr, prop(p['e'], int(p.get('s', 520))), x, y, s=max(.03, k * z), rot=ro)
     return fr
-def cam(s, T): return castdraw(cam0(s, T).copy(), s, T) if s.get('cast') else cam0(s, T)
+def cam(s, T): return shotdraw(s, T) if s.get('shots') else castdraw(cam0(s, T).copy(), s, T) if s.get('cast') else cam0(s, T)
 def cam0(s, T):
     if s.get('props') or s.get('rows') or (s.get('cast') and not s.get('img')): return propscene(dict(s, props=s.get('props', []), disc=0) if s.get('rows') else dict(s, props=s.get('props', [])), T)
     g = art(s['img']); L = min(s['t1'], TOT) - s['t0']; u = seg(T, s['t0'], s['t0'] + L); tt = T - s['t0']; m = s.get('move', 'in'); z, dx, dy, ro = 1.04, 0, 0, 0
@@ -269,7 +296,7 @@ def frame(T):
     if m == 'ink': a = np.clip((e * 1.25 - NOI) / .12, 0, 1); a = cv2.merge([(a * 255).astype('uint8')] * 3); return cv2.add(cv2.multiply(b, a, scale=1 / 255), cv2.multiply(o, 255 - a, scale=1 / 255))
     z = 1 + .5 * e; M = cv2.getRotationMatrix2D((W / 2, H / 2), 0, z); return cv2.addWeighted(cv2.warpAffine(o, M, (W, H)), 1 - e, b, e, 0)
 def thumb(p):
-    q = SP['thumb']; st = q['style']; fr = propscene(dict(q, t0=-9, ls=[], disc=1), 0.) if q.get('props') else shade(cv2.resize(art(q['img']), (W, H), interpolation=cv2.INTER_AREA), st); f = lambda t, z, c, n, b: layer(t, fit(t, lambda s: PF('Black', s), z, 960), c, n, b)
+    q = SP['thumb']; st = q['style']; fr = propscene(dict(q, t0=-9, ls=[], disc=1), 0.) if q.get('props') else shade(shotdraw(dict(q, t0=0, t1=3, ls=[], shots=[q]), 1.1), st) if q.get('set') else shade(cv2.resize(art(q['img']), (W, H), interpolation=cv2.INTER_AREA), st); f = lambda t, z, c, n, b: layer(t, fit(t, lambda s: PF('Black', s), z, 960), c, n, b)
     dk = C['ink'] if st == 'photo' else C['navy'] if st == 'pop' else C['teal']; paste(fr, f(q['top'], 130, C['white'], 14, dk), 540, 250); paste(fr, f(q['big'], 190, C['must'], 18, dk), 540, 440); paste(fr, f(q['small'], 150, C['white'], 18, C['red']), 540, 1560 if st in ('photo', 'pop') else 1655)
     Image.fromarray(fr).save(p, quality=92)
 if __name__ == '__main__':
@@ -277,7 +304,7 @@ if __name__ == '__main__':
     if len(sys.argv) > 5 and sys.argv[4] == 'still':
         fs = [cv2.resize(frame(float(x)), (360, 640), interpolation=cv2.INTER_AREA) for x in sys.argv[5].split(',')]; thumb(base + '-thumb.jpg'); fs.append(cv2.resize(cv2.cvtColor(cv2.imread(base + '-thumb.jpg'), cv2.COLOR_BGR2RGB), (360, 640)))
         while len(fs) % 5: fs.append(np.full_like(fs[0], 255))
-        Image.fromarray(np.vstack([np.hstack(fs[i:i + 5]) for i in range(0, len(fs), 5)])).save(base + '-still.png'); print([(round(s['t0'], 2), s.get('img') or ('rows' if s.get('rows') else 'props')) for s in S]); sys.exit()
+        Image.fromarray(np.vstack([np.hstack(fs[i:i + 5]) for i in range(0, len(fs), 5)])).save(base + '-still.png'); print([(round(s['t0'], 2), s.get('img') or ('shots' if s.get('shots') else 0) or ('rows' if s.get('rows') else 'props')) for s in S]); sys.exit()
     mix(base + '.wav'); n = int(TOT * FPS)
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', base + '.wav', '-af', 'loudnorm=I=-17:TP=-1.5:LRA=9', '-ar', '48000', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'medium', '-crf', '18', '-maxrate', '9M', '-bufsize', '18M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '176k', '-t', f'{n / FPS:.3f}', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
     sh = []; pick = set(int(x) for x in np.linspace(0, n - 1, 15))

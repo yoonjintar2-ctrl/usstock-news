@@ -1,0 +1,22 @@
+name: zoo-set
+# 소곤수첩 이야기 무대(배경 그림). 손으로만 돌린다. sets: 공백으로 구분
+on:
+  workflow_dispatch:
+    inputs:
+      sets: {default: 'hall room living', required: true}
+      spp: {default: '110', required: true}
+permissions: {contents: write}
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    env: {S: "${{ inputs.sets }}", SPP: "${{ inputs.spp }}", GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null
+          pip install -q bpy==5.2.3 numpy scipy scikit-image
+          gh release view zoo-sets >/dev/null 2>&1 || gh release create zoo-sets -t "소곤수첩 3D 무대" -n "1188x2112 배경"
+          cd kit/zoo; for s in $S; do [[ $s =~ ^[a-z_]+$ ]] || continue; python3 sets.py $s 1188 $SPP /tmp/$s.jpg | grep -E "rror" ; gh release upload zoo-sets /tmp/$s.jpg --clobber; done
