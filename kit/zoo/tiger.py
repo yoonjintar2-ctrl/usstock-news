@@ -196,7 +196,7 @@ class Tiger:
         for k,par,x,y,z,sc,rz in fx:
             i=use[k]
             if i>=len(s.fxo[k]) or sc<.02: continue
-            o=s.fxo[k][i];use[k]+=1;o.hide_render=False;o.parent=s.hd if par=='h' else s.root;o.location=(x,y,z);o.scale=(sc,)*3;o.rotation_euler=(0,rz,0)
+            o=s.fxo[k][i];use[k]+=1;o.hide_render=False;o.parent=s.hd if par=='h' else s.root;x,y,z,sc=(x*1.12,y-.36,z-.04,sc*1.5) if k=='tear' and abs(x)<.6 else (.98,-1.42,1.02,sc*1.5) if k=='vein' else (x,y,z,sc);o.location=(x,y,z);o.scale=(sc,)*3;o.rotation_euler=(0,rz,0)
         for k,l in s.fxo.items():
             for o in l[use[k]:]: o.hide_render=True
     HM=dict(z=([-3.1,-2.5,-2.0,-1.5,-1.0,-.54,.33,1.0],[-4.05,-2.85,-2.35,-1.75,-1.12,-.72,.02,.55]),head=.80)
@@ -208,7 +208,7 @@ class Tiger:
         for (lp,fr),(rx,lz) in zip(s.legs,q['leg']): M=Matrix.Translation((0,.1,-3.6+lz))@Matrix.Rotation(rx,4,'X')@Matrix.Translation((0,-.1,3.6));lp.matrix_basis=M
         s.fxpose(q['fx']);s.neck.location=(q['hx'],.05,-1.14+q['hz']);s.neck.rotation_euler=(q['pitch'],q['roll'],q['yaw']);s.jaw.rotation_euler=(JC+q['jaw']*.56,0,0)
         setv(s.head,face(s.hv,q,s.hw));[setattr(o_,'scale',(1,1,max(.02,float(ss(.10,.28,q['jaw']))))) for o_ in s.tee]
-        for i,(e,gz,ir,lu,ll,sd,lf) in enumerate(s.eyes): gz.rotation_euler=(-q['gz'],0,q['gx']);h_=s.ith*q['pup'];R_=ER*1.006;setv(ir,np.stack([R_*np.sin(h_)*np.cos(s.iph),-R_*np.cos(h_),R_*np.sin(h_)*np.sin(s.iph)],1));t=-sd*q['tilt'][i];setv(lu,s.lidv(1,q['lu'][i],q['cu'][i],t*-1));setv(ll,s.lidv(-1,q['ll'][i],q['cu'][i]*.75,0));s.lidfurpose(lf[0],q['lu'][i],q['cu'][i],-t);s.lidfurpose(lf[1],q['ll'][i],q['cu'][i]*.75,0)
+        for i,(e,gz,ir,lu,ll,sd,lf) in enumerate(s.eyes): gz.rotation_euler=(-q['gz'],0,q['gx']);h_=s.ith*q['pup'];R_=ER*1.006;setv(ir,np.stack([R_*np.sin(h_)*np.cos(s.iph),-R_*np.cos(h_),R_*np.sin(h_)*np.sin(s.iph)],1));t=sd*q['tilt'][i];setv(lu,s.lidv(1,q['lu'][i],q['cu'][i],t*-1));setv(ll,s.lidv(-1,q['ll'][i],q['cu'][i]*.75,0));s.lidfurpose(lf[0],q['lu'][i],q['cu'][i],-t);s.lidfurpose(lf[1],q['ll'][i],q['cu'][i]*.75,0)
         for i,(e,fr,sd) in enumerate(s.ears): e.rotation_euler=(q['ear']*.5,sd*q['ear']*.55,0)
         b=1+.022*q['breath'];v=s.bv.copy();m=ss(-3.5,-2.8,v[:,2])*ss(-1.05,-1.6,v[:,2]);v[:,0]*=1+(b-1)*m;v[:,1]*=1+(b-1)*1.6*m;setv(s.bo,v)
         for i,(a,cu,h,fr,sd) in enumerate(s.arms):
