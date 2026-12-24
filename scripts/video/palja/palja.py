@@ -108,6 +108,7 @@ STY = dict(
  sign=dict(small=lambda t: layer(t, fit(t, lambda s: PF('ExtraBold', s), 74, 800), C['cream']), big=lambda t: layer(t, fit(t, lambda s: PF('Black', s), 150, 860), C['must'], sh=(9, C['teal'])), badge=(C['cream'], C['red'])),
  signdark=dict(small=lambda t: layer(t, fit(t, lambda s: PF('ExtraBold', s), 74, 800), C['green']), big=lambda t: layer(t, fit(t, lambda s: PF('Black', s), 150, 860), C['red'], sh=(8, C['cream'])), badge=(C['green'], C['cream'])),
  ink=dict(small=lambda t: layer(t, fit(t, SF, 72, 760), C['red']), big=lambda t: layer(t, fit(t, SF, 128, 800), C['ink']), badge=(C['red'], C['cream'])),
+ pop=dict(small=lambda t: layer(t, fit(t, lambda s: PF('ExtraBold', s), 76, 800), C['white'], 9, C['navy']), big=lambda t: layer(t, fit(t, lambda s: PF('Black', s), 150, 860), C['must'], 13, C['navy']), badge=((214, 44, 44), C['white'])),
  photo=dict(small=lambda t: layer(t, fit(t, lambda s: PF('ExtraBold', s), 76, 800), C['white'], 9, C['ink']), big=lambda t: layer(t, fit(t, lambda s: PF('Black', s), 136, 850), C['must'], 12, C['ink']), badge=((214, 72, 40), C['white'])))
 _c = {}
 def cached(k, fn): 
@@ -131,7 +132,9 @@ def spr(kind, col, z=72):
     elif kind == 'petal': d.ellipse((q * .3, q * .12, q * .7, q * .88), fill=col)
     return np.asarray(im.resize((z, z), Image.LANCZOS))
 def parts(s, k):
-    st = s['style']; r = random.Random(k * 7 + 1); kd = 'heart' if s['img'] in ('heart', 'hand', 'summit') else dict(sign='coin', signdark='petal', ink='petal', photo='leaf')[st]
+    st = s['style']; r = random.Random(k * 7 + 1)
+    if s.get('props'): return []
+    kd = 'heart' if s['img'] in ('heart', 'hand', 'summit') else dict(sign='coin', signdark='petal', ink='petal', photo='leaf')[st]
     if s['img'] == 'next' or s['img'] == 'advice': return []
     cl = dict(heart=[(232, 62, 74), (244, 120, 130)], coin=[(246, 190, 52)], leaf=[(214, 84, 36), (232, 140, 44), (190, 48, 34)], petal=[(236, 150, 140), (250, 236, 214)])[kd]
     return [dict(a=spr(kd, r.choice(cl), r.choice((48, 64, 84))), x=r.choice((r.uniform(20, 120), r.uniform(960, 1060))), ph=r.uniform(0, 1), sp=r.uniform(.10, .17), sw=r.uniform(10, 34), rv=r.uniform(-60, 60), up=kd == 'heart') for _ in range(8 if kd != 'coin' else 7)]
@@ -140,7 +143,37 @@ IMG = {}
 def art(n):
     if n not in IMG: IMG[n] = cv2.cvtColor(cv2.imread(f'{ART}/{n}.jpg'), cv2.COLOR_BGR2RGB)
     return IMG[n]
+# 소품 장면(props): 무료 3D 소품(video/palja/props, MIT)을 단색 바탕 위에 크게. {"e":"1f9b5","x":.5,"y":.5,"s":560,"m":"shake","line":0}
+BGS = dict(night=((16, 22, 48), (44, 30, 78)), danger=((70, 10, 20), (168, 32, 38)), teal=((10, 62, 74), (28, 124, 128)), must=((206, 138, 24), (246, 190, 66)), cream=((240, 224, 192), (252, 244, 226)), plum=((58, 18, 66), (142, 50, 110)), forest=((14, 56, 40), (52, 120, 74)), rose=((176, 60, 84), (238, 140, 140)))
+def backdrop(n):
+    if ('bg', n) not in IMG:
+        a, b = (np.array(c, 'float32') for c in BGS[n]); yy, xx = np.mgrid[0:H, 0:W].astype('float32'); g = np.clip(1 - np.hypot((xx - CX) / 900, (yy - 960) / 1050), 0, 1)[..., None]
+        z = (a + (b - a) * g) + np.random.default_rng(2).normal(0, 1.2, (H, W, 1)).astype('float32'); IMG[('bg', n)] = np.clip(z, 0, 255).astype('uint8')
+    return IMG[('bg', n)]
+def prop(e, z):
+    k = ('pr', e, z)
+    if k not in IMG:
+        im = Image.open(f'{ART}/../props/{e}.webp').convert('RGBA'); a = np.array(im, 'float32'); a[..., :3] *= a[..., 3:] / 255; a = cv2.resize(a, (z, z), interpolation=cv2.INTER_CUBIC); al = np.clip(a[..., 3:], 0, 255); rgb = a[..., :3] / np.maximum(al, 1) * 255
+        rgb = rgb * 1.3 - cv2.GaussianBlur(rgb, (0, 0), z / 150) * .3; q = np.concatenate([np.clip(rgb, 0, 255), np.clip((al - 90) * 3.2 + 90, 0, 255)], 2).astype('uint8'); pad = z // 8; q = cv2.copyMakeBorder(q, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=0)
+        sh = cv2.GaussianBlur(q[..., 3], (0, 0), z / 22).astype('float32') * .42; sh = np.roll(sh, z // 20, 0); A = q[..., 3:].astype('float32') / 255; o = np.zeros_like(q); o[..., 3] = np.clip(A[..., 0] * 255 + sh * (1 - A[..., 0]), 0, 255); o[..., :3] = (q[..., :3] * A * 255 / np.maximum(o[..., 3:], 1)).clip(0, 255); IMG[k] = o
+    return IMG[k]
+def propscene(s, T):
+    fr = backdrop(s.get('bg', 'night')).copy(); dk = s.get('bg') not in ('cream', 'must'); t0 = s['t0']
+    if s.get('disc', 1): r = int(400 + 14 * math.sin(T * 1.6)); o = fr.copy(); cv2.circle(o, (CX, 960), r, (255, 255, 255) if dk else (214, 150, 60), -1, cv2.LINE_AA); fr = cv2.addWeighted(o, .10 if dk else .22, fr, .90 if dk else .78, 0)
+    for i, p in enumerate(s['props']):
+        b = s['ls'][p['line']][0][0] - .05 if 'line' in p else t0 + .06 * i - (1.5 if s is S[0] else 0)
+        if T < b: continue
+        u = T - b; k = back(u / .36); x, y, ro = p['x'] * W, p['y'] * H, p.get('r', 0); m = p.get('m', 'float'); z = 1.
+        if m == 'float': y += 12 * math.sin(T * 2 + i); ro += 2 * math.sin(T * 1.6 + i)
+        elif m == 'shake': g = 1 if (u % 1.5) < .55 else 0; x += g * 9 * math.sin(T * 52); ro += g * 2.2 * math.sin(T * 47)
+        elif m == 'beat': q = u % .86; z = 1 + .09 * (math.exp(-q * 9) + .7 * math.exp(-max(0, q - .17) * 9) * (q > .17))
+        elif m == 'rock': ro += 9 * math.sin(T * 2.6 + i)
+        elif m == 'walk': x += (u * p.get('v', 40)); y -= abs(16 * math.sin(T * 5)); ro += 4 * math.sin(T * 5)
+        elif m == 'grow': z = 1 + .10 * min(1, u / 3)
+        paste(fr, prop(p['e'], int(p.get('s', 520))), x, y, s=max(.03, k * z), rot=ro)
+    return fr
 def cam(s, T):
+    if s.get('props'): return propscene(s, T)
     g = art(s['img']); L = min(s['t1'], TOT) - s['t0']; u = seg(T, s['t0'], s['t0'] + L); tt = T - s['t0']; m = s.get('move', 'in'); z, dx, dy, ro = 1.04, 0, 0, 0
     if m == 'in': z = 1.03 + .07 * u
     elif m == 'out': z = 1.12 - .09 * u
@@ -155,7 +188,7 @@ def cam(s, T):
     return cv2.warpAffine(g, M, (W, H), flags=cv2.INTER_AREA if z < 1 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 SHADE = {}
 def shade(fr, st):
-    if st != 'photo': return fr
+    if st not in ('photo',): return fr
     if 'p' not in SHADE:
         y = np.arange(H); a = np.clip(1 - np.abs(y - 270) / 330, 0, 1) ** .8 * .50 + np.clip(1 - np.abs(y - 1440) / 230, 0, 1) * .22; SHADE['p'] = np.repeat(np.repeat(((1 - a) * 255).astype('uint8')[:, None], W, 1)[..., None], 3, 2)
     return cv2.multiply(fr, SHADE['p'], scale=1 / 255)
@@ -166,7 +199,7 @@ def scene(k, T):
         v = (p['ph'] + (T) * p['sp']) % 1; y = (H + 80 - v * (H + 160)) if p['up'] else (-80 + v * (H + 160)); x = p['x'] + p['sw'] * math.sin(T * 1.3 + p['ph'] * 9)
         paste(fr, p['a'], x, y, al=.9, rot=(p['rv'] * T) % 360 if not p['up'] else 10 * math.sin(T * 2 + p['ph'] * 6))
     paste(fr, cached('b' + st, lambda: badge(st)), CX, 186)
-    a = cached(('s', st, s['small']), lambda: E['small'](s['small'])); u = eo(tt / .28); paste(fr, a, CX, 280 + (1 - u) * 24, al=u)
+    a = cached(('s', st, s['small']), lambda: E['small'](s['small'])); u = eo(tt / .28); paste(fr, a, CX, 270 + (1 - u) * 24, al=u)
     a = cached(('g', st, s['big']), lambda: E['big'](s['big'])); u = back((tt - .10) / .34) if tt > .10 else 0; paste(fr, a, CX, 398, s=max(.02, u))
     if s.get('years'):
         a = cached(('y', st, s['years']), lambda: layer(s['years'], fit(s['years'], lambda z: PF('Black', z), 146, 880), C['white'] if st == 'sign' else C['ink'])); u = back((tt - .30) / .34) if tt > .30 else 0; paste(fr, a, CX, 610, s=max(.02, u))
@@ -174,7 +207,7 @@ def scene(k, T):
     for tx, ty, w, li in s.get('tags', []):
         t0 = s['ls'][li][0][0]
         if T >= t0 - .05: paste(fr, cached(('t', w), lambda: cardtag(w)), tx * W, ty * H + s.get('dy', 0), s=max(.02, back((T - t0 + .05) / .3)))
-    if SP.get('note'): paste(fr, cached(('n', st), lambda: layer(SP['note'], PF('Bold', 32), C['white'] if st in ('sign', 'photo') else C['ink'], 4 if st in ('sign', 'photo') else 0, C['ink'])), CX, s.get('capy', 1440) + 108, al=.92)
+    if SP.get('note'): paste(fr, cached(('n', st), lambda: layer(SP['note'], PF('Bold', 32), C['white'] if st in ('sign', 'photo', 'pop') else C['ink'], 4 if st in ('sign', 'photo', 'pop') else 0, C['ink'])), CX, s.get('capy', 1440) + 108, al=.92)
     for a0, b0, c in s['cap']:
         if a0 <= T < b0: u = seg(T, a0, a0 + .13); paste(fr, cached(('c', c), lambda: caption(c)), CX, s.get('capy', 1440), s=.86 + .14 * back(u)); break
     return fr
@@ -193,15 +226,15 @@ def frame(T):
     if m == 'ink': a = np.clip((e * 1.25 - NOI) / .12, 0, 1); a = cv2.merge([(a * 255).astype('uint8')] * 3); return cv2.add(cv2.multiply(b, a, scale=1 / 255), cv2.multiply(o, 255 - a, scale=1 / 255))
     z = 1 + .5 * e; M = cv2.getRotationMatrix2D((W / 2, H / 2), 0, z); return cv2.addWeighted(cv2.warpAffine(o, M, (W, H)), 1 - e, b, e, 0)
 def thumb(p):
-    q = SP['thumb']; g = art(q['img']); fr = cv2.resize(g, (W, H), interpolation=cv2.INTER_AREA); fr = shade(fr, q['style']); st = q['style']; f = lambda t, z, c, n, b: layer(t, fit(t, lambda s: PF('Black', s), z, 960), c, n, b)
-    dk = C['ink'] if st == 'photo' else C['teal']; paste(fr, f(q['top'], 130, C['white'], 14, dk), 540, 250); paste(fr, f(q['big'], 190, C['must'], 18, dk), 540, 440); paste(fr, f(q['small'], 150, C['white'], 18, C['red']), 540, 1560 if st == 'photo' else 1655)
+    q = SP['thumb']; st = q['style']; fr = propscene(dict(q, t0=-9, ls=[], disc=1), 0.) if q.get('props') else shade(cv2.resize(art(q['img']), (W, H), interpolation=cv2.INTER_AREA), st); f = lambda t, z, c, n, b: layer(t, fit(t, lambda s: PF('Black', s), z, 960), c, n, b)
+    dk = C['ink'] if st == 'photo' else C['navy'] if st == 'pop' else C['teal']; paste(fr, f(q['top'], 130, C['white'], 14, dk), 540, 250); paste(fr, f(q['big'], 190, C['must'], 18, dk), 540, 440); paste(fr, f(q['small'], 150, C['white'], 18, C['red']), 540, 1560 if st in ('photo', 'pop') else 1655)
     Image.fromarray(fr).save(p, quality=92)
 if __name__ == '__main__':
     base = OUT[:-4]
     if len(sys.argv) > 5 and sys.argv[4] == 'still':
         fs = [cv2.resize(frame(float(x)), (360, 640), interpolation=cv2.INTER_AREA) for x in sys.argv[5].split(',')]; thumb(base + '-thumb.jpg'); fs.append(cv2.resize(cv2.cvtColor(cv2.imread(base + '-thumb.jpg'), cv2.COLOR_BGR2RGB), (360, 640)))
         while len(fs) % 5: fs.append(np.full_like(fs[0], 255))
-        Image.fromarray(np.vstack([np.hstack(fs[i:i + 5]) for i in range(0, len(fs), 5)])).save(base + '-still.png'); print([(round(s['t0'], 2), s['img']) for s in S]); sys.exit()
+        Image.fromarray(np.vstack([np.hstack(fs[i:i + 5]) for i in range(0, len(fs), 5)])).save(base + '-still.png'); print([(round(s['t0'], 2), s.get('img') or 'props') for s in S]); sys.exit()
     mix(base + '.wav'); n = int(TOT * FPS)
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', base + '.wav', '-af', 'loudnorm=I=-17:TP=-1.5:LRA=9', '-ar', '48000', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '176k', '-t', f'{n / FPS:.3f}', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
     sh = []; pick = set(int(x) for x in np.linspace(0, n - 1, 15))
