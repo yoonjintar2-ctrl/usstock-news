@@ -1,0 +1,42 @@
+name: zoo-render
+# 소곤수첩 3D 동물 동작 클립. 손으로만 돌린다. chars: 쉼표로, acts: all 또는 쉼표로
+on:
+  workflow_dispatch:
+    inputs:
+      chars: {default: 'tiger', required: true}
+      acts: {default: 'all', required: true}
+      width: {default: '720', required: true}
+      spp: {default: '20', required: true}
+permissions: {contents: write}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {m: "${{ steps.p.outputs.m }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env: {C: "${{ inputs.chars }}", A: "${{ inputs.acts }}"}
+        run: |
+          python3 - <<'P' >> $GITHUB_OUTPUT
+          import os,re,json
+          a=re.findall(r"(\w+)=\([\d.]+,'",open('kit/zoo/act.py').read()); A=a if os.environ['A']=='all' else [x for x in os.environ['A'].split(',') if x in a]
+          C=[c for c in os.environ['C'].split(',') if re.fullmatch(r'\w+',c)]
+          j=[(c,x) for c in C for x in A]; n=2 if len(j)>10 else 1
+          print('m='+json.dumps([' '.join(f'{c}:{x}' for c,x in j[i:i+n]) for i in range(0,len(j),n)]))
+          P
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy: {fail-fast: false, max-parallel: 15, matrix: {job: "${{ fromJson(needs.plan.outputs.m) }}"}}
+    env: {JOB: "${{ matrix.job }}", W: "${{ inputs.width }}", SPP: "${{ inputs.spp }}", GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null
+          pip install -q bpy==5.2.3 numpy scipy scikit-image opencv-python-headless
+          cd kit/zoo; for j in $JOB; do python3 render.py ${j%%:*} ${j##*:} $W $SPP /tmp/out | grep -E "장당|rror"; done; ls -la /tmp/out
+          gh release view zoo-clips >/dev/null 2>&1 || gh release create zoo-clips -t "소곤수첩 3D 동물 클립" -n "투명 배경 webm, 15fps" || true
+          for i in 1 2 3; do gh release upload zoo-clips /tmp/out/* --clobber && break; sleep $((RANDOM%20+5)); done

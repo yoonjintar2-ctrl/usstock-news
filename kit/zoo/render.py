@@ -1,0 +1,14 @@
+"""python3 render.py 캐릭터 동작 폭 표본 출력폴더 → 캐릭터_동작.webm(투명 배경, 15fps) + .jpg(5장면)"""
+import sys,time,importlib,subprocess,glob
+from zoo import *
+import act,cv2
+nm,ac,W,spp,out=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]),sys.argv[5];FPS=15;os.makedirs(out,exist_ok=True);tmp=f'/tmp/fr_{nm}_{ac}';os.makedirs(tmp,exist_ok=True)
+m=importlib.import_module(nm);reset();stage(W,W*3//2,spp);bpy.context.scene.view_settings.exposure=.45;g=m.Char(1.);D=act.ACTS[ac][0];N=round(D*FPS);fn=getattr(act,ac);t0=time.time()
+for i in range(-6,N):
+    for k in (1,0): t=(i-k/2)/FPS;T=max(0,t);g.pose(act.base(T,**fn(T,D)),T=t,dt=.5/FPS)
+    if i>=0: shot(f'{tmp}/{i:03d}.png')
+print('장당',round((time.time()-t0)/N,1),'초',N,'장')
+subprocess.run(['ffmpeg','-v','error','-y','-framerate',str(FPS),'-i',f'{tmp}/%03d.png','-c:v','libvpx-vp9','-pix_fmt','yuva420p','-crf','20','-b:v','0','-auto-alt-ref','0',f'{out}/{nm}_{ac}.webm'],check=True)
+o=[]
+for i in np.linspace(0,N-1,6).astype(int): q=cv2.imread(f'{tmp}/{i:03d}.png',-1);a=q[...,3:]/255.;o.append(cv2.resize((q[...,:3]*a+np.array([196,214,232])*(1-a)).astype('uint8'),(320,480),interpolation=cv2.INTER_AREA))
+cv2.imwrite(f'{out}/{nm}_{ac}.jpg',np.hstack(o),[1,88])
