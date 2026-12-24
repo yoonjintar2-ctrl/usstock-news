@@ -1,0 +1,49 @@
+{
+ "name": "0us1225_2top",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "샌디스크는 반년 만에 열 배 올랐다가, 지금은 꼭대기보다 칠십 퍼센트 아래예요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "웨스턴디지털이 이천십육 년에 사들였다가, 작년 이월 다시 떼어 냈어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "하드디스크와 낸드 플래시는 시장이 달라, 각자 집중하자는 거였죠. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "작년 말 이십구 달러, 유월 이백구십사 달러, 지금은 팔십칠 달러, 약 십일만 칠천 원이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "어제는 영 점 이 퍼센트 올랐죠. 따로 나온 게 득일까요? 댓글로! 구독! ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
