@@ -133,7 +133,7 @@ def spr(kind, col, z=72):
     return np.asarray(im.resize((z, z), Image.LANCZOS))
 def parts(s, k):
     st = s['style']; r = random.Random(k * 7 + 1)
-    if s.get('props'): return []
+    if s.get('props') or s.get('rows'): return []
     kd = 'heart' if s['img'] in ('heart', 'hand', 'summit') else dict(sign='coin', signdark='petal', ink='petal', photo='leaf')[st]
     if s['img'] == 'next' or s['img'] == 'advice': return []
     cl = dict(heart=[(232, 62, 74), (244, 120, 130)], coin=[(246, 190, 52)], leaf=[(214, 84, 36), (232, 140, 44), (190, 48, 34)], petal=[(236, 150, 140), (250, 236, 214)])[kd]
@@ -157,9 +157,27 @@ def prop(e, z):
         rgb = rgb * 1.3 - cv2.GaussianBlur(rgb, (0, 0), z / 150) * .3; q = np.concatenate([np.clip(rgb, 0, 255), np.clip((al - 90) * 3.2 + 90, 0, 255)], 2).astype('uint8'); pad = z // 8; q = cv2.copyMakeBorder(q, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=0)
         sh = cv2.GaussianBlur(q[..., 3], (0, 0), z / 22).astype('float32') * .42; sh = np.roll(sh, z // 20, 0); A = q[..., 3:].astype('float32') / 255; o = np.zeros_like(q); o[..., 3] = np.clip(A[..., 0] * 255 + sh * (1 - A[..., 0]), 0, 255); o[..., :3] = (q[..., :3] * A * 255 / np.maximum(o[..., 3:], 1)).clip(0, 255); IMG[k] = o
     return IMG[k]
+def rowcard(s, T, fr):
+    """정리표: rows=[[왼쪽,오른쪽],…]. 처음부터 다 보이고(멈춰 놓고 읽게) 읽는 줄(rl=[줄 번호…])만 노랗게"""
+    R_ = s['rows']; n = len(R_); y0, y1 = 520, 1330; h = min(150, (y1 - y0 - 40) / n); top = (y0 + y1) / 2 - h * n / 2; k = ('rc', id(s)); x0, x1 = 76, 994
+    if k not in IMG:
+        im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle((x0, top - 24, x1, top + h * n + 24), 34, fill=(255, 253, 246, 255))
+        lw = 360 if any(len(r) > 1 and r[1] for r in R_) else 880; fl = min((fit(r[0], lambda z: PF('Black', z), int(h * .52), lw) for r in R_), key=lambda f: f.size); fr2 = [r[1] for r in R_ if len(r) > 1 and r[1]]; fg = min((fit(r, lambda z: PF('ExtraBold', z), int(h * .46), 455) for r in fr2), key=lambda f: f.size) if fr2 else None
+        for i, r in enumerate(R_):
+            y = top + h * (i + .5)
+            if i: d.line((x0 + 30, top + h * i, x1 - 30, top + h * i), fill=(222, 212, 190, 255), width=3)
+            if len(r) > 1 and r[1]: d.text((x0 + 36, y), r[0], font=fl, fill=C['ink'], anchor='lm'); d.text((x1 - 36, y), r[1], font=fg, fill=C['red'], anchor='rm')
+            else: d.text((CX, y), r[0], font=fl, fill=C['ink'], anchor='mm')
+        IMG[k] = np.asarray(im)
+    paste(fr, IMG[k], W / 2, H / 2)
+    for i, li in enumerate(s.get('rl', [])):
+        a = s['ls'][li][0][0]; b = s['ls'][s['rl'][i + 1]][0][0] if i + 1 < len(s['rl']) else 1e9
+        if a <= T < b: ya, yb = int(top + h * i) + 4, int(top + h * (i + 1)) - 4; q = fr[ya:yb, x0 + 14:x1 - 14]; fr[ya:yb, x0 + 14:x1 - 14] = cv2.multiply(q, np.full_like(q, (255, 226, 120)), scale=1 / 255)
+    return fr
 def propscene(s, T):
     fr = backdrop(s.get('bg', 'night')).copy(); dk = s.get('bg') not in ('cream', 'must'); t0 = s['t0']
     if s.get('disc', 1): r = int(400 + 14 * math.sin(T * 1.6)); o = fr.copy(); cv2.circle(o, (CX, 960), r, (255, 255, 255) if dk else (214, 150, 60), -1, cv2.LINE_AA); fr = cv2.addWeighted(o, .10 if dk else .22, fr, .90 if dk else .78, 0)
+    if s.get('rows'): fr = rowcard(s, T, fr)
     for i, p in enumerate(s['props']):
         b = s['ls'][p['line']][0][0] - .05 if 'line' in p else t0 + .06 * i - (1.5 if s is S[0] else 0)
         if T < b: continue
@@ -173,7 +191,7 @@ def propscene(s, T):
         paste(fr, prop(p['e'], int(p.get('s', 520))), x, y, s=max(.03, k * z), rot=ro)
     return fr
 def cam(s, T):
-    if s.get('props'): return propscene(s, T)
+    if s.get('props') or s.get('rows'): return propscene(dict(s, props=s.get('props', []), disc=0) if s.get('rows') else s, T)
     g = art(s['img']); L = min(s['t1'], TOT) - s['t0']; u = seg(T, s['t0'], s['t0'] + L); tt = T - s['t0']; m = s.get('move', 'in'); z, dx, dy, ro = 1.04, 0, 0, 0
     if m == 'in': z = 1.03 + .07 * u
     elif m == 'out': z = 1.12 - .09 * u
@@ -208,6 +226,11 @@ def scene(k, T):
         t0 = s['ls'][li][0][0]
         if T >= t0 - .05: paste(fr, cached(('t', w), lambda: cardtag(w)), tx * W, ty * H + s.get('dy', 0), s=max(.02, back((T - t0 + .05) / .3)))
     if SP.get('note'): paste(fr, cached(('n', st), lambda: layer(SP['note'], PF('Bold', 32), C['white'] if st in ('sign', 'photo', 'pop') else C['ink'], 4 if st in ('sign', 'photo', 'pop') else 0, C['ink'])), CX, s.get('capy', 1440) + 108, al=.92)
+    for li, nm in s.get('who', {}).items():                                 # 대사 이름표: who={"줄 번호":"남편"}
+        q = s['ls'][int(li)]
+        if q[0][0] - .02 <= T < q[-1][1] + .1:
+            def chip(): f = PF('ExtraBold', 50); w = int(f.getlength(nm)) + 64; im = Image.new('RGBA', (w, 86), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle((3, 3, w - 3, 83), 38, fill=C['must'], outline=C['navy'], width=5); d.text((w / 2, 43), nm, font=f, fill=C['navy'], anchor='mm'); return np.asarray(im)
+            paste(fr, cached(('w', nm), chip), CX, s.get('capy', 1440) - 134, s=max(.02, back((T - q[0][0] + .02) / .25)))
     for a0, b0, c in s['cap']:
         if a0 <= T < b0: u = seg(T, a0, a0 + .13); paste(fr, cached(('c', c), lambda: caption(c)), CX, s.get('capy', 1440), s=.86 + .14 * back(u)); break
     return fr
@@ -234,7 +257,7 @@ if __name__ == '__main__':
     if len(sys.argv) > 5 and sys.argv[4] == 'still':
         fs = [cv2.resize(frame(float(x)), (360, 640), interpolation=cv2.INTER_AREA) for x in sys.argv[5].split(',')]; thumb(base + '-thumb.jpg'); fs.append(cv2.resize(cv2.cvtColor(cv2.imread(base + '-thumb.jpg'), cv2.COLOR_BGR2RGB), (360, 640)))
         while len(fs) % 5: fs.append(np.full_like(fs[0], 255))
-        Image.fromarray(np.vstack([np.hstack(fs[i:i + 5]) for i in range(0, len(fs), 5)])).save(base + '-still.png'); print([(round(s['t0'], 2), s.get('img') or 'props') for s in S]); sys.exit()
+        Image.fromarray(np.vstack([np.hstack(fs[i:i + 5]) for i in range(0, len(fs), 5)])).save(base + '-still.png'); print([(round(s['t0'], 2), s.get('img') or ('rows' if s.get('rows') else 'props')) for s in S]); sys.exit()
     mix(base + '.wav'); n = int(TOT * FPS)
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', base + '.wav', '-af', 'loudnorm=I=-17:TP=-1.5:LRA=9', '-ar', '48000', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'medium', '-crf', '18', '-maxrate', '9M', '-bufsize', '18M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '176k', '-t', f'{n / FPS:.3f}', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
     sh = []; pick = set(int(x) for x in np.linspace(0, n - 1, 15))
