@@ -75,7 +75,7 @@
 1. 저장소 pull. `video/wallst/uploaded.json` 에 `palja-D-a`·`palja-D-b` 가 있으면 그 편은 건너뛴다. 둘 다 있으면 끝.
 2. `bash scripts/video/palja/palja.sh setup`(소품 1,000개 이상 나와야 함).
 3. 주제 고르기·사실 확인 → notes → 대본 `video/palja/D-a.json`, `D-b.json`(vid = palja+MMDD+a|b).
-   - **2026-12-26 저녁은 `sample-1`(각방)이 따로 올라간다. 그날은 a 한 편만 만들고, b는 건드리지 않는다.** 저녁 순서는 하루씩 밀렸다(표: `docs/PALJA_TOPICS.md`).
+   - **2026-12-26: 아침 편은 전날 밤 예약까지 끝났고(업로드 기록에 없으면 대기열부터 확인, 다시 만들지 않는다), 저녁은 `sample-1`(각방)이 따로 올라간다. 12/27 저녁 관상 편도 이미 촬영을 걸어 두었다(다시 `shoot` 하지 않는다). 이날 할 일은 확인뿐이고, 촬영이 비면 12/28 저녁 안마기 편을 `job`→`fetch`→`shoot` 한다.** 저녁 순서는 하루씩 밀렸다(표: `docs/PALJA_TOPICS.md`).
 4. **2027-01-01까지와 1/2 저녁은 대본이 이미 있다**(`video/palja/D-a.json`, `D-b.json`). 새로 쓰지 말고 사실·날짜만 다시 확인해 쓴다. `palja.sh job KEY` → 1~2분 뒤 `fetch KEY`(발음 점검) → ✗ 줄 고쳐 `redo`·`fetch KEY r` → `still KEY 0.4,3,6,…` 를 Read 로 보고 고침 → `make KEY` → `/home/claude/vid/palja-KEY.mp4.sheet.jpg` 와 `-thumb.jpg` 를 Read 로 확인(겹침·잘림·빈 화면·오타). 문구를 바꾸면 그 줄을 다시 읽힌다.
 5. `palja.sh queue D-a DT07:00:00+09:00`, b 는 `DT19:00:00+09:00`. 지난 시각이면 시각 없이. **두 편을 한 번에 올리지 말고 a 업로드가 끝난 뒤 b.** 3분 뒤 pull 해서 uploaded.json 에 id 확인. 실패하면 다시 올리지 말고 이유를 보고(중복 방지).
 6. **내일 저녁 편을 3D로 미리 찍는다**(촬영 3~5시간). 내일 b 주제가 집 안 부부·가족 사연처럼 지금 있는 무대(hall 밤 복도 · room 안방 · living 거실)와 두 명 이하로 풀리면: 본보기 `sample-1.json`처럼 `"film":1`과 `shots`로 `video/palja/(내일)-b.json`을 쓰고 → `job` → `fetch` → `palja.sh shoot (내일)-b`. 찍은 뒤에는 그 대본의 문구와 shots 순서를 바꾸지 않는다. 무대에 안 맞는 주제면 전처럼 그림으로 만든다. 한 번에 한 편만 찍는다.
