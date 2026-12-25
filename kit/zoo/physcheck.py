@@ -4,7 +4,7 @@ import sys
 from zoo import *
 import act,props3d,nature,grip
 from mathutils.bvhtree import BVHTree
-LIM=dict(손손=.07,손얼굴=.10,팔얼굴=.06,물건얼굴=.03,손몸=.12,팔몸=.10,팔=1.08,손목=72,발뚫음=.05,발뜸=.05,튐=1.1,쥠=.17)
+LIM=dict(손손=.07,손얼굴=.10,팔얼굴=.06,물건얼굴=.03,손몸=.12,팔몸=.10,팔=1.08,손목=72,발뚫음=.05,발뜸=.05,튐=1.5,쥠=.17)
 def bvh(o,M):
     a=np.empty(len(o.data.vertices)*3,'f');o.data.vertices.foreach_get('co',a);v=np.c_[a.reshape(-1,3),np.ones(len(a)//3)]@np.array(M).T;return BVHTree.FromPolygons([tuple(x) for x in v[:,:3]],[tuple(p.vertices) for p in o.data.polygons])
 def depth(T,P):

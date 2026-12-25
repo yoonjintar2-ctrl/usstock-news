@@ -70,10 +70,11 @@ def apart(N,tol=.03):
             a=np.array(a,float);a/=np.linalg.norm(a);a=a if a@c>=0 else -a;ov=(W[0]@a).max()-(W[1]@a).min();cost=ov*(1. if abs(a[0])>.7 else 1.35)
             if best is None or cost<best[0]: best=(cost,ov,a)
         ov,a=best[1:]
-        if ov<=tol: return
+        if ov<=tol: return _>0
         a=a if a[0]>=0 or abs(a[0])<.3 else -a
         for i,k in ((0,-.5),(1,.5)): o=N.hobj(i);m=o.matrix_world.copy();m.translation=m.translation+(G.to_3x3()@Vector(a*(ov-tol)*k));o.matrix_world=m
         bpy.context.view_layer.update()
+    return True
 def plant(N,v,hop):
     """발은 바닥에 붙는다. 뛸 때만 뛴 만큼 뜬다"""
     G=np.array(N.g.root.matrix_world);z=v@G[2,:3]+G[2,3];N.g.root.location.z+=(-5.2+hop*G[2,2]-z.min())/N.sz.matrix_world.to_scale().z;bpy.context.view_layer.update()

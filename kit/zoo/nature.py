@@ -167,6 +167,6 @@ class Natural:
             a1,n1=between((B.K-B.H)*f,K1-H0);Rh=rm(a1,n1);a2,n2=between((B.A-B.K)*f,Rh.T@(H0+dn*Lq-K1));RK=Rh@rm(a2,n2);fo=rm((1,0,0),rx*.55-(.55*max(0,lz) if rx>0 else 0));a3,n3=aa(RK.T@fo);J['leg'].append(dict(h=(a1,n1),k=(a2,n2),a=(a3,n3)))
         return J
     def pose(s,q,T=0.,dt=1/24):
-        g,B=s.g,s.B;g.pose(q,T=T,dt=dt);bpy.context.view_layer.update();grip.hold(s,q);bpy.context.view_layer.update();grip.limit(s,T,dt);(None if q.get('prop') else grip.apart(s));J=s.J=s.joints(q);bpy.context.view_layer.update();grip.wrist(s,J,70 if q.get('prop') else 58);vv=B.skin(s.v,s.wv,J);setv(s.o,vv);grip.plant(s,vv,max(0.,q.get('z',0)));P=B.skin(s.fur.P,s.wf,J)
+        g,B=s.g,s.B;g.pose(q,T=T,dt=dt);bpy.context.view_layer.update();grip.hold(s,q);bpy.context.view_layer.update();grip.limit(s,T,dt);(None if q.get('prop') else grip.apart(s));J=s.J=s.joints(q);bpy.context.view_layer.update();(None if q.get('prop') or not grip.apart(s,.08) else s.__dict__.update(J=s.joints(q)));J=s.J;bpy.context.view_layer.update();grip.wrist(s,J,70 if q.get('prop') else 58);vv=B.skin(s.v,s.wv,J);setv(s.o,vv);grip.plant(s,vv,max(0.,q.get('z',0)));P=B.skin(s.fur.P,s.wf,J)
         tip=B.skin(s.fur.P[:,None]+s.fur.D,s.wf,J)-P[:,None];s.fur.update(P,lambda D:tip,np.array(g.root.matrix_world),T=T,dt=dt,wind=q.get('wind',.012))
         for c in s.cl: c.pose(J,T,dt)
