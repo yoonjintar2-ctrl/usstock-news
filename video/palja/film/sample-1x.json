@@ -1,0 +1,61 @@
+[
+ {
+  "set": "room",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "tiger",
+    "a": "nervous",
+    "x": -0.33,
+    "wear": "pajama",
+    "turn": 16,
+    "y": -0.42
+   },
+   {
+    "c": "magpie",
+    "a": "text",
+    "x": 0.34,
+    "wear": "rollers+vest",
+    "turn": -8,
+    "y": -0.47
+   }
+  ],
+  "dur": 3.85
+ },
+ {
+  "set": "room",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "magpie",
+    "a": "glare",
+    "x": 0,
+    "wear": "rollers+vest",
+    "y": -0.47
+   }
+  ],
+  "dur": 4.24
+ },
+ {
+  "set": "living",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "tiger",
+    "a": "nervous",
+    "x": -0.33,
+    "wear": "pajama",
+    "turn": 16
+   },
+   {
+    "c": "magpie",
+    "a": "glare",
+    "x": 0.34,
+    "wear": "rollers+vest",
+    "turn": -8,
+    "y": -0.05
+   }
+  ],
+  "dur": 4.94
+ }
+]
