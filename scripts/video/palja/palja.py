@@ -252,6 +252,11 @@ def setimg(n, blur):
         g = cv2.cvtColor(cv2.resize(g, (W, H), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB); IMG[k] = cv2.GaussianBlur(g, (0, 0), blur) if blur else g
     return IMG[k]
 FILM = os.path.join(R, 'video', 'palja', 'filmed'); FKEY = os.path.basename(SPEC)[:-5]
+SETOF = {n: (p.get('set'), p.get('mood')) for n, p in enumerate([p for s in SP['scenes'] for p in s.get('shots', [])])} if SP.get('film') else {}; GR = {}
+def grade(i):
+    k = SETOF[i]
+    if k not in GR: import grade as _g; GR[k] = _g.Grade(k[0], k[1])
+    return GR[k]
 def film(i, u, need=0):
     """무대 안에서 직접 촬영한 샷(kit/zoo/film.py, releases/zoo-film). 최근 2개만 들고 있는다"""
     k = ('film', i)
@@ -266,7 +271,7 @@ def film(i, u, need=0):
             x = cv2.resize(x[4:-4, 3:-3], (W, H), interpolation=cv2.INTER_CUBIC); a.append(cv2.imencode('.jpg', x, [1, 97])[1])     # 합성 가장자리 몇 줄 버림
         IMG[k] = a
     a = IMG[k]; u *= min(1, len(a) / 15 / need) if need else 1          # 목소리가 촬영본보다 길면 그만큼 천천히
-    return cv2.cvtColor(cv2.imdecode(a[min(len(a) - 1, max(0, int(u * 15)))], 1), cv2.COLOR_BGR2RGB)
+    return cv2.cvtColor(cv2.imdecode(a[min(len(a) - 1, max(0, int(u * 15)))], 1), cv2.COLOR_BGR2RGB) if SETOF.get(i) is None else cv2.cvtColor(grade(i)(cv2.imdecode(a[min(len(a) - 1, max(0, int(u * 15)))], 1), int(u * 15)), cv2.COLOR_BGR2RGB)
 def shottimes(s):
     L = s['shots']; tb = [s['t0'] if i == 0 else s['ls'][p['line']][0][0] - .10 for i, p in enumerate(L)]; return tb + [min(s['t1'], TOT)]
 def shotdraw(s, T):
