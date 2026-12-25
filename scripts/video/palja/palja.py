@@ -189,7 +189,7 @@ def backdrop(n):
 def prop(e, z):
     k = ('pr', e, z)
     if k not in IMG:
-        im = Image.open(f'{ART}/../props/{e}.webp').convert('RGBA'); a = np.array(im, 'float32'); a[..., :3] *= a[..., 3:] / 255; a = cv2.resize(a, (z, z), interpolation=cv2.INTER_CUBIC); al = np.clip(a[..., 3:], 0, 255); rgb = a[..., :3] / np.maximum(al, 1) * 255
+        im = Image.open(f'{ART}/../{e}.webp' if e.startswith('cut/') else f'{ART}/../props/{e}.webp').convert('RGBA'); a = np.array(im, 'float32'); a[..., :3] *= a[..., 3:] / 255; a = cv2.resize(a, (z, z), interpolation=cv2.INTER_CUBIC); al = np.clip(a[..., 3:], 0, 255); rgb = a[..., :3] / np.maximum(al, 1) * 255
         rgb = rgb * 1.3 - cv2.GaussianBlur(rgb, (0, 0), z / 150) * .3; q = np.concatenate([np.clip(rgb, 0, 255), np.clip((al - 90) * 3.2 + 90, 0, 255)], 2).astype('uint8'); pad = z // 8; q = cv2.copyMakeBorder(q, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=0)
         sh = cv2.GaussianBlur(q[..., 3], (0, 0), z / 22).astype('float32') * .42; sh = np.roll(sh, z // 20, 0); A = q[..., 3:].astype('float32') / 255; o = np.zeros_like(q); o[..., 3] = np.clip(A[..., 0] * 255 + sh * (1 - A[..., 0]), 0, 255); o[..., :3] = (q[..., :3] * A * 255 / np.maximum(o[..., 3:], 1)).clip(0, 255); IMG[k] = o
     return IMG[k]

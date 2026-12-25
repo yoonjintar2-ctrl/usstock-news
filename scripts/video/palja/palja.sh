@@ -11,7 +11,7 @@ redo) TAKES=4 SEED=50 ONLY="$3" python3 $X/job.py $S $R/tts/typecast/${J}_r.json
 shoot) cd $R; python3 $X/palja.py $S /tmp/c_$J $OUTV/palja-$KEY.mp4 shots; git add video/palja; git commit -qm "소곤수첩 촬영 목록 $KEY"; git pull -q --rebase --autostash; git push -q; sleep 5; gh api -X POST repos/$REPO/actions/workflows/zoo-film.yml/dispatches -f ref=main -f "inputs[key]=$KEY" -f "inputs[only]=${3:-all}" -f 'inputs[test]=0'; echo "촬영 요청 $KEY" ;;
 film) F=$R/video/palja/filmed; mkdir -p $F; gh api repos/$REPO/releases/tags/zoo-film -q '.assets[]|.name+" "+.browser_download_url' | grep "^${KEY}_s[0-9]*\.mp4 " | while read n u; do curl -sL -o $F/$n "$u"; done; ls $F | grep -c "^${KEY}_" ;;
 still) python3 $X/palja.py $S /tmp/c_$J $OUTV/palja-$KEY.mp4 still $3 ;;
-make) python3 $X/palja.py $S /tmp/c_$J $OUTV/palja-$KEY.mp4 ;;
+make) python3 $X/fresh.py $S && python3 $X/palja.py $S /tmp/c_$J $OUTV/palja-$KEY.mp4 ;;
 queue) PA=$3; W=/tmp/pq_$$; cd $R; git fetch -q origin wallst-queue:refs/remotes/origin/wallst-queue; git worktree add -q --detach $W origin/wallst-queue
   D=$W/q/palja-$KEY; mkdir -p $D; cp $OUTV/palja-$KEY.mp4 $D/video.mp4; cp $OUTV/palja-$KEY-thumb.jpg $D/thumb.jpg; cp $S $D/spec.json
   python3 -c "import json;json.dump({'key':'palja-$KEY','publish_at':'$PA'},open('$D/job.json','w'))"
