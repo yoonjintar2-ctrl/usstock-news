@@ -52,6 +52,9 @@ def disp(t):
         if n in ('이', '일', '오', '사', '구') and u in ('일', '위', '명', '월'): return m.group(0)   # '이 일', '사 위' 같은 낱말 오인 방지
         v = sino(n)
         if v is None: return m.group(0)
+        # 12/26: '삼백삼십일 대 영'이 '330일'로 — '…십일'(32 이상)은 날짜가 아니고 기간 말(동안·만에·째…)도 없으면 '일'을 수의 끝자리로
+        if u == '일' and not m.group(2) and n.endswith('십') and int(v.replace(',', '')) > 31 \
+           and not re.match(r'\s*(동안|만에|만|째|간|이|을|은|의|에|이나|정도|뒤|후|전)', m.string[m.end():]): return m.group(0)
         if u == '년': v = v.replace(',', '')
         u = {'퍼센트': '%', '퍼센트포인트': '%p'}.get(u, u)
         return v + u
