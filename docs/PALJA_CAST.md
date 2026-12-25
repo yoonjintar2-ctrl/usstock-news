@@ -1,14 +1,13 @@
-# 소곤수첩 등장인물 3D 프리셋
+# 소곤수첩 등장인물 3D (새 체형판)
 
 **사용 보류(2026-12-25 발행인 지시)**: 발행인이 예시 영상을 확인하고 승인하기 전에는 올리는 영상에 쓰지 않는다. 승인 뒤에도 당분간은 이 캐릭터가 나오는 영상마다 발행인이 확인한 다음 올린다.
 
-직접 짠 코드(Blender Cycles, `kit/zoo`)로 만든다. Canva·유료 서비스는 쓰지 않는다.
+직접 짠 코드(Blender Cycles, `kit/zoo`)만 쓴다. Canva·유료 서비스는 쓰지 않는다. 옛 투명 클립(`zoo-clips`)과 `cast` 방식은 옛 디자인이라 쓰지 않는다.
 
-- 캐릭터 8: `tiger` 호랑이 아저씨 · `magpie` 까치 아주머니 · `bear` 곰 아저씨 · `deer` 고라니 언니 · `rabbit` 토끼 할머니(시어머니) · `fox` 여우 여사(친구·첫사랑) · `raccoon` 너구리 아저씨(돈 빌리는 친구) · `dog` 백구 아들·사위. 다른 인물은 반드시 다른 동물. 이름 뒤 `_home` = 집 안 차림(호랑이 모자 벗음, 까치 헤어롤).
-- 동작 56개: `kit/zoo/act.py` + `act2.py`(말하기 talk happy scold gossip phone phonelaugh shytalk, 물건 text money eat drink 포함).
-- **무대와 샷 연출(본보기 `video/palja/sample-1.json`)**: 장면에 `"shots":[{"line":0,"set":"hall","cast":[{"c":"magpie_home","a":"gasp","x":0.5,"y":0.97,"h":1180}],"z":[1,1.05],"snd":"sting"}]`. 줄마다 무대·동작·카메라가 바뀐다. 무대 `hall` 밤 복도 · `room` 밤 안방 · `living` 아침 거실(`kit/zoo/sets.py`, Actions `zoo-set`). h 1100~1250 전신, 1400~1650 얼굴 가까이. 둘이 설 때 x .27/.73, h 1080. snd: door sting spark fail knock tip.
-- 완성 클립: 릴리스 `zoo-clips`의 `캐릭터_동작.webm`(투명, 720×1080, 15fps)과 확인용 `.jpg`. `palja.sh setup`이 `video/palja/clips/`로 받는다. 받은 목록에 없는 클립은 쓰지 않는다.
-- 다시 렌더: Actions `zoo-render`(chars, acts). 클립 하나 약 20분, 한꺼번에 15개씩.
-- 장면에 넣기: `"cast":[{"c":"tiger","a":"laugh","x":0.32,"y":0.70,"h":780,"line":0,"flip":0}]`. x·y는 발 위치(화면 비율), h는 키(px), line은 그 줄이 시작될 때 등장. `img`와 함께 쓰면 그림 위에, 없으면 단색 장면 위에 선다. 배경 그림에 이미 동물이 있으면 겹치지 않게 한다. 처음 쓸 때는 `still`로 자막과 겹치는지 꼭 본다.
-- 자막이 화면 75% 높이에 있으니 한 명은 y 0.70·h 780, 두 명은 x 0.30·0.72, y 0.70·h 620 정도가 알맞다. 어두운 바탕보다 밝은 bg(cream, teal)가 잘 보인다.
-- 실사풍 사람(`kit/zoo/human`)은 비교용 시제품. 사용자가 쓰자고 하기 전에는 영상에 넣지 않는다.
+- 캐릭터 8: tiger bear deer dog fox raccoon rabbit magpie. 몸은 `nature.py`의 `BP` 표(동물마다 다른 뼈대·살·크기), 머리는 각 `tiger.py` 등.
+- 옷은 상황에 맞을 때만(`wear`). 기본은 옷 없음. 지금 있는 옷: 네발짐승 `pajama`, 까치 `vest` `rollers` `sun`(+로 겹침). 실내에서 패딩 금지, 가발·기본 머리 모양 금지. 새 옷은 `wardrobe.py`에 몸 껍질 방식으로 만든다.
+- 동작 56개: `act.py`+`act2.py`. `act2.py`를 고친 뒤 `python3 w_pa.py`.
+- **물리 규칙(`grip.py`)**: 물건은 손바닥에 붙여 쥔다(통화 `call`, 문자 `phone`, `money` `cup` `kimbap`), 손목 꺾임 한계, 손 순간이동 금지, 두 손·팔·몸통 겹침 금지, 발은 바닥에. 새 물건은 `hold()`에 쥐는 법을 먼저 정한다.
+- **점검 필수(`physcheck.py`)**: 동작·옷·체형을 바꾸면 Actions `zoo-check`(무료, 동물 7종 × 전체 동작)를 돌려 로그의 `CK` 줄에 남은 문제를 고친 다음 촬영한다. 까치는 구조가 달라 대상이 아니므로 `ntest.py`로 눈으로 본다. 촬영 뒤에도 장면마다 손·물건·발·옷깃을 확대해서 본다.
+- 촬영: `palja.py SPEC VOICE OUT shots`가 `video/palja/film/KEY.json`을 만든다 → Actions `zoo-film`(key, only, test=1 은 장면당 한 장) → 릴리스 `zoo-film` → `palja.sh film KEY`로 받기 → `"film":1` 대본으로 합치기. 본보기 `video/palja/sample-1.json`. 무대와 캐릭터를 한 장면으로 계산해 그림자가 진짜로 생긴다.
+- 실사풍 사람(`kit/zoo/human`)은 비교용 시제품이며 쓰지 않는다.
