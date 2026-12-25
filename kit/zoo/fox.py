@@ -317,7 +317,7 @@ class Char:
         s.ck=math.exp(-((p[1]+1.48)/.07)**4-((p[2]+1.72)/.09)**4)*float(ss(.75,.6,ax))*(p[0]*sd>0);off+=s.ck*np.array([.075*sd,-.14,.02]);pole=pole*(1-s.ck)+np.array([.42,.4,-1.])*s.ck;cu=cu*(1-s.ck)
         kn=float(ss(-2.60,-2.95,p[2]));cr=float(ss(.02,.12,-p[0]*sd))*(1-kn);off[1]+=.10*cr;return off,pole*[sd,1,1],cu+.2*cr+.25*kn,cr,kn
     def armsmake(s,q):
-        s.arms=[];NAIL=np.array([.42,.010,.030])
+        s.arms=[];NAIL=np.array([.10,.055,.040]);HB=np.array([.034,.018,.013]);HL=np.array([.065,.034,.024])
         for sd in (-1,1):
             v,f=s.armv(sd,np.array([sd*1.0,-.1,-2.0]));a=add_mesh('arm',v,f,s.wool,parent=s.up);cv,cf=s.cuffv(sd,s._w);cu=add_mesh('cuff',cv,cf,s.wool,parent=s.up);h=empty('hand',(0,0,0),s.up)
             # 손등(-y)·손바닥(+y), 손가락 세 개 + 엄지. 발톱 대신 매니큐어
@@ -332,7 +332,7 @@ class Char:
                 d=smin(ell(P,(0,0,-.155),(.140,.082,.165)),ell(P,(0,0,-.0),(.110,.090,.16)),.06);fg=np.minimum.reduce([cap(P,p,.045,.032) for p in FN]);d=smin(d,fg,.022);d=smin(d,cap(P,TH,.054,.035),.04);return smin(d,nl(P),.004)
             pad=lambda P,FN=FN,TH=TH:np.maximum.reduce([ss(.115,.085,np.hypot(P[:,0]*.95,(P[:,2]+.165)*1.0))*ss(.035,.055,P[:,1])]+[ss(.034,.022,np.hypot(P[:,0]-p[2][0],(P[:,2]-p[2][2]-.02)*.62))*ss(.018,.030,P[:,1]) for p in FN])
             v2,f2=mesh_sdf(pw,(-.30,-.16,-.70),(.30,.18,.16),.0115);nm=lambda P,nl=nl:ss(.012,.002,nl(P))
-            def pc(P,pad=pad,nm=nm): c=OR+(OL-OR)*np.clip(.5+.5*noise(P,8,3),0,1)[:,None];c=c+(CR*.95-c)*(ss(.00,.035,P[:,1])*ss(.0,-.08,P[:,2]))[:,None];c=c+(np.array([.62,.25,.17])-c)*pad(P)[:,None];return c+(NAIL-c)*nm(P)[:,None]
+            def pc(P,pad=pad,nm=nm): c=HB+(HL-HB)*np.clip(.5+.5*noise(P,8,3),0,1)[:,None];c=c+(np.array([.16,.085,.07])-c)*pad(P)[:,None];return c+(NAIL-c)*nm(P)[:,None]
             po=add_mesh('paw',v2,f2,mat('손',rough=.38,attr='Col',spec=.4,coat=.15),col=pc(v2)*(.80+.2*nm(v2))[:,None],parent=h);fr=Fur('pfur',v2,f2,int(15000*q),lambda P,pad=pad:.034-.014*pad(P),pc,lambda P:np.array([0,.0,-1.])+0*P,h,mask=lambda P,pad=pad,nm=nm:(1-pad(P))*(1-nm(P))*ss(.08,.03,P[:,2]),rad=.0030/q**.5,seed=20+sd,lie=.84);fr.fw=s.fingw(fr.P,sd);s.arms.append((a,cu,h,fr,sd,po,v2,s.fingw(v2,sd)))
     # ---------- 검은 바지·굽 낮은 앵클부츠
     def legsmake(s):
