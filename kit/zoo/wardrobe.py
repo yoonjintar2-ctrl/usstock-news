@@ -33,7 +33,7 @@ def pajama(N,q,A=(.50,.60,.74),S=(.095,.17,.36),T=(.80,.76,.66),short=False):
     nr=p['neck'][1]*.98;vw=lambda z:.44*nr*np.clip((z-vz)/(nz-.1-vz),0,1)**.8
     kn=lambda P:np.minimum(np.maximum(np.hypot(P[:,0],P[:,1]-.08)-nr*1.03,sz+.16-P[:,2]),np.maximum(np.abs(P[:,0])-vw(P[:,2]),P[:,1]+.15))      # 목 구멍 + 앞 V
     def off(P):
-        s_=sa(P);A_=arm(P);n=noise(P,2.1,31);w=.075+.020*n+.014*np.sin(s_*19+3*noise(P,1.7,8))*np.exp(-((s_-B.L1)/.42)**2)*A_+.030*A_*ss(B.L1,B.aL,s_);z=P[:,2];th=np.arctan2(P[:,0],-P[:,1])
+        s_=sa(P);A_=arm(P);n=noise(P,2.1,31);w=.075+.020*n+.014*np.sin(s_*19+3*noise(P,1.7,8))*np.exp(-((s_-B.L1)/.42)**2)*A_-.030*A_*ss(B.aL*.72,B.aL,s_);z=P[:,2];th=np.arctan2(P[:,0],-P[:,1])
         return w+(~A_)*(.030*ss(sz-.3,hem,z)*np.sin(th*7+2*n)*ss(hem+1.2,hem,z)*.7+.045*ss(sz,hem,z))
     kt=lambda P:np.minimum(np.minimum(P[:,2]-hem,kn(P)),np.where(arm(P),cuff-sa(P),9.))
     pu=lambda P:np.where(arm(P),np.arctan2((P@np.array([0,1.,0]))-B.S[1],(Q(P)-B.S)@np.array([.60,0,.80]))*p['ra'][1]*1.15,np.arctan2(P[:,0],-P[:,1]+.05)*p['rb']*.95)+10
@@ -53,7 +53,7 @@ def pajama(N,q,A=(.50,.60,.74),S=(.095,.17,.36),T=(.80,.76,.66),short=False):
     an=B.A[2]-.20;wz=cz+.34*TL
     def op(P): z=P[:,2];n=noise(P,2.3,77);return .055+.018*n+.035*ss(cz,an,z)+.016*np.sin(z*17+4*noise(P,1.5,5))*np.exp(-((z-B.K[2])/.40)**2)
     kb=lambda P:np.minimum(np.minimum(P[:,2]-an,wz-P[:,2]),np.where(arm(P),-1.,9.));out.append(Piece(N,'pjpants',op,kb,ct,pu=lambda P:np.arctan2(np.abs(P[:,0])-B.H[0],-P[:,1]+.05)*p['rl'][0]*1.1+10));out.append(Piece(N,'ptrim',lambda P:op(P)+.012,lambda P:np.minimum(P[:,2]-an+.004,an+.06-P[:,2]),tr,th=.045,res=.024))
-    N.cov.append(lambda P:np.maximum(ss(.02,.09,kt(P)),ss(.02,.09,kb(P))));return out
+    N.cov.append(lambda P:np.maximum.reduce([ss(-.13,-.05,np.where(arm(P),kt(P)-.34,kt(P))),ss(-.05,.03,kb(P)),ss(-.34,-.24,kn(P))*(P[:,2]>sz-.10)*(1-ss(.12,-.10,P[:,1])*ss(vw(P[:,2])*.95,vw(P[:,2])*.55,np.abs(P[:,0])))]));return out
 def dress(N,wear,q):
     o=[]
     for w in wear.split('+'): o+=globals()[w](N,q)

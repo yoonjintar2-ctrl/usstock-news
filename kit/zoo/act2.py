@@ -8,9 +8,9 @@ def scold(T,D):
 def gossip(T,D):
     a=io(D,.3,.65)(T);g=e(.05,.2,T)*(1-e(.3,.5,T));m=a*talk_(T,7);return dict(twist=.10*a,lean=-.05*a,roll=-.12*a,yaw=.5*S((T-.05)*14)*g+.16*a,pitch=.08*a,hz=-.06*a,sq=-.02*a,jaw=.05+.36*m,smile=.75+.2*a-.2*m,brow=(.15*a+.3*S(T*4)*a,.6*a),lu=(-.30+.4*a,-.30+.25*a),ll=(-.55+.45*a,)*2,gx=-.30*a,ear=.2*a,tail=.8*S(T*3.4),hands=hands(a,(-.86,-1.72,-1.08),(.52,-1.66,-1.36)),curl=(.05,.05))
 def phone(T,D):
-    a=io(D,.12,.42)(T);m=a*talk_(T)*(0 if .9<T<1.5 else 1);n=S(T*9)*e(.9,1.0,T)*(1-e(1.4,1.5,T));return dict(bl=(1.1,2.3),roll=-.10*a+.03*S(T*2)*a,yaw=.12*S(T*1.7)*a,pitch=.02*a+.07*n,jaw=.05+.46*m,smile=.75+.05*a,brow=(.45*a,)*2,gx=.2*S(T*1.7)*a,ear=.1*a,tail=.6*S(T*2.4),hands=hands(a,(-.96,-1.18,-.92),(.55,-1.10,-2.30+.05*S(T*5)*a)),curl=(.7,.25),prop=('phone',0,1))
+    a=io(D,.12,.42)(T);m=a*talk_(T)*(0 if .9<T<1.5 else 1);n=S(T*9)*e(.9,1.0,T)*(1-e(1.4,1.5,T));return dict(bl=(1.1,2.3),roll=-.10*a+.03*S(T*2)*a,yaw=.12*S(T*1.7)*a,pitch=.02*a+.07*n,jaw=.05+.46*m,smile=.75+.05*a,brow=(.45*a,)*2,gx=.2*S(T*1.7)*a,ear=.1*a,tail=.6*S(T*2.4),hands=hands(a,(-.96,-1.18,-.92),(.55,-1.10,-2.30+.05*S(T*5)*a)),curl=(.7,.25),prop=('call',0,1),gk=min(1,a))
 def text(T,D):
-    a=io(D,.15,.5)(T);k=e(1.2,1.35,T)*(1-e(D-.5,D-.2,T));return dict(bl=(.7,),pitch=.26*a-.10*k,hz=-.03*a,roll=.04*S(T*2)*a,jaw=.05+.22*k,smile=.75-.35*a+.1*k,brow=(.15*a+.9*k,)*2,lu=-.30+.45*a*(1-k)-.25*k,gz=-.55*a,gx=-.10*a,tail=.4*S(T*2),hands=hands(a,(-.22,-1.62,-1.72),(.26,-1.55,-1.82+.03*S(T*16)*a*(1-k))),curl=(.6,.45),prop=('phone',0,1))
+    a=io(D,.15,.5)(T);k=e(1.2,1.35,T)*(1-e(D-.5,D-.2,T));return dict(bl=(.7,),pitch=.26*a-.10*k,hz=-.03*a,roll=.04*S(T*2)*a,jaw=.05+.22*k,smile=.75-.35*a+.1*k,brow=(.15*a+.9*k,)*2,lu=-.30+.45*a*(1-k)-.25*k,gz=-.55*a,gx=-.10*a,tail=.4*S(T*2),hands=hands(a,(-.22,-1.62,-1.72),(.26,-1.55,-1.82+.03*S(T*16)*a*(1-k))),curl=(.6,.45),prop=('phone',0,1),gk=min(1,a))
 def listen(T,D):
     a=io(D,.2,.55)(T);b=S(T*2.6)*a;return dict(lean=.09*a,twist=-.18*a,roll=.16*a+.02*b,yaw=-.30*a,hz=-.03*a,jaw=.05,smile=.75-.5*a,brow=(.8*a,.45*a),lu=(-.30-.15*a,)*2,gx=.55*a,ear=-.3*a,tail=.25*S(T*2),hands=hands(a,None,(1.02,-1.12,-.86)),curl=(.25,.12))
 def shrug(T,D):
@@ -32,11 +32,11 @@ def nervous(T,D):
 def wink(T,D):
     a=back(.12,.38,T,1.8)*(1-e(D-.45,D-.1,T));w=e(.45,.55,T)*(1-e(1.05,1.2,T));return dict(bl=(9,),roll=-.14*a,yaw=.06*a,z=.03*a,jaw=.05+.16*a,smile=.75+.5*a,brow=(.8*a,.5*a-.5*w),lu=(-.30,-.30+1.35*w),ll=(-.55+.3*a,-.55+1.5*w),cu=(.1*a,.7*w),ear=.1*a,tail=1.0*S(T*5),hands=hands(a,(-1.02,-1.52,-1.42),None),curl=(.0,.25))
 def money(T,D):
-    a=io(D,.12,.4)(T);p=(T*3.2)%1;s_=S(math.pi*p);return dict(bl=(9,),pitch=.20*a,roll=.05*S(T*3)*a,yaw=.04*S(T*2)*a,jaw=.05+.12*a+.08*s_*a,smile=.75+.5*a,brow=(.55*a,)*2,lu=-.30+.30*a,ll=(-.55+.5*a,)*2,cu=(.3*a,)*2,gz=-.5*a,ear=.08*s_,tail=1.1*S(T*5),hands=hands(a,(-.24+.02*s_,-1.56,-1.78),(.20+.34*s_*a,-1.56,-1.70+.10*s_*a)),curl=(.55,.3),prop=('money',0,1))
+    a=io(D,.12,.4)(T);p=(T*3.2)%1;s_=S(math.pi*p);return dict(bl=(9,),pitch=.20*a,roll=.05*S(T*3)*a,yaw=.04*S(T*2)*a,jaw=.05+.12*a+.08*s_*a,smile=.75+.5*a,brow=(.55*a,)*2,lu=-.30+.30*a,ll=(-.55+.5*a,)*2,cu=(.3*a,)*2,gz=-.5*a,ear=.08*s_,tail=1.1*S(T*5),hands=hands(a,(-.24+.02*s_,-1.56,-1.78),(.20+.34*s_*a,-1.56,-1.70+.10*s_*a)),curl=(.55,.3),prop=('money',0,1),gk=min(1,a))
 def eat(T,D):
-    a=io(D,.05,.3)(T);p=(T%1.2)/1.2;u=e(0,.25,p)*(1-e(.38,.6,p));c=(1-u)*(.5+.5*S(T*19));return dict(bl=(.9,),pitch=.06*a-.05*u,jaw=.05+a*(.55*u+.20*c),smile=.75+.35*a,puff=.75*(1-u)*a,brow=(.5*a*u,)*2,lu=-.30+.35*a*(1-u),ll=(-.55+.5*a,)*2,cu=(.3*a,)*2,roll=.05*S(T*4)*a,ear=.08*c,tail=1.0*S(T*4),hands=hands(a,(-.26-.12*(1-u),-1.86,-1.22-.52*(1-u)),(.34,-1.28,-2.12)),curl=(.7,.4),prop=('kimbap',0,1))
+    a=io(D,.05,.3)(T);p=(T%1.2)/1.2;u=e(0,.25,p)*(1-e(.38,.6,p));c=(1-u)*(.5+.5*S(T*19));return dict(bl=(.9,),pitch=.06*a-.05*u,jaw=.05+a*(.55*u+.20*c),smile=.75+.35*a,puff=.75*(1-u)*a,brow=(.5*a*u,)*2,lu=-.30+.35*a*(1-u),ll=(-.55+.5*a,)*2,cu=(.3*a,)*2,roll=.05*S(T*4)*a,ear=.08*c,tail=1.0*S(T*4),hands=hands(a,(-.26-.12*(1-u),-1.86,-1.22-.52*(1-u)),(.34,-1.28,-2.12)),curl=(.7,.4),prop=('kimbap',0,1),gk=min(1,a))
 def drink(T,D):
-    a=io(D,.12,.45)(T);u=e(.6,.95,T)*(1-e(1.5,1.85,T));h=e(1.85,2.05,T)*(1-e(2.3,2.5,T));return dict(bl=(9,),pitch=.05*a-.16*u,hz=.02*h,jaw=.05+.12*u+.25*h,smile=.75-.2*u+.35*h,brow=(.3*u+.4*h,)*2,lu=-.30+1.1*u+.8*h,ll=(-.55+.5*u+1.0*h,)*2,cu=(.2*u+.7*h,)*2,breath=1.2*h,ear=.15*u,tail=.6*S(T*2.4),hands=hands(a,(-.22,-1.74,-1.86+.46*u),(.22,-1.70,-1.90+.46*u)),curl=(.6,.6),prop=('cup',0,1))
+    a=io(D,.12,.45)(T);u=e(.6,.95,T)*(1-e(1.5,1.85,T));h=e(1.85,2.05,T)*(1-e(2.3,2.5,T));return dict(bl=(9,),pitch=.05*a-.16*u,hz=.02*h,jaw=.05+.12*u+.25*h,smile=.75-.2*u+.35*h,brow=(.3*u+.4*h,)*2,lu=-.30+1.1*u+.8*h,ll=(-.55+.5*u+1.0*h,)*2,cu=(.2*u+.7*h,)*2,breath=1.2*h,ear=.15*u,tail=.6*S(T*2.4),hands=hands(a,(-.22,-1.74,-1.86+.46*u),(.22,-1.70,-1.90+.46*u)),curl=(.6,.6),prop=('cup',0,1),gk=min(1,a))
 def look(T,D):
     l=e(.15,.4,T)*(1-e(.95,1.2,T));r_=e(1.2,1.45,T)*(1-e(D-.45,D-.15,T));k=max(l,r_);d=r_-l;return dict(bl=(1.08,),twist=.16*d,yaw=.46*d,gx=.55*d,hz=.04*k,pitch=-.03*k,lean=.03*d,jaw=.05+.06*k,smile=.75-.7*k,brow=(.7*k,.7*k),tilt=(.3*k,)*2,lu=-.30-.2*k,ear=-.2*k,tail=.4*S(T*3),hands=hands(k,(-.62,-1.25,-2.10),(.62,-1.25,-2.10)))
 def gasp(T,D):
@@ -50,7 +50,7 @@ def relief(T,D):
 def glare(T,D):
     a=io(D,.2,.6)(T);return dict(bl=(9,),twist=-.22*a,yaw=.42*a,pitch=.08*a,roll=.05*a,hz=-.03*a,jaw=.05-.05*a,smile=.75-1.35*a,brow=(-.6*a,-.75*a),tilt=(-1.2*a,)*2,lu=-.30+.62*a,ll=(-.55+.75*a,)*2,gx=-.75*a,pup=1-.12*a,puff=.25*a,ear=.7*a,tail=1.1*S(T*4.5)*a,hands=hands(a,(.20,-1.18,-2.02),(-.14,-1.22,-2.16)))
 def phonelaugh(T,D):
-    q=laugh(T,D);a=io(D)(T);q.update(roll=-.10*a+q['roll']*.6,pitch=q['pitch']*.55,hands=hands(a,(-.96,-1.18,-.92),(.42,-1.22,-2.38)),curl=(.7,.3),prop=('phone',0,1));return q
+    q=laugh(T,D);a=io(D)(T);q.update(roll=-.10*a+q['roll']*.6,pitch=q['pitch']*.55,hands=hands(a,(-.96,-1.18,-.92),(.42,-1.22,-2.38)),curl=(.7,.3),prop=('call',0,1),gk=min(1,a));return q
 def shytalk(T,D):
     q=shy(T,D);a=io(D,.15,.5)(T);m=a*talk_(T,5.4);q.update(jaw=.05+.34*m,smile=.75+.3*a-.2*m,lu=-.30+.32*a,gx=.45*a*(1-.9*e(1.0,1.2,T)),yaw=-.24*a*(1-.8*e(1.0,1.2,T)));return q
 NEW=dict(talk=(3.2,'말하기'),happy=(2.8,'신나서 말하기'),scold=(2.6,'따지기'),gossip=(3.0,'수군수군'),phone=(3.2,'전화 통화'),text=(2.6,'휴대폰 보기'),listen=(2.4,'귀 기울이기'),shrug=(2.0,'으쓱'),bow=(2.0,'꾸벅 인사'),beg=(2.4,'싹싹 빌기'),dance=(2.4,'덩실덩실'),doze=(3.0,'꾸벅꾸벅 졸기'),cough=(2.2,'콜록콜록'),backache=(2.4,'허리 통증'),nervous=(2.4,'진땀'),wink=(1.8,'윙크'),money=(2.6,'돈 세기'),eat=(2.4,'냠냠'),drink=(2.8,'차 마시기'),look=(2.2,'두리번'),gasp=(2.0,'입 틀어막기'),proud=(2.4,'으스대기'),run=(1.36,'허둥지둥 뛰기'),relief=(2.4,'안도의 한숨'),glare=(2.2,'째려보기'),phonelaugh=(2.4,'전화하며 웃기'),shytalk=(2.6,'수줍게 말하기'))

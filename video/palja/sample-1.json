@@ -173,7 +173,8 @@
        "c": "tiger",
        "wear": "pajama",
        "a": "phonelaugh",
-       "x": -0.04
+       "x": -0.04,
+       "y": -0.42
       }
      ]
     }
@@ -248,7 +249,8 @@
        "c": "tiger",
        "wear": "pajama",
        "a": "shock",
-       "x": 0
+       "x": 0,
+       "y": -0.42
       }
      ]
     }
@@ -290,14 +292,15 @@
        "wear": "pajama",
        "a": "nervous",
        "x": -0.33,
-       "turn": 16
+       "turn": 16,
+       "y": -0.42
       },
       {
        "c": "magpie",
        "wear": "rollers+vest",
        "a": "phone",
        "x": 0.34,
-       "y": -0.05,
+       "y": -0.47,
        "turn": -8
       }
      ]
@@ -316,7 +319,8 @@
        "c": "magpie",
        "wear": "rollers+vest",
        "a": "gasp",
-       "x": 0.05
+       "x": 0.05,
+       "y": -0.47
       }
      ]
     },
@@ -333,7 +337,8 @@
        "c": "magpie",
        "wear": "rollers+vest",
        "a": "text",
-       "x": 0
+       "x": 0,
+       "y": -0.47
       }
      ]
     }
@@ -368,14 +373,15 @@
        "wear": "pajama",
        "a": "sigh",
        "x": -0.33,
-       "turn": 16
+       "turn": 16,
+       "y": -0.42
       },
       {
        "c": "magpie",
        "wear": "rollers+vest",
        "a": "glare",
        "x": 0.34,
-       "y": -0.05,
+       "y": -0.47,
        "turn": -8
       }
      ]
@@ -394,7 +400,8 @@
        "c": "tiger",
        "wear": "pajama",
        "a": "shytalk",
-       "x": 0.0
+       "x": 0.0,
+       "y": -0.42
       }
      ]
     }
@@ -437,14 +444,15 @@
        "wear": "pajama",
        "a": "flutter",
        "x": -0.33,
-       "turn": 16
+       "turn": 16,
+       "y": -0.42
       },
       {
        "c": "magpie",
        "wear": "rollers+vest",
        "a": "flutter",
        "x": 0.34,
-       "y": -0.05,
+       "y": -0.47,
        "turn": -8
       }
      ]

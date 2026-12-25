@@ -10,7 +10,7 @@
     "x": 0
    }
   ],
-  "dur": 2.29
+  "dur": 2.27
  },
  {
   "set": "hall",
@@ -23,7 +23,7 @@
     "x": 0.02
    }
   ],
-  "dur": 4.46
+  "dur": 3.76
  },
  {
   "set": "hall",
@@ -36,7 +36,7 @@
     "x": -0.04
    }
   ],
-  "dur": 3.33
+  "dur": 3.57
  },
  {
   "set": "hall",
@@ -49,7 +49,7 @@
     "x": 0.03
    }
   ],
-  "dur": 4.07
+  "dur": 3.69
  },
  {
   "set": "hall",
@@ -64,7 +64,7 @@
     "turn": 20
    }
   ],
-  "dur": 3.35
+  "dur": 3.47
  },
  {
   "set": "room",
@@ -74,10 +74,11 @@
     "c": "tiger",
     "wear": "pajama",
     "a": "phonelaugh",
-    "x": -0.04
+    "x": -0.04,
+    "y": -0.42
    }
   ],
-  "dur": 4.0
+  "dur": 4.31
  },
  {
   "set": "hall",
@@ -90,7 +91,7 @@
     "x": 0
    }
   ],
-  "dur": 2.81
+  "dur": 2.86
  },
  {
   "set": "hall",
@@ -103,7 +104,7 @@
     "x": 0
    }
   ],
-  "dur": 1.94
+  "dur": 1.91
  },
  {
   "set": "room",
@@ -113,10 +114,11 @@
     "c": "tiger",
     "wear": "pajama",
     "a": "shock",
-    "x": 0
+    "x": 0,
+    "y": -0.42
    }
   ],
-  "dur": 4.07
+  "dur": 3.73
  },
  {
   "set": "room",
@@ -127,18 +129,19 @@
     "wear": "pajama",
     "a": "nervous",
     "x": -0.33,
-    "turn": 16
+    "turn": 16,
+    "y": -0.42
    },
    {
     "c": "magpie",
     "wear": "rollers+vest",
     "a": "phone",
     "x": 0.34,
-    "y": -0.05,
+    "y": -0.47,
     "turn": -8
    }
   ],
-  "dur": 2.55
+  "dur": 2.91
  },
  {
   "set": "room",
@@ -148,10 +151,11 @@
     "c": "magpie",
     "wear": "rollers+vest",
     "a": "gasp",
-    "x": 0.05
+    "x": 0.05,
+    "y": -0.47
    }
   ],
-  "dur": 2.32
+  "dur": 2.63
  },
  {
   "set": "room",
@@ -161,10 +165,11 @@
     "c": "magpie",
     "wear": "rollers+vest",
     "a": "text",
-    "x": 0
+    "x": 0,
+    "y": -0.47
    }
   ],
-  "dur": 4.09
+  "dur": 3.41
  },
  {
   "set": "room",
@@ -175,18 +180,19 @@
     "wear": "pajama",
     "a": "sigh",
     "x": -0.33,
-    "turn": 16
+    "turn": 16,
+    "y": -0.42
    },
    {
     "c": "magpie",
     "wear": "rollers+vest",
     "a": "glare",
     "x": 0.34,
-    "y": -0.05,
+    "y": -0.47,
     "turn": -8
    }
   ],
-  "dur": 2.87
+  "dur": 2.86
  },
  {
   "set": "room",
@@ -196,10 +202,11 @@
     "c": "tiger",
     "wear": "pajama",
     "a": "shytalk",
-    "x": 0.0
+    "x": 0.0,
+    "y": -0.42
    }
   ],
-  "dur": 3.23
+  "dur": 3.52
  },
  {
   "set": "room",
@@ -210,18 +217,19 @@
     "wear": "pajama",
     "a": "flutter",
     "x": -0.33,
-    "turn": 16
+    "turn": 16,
+    "y": -0.42
    },
    {
     "c": "magpie",
     "wear": "rollers+vest",
     "a": "flutter",
     "x": 0.34,
-    "y": -0.05,
+    "y": -0.47,
     "turn": -8
    }
   ],
-  "dur": 4.65
+  "dur": 4.03
  },
  {
   "set": "hall",
@@ -234,7 +242,7 @@
     "x": 0
    }
   ],
-  "dur": 3.13
+  "dur": 3.53
  },
  {
   "set": "hall",
@@ -247,7 +255,7 @@
     "x": 0
    }
   ],
-  "dur": 2.23
+  "dur": 2.31
  },
  {
   "set": "living",

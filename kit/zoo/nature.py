@@ -1,5 +1,6 @@
 """옷 없는 '동물 몸' — 한 덩어리로 이어진 몸통·팔·다리에 온몸 털, 관절은 부분 회전으로 부드럽게 휜다.
 머리·표정·손은 기존 캐릭터 파일 것을 그대로 쓰고, 옛 몸(옷)은 숨긴다. Natural(이름,q,wear) / pose(q,T,dt) 는 옛 Char 와 같다"""
+import grip
 import importlib,act
 from zoo import *
 def rot(v,ax,an):
@@ -19,7 +20,7 @@ def cap(P,a,b,ra,rb,bul=0.):
 # ---------- 캐릭터별 몸. nz 목, sz 어깨 높이, sx 어깨 폭, cz 가랑이, fz 바닥, rc 가슴, rb 배, ra 팔, rl 허벅지, nr 목 굵기, size 몸집(곰=1)
 # 종마다 다른 해부: tor 몸통 덩어리(중심,반지름), S 어깨 aL 팔 길이 ra 팔 굵기, H 골반 K 무릎 A 발목(뒤꿈치), foot 발 모양(plant 발바닥 전체 | digi 까치발 | hoof 발굽 | long 긴 발), neck (z0,r0,z1,r1)
 BP=dict(
- tiger=dict(nz=-1.14,fz=-6.35,tor=[((0,.06,-2.02),(1.0,.80,.80)),((0,.04,-2.95),(.92,.80,.88)),((0,.10,-3.82),(.88,.74,.62))],neck=(-1.7,.80,-1.0,.72),S=(.88,.04,-1.72),aL=2.0,ra=(.42,.36,.37),H=(.48,.08,-4.0),K=(.56,-.10,-4.95),A=(.58,.14,-5.82),rl=(.60,.43,.33),foot='plant',fl=(.40,.60),size=1.0,fur=.14),
+ tiger=dict(nz=-1.14,fz=-6.35,tor=[((0,.06,-2.02),(1.0,.80,.80)),((0,.04,-2.95),(.92,.80,.88)),((0,.10,-3.82),(.88,.74,.62))],neck=(-1.7,.80,-1.0,.72),S=(.88,.04,-1.72),aL=2.0,ra=(.42,.36,.31),H=(.48,.08,-4.0),K=(.56,-.10,-4.95),A=(.58,.14,-5.82),rl=(.60,.43,.33),foot='plant',fl=(.40,.60),size=1.0,fur=.14),
  bear=dict(nz=-.28,fz=-5.0,tor=[((0,.12,-1.12),(1.04,.86,.80)),((0,.36,-.72),(.80,.50,.46)),((0,-.08,-2.25),(1.27,1.10,1.06))],neck=(-.8,.84,-.15,.76),S=(.90,.10,-.86),aL=1.95,ra=(.47,.43,.38),H=(.60,.08,-3.15),K=(.67,-.06,-3.88),A=(.68,.06,-4.62),rl=(.67,.55,.47),foot='plant',fl=(.47,.68),size=1.06,fur=.18),
  deer=dict(nz=-.10,fz=-5.45,tor=[((0,.04,-1.18),(.60,.60,.66)),((0,.04,-1.92),(.58,.55,.62)),((0,.10,-2.50),(.62,.58,.50))],neck=(-.85,.40,.05,.28),S=(.50,.04,-.84),aL=1.78,ra=(.21,.155,.125),H=(.34,.12,-2.66),K=(.38,-.13,-3.62),A=(.38,.24,-4.55),rl=(.42,.21,.125),foot='hoof',fl=(.15,.20),size=.92,fur=.075),
  rabbit=dict(nz=-1.02,fz=-4.25,tor=[((0,.04,-1.62),(.60,.54,.52)),((0,.06,-2.62),(.98,.90,.86))],neck=(-1.5,.52,-.95,.56),S=(.52,.0,-1.46),aL=1.22,ra=(.22,.19,.175),H=(.60,.10,-2.95),K=(.80,-.24,-3.45),A=(.68,.16,-3.98),rl=(.62,.46,.25),foot='long',fl=(.27,.86),size=.78,fur=.115),
@@ -46,7 +47,7 @@ class Body:
         else:
             y=A[1]-L*(.42 if k=='long' else .34);f=smin(ell(Q,(A[0]+.02,y,fz+.19),(w,L,.24)),np.minimum.reduce([ell(Q,(A[0]+.02+x*w,y-L*.80+.30*abs(x*w),fz+.15),(w*.34,L*.32,.155)) for x in (-.70,-.24,.24,.70)]),.05);l=smin(l,f,.15)
         return t,a,l
-    def sdf(s,P): t,a,l=s.parts(P);d=smin(smin(t,l,.20),a,.13);return smax(d,-(P[:,2]-s.p['fz']),.03)
+    def sdf(s,P): t,a,l=s.parts(P);d=smin(smin(t,l,.20),a,.13);return smax(smax(d,P[:,2]-s.p['nz']-(.04 if s.nm in('tiger','bear','rabbit','raccoon') else .22),.06),-(P[:,2]-s.p['fz']),.03)
     def weights(s,P):
         t,a,l=s.parts(P);Q=np.c_[np.abs(P[:,0]),P[:,1:]];sd=np.where(P[:,0]<0,-1,1);p=s.p
         ga=ss(.10,-.12,a-np.minimum(t,l));sa=(Q-s.S)@s.u;wS=ga*ss(-.18,.42,sa);wE=ga*ss(s.L1-.30,s.L1+.30,sa)
@@ -123,6 +124,7 @@ class Natural:
         s.sz=empty('size');z=size or BP[nm]['size'];s.sz.scale=(z,)*3;g.root.parent=s.sz;s.hs=[]
         for a in g.arms: c=[x for x in a if isinstance(x,bpy.types.Object) and x.name.startswith('hand')];c.sort(key=lambda o:0 if any(k.type=='CURVES' for k in o.children) else 1);s.hs.append(c[0])
         g.pose(act.base(0,**act.idle(0,3)),T=0,dt=.1);bpy.context.view_layer.update();s.sz.location=(0,0,-5.2-(np.array(g.root.matrix_world)@np.array([0,0,BP[nm]['fz'],1]))[2]);bpy.context.view_layer.update();Ri=np.linalg.inv(np.array(g.root.matrix_world));h=[(Ri@np.array(s.hobj(i).matrix_world))[:3,3] for i in (0,1)]
+        grip.measure(s);s.ear_z=dict(rabbit=.0,deer=.0).get(nm,-.12);s.cheek=.13
         p=BP[nm];s.B=Body(nm);B=s.B;s.rest=h
         res=.040 if q>.5 else .055;v,f=mesh_sdf(B.sdf,(-2.9,-1.6,p['fz']-.1),(2.9,1.5,p['nz']+.62),res);s.v=v;s.wv=B.weights(v);col=B.color(v)*.55;s.o=add_mesh('nbody',v,f,mat('몸피부',rough=.7,attr='Col',spec=.2),col=col,parent=g.root)
         if nm=='rabbit': v2,f2=mesh_sdf(lambda P:ell(P,(0,1.0,-2.95),(.27,.25,.25)),(-.4,.6,-3.3),(.4,1.4,-2.6),.03);add_mesh('cot',v2,f2,mat('꼬리',(.5,.44,.38),.8),parent=g.root);Fur('cotf',v2,f2,int(30000*q),lambda P:.20+0*P[:,0],lambda P:np.array([.93,.84,.72])+0*P,lambda P:P-np.array([0,.6,-2.9]),g.root,rad=.0042/q**.5,seed=9,lie=.35)
@@ -136,6 +138,8 @@ class Natural:
         st=[o]
         while st: x=st.pop();x.hide_render=True;st+=list(x.children)
     def hobj(s,i): return s.hs[i]
+    def elbow(s,S1,d,L,sd,up):
+        l=s.B.L1*max(1.,L/(s.B.aL*.995));hh=math.sqrt(max(1e-4,l*l-(L/2)**2));pole=np.array([sd*.75,.55,-.55+.3*up]);pole-=d*(pole@d);pole/=np.linalg.norm(pole);return S1+d*L/2+pole*hh,l
     def joints(s,q):
         g,B,p=s.g,s.B,s.B.p;R=np.linalg.inv(np.array(g.root.matrix_world));par=R@np.array(g.neck.parent.matrix_world);bR=par[:3,:3];ax,an=aa(bR);piv=np.array([0,.08,p['cz']+.35])
         J=dict(breath=.020*q.get('breath',0),bend=dict(p=piv,r=(ax,an)));ub=lambda x:piv+rm(ax,-an)@(np.asarray(x)-piv)
@@ -143,20 +147,26 @@ class Natural:
         J['arm']=[];J['leg']=[]
         for i,sd in ((0,-1),(1,1)):
             f=np.array([sd,1,1]);H=(R@np.array(s.hobj(i).matrix_world));w=ub(H[:3,3]);S=B.S*f;up=float(ss(p['sz']-.5,p['sz']+.6,w[2]));sh=np.array([0,-.03,.16])*up+np.array([-sd*.06,-.06,0])*float(ss(.45,.0,w[0]*sd));S1=S+sh;d=w-S1;L=np.linalg.norm(d);
-            w0=w.copy()
+            w0=w.copy();cx_=p['ra'][2]*1.18
+            if .03<sd*w[0]<cx_: w[0]=sd*cx_                  # 두 앞발이 겹치지 않게
             for _ in range(5):
                 h_=.03;ds=B.parts(np.array([w,w+[h_,0,0],w+[0,h_,0]]))[0]
                 if ds[0]>p['ra'][2]*.72: break
                 gr=np.array([ds[1]-ds[0],min(ds[2]-ds[0],-.3*h_),0]);gr/=np.linalg.norm(gr)+1e-9;w=w+gr*(p['ra'][2]*.75-ds[0])
+            for _ in range(5):                                     # 팔뚝이 몸통에 묻히면 배를 돌아 바깥·앞으로
+                d=w-S1;L=np.linalg.norm(d)
+                if L>B.aL*1.05: w=S1+d*(B.aL*1.05/L);d=w-S1;L=B.aL*1.05
+                e=s.elbow(S1,d/L,L,sd,up)[0];pt=e+(w-e)*np.linspace(.15,.95,9)[:,None];dd=B.parts(pt)[0]-p['ra'][1]*.62;j=int(dd.argmin())
+                if dd[j]>=-.01: break
+                h_=.03;x=pt[j];g3=B.parts(np.array([x+[h_,0,0],x+[0,h_,0],x+[0,0,h_]]))[0]-B.parts(x[None])[0];g3=np.array([g3[0],min(g3[1],-.4*h_),.3*g3[2]]);w=w-g3/np.linalg.norm(g3)*dd[j]*1.15
             d=w-S1;L=np.linalg.norm(d);mv=np.linalg.norm(w-w0)>.004
             if mv or L>B.aL*1.06:                                   # 안 닿으면 손을 닿는 곳으로
                 l_=min(L,B.aL*1.06);w=S1+d*(l_/L);d=w-S1;L=l_;M=s.hobj(i).matrix_world.copy();M.translation=Vector((np.array(g.root.matrix_world)@np.r_[piv+rm(ax,an)@(w-piv),1])[:3]);s.hobj(i).matrix_world=M
-            l=B.L1*max(1.,L/(B.aL*.995));d/=L;hh=math.sqrt(max(1e-4,l*l-(L/2)**2))
-            pole=np.array([sd*.75,.55,-.55+.3*up]);pole-=d*(pole@d);pole/=np.linalg.norm(pole);e=S1+d*L/2+pole*hh;u0=B.u*f;a1,n1=between(u0,e-S1);Rs=rm(a1,n1);a2,n2=between(u0,Rs.T@(w-e));J['arm'].append(dict(s=(a1,n1),e=(a2,n2),sh=sh))
+            d/=L;e,l=s.elbow(S1,d,L,sd,up);u0=B.u*f;a1,n1=between(u0,e-S1);Rs=rm(a1,n1);a2,n2=between(u0,Rs.T@(w-e));J['arm'].append(dict(fd=(w-e)/np.linalg.norm(w-e),s=(a1,n1),e=(a2,n2),sh=sh))
             rx,lz=q.get('leg',((0,0),(0,0)))[i];rx=float(np.clip(rx,-.8,.8));H0=B.H*f;A0=B.A*f;off=A0-H0;t=H0+rm((1,0,0),rx)@off+np.array([0,0,lz]);dd=t-H0;Lq=min(np.linalg.norm(dd),(np.linalg.norm(B.K-B.H)+np.linalg.norm(B.A-B.K))*.999);dn=dd/np.linalg.norm(dd);kl=np.linalg.norm(B.K-B.H);k2=np.linalg.norm(B.A-B.K);Lq=max(Lq,abs(kl-k2)+.02);xa=(kl*kl-k2*k2+Lq*Lq)/(2*Lq);kh=math.sqrt(max(0,kl*kl-xa*xa));kp=np.array([sd*.12,-1,0]);kp-=dn*(kp@dn);kp/=np.linalg.norm(kp);K1=H0+dn*xa+kp*kh
             a1,n1=between((B.K-B.H)*f,K1-H0);Rh=rm(a1,n1);a2,n2=between((B.A-B.K)*f,Rh.T@(H0+dn*Lq-K1));RK=Rh@rm(a2,n2);fo=rm((1,0,0),rx*.55-(.55*max(0,lz) if rx>0 else 0));a3,n3=aa(RK.T@fo);J['leg'].append(dict(h=(a1,n1),k=(a2,n2),a=(a3,n3)))
         return J
     def pose(s,q,T=0.,dt=1/24):
-        g,B=s.g,s.B;g.pose(q,T=T,dt=dt);bpy.context.view_layer.update();J=s.J=s.joints(q);setv(s.o,B.skin(s.v,s.wv,J));P=B.skin(s.fur.P,s.wf,J)
+        g,B=s.g,s.B;g.pose(q,T=T,dt=dt);bpy.context.view_layer.update();grip.hold(s,q);bpy.context.view_layer.update();grip.limit(s,T,dt);(None if q.get('prop') else grip.apart(s));J=s.J=s.joints(q);bpy.context.view_layer.update();grip.wrist(s,J,70 if q.get('prop') else 58);vv=B.skin(s.v,s.wv,J);setv(s.o,vv);grip.plant(s,vv,max(0.,q.get('z',0)));P=B.skin(s.fur.P,s.wf,J)
         tip=B.skin(s.fur.P[:,None]+s.fur.D,s.wf,J)-P[:,None];s.fur.update(P,lambda D:tip,np.array(g.root.matrix_world),T=T,dt=dt,wind=q.get('wind',.012))
         for c in s.cl: c.pose(J,T,dt)
