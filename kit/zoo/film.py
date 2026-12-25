@@ -92,7 +92,7 @@ def main():
     f=1920*42/36;co=sc.camera.data;cx=sc.camera.location.x/SC;cz=(sc.camera.location.z+5.2)/SC;xs=[];zs=[]
     for g in cs:
         for t in (0,sh['dur']): X=g.px+g.spec.get('dx',0)*t;dd=d+g.py-min(q.py for q in cs);xs+=[540+(X-cx-.62*g.top)*f/dd,540+(X-cx+.62*g.top)*f/dd];zs+=[960-(g.top*1.16-cz)*f/dd+co.shift_y*1920,960-(0-cz)*f/dd+co.shift_y*1920+170]
-    bd=(max(0,min(xs)-90)/W,min(W,max(xs)+90)/W,1-min(H,max(zs))/H,1-max(0,min(zs)-20)/H);base=render(f'{out}/b{k}.png',40,bd);Y0,Y1,X0,X1=int((1-bd[3])*H)+2*(bd[3]<1),int((1-bd[2])*H)-2*(bd[2]>0),int(bd[0]*W)+2*(bd[0]>0),int(bd[1]*W)-2*(bd[1]<1)  # 화면 끝에서는 자르지 않는다(맨 아래 두 줄이 배경으로 남던 것)
+    bd=(max(0,min(xs)-90)/W,min(W,max(xs)+90)/W,1-min(H,max(zs))/H,1.);base=render(f'{out}/b{k}.png',40,bd);Y0,Y1,X0,X1=int((1-bd[3])*H)+2*(bd[3]<1),int((1-bd[2])*H)-2*(bd[2]>0),int(bd[0]*W)+2*(bd[0]>0),int(bd[1]*W)-2*(bd[1]<1)  # 위는 늘 화면 끝까지 그린다(토끼 귀가 평평하게 잘리던 것, 2026-12-26). 화면 끝에서는 자르지 않는다(맨 아래 두 줄이 배경으로 남던 것)
     fe=np.ones((Y1-Y0,X1-X0),'float32');m=40;r_=np.linspace(0,1,m)
     if X0>4: fe[:,:m]*=r_
     if X1<W-4: fe[:,-m:]*=r_[::-1]
