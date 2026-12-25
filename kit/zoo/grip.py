@@ -84,3 +84,18 @@ def apart(N,tol=.03,one=None):
 def plant(N,v,hop):
     """발은 바닥에 붙는다. 뛸 때만 뛴 만큼 뜬다"""
     G=np.array(N.g.root.matrix_world);z=v@G[2,:3]+G[2,3];N.g.root.location.z+=(-5.2+hop*G[2,2]-z.min())/N.sz.matrix_world.to_scale().z;bpy.context.view_layer.update()
+def face(N,tol=.05):
+    """손이 얼굴 속으로 파고들지 않고 털에 닿기만 한다. 움직였으면 True"""
+    from mathutils.bvhtree import BVHTree
+    if not hasattr(N,'hbv'):
+        o=max(meshes(N.hd),key=lambda o:(len(o.data.vertices) if o.name.startswith(('head','hd','face')) else 0) or len(o.data.vertices)/1e6);a=np.empty(len(o.data.vertices)*3,'f');o.data.vertices.foreach_get('co',a);v=(np.c_[a.reshape(-1,3),np.ones(len(a)//3)]@(np.linalg.inv(np.array(N.hd.matrix_world))@np.array(o.matrix_world)).T)[:,:3];N.hbv=BVHTree.FromPolygons([tuple(x) for x in v],[tuple(p.vertices) for p in o.data.polygons])
+    H=np.array(N.hd.matrix_world);Hi=np.linalg.inv(H);mv=False
+    for i in (0,1):
+        for _ in range(3):
+            P=(np.c_[N.hsv[i][::4],np.ones(len(N.hsv[i][::4]))]@(Hi@np.array(N.hobj(i).matrix_world)).T)[:,:3];b=(0,None)
+            for p in P:
+                c,n,j,r=N.hbv.find_nearest(Vector(p))
+                if c is not None and r<.6 and (Vector(p)-c).dot(n)<0 and r>b[0]: b=(r,n)
+            if b[0]<=tol: break
+            n=b[1].copy();n.y=min(n.y,-.25);n.normalize();o=N.hobj(i);m=o.matrix_world.copy();m.translation=m.translation+(Matrix(H).to_3x3()@n)*(b[0]-tol*.6);o.matrix_world=m;mv=True;bpy.context.view_layer.update()
+    return mv

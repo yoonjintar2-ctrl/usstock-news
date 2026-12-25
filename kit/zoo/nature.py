@@ -69,7 +69,7 @@ class Body:
     def color(s,P):                                            # 긴 털은 스스로 그늘져 칙칙해지므로 얼굴 색에 맞춰 밝힌다
         c=np.clip(s.color0(P),0,1);k=s.nm;lk=ss(.62,1.0,s.length(P)/s.p['fur'])[:,None]
         if k in('fox','tiger','deer'): o=ss(.15,.45,c[:,0]-c[:,2])[:,None]*lk;c=c*(1+o*(np.array(dict(fox=(1.35,.92,1.),tiger=(1.25,.95,1.),deer=(1.12,1.02,1.))[k])-1))
-        if k in('dog','rabbit'): c=c*(1-lk)+c**.35*lk
+        if k in('dog','rabbit'): c=c*(1-.55-.45*lk)+c**.35*(.55+.45*lk)
         w=ss(.55,.8,c.min(1))[:,None];return np.clip(c*(1+.06*w*lk),0,.985)
     def color0(s,P):
         nm=s.nm;t,a,l=s.parts(P);p=s.p;Q=np.c_[np.abs(P[:,0]),P[:,1:]];z=P[:,2];n1=noise(P,2.6,3);n2=noise(P,7,4);sa=(Q-s.S)@s.u;arm=(a<t-.02)&(sa>.05);leg=(l<t-.02)&(z<p['cz']+.5);fr=ss(.05,-.35,P[:,1]);TL=s.TL
@@ -147,7 +147,8 @@ class Natural:
     def hobj(s,i): return s.hs[i]
     def settle(s,q,J,one):                                     # 손끼리·몸에 안 겹칠 때까지 자리 다시 잡기
         for _ in range(4):
-            if not grip.apart(s,.06,one): return J
+            f_=not q.get('prop') and grip.face(s)
+            if not grip.apart(s,.06,one) and not f_: return J
             J=s.J=s.joints(q)
         grip.apart(s,.06,one);return J
     def elbow(s,S1,d,L,sd,up):
