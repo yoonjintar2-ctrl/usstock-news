@@ -41,7 +41,7 @@ def run(nm,acts=None,wear=None,q=.06):
             if e:
                 v=grip.verts(e[0]);r['물건얼굴']=depth(hb,(np.c_[v[::7],np.ones(len(v[::7]))]@Hi.T)[:,:3]);gp=[]
                 for i in (0,1):
-                    c=(np.array(g.hobj(i).matrix_world)@np.array([0,g.hm[i][0]*.8,g.hm[i][1],1]))[:3];b=bvh(max(grip.meshes(e[0]),key=lambda o:len(o.data.vertices)),max(grip.meshes(e[0]),key=lambda o:len(o.data.vertices)).matrix_world);gp.append(b.find_nearest(Vector(c))[3]/S)
+                    c=(np.array(g.hobj(i).matrix_world)@np.array([0,g.hm[i][0]*.8,g.hm[i][1],1]))[:3];gp.append(min(bvh(m_,m_.matrix_world).find_nearest(Vector(c))[3] for m_ in grip.meshes(e[0]))/S)
                 r['쥠']=(max if qq['prop'][0] in('phone','cup','money') else min)(gp) if qq['gk']>.99 else 0
             for k,x in r.items():
                 if x>R[k][0]: R[k]=(float(x),f)

@@ -155,7 +155,7 @@ class Natural:
         for i,sd in ((0,-1),(1,1)):
             f=np.array([sd,1,1]);H=(R@np.array(s.hobj(i).matrix_world));w=ub(H[:3,3]);S=B.S*f;up=float(ss(p['sz']-.5,p['sz']+.6,w[2]));sh=np.array([0,-.03,.16])*up+np.array([-sd*.06,-.06,0])*float(ss(.45,.0,w[0]*sd));S1=S+sh;d=w-S1;L=np.linalg.norm(d);
             w0=w.copy();cx_=p['ra'][2]*1.18
-            if .03<sd*w[0]<cx_: w[0]=sd*cx_                  # 두 앞발이 겹치지 않게
+            if hx_==1 and .03<sd*w[0]<cx_: w[0]=sd*cx_                  # 두 앞발이 겹치지 않게
             for _ in range(5):
                 h_=.03;ds=B.parts(np.array([w,w+[h_,0,0],w+[0,h_,0]]))[0]
                 if ds[0]>p['ra'][2]*.72: break
