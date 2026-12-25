@@ -117,10 +117,11 @@ def clean(t):
     return say_en(t)
 
 
-def tts(text, vid, model, emo='normal', tempo=1.0, fmt='wav'):
+def tts(text, vid, model, emo='normal', tempo=1.0, fmt='wav', prev=None, nxt=None, seed=None, inten=1.0):
     body = {'voice_id': vid, 'text': text, 'model': model, 'language': 'kor',
-            'prompt': {'emotion_preset': emo, 'emotion_intensity': 1.0},
+            'prompt': dict(emotion_type='smart', **({'previous_text': prev[-1500:]} if prev else {}), **({'next_text': nxt[:1500]} if nxt else {})) if emo == 'smart' else {'emotion_type': 'preset', 'emotion_preset': emo, 'emotion_intensity': inten},
             'output': {'volume': 100, 'audio_pitch': 0, 'audio_tempo': tempo, 'audio_format': fmt}}
+    if seed is not None: body['seed'] = int(seed)
     for k in range(5):
         r = requests.post(API + '/v1/text-to-speech', headers={**H, 'Content-Type': 'application/json'}, json=body, timeout=120)
         if r.status_code == 200 and len(r.content) > 2000:
@@ -160,7 +161,7 @@ def run(job):
         t = clean(it['text']); chars += len(t)
         p = os.path.join(od, it['id'] + '.wav')
         if not os.path.exists(p):
-            open(p, 'wb').write(to24k(tts(t, vid, model, tc.get('emotion', 'normal'), tc.get('tempo', 1.0))))
+            q = {**tc, **it.get('tc', {})}; open(p, 'wb').write(to24k(tts(t, vid, model, q.get('emotion', 'normal'), q.get('tempo', 1.0), prev=it.get('prev'), nxt=it.get('next'), seed=q.get('seed'), inten=q.get('intensity', 1.0))))
         print(f'{name}/{it["id"]} ok', flush=True)
     open(os.path.join(od, 'DONE'), 'w').write(time.strftime('%H:%M:%S'))
     zp = os.path.join(ROOT, 'out', name + '.zip')
