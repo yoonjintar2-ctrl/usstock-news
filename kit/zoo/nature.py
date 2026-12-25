@@ -140,13 +140,18 @@ class Natural:
         st=[o]
         while st: x=st.pop();x.hide_render=True;st+=list(x.children)
     def hobj(s,i): return s.hs[i]
+    def settle(s,q,J,one):                                     # 손끼리·몸에 안 겹칠 때까지 자리 다시 잡기
+        for _ in range(4):
+            if not grip.apart(s,.06,one): return J
+            J=s.J=s.joints(q)
+        grip.apart(s,.06,one);return J
     def elbow(s,S1,d,L,sd,up):
         l=s.B.L1*max(1.,L/(s.B.aL*.995));hh=math.sqrt(max(1e-4,l*l-(L/2)**2));pole=np.array([sd*.75,.55,-.55+.3*up]);pole-=d*(pole@d);pole/=np.linalg.norm(pole);return S1+d*L/2+pole*hh,l
     def joints(s,q):
         g,B,p=s.g,s.B,s.B.p;R=np.linalg.inv(np.array(g.root.matrix_world));par=R@np.array(g.neck.parent.matrix_world);bR=par[:3,:3];ax,an=aa(bR);piv=np.array([0,.08,p['cz']+.35])
         J=dict(breath=.020*q.get('breath',0),bend=dict(p=piv,r=(ax,an)));ub=lambda x:piv+rm(ax,-an)@(np.asarray(x)-piv)
         nm_=np.array(Euler(g.neck.rotation_euler).to_matrix());na,nn=aa(nm_);J['neck']=dict(p=np.array([0,.05,p['nz']]),r=(na,nn*.75),t=np.array([q.get('hx',0),0,q.get('hz',0)*.6]))
-        J['arm']=[];J['leg']=[]
+        J['arm']=[];J['leg']=[];hx_=.12 if q.get('prop') and q['prop'][0] in('phone','cup','money') else 1.
         for i,sd in ((0,-1),(1,1)):
             f=np.array([sd,1,1]);H=(R@np.array(s.hobj(i).matrix_world));w=ub(H[:3,3]);S=B.S*f;up=float(ss(p['sz']-.5,p['sz']+.6,w[2]));sh=np.array([0,-.03,.16])*up+np.array([-sd*.06,-.06,0])*float(ss(.45,.0,w[0]*sd));S1=S+sh;d=w-S1;L=np.linalg.norm(d);
             w0=w.copy();cx_=p['ra'][2]*1.18
@@ -160,7 +165,13 @@ class Natural:
                 if L>B.aL*1.05: w=S1+d*(B.aL*1.05/L);d=w-S1;L=B.aL*1.05
                 e=s.elbow(S1,d/L,L,sd,up)[0];pt=e+(w-e)*np.linspace(.15,.95,9)[:,None];dd=B.parts(pt)[0]-p['ra'][1]*.62;j=int(dd.argmin())
                 if dd[j]>=-.01: break
-                h_=.03;x=pt[j];g3=B.parts(np.array([x+[h_,0,0],x+[0,h_,0],x+[0,0,h_]]))[0]-B.parts(x[None])[0];g3=np.array([g3[0],min(g3[1],-.4*h_),.3*g3[2]]);w=w-g3/np.linalg.norm(g3)*dd[j]*1.15
+                h_=.03;x=pt[j];g3=B.parts(np.array([x+[h_,0,0],x+[0,h_,0],x+[0,0,h_]]))[0]-B.parts(x[None])[0];g3=np.array([g3[0]*hx_,min(g3[1],-.4*h_),.3*g3[2]]);w=w-g3/np.linalg.norm(g3)*dd[j]*1.15
+            if hasattr(s,'hsv'):                                   # 손끝까지 몸통 밖으로
+                ov=((s.hsv[i][::4]@(R@np.array(s.hobj(i).matrix_world))[:3,:3].T)@rm(ax,-an).T)
+                for _ in range(3):
+                    pt=w+ov;dd=B.parts(pt)[0];j=int(dd.argmin())
+                    if dd[j]>-.05: break
+                    h_=.03;x=pt[j];g3=B.parts(np.array([x+[h_,0,0],x+[0,h_,0],x+[0,0,h_]]))[0]-dd[j];g3=np.array([g3[0]*hx_,g3[1] if hx_==1 else min(g3[1],-.4*h_),g3[2]*.3]);w=w-g3/(np.linalg.norm(g3)+1e-9)*(dd[j]+.03)
             d=w-S1;L=np.linalg.norm(d);mv=np.linalg.norm(w-w0)>.004
             if mv or L>B.aL*1.06:                                   # 안 닿으면 손을 닿는 곳으로
                 l_=min(L,B.aL*1.06);w=S1+d*(l_/L);d=w-S1;L=l_;M=s.hobj(i).matrix_world.copy();M.translation=Vector((np.array(g.root.matrix_world)@np.r_[piv+rm(ax,an)@(w-piv),1])[:3]);s.hobj(i).matrix_world=M
@@ -169,6 +180,6 @@ class Natural:
             a1,n1=between((B.K-B.H)*f,K1-H0);Rh=rm(a1,n1);a2,n2=between((B.A-B.K)*f,Rh.T@(H0+dn*Lq-K1));RK=Rh@rm(a2,n2);fo=rm((1,0,0),rx*.55-(.55*max(0,lz) if rx>0 else 0));a3,n3=aa(RK.T@fo);J['leg'].append(dict(h=(a1,n1),k=(a2,n2),a=(a3,n3)))
         return J
     def pose(s,q,T=0.,dt=1/24):
-        g,B=s.g,s.B;g.pose(q,T=T,dt=dt);bpy.context.view_layer.update();grip.hold(s,q);bpy.context.view_layer.update();grip.limit(s,T,dt);(None if q.get('prop') else grip.apart(s));J=s.J=s.joints(q);bpy.context.view_layer.update();(None if q.get('prop') or not grip.apart(s,.08) else s.__dict__.update(J=s.joints(q)));J=s.J;bpy.context.view_layer.update();grip.wrist(s,J,70 if q.get('prop') else 58);vv=B.skin(s.v,s.wv,J);setv(s.o,vv);grip.plant(s,vv,max(0.,q.get('z',0)));P=B.skin(s.fur.P,s.wf,J)
+        g,B=s.g,s.B;g.pose(q,T=T,dt=dt);bpy.context.view_layer.update();grip.hold(s,q);bpy.context.view_layer.update();grip.limit(s,T,dt);pr=q.get('prop');one=pr[1] if pr else None;two=pr and pr[0] in('phone','cup','money');(None if two else grip.apart(s,one=one));J=s.J=s.joints(q);bpy.context.view_layer.update();J=s.settle(q,J,one) if not two else J;bpy.context.view_layer.update();grip.wrist(s,J,70 if q.get('prop') else 58);vv=B.skin(s.v,s.wv,J);setv(s.o,vv);grip.plant(s,vv,max(0.,q.get('z',0)));P=B.skin(s.fur.P,s.wf,J)
         tip=B.skin(s.fur.P[:,None]+s.fur.D,s.wf,J)-P[:,None];s.fur.update(P,lambda D:tip,np.array(g.root.matrix_world),T=T,dt=dt,wind=q.get('wind',.012))
         for c in s.cl: c.pose(J,T,dt)

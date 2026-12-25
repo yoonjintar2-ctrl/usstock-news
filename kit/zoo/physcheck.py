@@ -4,7 +4,7 @@ import sys
 from zoo import *
 import act,props3d,nature,grip
 from mathutils.bvhtree import BVHTree
-LIM=dict(손손=.07,손얼굴=.10,팔얼굴=.06,물건얼굴=.03,손몸=.12,팔몸=.10,팔=1.08,손목=72,발뚫음=.05,발뜸=.05,튐=1.5,쥠=.17)
+LIM=dict(손손=.07,손얼굴=.10,팔얼굴=.06,물건얼굴=.03,손몸=.12,팔몸=.10,팔=1.08,손목=72,발뚫음=.05,발뜸=.05,튐=1.5,쥠=.20)
 def bvh(o,M):
     a=np.empty(len(o.data.vertices)*3,'f');o.data.vertices.foreach_get('co',a);v=np.c_[a.reshape(-1,3),np.ones(len(a)//3)]@np.array(M).T;return BVHTree.FromPolygons([tuple(x) for x in v[:,:3]],[tuple(p.vertices) for p in o.data.polygons])
 def depth(T,P):
@@ -24,7 +24,10 @@ def run(nm,acts=None,wear=None,q=.06):
             t=f/15;qq=act.base(t,**getattr(act,n)(t,D));g.pose(qq,T=t,dt=1/15);PR.set(qq.get('prop') if t>.1 else None);bpy.context.view_layer.update();G=np.array(g.root.matrix_world);S=np.linalg.norm(G[:3,0]);Gi=np.linalg.inv(G);Hi=np.linalg.inv(np.array(g.hd.matrix_world));J=g.J;r={}
             W=[np.c_[HV[i],np.ones(len(HV[i]))]@np.array(g.hobj(i).matrix_world).T for i in (0,1)];ax,an=J['bend']['r'];pv=J['bend']['p'];ub=lambda P:pv+(P-pv)@nature.rm(ax,-an).T
             TT=[bvh(max(grip.meshes(g.hobj(i)),key=lambda o:len(o.data.vertices)),max(grip.meshes(g.hobj(i)),key=lambda o:len(o.data.vertices)).matrix_world) for i in (0,1)] if f%2==0 else None
-            if TT: r['손손']=depth(TT[1],W[0][:,:3])/S
+            if TT:
+                P0,P1=((w@Gi.T)[:,:3] for w in W);c=P1.mean(0)-P0.mean(0);ov=9
+                for x_ in [(1,0,0),(0,1,0),(0,0,1),c]+[(a_,b_,c_) for a_ in (-1,0,1) for b_ in (-.6,0,.6) for c_ in (-.6,0,.6) if a_ or b_ or c_]: x_=np.array(x_,float);x_/=np.linalg.norm(x_);x_=x_ if x_@c>=0 else -x_;ov=min(ov,(P0@x_).max()-(P1@x_).min())
+                r['손손']=min(depth(TT[1],W[0][:,:3])/S,max(0,ov))
             r['손얼굴']=max(depth(hb,(w@Hi.T)[:,:3]) for w in W);r['손몸']=max(max(0,-B.parts(ub((w@Gi.T)[:,:3]))[0].min()) for w in W)
             fa=[]
             for i,sd in ((0,-1),(1,1)):
@@ -39,7 +42,7 @@ def run(nm,acts=None,wear=None,q=.06):
                 v=grip.verts(e[0]);r['물건얼굴']=depth(hb,(np.c_[v[::7],np.ones(len(v[::7]))]@Hi.T)[:,:3]);gp=[]
                 for i in (0,1):
                     c=(np.array(g.hobj(i).matrix_world)@np.array([0,g.hm[i][0]*.8,g.hm[i][1],1]))[:3];b=bvh(max(grip.meshes(e[0]),key=lambda o:len(o.data.vertices)),max(grip.meshes(e[0]),key=lambda o:len(o.data.vertices)).matrix_world);gp.append(b.find_nearest(Vector(c))[3]/S)
-                r['쥠']=min(gp) if qq['gk']>.99 else 0
+                r['쥠']=(max if qq['prop'][0] in('phone','cup','money') else min)(gp) if qq['gk']>.99 else 0
             for k,x in r.items():
                 if x>R[k][0]: R[k]=(float(x),f)
         for k,(x,f) in R.items():

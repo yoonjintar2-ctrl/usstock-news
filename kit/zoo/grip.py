@@ -20,6 +20,12 @@ def blend(N,i,M,k):
 def put(N,i,c,n,f,gap,k):
     """손바닥을 c 에서 gap 만큼 떨어진 면에 댄다. n 손바닥이 보는 쪽, f 손끝 쪽"""
     S=N.hobj(i).matrix_world.to_scale().x;t,zc=N.hm[i];R=frame(n,-f);p=c-R.col[1]*(gap+t*S*.80)-R.col[2]*(zc*S);blend(N,i,Matrix.LocRotScale(p,R.to_quaternion(),(1,1,1)),k)
+def reach(N,c):
+    """두 손이 편하게 닿는 가슴 앞자리로"""
+    G=N.g.root.matrix_world;l=G.inverted()@c;B=N.B;z=max(l.z,B.S[2]-.30*B.aL);x=np.array([0,l.y-B.S[1],z-B.S[2]]);n=np.linalg.norm(x);m=.74*B.aL
+    if n>m: x*=m/n
+    y=B.S[1]+x[1];z=B.S[2]+x[2];f=-1.6
+    ys=np.linspace(-1.7,0,60);d=B.parts(np.c_[0*ys,ys,0*ys+z])[0];s_=ys[int(np.argmax(d<=0))] if (d<=0).any() else 0;y=min(y,s_-.38);return G@Vector((l.x,y,z))
 def hold(N,q):
     p=q.get('prop');N.pm=None;N.tg=None
     if not p: return
@@ -28,10 +34,10 @@ def hold(N,q):
         H=N.hd.matrix_world;hv=N.g.hv;zt=N.ear_z;b=hv[(np.abs(hv[:,2]-zt)<.16)&(np.abs(hv[:,1]+.25)<.22)];x=np.percentile(np.abs(b[:,0]),95) if len(b) else .9;Rh=H.to_quaternion();Sh=H.to_scale().x
         n=Rh@Vector((-sd,.62,.05));u=Rh@Vector((sd*.16,.30,1));M=frame(n,u);c=H@Vector((sd*(x+N.cheek),-.34,zt));put(N,i,c,M.col[1],M.col[2]+M.col[0]*(-sd)*.35,.05*s,k);N.tg=(i,N.hobj(i).matrix_world.translation.copy(),Rh@Vector((sd,-.25,0)),S)
     elif kind=='phone':                                  # 두 손으로 받쳐 들고 화면 보기
-        c=(h[0]+h[1])/2;e=N.hd.matrix_world@Vector((0,-.6,-.1));n=(e-c).normalized()+Rg@Vector((0,.5,0));M=frame(n,Rg@Vector((0,0,1)))
+        c=reach(N,(h[0]+h[1])/2);e=N.hd.matrix_world@Vector((0,-.6,-.1));n=(e-c).normalized()+Rg@Vector((0,.5,0));M=frame(n,Rg@Vector((0,0,1)))
         for j,d in ((0,-1),(1,1)): put(N,j,c+M.col[0]*(-d if (M.col[0]@(Rg@Vector((1,0,0))))<0 else d)*.27*s-M.col[2]*.16*s,M.col[1],M.col[2]+(Rg@Vector((-d*.45,0,0))),.05*s,k)
     else:                                                # 양옆에서 손바닥으로 잡기(찻잔·지폐), 김밥은 한 손
-        r=dict(cup=.235,money=.40,kimbap=.200)[kind]*s;two=kind!='kimbap';c=(h[0]+h[1])/2+Rg@Vector((0,-.10*S,.10*S)) if two else h[i]+Rg@Vector((-sd*.15*S,-.28*S,.18*S));tl=dict(cup=0,money=-.35,kimbap=.25)[kind];M=(Rg.to_matrix()@Euler((tl,0,0) if kind!='kimbap' else (0,0,tl)).to_matrix())
+        r=dict(cup=.235,money=.40,kimbap=.200)[kind]*s;two=kind!='kimbap';c=reach(N,(h[0]+h[1])/2+Rg@Vector((0,-.10*S,.10*S))) if two else h[i]+Rg@Vector((-sd*.15*S,-.28*S,.18*S));tl=dict(cup=0,money=-.35,kimbap=.25)[kind];M=(Rg.to_matrix()@Euler((tl,0,0) if kind!='kimbap' else (0,0,tl)).to_matrix())
         for j,d in (((0,-1),(1,1)) if two else ((i,sd),)): put(N,j,c,Rg@Vector((-d,.10,0)),Rg@Vector((-d*.12,-1,.45)),r,k)
     N.pm=(i,N.hobj(i).matrix_world.inverted()@(Matrix.Translation(c)@M.to_4x4()@Matrix.Scale(s,4)) if k>.999 else None,c,M,s)
 def prop_matrix(N):
@@ -60,7 +66,7 @@ def limit(N,T,dt,vmax=14.):
     if getattr(N,'tg',None):                                  # 전화기를 올릴 때 볼을 긁지 않게 바깥으로 돌아 올린다
         i,t,d,S=N.tg;o=N.hobj(i);m=o.matrix_world.copy();m.translation=m.translation+d*min(.5,.55*(m.translation-t).length/S)*S;o.matrix_world=m
     N._lm=(T,now);bpy.context.view_layer.update()
-def apart(N,tol=.03):
+def apart(N,tol=.03,one=None):
     """두 손은 겹치지 않고 맞닿기만 한다"""
     if not hasattr(N,'hsv'): N.hsv=[(lambda v:v[::max(1,len(v)//300)])(verts(N.hobj(i),N.hobj(i))) for i in (0,1)]
     G=N.g.root.matrix_world;Gi=np.linalg.inv(np.array(G))
@@ -72,7 +78,7 @@ def apart(N,tol=.03):
         ov,a=best[1:]
         if ov<=tol: return _>0
         a=a if a[0]>=0 or abs(a[0])<.3 else -a
-        for i,k in ((0,-.5),(1,.5)): o=N.hobj(i);m=o.matrix_world.copy();m.translation=m.translation+(G.to_3x3()@Vector(a*(ov-tol)*k));o.matrix_world=m
+        for i,k in (((0,-.5),(1,.5)) if one is None else (((1,1.),) if one==0 else ((0,-1.),))): o=N.hobj(i);m=o.matrix_world.copy();m.translation=m.translation+(G.to_3x3()@Vector(a*(ov-tol)*k));o.matrix_world=m
         bpy.context.view_layer.update()
     return True
 def plant(N,v,hop):
