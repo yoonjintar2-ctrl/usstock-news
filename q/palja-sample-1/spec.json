@@ -1,0 +1,529 @@
+{
+ "date": "2026-12-25",
+ "vid": "paljasample1",
+ "title": "한밤중 남편 방에서 여자 목소리가 났습니다, 각방 쓴 지 10년 만에 #시니어사연 #부부 #각방",
+ "tags": [
+  "시니어사연",
+  "부부 이야기",
+  "각방",
+  "황혼부부",
+  "시니어드라마"
+ ],
+ "description": "각방 쓴 지 10년. 한밤중 남편 방에서 들려온 여자 목소리의 정체는?\n\n여러분 같으면 붙잡아요, 보내 버려요? 댓글로 살짝 알려 주세요.\n\n※ 웃자고 지어낸 이야기입니다. AI 그림과 음성으로 만든 영상입니다.\n\n#시니어사연 #부부 #각방",
+ "bgm": "kalimba",
+ "note": "※ 웃자고 지어낸 이야기예요",
+ "thumb": {
+  "style": "photo",
+  "film": 0,
+  "at": 2.0,
+  "top": "한밤중 남편 방에서",
+  "big": "여자 목소리",
+  "small": "각방 쓴 지 10년"
+ },
+ "scenes": [
+  {
+   "style": "photo",
+   "small": "각방 쓴 지 10년",
+   "big": "한밤중 그 소리",
+   "lines": [
+    [
+     "방을 따로 쓴 지|벌써 10년.",
+     "방을 따로 쓴 지,|벌써 십 년."
+    ],
+    [
+     "한밤중에 남편 방에서|여자 목소리가|났어요.",
+     "한밤중에 남편 방에서|여자 목소리가|났어요."
+    ]
+   ],
+   "shots": [
+    {
+     "line": 0,
+     "z": [
+      1.0,
+      1.04
+     ],
+     "snd": "sting",
+     "set": "hall",
+     "frame": "full",
+     "cast": [
+      {
+       "c": "magpie",
+       "wear": "rollers+vest",
+       "a": "gasp",
+       "x": 0
+      }
+     ]
+    },
+    {
+     "line": 1,
+     "z": [
+      1.0,
+      1.04
+     ],
+     "set": "hall",
+     "frame": "close",
+     "cast": [
+      {
+       "c": "magpie",
+       "wear": "rollers+vest",
+       "a": "listen",
+       "x": 0.02
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "photo",
+   "small": "코 골아서 내쫓은 양반",
+   "big": "누구랑 통화해?",
+   "lines": [
+    [
+     "코를 너무 골아서|딴 방으로 보낸 남편인데,",
+     "코를 너무 골아서,|딴 방으로 보낸 남편인데,"
+    ],
+    [
+     "이 한밤중에|누구랑 통화를 하나|싶더래요.",
+     "이 한밤중에,|누구랑 통화를 하나|싶더래요."
+    ]
+   ],
+   "shots": [
+    {
+     "line": 0,
+     "z": [
+      1.0,
+      1.04
+     ],
+     "set": "hall",
+     "frame": "mid",
+     "cast": [
+      {
+       "c": "magpie",
+       "wear": "rollers+vest",
+       "a": "scold",
+       "x": -0.04
+      }
+     ]
+    },
+    {
+     "line": 1,
+     "z": [
+      1.0,
+      1.04
+     ],
+     "set": "hall",
+     "frame": "close",
+     "cast": [
+      {
+       "c": "magpie",
+       "wear": "rollers+vest",
+       "a": "think",
+       "x": 0.03
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "photo",
+   "small": "살금살금 방문 앞",
+   "big": "남편이 웃는다",
+   "lines": [
+    [
+     "그래서 발소리를 죽이고|방문 앞까지|갔더니,",
+     "그래서 발소리를 죽이고,|방문 앞까지|갔더니,"
+    ],
+    [
+     "글쎄, 남편이|혼자 좋다고|웃고 있는 거예요.",
+     "글쎄, 남편이|혼자 좋다고|웃고 있는 거예요."
+    ]
+   ],
+   "shots": [
+    {
+     "line": 0,
+     "z": [
+      1.0,
+      1.04
+     ],
+     "snd": "tip",
+     "set": "hall",
+     "frame": "full",
+     "cast": [
+      {
+       "c": "magpie",
+       "wear": "rollers+vest",
+       "a": "sneak",
+       "x": -0.28,
+       "dx": 0.12,
+       "turn": 20
+      }
+     ]
+    },
+    {
+     "line": 1,
+     "z": [
+      1.0,
+      1.04
+     ],
+     "set": "room",
+     "frame": "mid",
+     "cast": [
+      {
+       "c": "tiger",
+       "wear": "pajama",
+       "a": "phonelaugh",
+       "x": -0.04,
+       "y": -0.42
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "style": "photo",
+   "small": "아내가 문을 벌컥",
+   "big": "지금 누구야!",
+   "lines": [
+    [
+     "지금 누구야!",
+     "지금 누구야!"
+    ],
+    [
+     "남편이 깜짝 놀라서|휴대폰을 숨겼어요.",
+     "남편이 깜짝 놀라서,|휴대폰을 숨겼어요."
+    ]
+   ],
+   "shots": [
+    {
+     "line": 0,
+     "z": [
+      1.0,
+      1.04
+     ],
+     "shake": 1,
+     "set": "hall",
+     "frame": "close",
+     "cast": [
+      {
+       "c": "magpie",
+       "wear": "rollers+vest",
+       "a": "scold",
+       "x": 0
+      }
+     ]
+    },
+    {
+     "line": 1,
+     "z": [
+      1.0,
+      1.04
+     ],
+     "snd": "sting",
+     "set": "room",
+     "frame": "mid",
+     "cast": [
+      {
+       "c": "tiger",
+       "wear": "pajama",
+       "a": "shock",
+       "x": 0,
+       "y": -0.42
+      }
+     ]
+    }
+   ],
+   "who": {
+    "0": "아내"
+   }
+  },
+  {
+   "style": "photo",
+   "small": "휴대폰을 뺏어서",
+   "big": "들어 보니…",
+   "lines": [
+    [
+     "그런데 휴대폰을|뺏어서 들어 보니,",
+     "그런데 휴대폰을|뺏어서 들어 보니,"
+    ],
+    [
+     "오빠, 내일은|둘이서만|산에 가요.",
+     "오빠, 내일은|둘이서만|산에 가요."
+    ],
+    [
+     "같은 등산 모임,|그 여자였어요.",
+     "같은 등산 모임,|그 여자였어요."
+    ]
+   ],
+   "shots": [
+    {
+     "line": 0,
+     "z": [
+      1.0,
+      1.04
+     ],
+     "set": "room",
+     "frame": "full",
+     "cast": [
+      {
+       "c": "tiger",
+       "wear": "pajama",
+       "a": "nervous",
+       "x": -0.33,
+       "turn": 16,
+       "y": -0.42
+      },
+      {
+       "c": "magpie",
+       "wear": "rollers+vest",
+       "a": "phone",
+       "x": 0.34,
+       "y": -0.47,
+       "turn": -8
+      }
+     ]
+    },
+    {
+     "line": 1,
+     "z": [
+      1.0,
+      1.04
+     ],
+     "snd": "sting",
+     "set": "room",
+     "frame": "close",
+     "cast": [
+      {
+       "c": "magpie",
+       "wear": "rollers+vest",
+       "a": "gasp",
+       "x": 0.05,
+       "y": -0.47
+      }
+     ]
+    },
+    {
+     "line": 2,
+     "z": [
+      1.0,
+      1.04
+     ],
+     "set": "room",
+     "frame": "mid",
+     "cast": [
+      {
+       "c": "magpie",
+       "wear": "rollers+vest",
+       "a": "text",
+       "x": 0,
+       "y": -0.47
+      }
+     ]
+    }
+   ],
+   "who": {
+    "1": "그 여자"
+   }
+  },
+  {
+   "style": "photo",
+   "small": "딱 걸린 남편",
+   "big": "변명이 가관",
+   "lines": [
+    [
+     "남편이 얼굴이 빨개져서,|이러는 거예요.",
+     "남편이 얼굴이 빨개져서,|이러는 거예요."
+    ],
+    [
+     "그냥 산만|같이 타는 사이야.",
+     "그냥 산만|같이 타는 사이야."
+    ]
+   ],
+   "shots": [
+    {
+     "line": 0,
+     "z": [
+      1.0,
+      1.04
+     ],
+     "set": "room",
+     "frame": "full",
+     "cast": [
+      {
+       "c": "tiger",
+       "wear": "pajama",
+       "a": "sigh",
+       "x": -0.33,
+       "turn": 16,
+       "y": -0.42
+      },
+      {
+       "c": "magpie",
+       "wear": "rollers+vest",
+       "a": "glare",
+       "x": 0.34,
+       "y": -0.47,
+       "turn": -8
+      }
+     ]
+    },
+    {
+     "line": 1,
+     "z": [
+      1.0,
+      1.04
+     ],
+     "snd": "spark",
+     "set": "room",
+     "frame": "close",
+     "cast": [
+      {
+       "c": "tiger",
+       "wear": "pajama",
+       "a": "shytalk",
+       "x": 0.0,
+       "y": -0.42
+      }
+     ]
+    }
+   ],
+   "who": {
+    "1": "남편"
+   }
+  },
+  {
+   "style": "photo",
+   "small": "아내가 휴대폰을 들고",
+   "big": "직접 답장했다",
+   "lines": [
+    [
+     "그런데 아내가,|그 여자한테|답장을 보냈어요.",
+     "그런데 아내가,|그 여자한테|답장을 보냈어요."
+    ],
+    [
+     "내일 말고|지금 데려가요.|코 고는 것도 같이요.",
+     "내일 말고|지금 데려가요.|코 고는 것도 같이요."
+    ],
+    [
+     "남편은 요즘,|산에도 혼자 간대요.",
+     "남편은 요즘,|산에도 혼자 간대요."
+    ]
+   ],
+   "shots": [
+    {
+     "line": 0,
+     "z": [
+      1.0,
+      1.04
+     ],
+     "set": "room",
+     "frame": "full",
+     "cast": [
+      {
+       "c": "tiger",
+       "a": "nervous",
+       "x": -0.33,
+       "wear": "pajama",
+       "turn": 16,
+       "y": -0.42
+      },
+      {
+       "c": "magpie",
+       "a": "text",
+       "x": 0.34,
+       "wear": "rollers+vest",
+       "turn": -8,
+       "y": -0.47
+      }
+     ]
+    },
+    {
+     "line": 1,
+     "z": [
+      1.0,
+      1.04
+     ],
+     "snd": "sting",
+     "set": "room",
+     "frame": "close",
+     "cast": [
+      {
+       "c": "magpie",
+       "a": "glare",
+       "x": 0,
+       "wear": "rollers+vest",
+       "y": -0.47
+      }
+     ]
+    },
+    {
+     "line": 2,
+     "z": [
+      1.0,
+      1.04
+     ],
+     "snd": "fail",
+     "sat": 0.9,
+     "set": "hall",
+     "frame": "close",
+     "cast": [
+      {
+       "c": "magpie",
+       "wear": "rollers+vest",
+       "a": "shrug",
+       "x": 0
+      }
+     ]
+    }
+   ],
+   "who": {
+    "1": "아내"
+   }
+  },
+  {
+   "style": "photo",
+   "small": "여러분 같으면?",
+   "big": "붙잡아? 보내 버려?",
+   "lines": [
+    [
+     "여러분 같으면|붙잡아요,|그냥 보내 버려요?",
+     "여러분 같으면|붙잡아요,|그냥 보내 버려요?"
+    ]
+   ],
+   "shots": [
+    {
+     "line": 0,
+     "z": [
+      1.0,
+      1.04
+     ],
+     "set": "living",
+     "frame": "full",
+     "cast": [
+      {
+       "c": "tiger",
+       "a": "nervous",
+       "x": -0.33,
+       "wear": "pajama",
+       "turn": 16
+      },
+      {
+       "c": "magpie",
+       "a": "glare",
+       "x": 0.34,
+       "wear": "rollers+vest",
+       "turn": -8,
+       "y": -0.05
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "voice": {
+  "voice": "tc_65435f8ebcdf44d6ed8d5acb",
+  "model": "ssfm-v31",
+  "emotion": "toneup",
+  "tempo": 1.0
+ },
+ "film": 1
+}
