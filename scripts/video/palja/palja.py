@@ -91,6 +91,8 @@ def sfx(k):                                                               # 샷 
         o = np.zeros(int(1.5 * SR))
         for i, f in enumerate((392, 370, 349, 294)): d = .20 if i < 3 else .7; q = n(d); w = np.sin(2 * np.pi * f * q + (0 if i < 3 else 2.5 * np.sin(2 * np.pi * 6 * q))); x = .13 * (w + .4 * np.sin(4 * np.pi * f * q) + .2 * np.sin(6 * np.pi * f * q)) * np.minimum(1, q / .02) * np.minimum(1, (d - q) / .06); a = int(i * .23 * SR); o[a:a + len(x)] += x
         return o
+    if k == 'poot':
+        q = n(.55); f = 150 - 70 * q / .55 + 14 * np.sin(2 * np.pi * 9 * q); ph = 2 * np.pi * np.cumsum(f) / SR; x = np.tanh(3 * np.sin(ph)) * (.65 + .35 * np.sin(2 * np.pi * 31 * q)); return .34 * np.convolve(x, np.ones(24) / 24, 'same') * np.minimum(1, q / .015) * np.exp(-q / .30)
     if k in ('knock', 'tip'):
         o = np.zeros(int(1.6 * SR))
         for i in range(2 if k == 'knock' else 4): x = tone(190 if k == 'knock' else 330 + 60 * (i % 2), .12, .03, .5 if k == 'knock' else .16); a = int(i * (.17 if k == 'knock' else .36) * SR); o[a:a + len(x)] += x

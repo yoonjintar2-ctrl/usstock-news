@@ -124,11 +124,11 @@
      "cast": [
       {
        "c": "bear",
-       "a": "shock",
+       "a": "gasp",
        "x": -0.33,
        "wear": "pajama",
        "y": -0.42,
-       "turn": 16
+       "turn": 22
       },
       {
        "c": "rabbit",
@@ -136,7 +136,7 @@
        "x": 0.38,
        "wear": "pajama",
        "y": -0.47,
-       "turn": -12
+       "turn": -18
       }
      ]
     }
