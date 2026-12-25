@@ -1,0 +1,40 @@
+name: zoo-film
+# 소곤수첩 3D 촬영: video/palja/film/KEY.json 의 샷마다 한 작업. only 에 번호(쉼표)만 주면 그 샷만. test=1 이면 가운데 한 장만
+on:
+  workflow_dispatch:
+    inputs:
+      key: {required: true}
+      only: {default: 'all', required: true}
+      test: {default: '0', required: true}
+permissions: {contents: write}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {m: "${{ steps.p.outputs.m }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env: {K: "${{ inputs.key }}", O: "${{ inputs.only }}"}
+        run: |
+          python3 - <<'P' >> $GITHUB_OUTPUT
+          import os,re,json
+          k=os.environ['K'];assert re.fullmatch(r'[\w-]+',k);n=len(json.load(open(f'video/palja/film/{k}.json')));o=os.environ['O'];L=list(range(n)) if o=='all' else [int(x) for x in o.split(',')]
+          print('m='+json.dumps(L))
+          P
+  shot:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: {fail-fast: false, max-parallel: 17, matrix: {s: "${{ fromJson(needs.plan.outputs.m) }}"}}
+    env: {K: "${{ inputs.key }}", S: "${{ matrix.s }}", T: "${{ inputs.test }}", GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null
+          pip install -q bpy==5.2.3 numpy scipy scikit-image opencv-python-headless
+          gh release view zoo-film >/dev/null 2>&1 || gh release create zoo-film -t "소곤수첩 3D 촬영본" -n "샷별 영상" || true
+          cd kit/zoo; F=$(printf "%s_s%02d" $K $S)
+          if [ "$T" = 1 ]; then python3 film.py ../../video/palja/film/$K.json $S /tmp/o 16 17 > /tmp/log 2>&1 || true; grep -E "rror|초" /tmp/log | grep -v CUEW || true; cp /tmp/o/s*.jpg /tmp/$F.jpg; gh release upload zoo-film /tmp/$F.jpg --clobber
+          else python3 film.py ../../video/palja/film/$K.json $S /tmp/o > /tmp/log 2>&1 || true; grep -E "rror|초" /tmp/log | grep -v CUEW || true; ffmpeg -y -v error -framerate 15 -i /tmp/o/s$(printf "%02d" $S)_%04d.jpg -c:v libx264 -crf 11 -preset slow -pix_fmt yuv420p /tmp/$F.mp4; for i in 1 2 3; do gh release upload zoo-film /tmp/$F.mp4 --clobber && break; sleep 9; done; fi

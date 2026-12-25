@@ -1,0 +1,274 @@
+[
+ {
+  "set": "hall",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "magpie",
+    "wear": "rollers+vest",
+    "a": "gasp",
+    "x": 0
+   }
+  ],
+  "dur": 2.29
+ },
+ {
+  "set": "hall",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "magpie",
+    "wear": "rollers+vest",
+    "a": "listen",
+    "x": 0.02
+   }
+  ],
+  "dur": 4.46
+ },
+ {
+  "set": "hall",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "magpie",
+    "wear": "rollers+vest",
+    "a": "scold",
+    "x": -0.04
+   }
+  ],
+  "dur": 3.33
+ },
+ {
+  "set": "hall",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "magpie",
+    "wear": "rollers+vest",
+    "a": "think",
+    "x": 0.03
+   }
+  ],
+  "dur": 4.07
+ },
+ {
+  "set": "hall",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "magpie",
+    "wear": "rollers+vest",
+    "a": "sneak",
+    "x": -0.28,
+    "dx": 0.12,
+    "turn": 20
+   }
+  ],
+  "dur": 3.35
+ },
+ {
+  "set": "room",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "tiger",
+    "wear": "pajama",
+    "a": "phonelaugh",
+    "x": -0.04
+   }
+  ],
+  "dur": 4.0
+ },
+ {
+  "set": "hall",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "magpie",
+    "wear": "rollers+vest",
+    "a": "angry",
+    "x": 0
+   }
+  ],
+  "dur": 2.81
+ },
+ {
+  "set": "hall",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "magpie",
+    "wear": "rollers+vest",
+    "a": "scold",
+    "x": 0
+   }
+  ],
+  "dur": 1.94
+ },
+ {
+  "set": "room",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "tiger",
+    "wear": "pajama",
+    "a": "shock",
+    "x": 0
+   }
+  ],
+  "dur": 4.07
+ },
+ {
+  "set": "room",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "tiger",
+    "wear": "pajama",
+    "a": "nervous",
+    "x": -0.33,
+    "turn": 16
+   },
+   {
+    "c": "magpie",
+    "wear": "rollers+vest",
+    "a": "phone",
+    "x": 0.34,
+    "y": -0.05,
+    "turn": -8
+   }
+  ],
+  "dur": 2.55
+ },
+ {
+  "set": "room",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "magpie",
+    "wear": "rollers+vest",
+    "a": "gasp",
+    "x": 0.05
+   }
+  ],
+  "dur": 2.32
+ },
+ {
+  "set": "room",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "magpie",
+    "wear": "rollers+vest",
+    "a": "text",
+    "x": 0
+   }
+  ],
+  "dur": 4.09
+ },
+ {
+  "set": "room",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "tiger",
+    "wear": "pajama",
+    "a": "sigh",
+    "x": -0.33,
+    "turn": 16
+   },
+   {
+    "c": "magpie",
+    "wear": "rollers+vest",
+    "a": "glare",
+    "x": 0.34,
+    "y": -0.05,
+    "turn": -8
+   }
+  ],
+  "dur": 2.87
+ },
+ {
+  "set": "room",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "tiger",
+    "wear": "pajama",
+    "a": "shytalk",
+    "x": 0.0
+   }
+  ],
+  "dur": 3.23
+ },
+ {
+  "set": "room",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "tiger",
+    "wear": "pajama",
+    "a": "flutter",
+    "x": -0.33,
+    "turn": 16
+   },
+   {
+    "c": "magpie",
+    "wear": "rollers+vest",
+    "a": "flutter",
+    "x": 0.34,
+    "y": -0.05,
+    "turn": -8
+   }
+  ],
+  "dur": 4.65
+ },
+ {
+  "set": "hall",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "magpie",
+    "wear": "rollers+vest",
+    "a": "relief",
+    "x": 0
+   }
+  ],
+  "dur": 3.13
+ },
+ {
+  "set": "hall",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "magpie",
+    "wear": "rollers+vest",
+    "a": "shrug",
+    "x": 0
+   }
+  ],
+  "dur": 2.23
+ },
+ {
+  "set": "living",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "tiger",
+    "wear": "pajama",
+    "a": "talk",
+    "x": -0.33,
+    "turn": 16
+   },
+   {
+    "c": "magpie",
+    "wear": "rollers+vest",
+    "a": "happy",
+    "x": 0.34,
+    "y": -0.05,
+    "turn": -8
+   }
+  ],
+  "dur": 4.37
+ }
+]

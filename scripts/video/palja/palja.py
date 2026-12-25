@@ -60,6 +60,15 @@ for s in S:                                                              # 짧�
     for a in range(len(f) - 1):
         if f[a + 1][0] - f[a][1] < .45: f[a] = (f[a][0], f[a + 1][0], f[a][2])
     f[-1] = (f[-1][0], max(f[-1][1], s['t1']), f[-1][2]); s['cap'] = f
+if SP.get('film'):
+    n = 0
+    for s in S: s['fi'] = n; n += len(s['shots'])
+    if 'shots' in sys.argv:                                              # 촬영 목록: palja.py 대본 음성 결과 shots → video/palja/film/KEY.json
+        o = []
+        for s in S:
+            tb = [s['t0'] if i == 0 else s['ls'][p['line']][0][0] - .10 for i, p in enumerate(s['shots'])] + [min(s['t1'], TOT)]
+            for i, p in enumerate(s['shots']): o.append(dict({k: v for k, v in p.items() if k in ('set', 'frame', 'focus', 'zoom', 'cx', 'head', 'cast')}, dur=round(tb[i + 1] - tb[i] + .4, 2)))
+        os.makedirs(R + '/video/palja/film', exist_ok=True); json.dump(o, open(f"{R}/video/palja/film/{os.path.basename(SPEC)}", 'w'), ensure_ascii=False, indent=1); print('샷', len(o), '프레임', sum(round(x['dur'] * 15) + 1 for x in o)); sys.exit()
 print('길이', round(TOT, 1), '초 · 장면', len(S)); 
 if TOT > 59: sys.exit('!! 59초 초과')
 def tone(f, d, dec, v): n = int(d * SR); q = np.arange(n) / SR; return v * np.sin(2 * np.pi * f * q * (1 - .15 * q / d)) * np.exp(-q / dec)
@@ -236,7 +245,27 @@ def setimg(n, blur):
         if g is None: sys.exit('!! 무대 없음: ' + n)
         g = cv2.cvtColor(cv2.resize(g, (W, H), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB); IMG[k] = cv2.GaussianBlur(g, (0, 0), blur) if blur else g
     return IMG[k]
+FILM = os.path.join(R, 'video', 'palja', 'filmed'); FKEY = os.path.basename(SPEC)[:-5]
+def film(i, u):
+    """무대 안에서 직접 촬영한 샷(kit/zoo/film.py, releases/zoo-film). 최근 2개만 들고 있는다"""
+    k = ('film', i)
+    if k not in IMG:
+        f = f'{FILM}/{FKEY}_s{i:02d}.mp4'
+        if not os.path.exists(f): sys.exit('!! 촬영본 없음: ' + f)
+        old = [q for q in IMG if q[0] == 'film']; [IMG.pop(q) for q in old[:max(0, len(old) - 1)]]
+        c = cv2.VideoCapture(f); a = []
+        while True:
+            ok, x = c.read()
+            if not ok: break
+            a.append(cv2.imencode('.jpg', x, [1, 97])[1])
+        IMG[k] = a
+    a = IMG[k]; return cv2.cvtColor(cv2.imdecode(a[min(len(a) - 1, max(0, int(u * 15)))], 1), cv2.COLOR_BGR2RGB)
+def shottimes(s):
+    L = s['shots']; tb = [s['t0'] if i == 0 else s['ls'][p['line']][0][0] - .10 for i, p in enumerate(L)]; return tb + [min(s['t1'], TOT)]
 def shotdraw(s, T):
+    if s.get('fi') is not None:
+        L = s['shots']; tb = shottimes(s); i = max(k for k in range(len(L)) if tb[k] <= T + 1e-6 or k == 0); p = L[i]; u = seg(T, tb[i], tb[i + 1]); fr = film(s['fi'] + i, T - tb[i]); z0, z1 = p.get('z', (1, 1.04)); z = z0 + (z1 - z0) * (u * u * (3 - 2 * u)); a = T - tb[i]; sh = 14 * math.exp(-a * 5) if p.get('shake') else 0; cx, cy = p.get('ct', (.5, .45))
+        return cv2.warpAffine(fr, np.float32([[z, 0, cx * W * (1 - z) + sh * math.sin(a * 70)], [0, z, cy * H * (1 - z) + sh * math.cos(a * 61)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     L = s['shots']; tb = [s['t0'] if i == 0 else s['ls'][p['line']][0][0] - .10 for i, p in enumerate(L)]; i = max(k for k in range(len(L)) if tb[k] <= T + 1e-6 or k == 0); p = L[i]; b = tb[i]; e = tb[i + 1] if i + 1 < len(L) else min(s['t1'], TOT); u = seg(T, b, e); big = max([c['h'] for c in p.get('cast', [])] or [1000])
     fr = setimg(p['set'], round(max(0, (big - 1150) / 110), 1)).copy(); bz = 1 + max(0, big - 1100) / 1100 * .55                                                     # 가까이 잡을수록 배경도 커지고 흐려진다
     if bz > 1.01: M = np.float32([[bz, 0, W * .5 * (1 - bz)], [0, bz, H * .52 * (1 - bz)]]); fr = cv2.warpAffine(fr, M, (W, H), borderMode=cv2.BORDER_REPLICATE)
@@ -321,7 +350,7 @@ def frame(T):
     if m == 'ink': a = np.clip((e * 1.25 - NOI) / .12, 0, 1); a = cv2.merge([(a * 255).astype('uint8')] * 3); return cv2.add(cv2.multiply(b, a, scale=1 / 255), cv2.multiply(o, 255 - a, scale=1 / 255))
     z = 1 + .5 * e; M = cv2.getRotationMatrix2D((W / 2, H / 2), 0, z); return cv2.addWeighted(cv2.warpAffine(o, M, (W, H)), 1 - e, b, e, 0)
 def thumb(p):
-    q = SP['thumb']; st = q['style']; fr = propscene(dict(q, t0=-9, ls=[], disc=1), 0.) if q.get('props') else shade(shotdraw(dict(q, t0=0, t1=3, ls=[], shots=[q]), 1.1), st) if q.get('set') else shade(cv2.resize(art(q['img']), (W, H), interpolation=cv2.INTER_AREA), st); f = lambda t, z, c, n, b: layer(t, fit(t, lambda s: PF('Black', s), z, 960), c, n, b)
+    q = SP['thumb']; st = q['style']; fr = propscene(dict(q, t0=-9, ls=[], disc=1), 0.) if q.get('props') else shade(film(q['film'], q.get('at', 1.)), st) if q.get('film') is not None else shade(shotdraw(dict(q, t0=0, t1=3, ls=[], shots=[q]), 1.1), st) if q.get('set') else shade(cv2.resize(art(q['img']), (W, H), interpolation=cv2.INTER_AREA), st); f = lambda t, z, c, n, b: layer(t, fit(t, lambda s: PF('Black', s), z, 960), c, n, b)
     dk = C['ink'] if st == 'photo' else C['navy'] if st == 'pop' else C['teal']; paste(fr, f(q['top'], 130, C['white'], 14, dk), 540, 250); paste(fr, f(q['big'], 190, C['must'], 18, dk), 540, 440); paste(fr, f(q['small'], 150, C['white'], 18, C['red']), 540, 1560 if st in ('photo', 'pop') else 1655)
     Image.fromarray(fr).save(p, quality=92)
 if __name__ == '__main__':

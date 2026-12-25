@@ -25,10 +25,11 @@ def make(k):
         for (x,z),c,w in zip(((-.05,.04),(.05,.045),(.0,-.05),(-.07,-.04),(.07,-.03)),((.85,.55,.05),(.80,.22,.03),(.08,.30,.05),(.75,.20,.18),(.85,.75,.15)),(.05,.045,.05,.04,.04)): ob(box(w*1.5,.21,w*1.4,.012),mat('속',c,.5),e,(x,0,z))
     return e
 #            손 기준 위치(손끝 -z, 손바닥 +y), 회전
-AT=dict(phone=((0,.20,-.30),(0,0,0)),money=((0,.10,-.42),(0,0,0)),cup=((0,.20,-.36),(0,0,0)),kimbap=((0,.06,-.62),(0,0,0)))
+AT=dict(phone=((0,.33,-.30),(0,0,0)),money=((0,.10,-.42),(0,0,0)),cup=((0,.20,-.36),(0,0,0)),kimbap=((0,.06,-.62),(0,0,0)))
 class Props:
     def __init__(s,g): s.g=g;s.o={}
     def hand(s,i):
+        if hasattr(s.g,'hobj'): return s.g.hobj(i)
         if hasattr(s.g,'arms'): return s.g.arms[i][2]
         c=np.asarray(s.g.wg[i]['F'][1]);n=len(c);p=c[int(n*.80)];d=p-c[int(n*.55)];d=Vector(d/np.linalg.norm(d))      # 까치: 날개 끝 쪽
         h=s.o2=getattr(s,'o2',None) or [empty('wt',(0,0,0),s.g.root) for _ in range(2)];z=-d;y=Vector((0,1,0));x=y.cross(z).normalized();y=z.cross(x);h[i].matrix_basis=Matrix.Translation(Vector(p))@Matrix((x,y,z)).transposed().to_4x4();bpy.context.view_layer.update();return h[i]

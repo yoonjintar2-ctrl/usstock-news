@@ -5,6 +5,7 @@ from scipy.spatial import cKDTree
 from scipy.interpolate import CubicSpline
 from scipy.ndimage import gaussian_filter1d
 BKC=np.array([.0115,.0155,.028]);WHC=np.array([.90,.79,.62]);BLU=np.array([.0055,.0145,.029])
+WG=BKC*1.15;VEST=True                                # 어깨 깃 색(예전엔 흰색) · 조끼 입음
 FT=5.20;BASE=-.46                                   # 발바닥 깊이 · 기본 몸 방향(기준 그림처럼 비스듬히)
 EY=(.49,-.76,.315);ER=.250;EROT=.42;NK=np.array([0,.05,-1.0]);PV=np.array([0,-.82,-.10])
 def G(P,c,r): return np.exp(-(((P-np.array(c))/np.array(r))**2).sum(1))
@@ -83,7 +84,7 @@ class Char:
         inn=np.exp(-np.clip(cav(v),0,1)/.02)*(v[:,1]<-.45);col=furcol(v)*.6;col=col+(np.array([.13,.014,.016])-col)*np.clip(inn*1.3,0,1)[:,None];s.body_=add_mesh('body',v,f,mat('피부',rough=.75,attr='Col',spec=.15),col=col,parent=s.root)
         s.vest(q)
         def ms(P):
-            Q=np.c_[np.abs(P[:,0]),P[:,1:]];a=np.arctan2(P[:,0],-(P[:,1]-.1));e=s.edge(a,P[:,2]);bk=((P[:,1]+.70)>0)|(((P[:,0]/.45)**2+((P[:,2]+.06)/np.where(P[:,2]>-.06,.27,.20))**2)>1)
+            Q=np.c_[np.abs(P[:,0]),P[:,1:]];a=np.arctan2(P[:,0],-(P[:,1]-.1));e=s.edge(a,P[:,2]) if VEST else -np.ones(len(P));bk=((P[:,1]+.70)>0)|(((P[:,0]/.45)**2+((P[:,2]+.06)/np.where(P[:,2]>-.06,.27,.20))**2)>1)
             return (cav(P)>.03)*(ell(Q,(EY[0]+.03,EY[1]-.05,EY[2]),(.255,)*3)>.012)*bk*(1-ss(.05,.12,e))*(1+.9*ss(-.4,-.8,P[:,1])*ss(-.8,-.5,P[:,2]))
         s.fur=down('down',v,f,int(300000*q),furlen,furcol,furflow,s.root,mask=ms,rad=.0040/q**.5,clump=.32,curl=.12,lie=lambda P:.80+.04*ss(-.5,-.9,P[:,1]));s.fw=hw(s.fur.P)
         s.beak();s.eyes_(q);s.hat();s.crown();s.wings(q);s.tailmake();s.legsmake();s.fxmake()
@@ -235,8 +236,8 @@ class Char:
             F=s.wingcurve(sd,s.idle_hand(sd),0,np.zeros(3));nu,nt=46,30;u=np.repeat(np.linspace(0,.64,nu),nt);th=np.tile(np.linspace(0,2*np.pi,nt,endpoint=False),nu);v=s.wsurf(F,u,th);f=[(i*nt+j,i*nt+(j+1)%nt,(i+1)*nt+(j+1)%nt,(i+1)*nt+j) for i in range(nu-1) for j in range(nt)]+[tuple(range(nt))[::-1]]
             tr=np.array([(a,b,c) for a,b,c,d in f[:-1]]+[(a,c,d) for a,b,c,d in f[:-1]]);nr=np.cross(v[tr[:,1]]-v[tr[:,0]],v[tr[:,2]]-v[tr[:,0]]);cc=np.repeat(s.at(F,u)[0][None],1,0)[0]
             if (nr*(v[tr[:,0]]-cc[tr[:,0]])).sum()<0: tr=tr[:,::-1];f=[x[::-1] for x in f]
-            kw=(ss(.125,.15,u)*ss(.42,.40,u))[:,None];co=add_mesh('wcore',v,f,mat('날개살',rough=.8,attr='Col',spec=.15),col=np.array([.007,.010,.018])*(1-kw)+WHC*.72*kw,parent=s.root)
-            kd=cKDTree(v);uv_=u;wcol=lambda P:(lambda i:(lambda k:BKC+(WHC*1.02-BKC)*k[:,None])(ss(.135,.165,u[i]+.012*noise(P,6,3))*ss(.445,.425,u[i]+.012*noise(P,7,4))))(kd.query(P)[1])
+            kw=(ss(.125,.15,u)*ss(.42,.40,u))[:,None];co=add_mesh('wcore',v,f,mat('날개살',rough=.8,attr='Col',spec=.15),col=np.array([.007,.010,.018])*(1-kw)+WG*.72*kw,parent=s.root)
+            kd=cKDTree(v);uv_=u;wcol=lambda P:(lambda i:(lambda k:BKC+(WG*1.02-BKC)*k[:,None])(ss(.135,.165,u[i]+.012*noise(P,6,3))*ss(.445,.425,u[i]+.012*noise(P,7,4))))(kd.query(P)[1])
             fr=down('wfur',v,tr,int(46000*q),lambda P:.065+.075*ss(.14,.2,u[kd.query(P)[1]]),wcol,lambda P:np.array([0,0,-1.])+0*P,s.root,mask=lambda P:ss(.405,.375,u[kd.query(P)[1]]+.03*np.sin(P[:,1]*17)),rad=.0042/q**.5,seed=80+sd,lie=.80,clump=.6,curl=.10);ti=kd.query(fr.P)[1]
             # 덮깃(기와처럼)
             A,C,W,lf=leaf(9,5);UU=[];TH=[];HH=[];FA=[];CO=[];FU=[];k=0;PH=[]
