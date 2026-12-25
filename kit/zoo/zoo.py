@@ -51,44 +51,60 @@ def mat(name,color=(.8,.8,.8),rough=.5,attr=None,bump=None,sheen=0,coat=0,spec=.
             last=bp
         n.links.new(last.outputs['Normal'],I['Normal'])
     return m
-_hm=None
-def hairmat():
-    global _hm
-    if _hm: return _hm
-    m=bpy.data.materials.new('털');m.use_nodes=True;n=m.node_tree;n.nodes.clear();o=n.nodes.new('ShaderNodeOutputMaterial');h=n.nodes.new('ShaderNodeBsdfHairPrincipled');h.parametrization='COLOR'
-    a=n.nodes.new('ShaderNodeAttribute');a.attribute_name='hc';n.links.new(a.outputs['Color'],h.inputs['Color'])
-    for k,v in (('Roughness',.42),('Radial Roughness',.55),('Coat',.0),('Random Roughness',.2),('IOR',1.45)):
-        if k in h.inputs: h.inputs[k].default_value=v
-    n.links.new(h.outputs[0],o.inputs['Surface']);_hm=m;return m
+_hm={}
+def hairmat(dark=False):
+    """털 재질. 밝은 털=Chiang+확산(빛 되튐 횟수가 적어도 색이 칙칙해지거나 누렇게 뜨지 않게), 확산은 살결 방향(hn)으로 받아 덩어리 명암이 부드럽다.
+    뿌리는 어둡고 끝은 밝다. dark=까치 솜깃: 보는 각도에 따라 남보라→청록으로 도는 윤기를 더한다"""
+    if dark in _hm: return _hm[dark]
+    m=bpy.data.materials.new('털');m.use_nodes=True;n=m.node_tree;n.nodes.clear();N=n.nodes.new;L=n.links.new;o=N('ShaderNodeOutputMaterial');h=N('ShaderNodeBsdfHairPrincipled');h.parametrization='COLOR'
+    a=N('ShaderNodeAttribute');a.attribute_name='hc';sk={k.name:k for k in h.inputs}
+    for k,v in (dict(Roughness=.42,Coat=0.,IOR=1.45,**{'Radial Roughness':.55,'Random Roughness':.2}) if not dark else dict(Roughness=.34,Coat=.15,IOR=1.45,**{'Radial Roughness':.6,'Random Roughness':.3})).items(): sk[k].default_value=v
+    hi=N('ShaderNodeHairInfo');cr=N('ShaderNodeValToRGB');e=cr.color_ramp.elements;e[0].color=(*HAIR['root'],1);e[1].color=(*HAIR['tip'],1);x=e.new(.42);x.color=(1,1,1,1);L(hi.outputs['Intercept'],cr.inputs[0])
+    mu=N('ShaderNodeVectorMath');mu.operation='MULTIPLY';L(a.outputs['Color'],mu.inputs[0]);L(cr.outputs[0],mu.inputs[1]);col=mu.outputs[0];L(col,sk['Color'])
+    nn=N('ShaderNodeAttribute');nn.attribute_name='hn';vt=N('ShaderNodeVectorTransform');vt.vector_type='NORMAL';vt.convert_from='OBJECT';vt.convert_to='WORLD';L(nn.outputs['Vector'],vt.inputs[0])
+    d=N('ShaderNodeBsdfDiffuse');L(col,d.inputs['Color']);L(vt.outputs[0],d.inputs['Normal']);mx=N('ShaderNodeMixShader');L(h.outputs[0],mx.inputs[1]);L(d.outputs[0],mx.inputs[2]);out=mx.outputs[0]
+    if dark:                                          # 흰 배털은 확산, 검은 털은 광택
+        mm=N('ShaderNodeMath');mm.operation='MULTIPLY';mm.inputs[1].default_value=.75;L(a.outputs['Fac'],mm.inputs[0]);L(mm.outputs[0],mx.inputs[0])
+        ge=N('ShaderNodeNewGeometry');dp=N('ShaderNodeVectorMath');dp.operation='DOT_PRODUCT';L(vt.outputs[0],dp.inputs[0]);L(ge.outputs['Incoming'],dp.inputs[1]);r=N('ShaderNodeValToRGB');e=r.color_ramp.elements;e[0].position=.04
+        for p,c in ((.36,IRI[1]),(.66,IRI[2])): x=e.new(p);x.color=(*c,1)
+        r.color_ramp.elements[0].color=(*IRI[0],1);r.color_ramp.elements[-1].color=(*IRI[3],1);L(dp.outputs['Value'],r.inputs[0])
+        g=N('ShaderNodeBsdfAnisotropic');g.inputs['Roughness'].default_value=.36;L(r.outputs[0],g.inputs['Color']);L(vt.outputs[0],g.inputs['Normal']);bl=N('ShaderNodeMath');bl.operation='LESS_THAN';bl.inputs[1].default_value=.12;L(a.outputs['Fac'],bl.inputs[0])
+        zz=N('ShaderNodeBsdfDiffuse');zz.inputs[0].default_value=(0,0,0,1);m2=N('ShaderNodeMixShader');L(bl.outputs[0],m2.inputs[0]);L(zz.outputs[0],m2.inputs[1]);L(g.outputs[0],m2.inputs[2]);ad=N('ShaderNodeAddShader');L(out,ad.inputs[0]);L(m2.outputs[0],ad.inputs[1]);out=ad.outputs[0]
+    else: mx.inputs[0].default_value=HAIR['dif']
+    L(out,o.inputs['Surface']);_hm[dark]=m;return m
+HAIR=dict(dif=.42,root=(.62,.64,.66),tip=(1.08,1.12,1.14))
+IRI=((.030,.016,.10),(.004,.020,.075),(.002,.018,.024),(0,0,0))        # 비스듬→정면
 # ---------- 털
 class Fur:
     """K 점짜리 털 N 올. rest=뿌리+빗은 모양. update(뿌리 변형, 스프링)으로 매 프레임 갱신"""
     K=6
-    def __init__(s,name,v,f,n,length,color,flow,parent=None,rad=.0042,mask=None,clump=.35,curl=.10,seed=1,lie=.62):
+    def __init__(s,name,v,f,n,length,color,flow,parent=None,rad=.0042,mask=None,clump=.35,curl=.10,seed=1,lie=.62,under=0.,fly=0.):
         r=np.random.default_rng(seed);T=v[f];nr=np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0]);A=np.linalg.norm(nr,axis=1);c0=T.mean(1);w=A.copy()
         if mask is not None: w*=np.clip(mask(c0),0,1)
         i=r.choice(len(f),n,p=w/w.sum());a,b=r.random(n),r.random(n);q=a+b>1;a[q],b[q]=1-a[q],1-b[q];P=T[i,0]+(T[i,1]-T[i,0])*a[:,None]+(T[i,2]-T[i,0])*b[:,None]
         vn=np.zeros_like(v);[np.add.at(vn,f[:,k],nr) for k in range(3)];vn/=np.linalg.norm(vn,axis=1)[:,None]+1e-9
         N=vn[f[i,0]]*(1-a-b)[:,None]+vn[f[i,1]]*a[:,None]+vn[f[i,2]]*b[:,None];N/=np.linalg.norm(N,axis=1)[:,None]+1e-9
-        L=length(P)*r.uniform(.72,1.12,n);F=flow(P);F=F-(F*N).sum(1)[:,None]*N;F/=np.linalg.norm(F,axis=1)[:,None]+1e-9
+        kd=r.random(n);un=(kd<under)*1.;fl=(kd>1-fly)*1.                # 속털(짧고 가늘고 곧추섬) · 잔머리(길고 뭉치지 않음)
+        L=length(P)*r.uniform(.72,1.12,n)*(1-.42*un+.28*fl);F=flow(P);F=F-(F*N).sum(1)[:,None]*N;F/=np.linalg.norm(F,axis=1)[:,None]+1e-9
         F=F+np.stack([noise(P,5,11+k) for k in range(3)],1)*.35+r.normal(size=(n,3))*.13
         # 뭉침: 가까운 대표 털 쪽으로 끝이 모임
         from scipy.spatial import cKDTree
         g=r.choice(n,max(8,n//14),replace=False);_,gi=cKDTree(P[g]).query(P);gi=g[gi]
-        t=np.linspace(0,1,s.K);D=np.empty((n,s.K,3));lr=lie if np.isscalar(lie) else lie(P)[:,None]
+        t=np.linspace(0,1,s.K);D=np.empty((n,s.K,3));lr=(lie if np.isscalar(lie) else lie(P)[:,None])-((.13*un+.16*fl)[:,None] if under or fly else 0)
         d0=N*(1-lr)+F*lr;d0/=np.linalg.norm(d0,axis=1)[:,None];d1=N*(1-lr)*.35+F*(lr+.25)+np.array([0,0,-.16]);d1/=np.linalg.norm(d1,axis=1)[:,None]
         for k,u in enumerate(t): D[:,k]=(d0*(u-u*u/2)+d1*(u*u/2))*L[:,None]
-        ph=r.uniform(0,6.28,n);sx=np.cross(N,F);D+=(np.sin(t[None]*5+ph[:,None])*t[None]*curl*L[:,None])[...,None]*sx[:,None]*.5
-        tip=P[gi]+D[gi,-1];cl=clump*r.uniform(.5,1,n);D+=(t[None]**1.6)[...,None]*((tip-P-D[:,-1])*np.clip(cl*np.minimum(1,.8*L/(np.linalg.norm(tip-P-D[:,-1],axis=1)+1e-6)),0,1)[:,None])[:,None]
+        ph=r.uniform(0,6.28,n);sx=np.cross(N,F);D+=(np.sin(t[None]*5+ph[:,None])*t[None]*curl*(1+2*fl+.5*un)[:,None]*L[:,None])[...,None]*sx[:,None]*.5
+        tip=P[gi]+D[gi,-1];cl=clump*r.uniform(.5,1,n)*(1-fl)*(1-.7*un)*(1+.12*(under>0));D+=(t[None]**1.6)[...,None]*((tip-P-D[:,-1])*np.clip(cl*np.minimum(1,.8*L/(np.linalg.norm(tip-P-D[:,-1],axis=1)+1e-6)),0,1)[:,None])[:,None]
         s.P,s.D,s.N,s.L,s.t=P,D,N,L,t;s.sp=np.zeros((n,3));s.sv=np.zeros((n,3));s.last=None;s.parent=parent
-        c=np.clip(color(P)*r.uniform(.84,1.14,n)[:,None],.004,.93);h=bpy.data.hair_curves.new(name);h.add_curves([s.K]*n);s.h=h
+        c=np.clip(color(P)*(r.uniform(.84,1.14,n)*(1-.12*un))[:,None],.004,.93);h=bpy.data.hair_curves.new(name);h.add_curves([s.K]*n);s.h=h
         o=s.o=bpy.data.objects.new(name,h);bpy.context.collection.objects.link(o);h.materials.append(hairmat());o.parent=parent
-        rr=h.attributes.get('radius') or h.attributes.new('radius','FLOAT','POINT');rr.data.foreach_set('value',(np.repeat(rad*r.uniform(.75,1.2,n),s.K)*np.tile(np.array([1,1,.95,.8,.5,.12]),n)).astype('f'))
-        at=h.attributes.new('hc','FLOAT_COLOR','CURVE');at.data.foreach_set('color',np.c_[c,np.ones(n)].astype('f').ravel());s.write(P,D)
+        rr=h.attributes.get('radius') or h.attributes.new('radius','FLOAT','POINT');rr.data.foreach_set('value',(np.repeat(rad*r.uniform(.75,1.2,n)*(1-.2*un-.3*fl)*(1+.12*(under>0)),s.K)*np.tile(np.array([1,1,.95,.8,.5,.12]),n)).astype('f'))
+        at=h.attributes.new('hc','FLOAT_COLOR','CURVE');at.data.foreach_set('color',np.c_[c,np.ones(n)].astype('f').ravel());h.attributes.new('hn','FLOAT_VECTOR','CURVE');s.nrm(N);s.write(P,D)
+    def nrm(s,N): s.h.attributes['hn'].data.foreach_set('vector',N.astype('f').ravel())
     def write(s,P,D): s.h.attributes['position'].data.foreach_set('vector',(P[:,None]+D).astype('f').ravel());s.h.update_tag()
-    def update(s,P=None,rotD=None,world=None,dt=1/24,wind=.0,T=0.,k=210.,c=15.,sub=3,gain=1.):
+    def update(s,P=None,rotD=None,world=None,dt=1/24,wind=.0,T=0.,k=210.,c=15.,sub=3,gain=1.,N=None):
         """P 변형된 뿌리(로컬), world 부모 4x4. 뿌리 가속도로 털끝이 늦게 따라온다"""
-        P=s.P if P is None else P;D=s.D if rotD is None else rotD(s.D);M=np.eye(4) if world is None else world;W=P@M[:3,:3].T+M[:3,3]
+        P=s.P if P is None else P;D=s.D if rotD is None else rotD(s.D);s.nrm(N) if N is not None else s.nrm(rotD(s.N[:,None])[:,0]) if rotD is not None else None;M=np.eye(4) if world is None else world;W=P@M[:3,:3].T+M[:3,3]
         if s.last is None: s.last=(W.copy(),np.zeros_like(W))
         V=(W-s.last[0])/dt;A=(V-s.last[1])/dt;A=np.clip(A,-90,90);h=dt/sub
         for _ in range(sub): s.sv+=(-A*gain-k*s.sp-c*s.sv)*h;s.sp+=s.sv*h

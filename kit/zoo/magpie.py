@@ -1,6 +1,6 @@
 """까치 — 수다스러운 할머니. 온몸이 한 덩어리(머리→목→배)라 뼈대 가중치로 휘고, 날개·꼬리는 깃털 한 장씩"""
 from zoo import *
-import cv2
+import cv2,eyekit
 from scipy.spatial import cKDTree
 from scipy.interpolate import CubicSpline
 from scipy.ndimage import gaussian_filter1d
@@ -45,7 +45,7 @@ def furflow(P):
 def leaf(ns,nw):
     a=np.linspace(0,1,ns);c=np.linspace(-1,1,nw);w=np.clip(a/.22,0,1)**.5*np.sqrt(np.clip(1-(np.clip((a-.62)/.385,0,1))**2.4,0,1));A,C=np.meshgrid(a,c,indexing='ij');W=w[:,None]*np.ones(nw);return A.ravel(),C.ravel(),W.ravel(),[(i*nw+j,i*nw+j+1,(i+1)*nw+j+1,(i+1)*nw+j) for i in range(ns-1) for j in range(nw-1)]
 def feathermat(name,iri=1.):
-    m=mat(name,rough=.36,attr='Col',spec=.6,coat=.12);n=m.node_tree;N=n.nodes;L=n.links;b=N['Principled BSDF'];b.inputs['Coat Roughness'].default_value=.3
+    m=mat(name,rough=.36,attr='Col',spec=.75,coat=.25);n=m.node_tree;N=n.nodes;L=n.links;b=N['Principled BSDF'];b.inputs['Coat Roughness'].default_value=.3
     at=N.new('ShaderNodeAttribute');at.attribute_name='fu';sp=N.new('ShaderNodeSeparateColor');L.new(at.outputs['Color'],sp.inputs[0])
     def mt(op,a,b_=None):
         q=N.new('ShaderNodeMath');q.operation=op
@@ -54,21 +54,13 @@ def feathermat(name,iri=1.):
             if isinstance(v,(int,float)): q.inputs[i].default_value=v
             else: L.new(v,q.inputs[i])
         return q.outputs[0]
-    ac=mt('ABSOLUTE',sp.outputs[1]);ph=mt('SUBTRACT',sp.outputs[0],mt('MULTIPLY',ac,.16));br=mt('SINE',mt('MULTIPLY',ph,230.));sh=mt('SMOOTH_MIN',mt('MULTIPLY',ac,14.),1.);h=mt('ADD',mt('MULTIPLY',br,.16),mt('MULTIPLY',sh,-1.))
-    bp=N.new('ShaderNodeBump');bp.inputs['Strength'].default_value=.75;bp.inputs['Distance'].default_value=.012;L.new(h,bp.inputs['Height']);L.new(bp.outputs[0],b.inputs['Normal'])
-    lw=N.new('ShaderNodeLayerWeight');lw.inputs[0].default_value=.45;L.new(bp.outputs[0],lw.inputs['Normal']);cr=N.new('ShaderNodeValToRGB');e=cr.color_ramp.elements;e[0].color=(0,0,0,1);e[1].color=(.002*iri,.010*iri,.030*iri,1);x=e.new(.45);x.color=(.001*iri,.024*iri,.044*iri,1);L.new(lw.outputs['Facing'],cr.inputs[0])
+    ac=mt('ABSOLUTE',sp.outputs[1]);ph=mt('SUBTRACT',sp.outputs[0],mt('MULTIPLY',ac,.16));br=mt('SINE',mt('MULTIPLY',ph,520.));sh=mt('SMOOTH_MIN',mt('MULTIPLY',ac,14.),1.);h=mt('ADD',mt('MULTIPLY',br,.16),mt('MULTIPLY',sh,-1.))
+    bp=N.new('ShaderNodeBump');bp.inputs['Strength'].default_value=.55;bp.inputs['Distance'].default_value=.006;L.new(h,bp.inputs['Height']);L.new(bp.outputs[0],b.inputs['Normal'])
+    lw=N.new('ShaderNodeLayerWeight');lw.inputs[0].default_value=.45;L.new(bp.outputs[0],lw.inputs['Normal']);cr=N.new('ShaderNodeValToRGB');e=cr.color_ramp.elements;e[0].color=(0,0,0,1);e[1].color=(.030*iri,.012*iri,.095*iri,1);x=e.new(.38);x.color=(.001*iri,.050*iri,.075*iri,1);y_=e.new(.70);y_.color=(.004*iri,.030*iri,.130*iri,1);L.new(lw.outputs['Facing'],cr.inputs[0])
     mx=N.new('ShaderNodeVectorMath');mx.operation='ADD';ca=[k for k in N if k.type=='ATTRIBUTE' and k.attribute_name=='Col'][0];L.new(ca.outputs['Color'],mx.inputs[0]);L.new(cr.outputs[0],mx.inputs[1])
     ba=N.new('ShaderNodeVectorMath');ba.operation='SCALE';L.new(mx.outputs[0],ba.inputs[0]);L.new(mt('ADD',.88,mt('MULTIPLY',br,.12)),ba.inputs['Scale']);L.new(ba.outputs[0],b.inputs['Base Color']);return m
 def addfu(o,fu): a=o.data.color_attributes.new('fu','FLOAT_COLOR','POINT');a.data.foreach_set('color',np.c_[fu,np.ones(len(fu))].astype('f').ravel())
-_mh=None
-def downmat():
-    global _mh
-    if _mh is None:
-        _mh=hairmat().copy();n=_mh.node_tree;at=[k for k in n.nodes if k.type=='ATTRIBUTE'][0];hb=[k for k in n.nodes if k.type=='BSDF_HAIR_PRINCIPLED'][0];ou=[k for k in n.nodes if k.type=='OUTPUT_MATERIAL'][0];df=n.nodes.new('ShaderNodeBsdfDiffuse');mx=n.nodes.new('ShaderNodeMixShader');mm=n.nodes.new('ShaderNodeMath');mm.operation='MULTIPLY';mm.inputs[1].default_value=.75;n.links.new(at.outputs['Fac'],mm.inputs[0]);n.links.new(mm.outputs[0],mx.inputs[0]);n.links.new(at.outputs['Color'],df.inputs[0]);n.links.new(hb.outputs[0],mx.inputs[1]);n.links.new(df.outputs[0],mx.inputs[2]);n.links.new(mx.outputs[0],ou.inputs['Surface']);h=[n for n in _mh.node_tree.nodes if n.type=='BSDF_HAIR_PRINCIPLED'][0]
-        for k,v in (('Roughness',.34),('Radial Roughness',.6),('Coat',.15),('Random Roughness',.3)):
-            if k in h.inputs: h.inputs[k].default_value=v
-    return _mh
-def down(*a,**k): f=Fur(*a,**k);f.h.materials[0]=downmat();return f
+def down(*a,**k): f=Fur(*a,**k);f.h.materials[0]=hairmat(True);return f
 class Spr:
     """끝이 늦게 따라오는 스프링 하나(깃털 끝)"""
     def __init__(s): s.x=np.zeros(3);s.v=np.zeros(3);s.l=None
@@ -159,11 +151,10 @@ class Char:
         s.jaw=empty('jaw',tuple(PV),s.hd);tv,tf=mesh_sdf(lambda P:smax(ell(P,(0,-1.02,-.150),(.17,.32,.045)),-ell(P,(0,-1.10,-.095),(.014,.34,.03)),.03),(-.25,-1.4,-.25),(.25,-.6,-.05),.014);add_mesh('tongue',tv-PV,tf,mat('혀',(.66,.15,.16),.33,sss=.3,coat=.4),parent=s.jaw)
     # ---------- 눈
     def eyes_(s,q):
-        s.eyes=[];wm=mat('흰자',(.88,.87,.85),.12,coat=.6,sss=.12);im=bpy.data.materials.new('홍채');im.use_nodes=True;s.iris(im);lidm=mat('눈꺼풀',(.030,.034,.062),.55,sheen=.3,bump=[('noise',45,.5,.015)])
+        s.eyes=[];lidm=mat('눈꺼풀',rough=.5,attr='Col',sheen=.3,bump=[('noise',45,.3,.012)]);lc=eyekit.edge_color(40,14,(.030,.034,.062),(.006,.006,.009),(.09,.03,.035))
         for sd in (-1,1):
-            e=empty('eye',(sd*EY[0],EY[1],EY[2]),s.hd);e.rotation_euler=(0,0,sd*EROT);a=np.linspace(0,math.pi,44);v,f=lathe([(max(1e-4,ER*math.sin(t)),-ER*math.cos(t)) for t in a],64);v=v[:,[0,2,1]];gz=empty('gaze',(0,0,0),e);add_mesh('ball',v,[x[::-1] for x in f],wm,parent=gz)
-            th=np.linspace(0,.53,26);R=ER*1.004;v,f=lathe([(max(1e-4,R*math.sin(t)),R*math.cos(t)) for t in th],64);v=np.c_[v[:,0],-v[:,2],v[:,1]];ir=add_mesh('iris',v,f,im,parent=gz);ra=ir.data.attributes.new('ir','FLOAT','POINT');ra.data.foreach_set('value',np.repeat(th/.53,64).astype('f'));s.ith=np.repeat(th,64);s.iph=np.tile(np.linspace(0,2*np.pi,64,endpoint=False),26)
-            up=s.lid(1);lo=s.lid(-1);lu=add_mesh('lidU',up[0],up[1],lidm,parent=e);ll=add_mesh('lidL',lo[0],lo[1],lidm,parent=e);s.eyes.append((e,gz,ir,lu,ll,sd,s.lidfur(e,sd,q)))
+            e=empty('eye',(sd*EY[0],EY[1],EY[2]),s.hd);e.rotation_euler=(0,0,sd*EROT);gz=empty('gaze',(0,0,0),e);ir=eyekit.Eye(gz,e,sd,ER,.56,.56,((.020,.009,.004),(.150,.066,.022),(.012,.007,.005)),(.84,.82,.79),(.13,.075,.080))
+            up=s.lid(1);lo=s.lid(-1);lu=add_mesh('lidU',up[0],up[1],lidm,col=lc,parent=e);ll=add_mesh('lidL',lo[0],lo[1],lidm,col=lc,parent=e);s.eyes.append((e,gz,ir,lu,ll,sd,s.lidfur(e,sd,q)))
     def iris(s,m):
         n=m.node_tree;b=n.nodes['Principled BSDF'];b.inputs['Roughness'].default_value=.08;b.inputs['Coat Weight'].default_value=1;b.inputs['Coat Roughness'].default_value=.02
         r=n.nodes.new('ShaderNodeValToRGB');e=r.color_ramp.elements;at=n.nodes.new('ShaderNodeAttribute');at.attribute_name='ir';n.links.new(at.outputs['Fac'],r.inputs[0]);e[0].position=.0;e[0].color=(.003,.003,.003,1);e[1].position=.60;e[1].color=(.003,.003,.003,1)
@@ -178,7 +169,7 @@ class Char:
     def lidv(s,k,close,curve,tilt):
         nu,nv=s._l;tilt=tilt*(1-.75*float(ss(.35,1.,close)));u=np.linspace(-1,1,nu)[:,None];w=np.linspace(0,1,nv)[None];lon=u*1.46
         edge=(1.34-1.49*(close+1)/2*1.12 if k>0 else -.98+.80*(close+1)/2);edge=edge+(.30*(.45-u*u) if k>0 else -.26*(.45-u*u))+curve*(.42*(1-u*u)-.12)+tilt*u*.34;top=(1.45 if k>0 else -1.45);lat=top+(edge-top)*w;out=[]
-        for R in (ER*1.10,ER*1.03): R_=R-(ER*.035)*(w>.97)*(R>ER*1.05);out.append(np.stack([R_*np.cos(lat)*np.sin(lon),-R_*np.cos(lat)*np.cos(lon),R_*np.sin(lat)*np.ones_like(lon)],-1).reshape(-1,3))
+        for R in (ER*1.10,ER*1.03): R_=R-(ER*.035)*(w>.97)*(R>ER*1.05)+(R>ER*1.05)*ER*(.045*np.exp(-((w-.60)/.13)**2)-.020*np.exp(-((w-.36)/.05)**2));out.append(np.stack([R_*np.cos(lat)*np.sin(lon),-R_*np.cos(lat)*np.cos(lon),R_*np.sin(lat)*np.ones_like(lon)],-1).reshape(-1,3))
         return np.concatenate(out)
     def lidfur(s,e,sd,q):
         out=[]
@@ -328,9 +319,10 @@ class Char:
             for sd in (-1,1): g=G(v,(sd*.44,-.84,-.10),(.20,.30,.20));w[:,2]+=g*.065*q['smile']
             setv(o,w)
         s.jaw.rotation_euler=(la,0,0)
+        bpy.context.view_layer.update()
         for i,(e,gz,ir,lu,ll,sd,lf) in enumerate(s.eyes):
-            gz.rotation_euler=(-q['gz'],0,q['gx']-sd*.22+.17);h_=s.ith*q['pup'];R_=ER*1.006;setv(ir,np.stack([R_*np.sin(h_)*np.cos(s.iph),-R_*np.cos(h_),R_*np.sin(h_)*np.sin(s.iph)],1));t=-sd*(q['tilt'][i]+.18);u_,l_=q['lu'][i],q['ll'][i];hp=.42*float(ss(.4,.8,q['cu'][i])*ss(.0,.6,u_));u_+=hp;l_+=hp*.6
-            setv(lu,s.lidv(1,u_,q['cu'][i],t));setv(ll,s.lidv(-1,l_,q['cu'][i]*.75,0));s.lidfurpose(lf[0],u_,q['cu'][i],t);s.lidfurpose(lf[1],l_,q['cu'][i]*.75,0)
+            t=-sd*(q['tilt'][i]+.18);u_=max(q['lu'][i],-.85);l_=q['ll'][i];u_+=.12*(1-float(ss(.0,.7,u_)));l_+=.42*(1-float(ss(-.2,.5,l_)));hp=.42*float(ss(.4,.8,q['cu'][i])*ss(.0,.6,u_));u_+=hp;l_+=hp*.6
+            th,ph_=eyekit.aim(e,s.hd,np.array([0,EY[1],EY[2]]),q['gx']+.17,q['gz'],q.get('look'),q.get('lookw',1.),(.70,.55));u_=eyekit.follow(u_,ph_);up=s.lidv(1,u_,q['cu'][i],t);lo=s.lidv(-1,l_,q['cu'][i]*.75,0);setv(lu,up);setv(ll,lo);ir.pose(max(.70,q['pup']),th,ph_,up,lo,s._l);s.lidfurpose(lf[0],u_,q['cu'][i],t);s.lidfurpose(lf[1],l_,q['cu'][i]*.75,0)
         for e,yw,ph,lf in s.cr: e.rotation_euler=(.05+lf-q['ear']*.55+.05*math.sin(T*5+ph),0,-yw)
         bpy.context.view_layer.update();W=lambda o:np.array(o.matrix_world);M=W(s.root);A=dict(T=T,dt=dt,wind=q['wind'])
         s.fur.update(skin(bre(face(s.fur.P,q)),s.fw),lambda D:D+(D@R.T-D)*s.fw[:,None,None],M,**A)

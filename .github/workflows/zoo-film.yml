@@ -1,5 +1,5 @@
 name: zoo-film
-# 소곤수첩 3D 촬영: video/palja/film/KEY.json 의 샷마다 한 작업. only 에 번호(쉼표)만 주면 그 샷만. test=1 이면 가운데 한 장만
+# 소곤수첩 3D 촬영: video/palja/film/KEY.json 을 약 22장씩 토막 내 여러 대에서 찍고 샷별로 이어 붙인다. only 에 샷 번호(쉼표)만 주면 그 샷만. test=1 이면 샷마다 가운데 한 장
 on:
   workflow_dispatch:
     inputs:
@@ -14,18 +14,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: p
-        env: {K: "${{ inputs.key }}", O: "${{ inputs.only }}"}
+        env: {K: "${{ inputs.key }}", O: "${{ inputs.only }}", T: "${{ inputs.test }}"}
         run: |
           python3 - <<'P' >> $GITHUB_OUTPUT
-          import os,re,json
-          k=os.environ['K'];assert re.fullmatch(r'[\w-]+',k);n=len(json.load(open(f'video/palja/film/{k}.json')));o=os.environ['O'];L=list(range(n)) if o=='all' else [int(x) for x in o.split(',')]
-          print('m='+json.dumps(L))
+          import os,re,json,math
+          k=os.environ['K'];assert re.fullmatch(r'[\w-]+',k);S=json.load(open(f'video/palja/film/{k}.json'));o=os.environ['O'];L=[]
+          for i in (range(len(S)) if o=='all' else [int(x) for x in o.split(',')]):
+              n=round(S[i]['dur']*15)+1
+              if os.environ['T']=='1': L.append((1,f'{i} {n//2} {n//2+1}'));continue
+              c=max(1,math.ceil(n/22));L+=[(round(n*(j+1)/c)-round(n*j/c),f'{i} {round(n*j/c)} {round(n*(j+1)/c)}') for j in range(c)]
+          L.sort(key=lambda x:-x[0]);print('m='+json.dumps([x[1] for x in L]))
           P
   shot:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 340
-    strategy: {fail-fast: false, max-parallel: 14, matrix: {s: "${{ fromJson(needs.plan.outputs.m) }}"}}
+    strategy: {fail-fast: false, max-parallel: 15, matrix: {s: "${{ fromJson(needs.plan.outputs.m) }}"}}
     env: {K: "${{ inputs.key }}", S: "${{ matrix.s }}", T: "${{ inputs.test }}", GH_TOKEN: "${{ github.token }}"}
     steps:
       - uses: actions/checkout@v4
@@ -33,8 +37,28 @@ jobs:
         with: {python-version: '3.13'}
       - run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null
-          pip install -q bpy==5.2.3 numpy scipy scikit-image opencv-python-headless
+          pip install -q bpy==5.2.3 numpy scipy scikit-image opencv-python-headless OpenEXR
           gh release view zoo-film >/dev/null 2>&1 || gh release create zoo-film -t "소곤수첩 3D 촬영본" -n "샷별 영상" || true
-          cd kit/zoo; F=$(printf "%s_s%02d" $K $S)
-          if [ "$T" = 1 ]; then python3 film.py ../../video/palja/film/$K.json $S /tmp/o 16 17 > /tmp/log 2>&1 || true; grep -E "rror|초" /tmp/log | grep -v CUEW || true; cp /tmp/o/s*.jpg /tmp/$F.jpg; gh release upload zoo-film /tmp/$F.jpg --clobber
-          else python3 film.py ../../video/palja/film/$K.json $S /tmp/o > /tmp/log 2>&1 || true; grep -E "rror|초" /tmp/log | grep -v CUEW || true; ffmpeg -y -v error -framerate 15 -i /tmp/o/s$(printf "%02d" $S)_%04d.jpg -c:v libx264 -crf 11 -preset slow -pix_fmt yuv420p /tmp/$F.mp4; for i in 1 2 3; do gh release upload zoo-film /tmp/$F.mp4 --clobber && break; sleep 9; done; fi
+          cd kit/zoo; read N A B <<< "$S"; F=$(printf "%s_s%02d" $K $N); python3 film.py ../../video/palja/film/$K.json $N /tmp/o $A $B > /tmp/log 2>&1 || true; grep -E "rror|초|line" /tmp/log | grep -v CUEW || true
+          C=$(ls /tmp/o/s*.jpg | wc -l); [ "$C" = $((B-A)) ] || { echo "장수 부족 $C"; exit 1; }
+          if [ "$T" = 1 ]; then cp /tmp/o/s*.jpg /tmp/$F.jpg; X=/tmp/$F.jpg; else X=$(printf "/tmp/part-%s_%04d.mkv" $F $A); ffmpeg -y -v error -framerate 15 -start_number $A -i /tmp/o/s$(printf "%02d" $N)_%04d.jpg -c:v libx264 -crf 11 -preset slow -pix_fmt yuv420p $X; fi
+          for i in 1 2 3 4; do gh release upload zoo-film $X --clobber && break; sleep 9; done
+  join:
+    needs: shot
+    if: ${{ inputs.test != '1' && !cancelled() }}
+    runs-on: ubuntu-latest
+    env: {K: "${{ inputs.key }}", GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null; mkdir p; gh release download zoo-film -p "part-${K}_s*" -D p; python3 - <<'P'
+          import glob,re,json,os,subprocess
+          k=os.environ['K'];S=json.load(open(f'video/palja/film/{k}.json'))
+          for i,s in enumerate(S):
+              f=sorted(glob.glob(f'p/part-{k}_s{i:02d}_*.mkv'))
+              if not f: print('없음',i);continue
+              open('l.txt','w').write('\n'.join(f"file '{x}'" for x in f));o=f'{k}_s{i:02d}.mp4';subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-i','l.txt','-c','copy',o],check=True)
+              n=int(subprocess.run(['ffprobe','-v','error','-count_packets','-show_entries','stream=nb_read_packets','-of','csv=p=0',o],capture_output=True,text=True).stdout.strip().strip(','));w=round(s['dur']*15)+1;print(i,n,w,'' if n==w else '!! 장수 다름')
+              if n==w: subprocess.run(['gh','release','upload','zoo-film',o,'--clobber'],check=True)
+          P
+          for x in p/*; do gh release delete-asset zoo-film $(basename $x) -y; done

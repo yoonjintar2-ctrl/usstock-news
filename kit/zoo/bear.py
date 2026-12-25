@@ -1,5 +1,6 @@
 """곰 삼촌 — 푸근한 중년 갈색곰. 파란 등산 재킷(남색 요크·후드), 카고 바지, 가죽 등산화. 호랑이와 같은 리그(Char.pose)."""
 from zoo import *
+import eyekit
 DK=np.array([.055,.0175,.0070]);MD=np.array([.190,.066,.0245]);LT=np.array([.36,.150,.064]);TN=np.array([.62,.34,.145]);BRW=np.array([.022,.0075,.0030])
 BL=(.009,.125,.47);NV=(.016,.032,.098);TR=(.034,.057,.118);KN=(.034,.037,.052)
 HS=.90;HZ=.55;FT=5.20;HIP=-2.85                          # 머리 배율·머리 중심 높이·발바닥·허리 축 (기준 그림 실측: 머리 24%, 상의 37%, 다리 31%)
@@ -123,8 +124,8 @@ class Char:
         s.eyes=[];s.lash=[];wm=mat('흰자',(.90,.88,.85),.12,coat=.6,sss=.15);im=bpy.data.materials.new('홍채');im.use_nodes=True;s.iris(im)
         lidm=mat('눈꺼풀',(.085,.033,.014),.75,sheen=.4,bump=[('noise',38,.5,.02)])
         for sd in (-1,1):
-            e=empty('eye',(sd*EY[0],EY[1],EY[2]),s.hd);a=np.linspace(0,math.pi,40);v,f=lathe([(max(1e-4,ER*math.sin(t)),-ER*math.cos(t)) for t in a],64);v=v[:,[0,2,1]];gz=empty('gaze',(0,0,0),e);add_mesh('ball',v,[x[::-1] for x in f],wm,parent=gz)
-            th=np.linspace(0,.62,26);R=ER*1.004;v,f=lathe([(max(1e-4,R*math.sin(t)),R*math.cos(t)) for t in th],64);v=np.c_[v[:,0],-v[:,2],v[:,1]];ir=add_mesh('iris',v,f,im,parent=gz);ra=ir.data.attributes.new('ir','FLOAT','POINT');ra.data.foreach_set('value',np.repeat(th/.62,64).astype('f'));s.ith=np.repeat(th,64);s.iph=np.tile(np.linspace(0,2*np.pi,64,endpoint=False),26)
+            e=empty('eye',(sd*EY[0],EY[1],EY[2]),s.hd);gz=empty('gaze',(0,0,0),e)
+            co_,pe_=eyekit.ramp(im);ir=eyekit.Eye(gz,e,sd,ER,.62,pe_,co_,tuple(wm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value)[:3],(.17,.07,.055))
             v,f=lathe([(ER*1.055*math.sin(t),ER*1.055*math.cos(t)) for t in np.linspace(1.36,2.9,24)],64);add_mesh('cup',np.c_[v[:,0],-v[:,2],v[:,1]],f,lidm,parent=e)      # 눈알 옆·뒤를 덮는 살(옆모습에서 흰자 안 보이게)
             up=s.lid(1);lo=s.lid(-1);lu=add_mesh('lidU',up[0],up[1],lidm,parent=e);ll=add_mesh('lidL',lo[0],lo[1],lidm,parent=e);s.eyes.append((e,gz,ir,lu,ll,sd,s.lidfur(e,sd,q)))
             v,f=tube(s.lashc(up[0]),np.full(s._l[0],.012),8);s.lash.append(add_mesh('lash',v,f,mat('속눈썹선',(.012,.006,.004),.6),parent=e))
@@ -292,7 +293,8 @@ class Char:
         for lp,(rx,lz) in zip(s.legs,q['leg']): M=Matrix.Translation((0,.1,-2.9+lz))@Matrix.Rotation(rx,4,'X')@Matrix.Translation((0,-.1,2.9));lp.matrix_basis=M
         s.fxpose(q['fx']);s.neck.location=(q['hx'],.05,s.nz+q['hz']);s.neck.rotation_euler=(q['pitch']-bend*.55,q['roll'],q['yaw']);s.jaw.rotation_euler=(-.138+q['jaw']*.575,0,0)
         setv(s.head,face(s.hv,q,s.hw))
-        for i,(e,gz,ir,lu,ll,sd,lf) in enumerate(s.eyes): gz.rotation_euler=(-q['gz'],0,q['gx']);h_=s.ith*q['pup'];R_=ER*1.006;setv(ir,np.stack([R_*np.sin(h_)*np.cos(s.iph),-R_*np.cos(h_),R_*np.sin(h_)*np.sin(s.iph)],1));t=sd*q['tilt'][i];s.meet=float(max(ss(.55,.97,q['lu'][i]),ss(.42,.72,(q['lu'][i]+q['ll'][i])/2)));s.cuv=q['cu'][i];vu=s.lidv(1,q['lu'][i],q['cu'][i],t*-1);setv(lu,vu);setv(s.lash[i],tube(s.lashc(vu),.013*np.sin(np.linspace(.15,2.99,s._l[0]))**.6,8)[0]);setv(ll,s.lidv(-1,q['ll'][i],q['cu'][i]*.75,0));s.lidfurpose(lf[0],q['lu'][i],q['cu'][i],-t);s.lidfurpose(lf[1],q['ll'][i],q['cu'][i]*.75,0);s.meet=0.
+        bpy.context.view_layer.update()
+        for i,(e,gz,ir,lu,ll,sd,lf) in enumerate(s.eyes): th_,ph_=eyekit.aim(e,s.hd,np.array([0,EY[1],EY[2]]),q['gx'],q['gz'],q.get('look'),q.get('lookw',1.));t=sd*q['tilt'][i];s.meet=float(max(ss(.55,.97,q['lu'][i]),ss(.42,.72,(q['lu'][i]+q['ll'][i])/2)));s.cuv=q['cu'][i];vu=s.lidv(1,q['lu'][i],q['cu'][i],t*-1);setv(lu,vu);setv(s.lash[i],tube(s.lashc(vu),.013*np.sin(np.linspace(.15,2.99,s._l[0]))**.6,8)[0]);vl=s.lidv(-1,q['ll'][i],q['cu'][i]*.75,0);setv(ll,vl);ir.pose(q['pup'],th_,ph_,vu,vl,s._l);s.lidfurpose(lf[0],q['lu'][i],q['cu'][i],-t);s.lidfurpose(lf[1],q['ll'][i],q['cu'][i]*.75,0);s.meet=0.
         for i,(e,fr,sd) in enumerate(s.ears): e.rotation_euler=(q['ear']*.5,sd*q['ear']*.55,0)
         b=.022*q['breath']
         for o,v0 in s.brm: v=v0.copy();m=ss(-2.68,-2.2,v[:,2])*ss(-.25,-.9,v[:,2]);v[:,0]*=1+b*m;v[:,1]*=1+b*1.6*m;setv(o,v)

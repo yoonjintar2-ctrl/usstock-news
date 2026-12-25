@@ -1,4 +1,5 @@
 from zoo import *
+import eyekit
 SK=np.array([.70,.16,.03]);OR=np.array([.74,.125,.013]);OL=np.array([.82,.215,.030]);WH=np.array([.93,.81,.64]);BK=np.array([.018,.013,.011])
 # ---------- 머리 조각
 EY=(.37,-.70,.15);ER=.265
@@ -47,10 +48,10 @@ class Tiger:
         s.root=empty('root');s.hip=empty('hip',(0,.1,-2.75),s.root);s.neck=empty('neck',(0,.12,-.98),s.root);s.neck.scale=(HS,)*3
         s.hd=empty('head',(0,-.12,.92),s.neck)               # 머리 원점(목이 축)
         v,f=mesh_sdf(headsdf,(-1.35,-1.4,-1.15),(1.35,1.2,1.2),.027/ (1 if q>.5 else .7));s.hv=v;s.hw=jawW(v)
-        inn=np.exp(-np.clip(cav(v)-.0,0,1)/.018)*(v[:,1]<-.36);col=headcol(v)*.55;col=col+(np.array([.16,.018,.02])-col)*np.clip(inn*1.3,0,1)[:,None];s.head=add_mesh('head',v,f,mat('피부',rough=.6,attr='Col',spec=.25),col=col,parent=s.hd)
-        ms=lambda P:(cav(P)>.03)*(ell(np.c_[np.abs(P[:,0]),P[:,1:]],EY,(ER*.98,)*3)>.012)*(ell(P,(0,-1.17,-.10),(.15,.12,.10))>0)
+        inn=np.exp(-np.clip(cav(v)-.0,0,1)/(.018-.010*ss(-.80,-.95,v[:,1])))*(v[:,1]<-.36);col=headcol(v)*.55;col=col+(np.array([.16,.018,.02])-col)*np.clip(inn*1.3,0,1)[:,None];s.head=add_mesh('head',v,f,mat('피부',rough=.6,attr='Col',spec=.25),col=col,parent=s.hd)
+        ms=lambda P:(cav(P)>.03-.018*ss(-.80,-.95,P[:,1])*(P[:,2]>-.49))*(ell(np.c_[np.abs(P[:,0]),P[:,1:]],EY,(ER*.98,)*3)>.012)*(ell(P,(0,-1.17,-.10),(.15,.12,.10))>0)
         dens=lambda P:ms(P)*(1+1.6*ss(-.3,-.8,P[:,1]))
-        s.fur=Fur('hfur',v,f,int(170000*q),headlen,headcol,headflow,s.hd,mask=dens,rad=.0036/ q**.5,clump=.55,curl=.16,lie=lambda P:.60+.20*ss(-.5,-.9,P[:,1]));s.fw=jawW(s.fur.P)
+        s.fur=Fur('hfur',v,f,int(170000*q),headlen,headcol,headflow,s.hd,mask=dens,rad=.0036/ q**.5,clump=.55,curl=.16,lie=lambda P:.60+.20*ss(-.5,-.9,P[:,1]),under=.42,fly=.025);s.fw=jawW(s.fur.P)
         # 귀
         s.ears=[]
         for sd in (-1,1):
@@ -59,7 +60,7 @@ class Tiger:
             add_mesh('ear',v2,f2,mat('귀',rough=.7,attr='Col',spec=.2),col=np.where(ic(v2)>.5,np.array([.42,.17,.13]),BK*2),parent=e);fr=Fur('efur',v2,f2,int(20000*q),lambda P:.10+.17*ic(P)[:,0]*ss(.32,.05,P[:,2]),cf,lambda P,sd=sd:P-np.array([sd*.0,.0,-.2]),e,rad=.0042/q**.5,seed=5+sd);s.ears.append((e,fr,sd))
         # 코·수염
         nz=lambda P:smin(smin(ell(np.c_[np.abs(P[:,0]),P[:,1:]],(.065,-1.185,-.085),(.095,.085,.068)),ell(P,(0,-1.18,-.12),(.075,.08,.075)),.07),1e9*np.ones(len(P)),.01);nz2=lambda P:smax(nz(P),-ell(np.c_[np.abs(P[:,0]),P[:,1:]],(.082,-1.275,-.115),(.032,.05,.021)),.02)
-        v2,f2=mesh_sdf(nz2,(-.3,-1.45,-.35),(.3,-.95,.1),.011);add_mesh('nose',v2,f2,mat('코',(.50,.13,.10),.34,bump=[('noise',55,.25,.01)],coat=.35,sss=.25),parent=s.hd)
+        v2,f2=mesh_sdf(nz2,(-.3,-1.45,-.35),(.3,-.95,.1),.011);add_mesh('nose',v2,f2,mat('코',(.43,.105,.080),.38,bump=[('noise',70,.35,.008)],coat=.75,sss=.3),parent=s.hd)
         s.wh=[]
         r=np.random.default_rng(3);cu=bpy.data.hair_curves.new('wh');n=18;K=9;cu.add_curves([K]*n);pp=[]
         for i in range(n):
@@ -70,15 +71,13 @@ class Tiger:
         tm=mat('이',(.88,.84,.74),.22,coat=.4,sss=.1)
         def cone(x,y,z,r0,h,par,up): 
             pr=[(r0*(1-t**1.7)+.002,h*t*(1 if up else -1)) for t in np.linspace(0,1,9)];v,f=lathe(pr,14);o_=add_mesh('t',v,f,tm,parent=par);o_.location=(x,y,z);s.tee=getattr(s,'tee',[])+[o_]
-        for sd in (-1,1): cone(sd*.175,-1.02,-.43,.030,.085,s.hd,False);cone(sd*.135,-.93-JP[1],-.575-JP[2],.024,.055,s.jaw,True);None
+        for sd in (-1,1): cone(sd*.175,-1.00,-.425,.032,.074,s.hd,False);cone(sd*.135,-.93-JP[1],-.575-JP[2],.024,.055,s.jaw,True);None
         # 눈
-        s.eyes=[];wm=mat('흰자',(.90,.88,.85),.12,coat=.6,sss=.15);im=bpy.data.materials.new('홍채');im.use_nodes=True;s.iris(im)
-        lidm=mat('눈꺼풀',(.72,.52,.34),.75,sheen=.6,bump=[('noise',38,.5,.02)])
+        s.eyes=[]
+        lidm=mat('눈꺼풀',rough=.7,attr='Col',sheen=.5,bump=[('noise',38,.22,.012)]);lc=eyekit.edge_color(40,14,(.66,.40,.21),(.035,.014,.010),(.34,.10,.08))
         for sd in (-1,1):
-            e=empty('eye',(sd*EY[0],EY[1],EY[2]),s.hd);a=np.linspace(0,math.pi,40);v,f=lathe([(max(1e-4,ER*math.sin(t)),-ER*math.cos(t)) for t in a],64);v=v[:,[0,2,1]]*np.array([1,1,1]);gz=empty('gaze',(0,0,0),e);add_mesh('ball',v,[x[::-1] for x in f],wm,parent=gz)
-            # 홍채+눈동자(살짝 오목한 접시) + 각막
-            th=np.linspace(0,.60,26);R=ER*1.004;v,f=lathe([(max(1e-4,R*math.sin(t)),R*math.cos(t)) for t in th],64);v=np.c_[v[:,0],-v[:,2],v[:,1]];ir=add_mesh('iris',v,f,im,parent=gz);ra=ir.data.attributes.new('ir','FLOAT','POINT');ra.data.foreach_set('value',np.repeat(th/.60,64).astype('f'));s.ith=np.repeat(th,64);s.iph=np.tile(np.linspace(0,2*np.pi,64,endpoint=False),26)
-            up=s.lid(1);lo=s.lid(-1);lu=add_mesh('lidU',up[0],up[1],lidm,parent=e);ll=add_mesh('lidL',lo[0],lo[1],lidm,parent=e);s.eyes.append((e,gz,ir,lu,ll,sd,s.lidfur(e,sd,q)))
+            e=empty('eye',(sd*EY[0],EY[1],EY[2]),s.hd);gz=empty('gaze',(0,0,0),e);ir=eyekit.Eye(gz,e,sd,ER,.60,.50,((.055,.018,.004),(.40,.150,.022),(.030,.012,.006)),(.86,.82,.76),(.50,.21,.17))
+            up=s.lid(1);lo=s.lid(-1);lu=add_mesh('lidU',up[0],up[1],lidm,col=lc,parent=e);ll=add_mesh('lidL',lo[0],lo[1],lidm,col=lc,parent=e);s.eyes.append((e,gz,ir,lu,ll,sd,s.lidfur(e,sd,q)))
         s.glasses();s.hat();s.body(q);s.fxmake()
     def iris(s,m):
         n=m.node_tree;b=n.nodes['Principled BSDF'];b.inputs['Roughness'].default_value=.08;b.inputs['Coat Weight'].default_value=1;b.inputs['Coat Roughness'].default_value=.02
@@ -98,7 +97,7 @@ class Tiger:
         edge=(.78-.90*(close+1)/2*1.12 if k>0 else -.80+.62*(close+1)/2);edge=edge+(.30*(.45-u*u) if k>0 else -.26*(.45-u*u))+curve*(.42*(1-u*u)-.12)+tilt*u*.30;top=(1.45 if k>0 else -1.45);lat=top+(edge-top)*w
         out=[]
         for R in (ER*1.09,ER*1.035): 
-            R_=R-(ER*.035)*(w>.97)*(R>ER*1.05);out.append(np.stack([R_*np.cos(lat)*np.sin(lon),-R_*np.cos(lat)*np.cos(lon),R_*np.sin(lat)*np.ones_like(lon)],-1).reshape(-1,3))
+            R_=R-(ER*.035)*(w>.97)*(R>ER*1.05)+(R>ER*1.05)*ER*(.040*np.exp(-((w-.60)/.13)**2)-.018*np.exp(-((w-.36)/.05)**2));out.append(np.stack([R_*np.cos(lat)*np.sin(lon),-R_*np.cos(lat)*np.cos(lon),R_*np.sin(lat)*np.ones_like(lon)],-1).reshape(-1,3))
         return np.concatenate(out)
     def lidfur(s,e,sd,q):
         out=[]
@@ -106,7 +105,7 @@ class Tiger:
             v=s.lidv(k,.9,0,0);f=np.array(s.lid(k)[1]);f=f[:39*13*2:2];tr=np.concatenate([f[:,[0,1,2]],f[:,[0,2,3]]]);a=v[tr];nr=np.cross(a[:,1]-a[:,0],a[:,2]-a[:,0])
             if (nr*a.mean(1)).sum()<0: tr=tr[:,::-1]
             col=lambda P,k=k:(OL*.55+WH*.45)+0*P if k>0 else WH*.95+0*P
-            fr=Fur('lid',v,tr,int(5200*q),lambda P:.042+0*P[:,0],col,lambda P,k=k:np.array([sd*.55,0,.75*k])+0*P,e,rad=.0036/q**.5,seed=60+k+sd,lie=.72,clump=.25);n=len(fr.P);nu,nv=s._l
+            fr=Fur('lid',v,tr,int(8500*q),lambda P:.055+0*P[:,0],col,lambda P,k=k:np.array([sd*.55,0,.75*k])+0*P,e,rad=.0036/q**.5,seed=60+k+sd,lie=.72,clump=.25);n=len(fr.P);nu,nv=s._l
             lon=np.arctan2(fr.P[:,0],-fr.P[:,1]);lat=np.arcsin(np.clip(fr.P[:,2]/np.linalg.norm(fr.P,axis=1),-1,1));ed=s.lidv(k,.9,0,0).reshape(2,nu,nv,3)[0];le=np.arcsin(np.clip(ed[:,-1,2]/np.linalg.norm(ed[:,-1],axis=1),-1,1));ul=np.linspace(-1,1,nu)*1.42;eg=np.interp(lon,ul,le);top=1.45*k;fr.w=np.clip((lat-top)/(eg-top+1e-9),0,1);fr.lon=lon;fr.lat=lat;fr.k=k;fr.ul=ul;out.append(fr)
         return out
     def lidfurpose(s,fr,close,curve,tilt):
@@ -210,7 +209,9 @@ class Tiger:
         for (lp,fr),(rx,lz) in zip(s.legs,q['leg']): M=Matrix.Translation((0,.1,-3.6+lz))@Matrix.Rotation(rx,4,'X')@Matrix.Translation((0,-.1,3.6));lp.matrix_basis=M
         s.fxpose(q['fx']);s.neck.location=(q['hx'],.05,-1.14+q['hz']);s.neck.rotation_euler=(q['pitch'],q['roll'],q['yaw']);s.jaw.rotation_euler=(JC+q['jaw']*.56,0,0)
         setv(s.head,face(s.hv,q,s.hw));[setattr(o_,'scale',(1,1,max(.02,float(ss(.10,.28,q['jaw']))))) for o_ in s.tee]
-        for i,(e,gz,ir,lu,ll,sd,lf) in enumerate(s.eyes): gz.rotation_euler=(-q['gz'],0,q['gx']);h_=s.ith*q['pup'];R_=ER*1.006;setv(ir,np.stack([R_*np.sin(h_)*np.cos(s.iph),-R_*np.cos(h_),R_*np.sin(h_)*np.sin(s.iph)],1));t=sd*q['tilt'][i];setv(lu,s.lidv(1,q['lu'][i],q['cu'][i],t*-1));setv(ll,s.lidv(-1,q['ll'][i],q['cu'][i]*.75,0));s.lidfurpose(lf[0],q['lu'][i],q['cu'][i],-t);s.lidfurpose(lf[1],q['ll'][i],q['cu'][i]*.75,0)
+        bpy.context.view_layer.update()
+        for i,(e,gz,ir,lu,ll,sd,lf) in enumerate(s.eyes):
+            u_=max(q['lu'][i],-.85);l_=q['ll'][i]+.25*(1-float(ss(-.2,.5,q['ll'][i])));t=sd*q['tilt'][i];th,ph=eyekit.aim(e,s.hd,np.array([0,EY[1],EY[2]]),q['gx'],q['gz'],q.get('look'),q.get('lookw',1.));u_=eyekit.follow(u_,ph);up=s.lidv(1,u_,q['cu'][i],-t);lo=s.lidv(-1,l_,q['cu'][i]*.75,0);setv(lu,up);setv(ll,lo);ir.pose(max(.68,q['pup']),th,ph,up,lo,s._l);s.lidfurpose(lf[0],u_,q['cu'][i],-t);s.lidfurpose(lf[1],l_,q['cu'][i]*.75,0)
         for i,(e,fr,sd) in enumerate(s.ears): e.rotation_euler=(q['ear']*.5,sd*q['ear']*.55,0)
         b=1+.022*q['breath'];v=s.bv.copy();m=ss(-3.5,-2.8,v[:,2])*ss(-1.05,-1.6,v[:,2]);v[:,0]*=1+(b-1)*m;v[:,1]*=1+(b-1)*1.6*m;setv(s.bo,v)
         for i,(a,cu,h,fr,sd) in enumerate(s.arms):

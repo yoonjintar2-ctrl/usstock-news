@@ -7,9 +7,14 @@ def rot(v,ax,an):
     """점마다 다른 각 an 으로 축 ax 둘레 회전"""
     ax=np.asarray(ax,float);n=np.linalg.norm(ax)
     if n<1e-9: return v
+    if np.ndim(an):                                         # 무게 0 인 점(대부분)은 건너뛴다. 결과는 그대로
+        on=np.abs(an)>1e-9
+        if not on.any(): return v
+        if on.mean()<.8: o=v.copy();o[on]=rot(v[on],ax,an[on]);return o
     ax=ax/n;c=np.cos(an);s_=np.sin(an)
     while c.ndim<v.ndim: c=c[...,None];s_=s_[...,None]
-    return v*c+np.cross(ax,v)*s_+ax*(v@ax)[...,None]*(1-c)
+    x,y,z=v[...,0],v[...,1],v[...,2];cr=np.stack([ax[1]*z-ax[2]*y,ax[2]*x-ax[0]*z,ax[0]*y-ax[1]*x],-1)
+    return v*c+cr*s_+ax*(v@ax)[...,None]*(1-c)
 def between(a,b):
     a=a/np.linalg.norm(a);b=b/np.linalg.norm(b);ax=np.cross(a,b);n=np.linalg.norm(ax);return (ax/n if n>1e-7 else np.array([1.,0,0])),math.atan2(n,float(a@b))
 def aa(R): q=Matrix(R.tolist()).to_quaternion();ax,an=q.to_axis_angle();an=(an+math.pi)%(2*math.pi)-math.pi;return np.array(ax),an
@@ -29,6 +34,7 @@ BP=dict(
  dog=dict(nz=-.36,fz=-5.1,tor=[((0,-.03,-1.26),(.84,.82,.80)),((0,.04,-2.10),(.76,.70,.72)),((0,.10,-2.74),(.76,.68,.56))],neck=(-.95,.56,-.2,.46),S=(.72,.02,-1.0),aL=1.80,ra=(.31,.25,.225),H=(.46,.12,-2.95),K=(.52,-.13,-3.72),A=(.51,.20,-4.48),rl=(.50,.33,.23),foot='digi',fl=(.28,.40),size=.90,fur=.075))
 for _p in BP.values(): _p['sz']=_p['S'][2];_p['cz']=_p['H'][2]-.25;_p['rb']=_p['tor'][-1][1][0];_p['hx']=_p['H'][0]
 def mix(a,b,k): return a+(b-a)*np.clip(k,0,1)[:,None]
+TRUE_COLOR=True
 class Body:
     """몸 모양·무게·색. P 는 쉬는 자세 좌표(루트 공간)"""
     def __init__(s,nm):
@@ -67,6 +73,7 @@ class Body:
         return v
     # 털색
     def color(s,P):                                            # 긴 털은 스스로 그늘져 칙칙해지므로 얼굴 색에 맞춰 밝힌다
+        if TRUE_COLOR: return np.clip(s.color0(P),0,.985)      # 새 털 재질은 색이 그대로 나오므로 보정 불필요
         c=np.clip(s.color0(P),0,1);k=s.nm;lk=ss(.62,1.0,s.length(P)/s.p['fur'])[:,None]
         if k in('fox','tiger','deer'): o=ss(.15,.45,c[:,0]-c[:,2])[:,None]*lk;c=c*(1+o*(np.array(dict(fox=(1.35,.92,1.),tiger=(1.25,.95,1.),deer=(1.12,1.02,1.))[k])-1))
         if k in('dog','rabbit'): c=c*(1-.55-.45*lk)+c**.35*(.55+.45*lk)
@@ -77,7 +84,7 @@ class Body:
         if nm=='tiger':
             O=np.array([.74,.125,.013]);W=np.array([.93,.81,.64]);K=np.array([.018,.013,.011]);c=mix(O*np.ones((len(P),1)),np.array([.82,.215,.030]),.45*n1+.3)
             inl=leg*ss(p['hx']+.04,p['hx']-.22,Q[:,0])*ss(p['fz']+.6,p['fz']+1.5,z);ina=arm*0.;c=mix(c,W,np.maximum(bel,inl*.9))
-            side=np.sin(z*8.2+1.3*n1+2.2*np.abs(P[:,0]))-.52+.35*n2-1.6*bel;k=np.where(arm,np.sin(sa*10.5+1.1*n1)-.50+.3*n2,np.where(leg,np.sin(z*10+1.2*n1-1.5*Q[:,0])-.45+.3*n2-1.4*inl,side));k=ss(0,.28,k)*ss(p['fz']+.42,p['fz']+.62,z)*ss(p['nz']-.05,p['nz']-.35,z)
+            bib=ss(.66,.46,np.abs(P[:,0])+.05*n2)*ss(.12,-.12,P[:,1])*ss(p['sz']-.55,p['sz']-.25,z)*(~arm);bel=np.maximum(bel,bib);c=mix(c,W,bib);side=np.sin(z*8.2+1.3*n1+2.2*np.abs(P[:,0]))-.52+.35*n2-1.6*bel;k=np.where(arm,np.sin(sa*10.5+1.1*n1)-.50+.3*n2,np.where(leg,np.sin(z*10+1.2*n1-1.5*Q[:,0])-.45+.3*n2-1.4*inl,side));k=ss(0,.28,k)*ss(p['fz']+.42,p['fz']+.62,z)*ss(p['nz']-.05,p['nz']-.35,z)
             wr=ss(s.aL*.74,s.aL*.92,sa)*arm;c=mix(c,K,k*(1-wr));c=mix(c,np.array([.80,.150,.018]),wr);return mix(c,W,ss(p['fz']+.40,p['fz']+.26,z+.03*n2))
         if nm=='bear':
             c=mix(np.array([.055,.0175,.0070])*np.ones((len(P),1)),np.array([.190,.066,.0245]),.55+.5*n1+.2*n2);c=mix(c,np.array([.36,.150,.064]),.35*bel);cz_=p['sz']-.42;r=np.hypot(P[:,0]*1.0,(z-cz_-.42)*1.15);return mix(c,np.array([.86,.66,.40]),ss(.10,.05,np.abs(r-.47)+.02*n2)*ss(cz_+.33,cz_+.18,z)*fr)      # 반달 무늬
@@ -140,7 +147,7 @@ class Natural:
             import wardrobe;s.cl=wardrobe.dress(s,wear,q)
         else: s.cl=[]
         dens=lambda P:np.prod([1-c(P) for c in s.cov],0)*(P[:,2]>p['fz']+.02) if s.cov else 1.*(P[:,2]>p['fz']+.02)
-        s.fur=Fur('nfur',v,f,int(420000*q),B.length,B.color,B.flow,g.root,mask=dens,rad=.0046/q**.5,clump=.60,curl=.16,lie=.66,seed=91);s.wf=B.weights(s.fur.P);s.wd={k:x for k,x in s.wf.items()}
+        s.fur=Fur('nfur',v,f,int(420000*q),B.length,B.color,B.flow,g.root,mask=dens,rad=.0046/q**.5,clump=.60,curl=.16,lie=.66,seed=91,under=.42,fly=.025);s.wf=B.weights(s.fur.P);s.wd={k:x for k,x in s.wf.items()}
     def _hide(s,o):
         st=[o]
         while st: x=st.pop();x.hide_render=True;st+=list(x.children)
@@ -187,5 +194,5 @@ class Natural:
         return J
     def pose(s,q,T=0.,dt=1/24):
         g,B=s.g,s.B;g.pose(q,T=T,dt=dt);bpy.context.view_layer.update();grip.hold(s,q);bpy.context.view_layer.update();grip.limit(s,T,dt);pr=q.get('prop');one=pr[1] if pr else None;two=pr and pr[0] in('phone','cup','money');(None if two else grip.apart(s,one=one));J=s.J=s.joints(q);bpy.context.view_layer.update();J=s.settle(q,J,one) if not two else J;bpy.context.view_layer.update();grip.wrist(s,J,70 if q.get('prop') else 58);vv=B.skin(s.v,s.wv,J);setv(s.o,vv);grip.plant(s,vv,max(0.,q.get('z',0)));P=B.skin(s.fur.P,s.wf,J)
-        tip=B.skin(s.fur.P[:,None]+s.fur.D,s.wf,J)-P[:,None];s.fur.update(P,lambda D:tip,np.array(g.root.matrix_world),T=T,dt=dt,wind=q.get('wind',.012))
+        tip=B.skin(s.fur.P[:,None]+s.fur.D,s.wf,J)-P[:,None];s.fur.update(P,lambda D:tip,np.array(g.root.matrix_world),N=(B.skin(s.fur.P+s.fur.N*.02,s.wf,J)-P)*50,T=T,dt=dt,wind=q.get('wind',.012))
         for c in s.cl: c.pose(J,T,dt)

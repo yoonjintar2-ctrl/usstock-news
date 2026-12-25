@@ -1,5 +1,6 @@
 """소곤수첩 — 토끼 할머니(일흔다섯, 친정·시어머니 역). 흰 털, 은회색 파마, 초록 저고리·적갈색 치마. 다른 동물과 같은 pose 키."""
 from zoo import *
+import eyekit
 from scipy.spatial import cKDTree
 WH=np.array([.93,.825,.685]);WD=np.array([.80,.69,.57]);PK=np.array([.80,.36,.29]);SV=np.array([.40,.38,.37])
 GR=(.008,.086,.050);CRM=(.86,.76,.58);WINE=(.150,.022,.018);RIB=(.33,.030,.035)
@@ -186,10 +187,8 @@ class Char:
         s.eyes=[];wm=mat('흰자',(.90,.87,.83),.12,coat=.6,sss=.12);im=bpy.data.materials.new('홍채');im.use_nodes=True;s.iris(im);s.IR=.73
         lidm=mat('눈꺼풀',(.72,.50,.40),.7,sheen=.4,bump=[('noise',38,.4,.015)]);lash=mat('속눈썹',(.006,.004,.004),.45);gl=mat('눈빛',(1,.97,.93),.3,emit=2.6)
         for sd in (-1,1):
-            e=empty('eye',(sd*EY[0],EY[1],EY[2]),s.hd);a=np.linspace(0,math.pi,40);v,f=lathe([(max(1e-4,ER*math.sin(t)),-ER*math.cos(t)) for t in a],64);v=v[:,[0,2,1]];gz=empty('gaze',(0,0,0),e);add_mesh('ball',v,[x[::-1] for x in f],wm,parent=gz)
-            th=np.linspace(0,s.IR,28);R=ER*1.004;v,f=lathe([(max(1e-4,R*math.sin(t)),R*math.cos(t)) for t in th],64);v=np.c_[v[:,0],-v[:,2],v[:,1]];ir=add_mesh('iris',v,f,im,parent=gz);ra=ir.data.attributes.new('ir','FLOAT','POINT');ra.data.foreach_set('value',np.repeat(th/s.IR,64).astype('f'));s.ith=np.repeat(th,64);s.iph=np.tile(np.linspace(0,2*np.pi,64,endpoint=False),28)
-            for lon,lat,r in ((-.24+.10,.30,.155),(.26,-.26,.060)):                        # 눈동자에 맺힌 빛
-                t=np.linspace(0,r,8);v,f=lathe([(max(1e-4,ER*1.020*math.sin(k)),ER*1.020*math.cos(k)) for k in t],28);M=np.array((Matrix.Rotation(lon,3,'Z')@Matrix.Rotation(-lat,3,'X')).to_3x3());v=np.c_[v[:,0],-v[:,2],v[:,1]]@M.T;add_mesh('glint',v,f,gl,parent=e)
+            e=empty('eye',(sd*EY[0],EY[1],EY[2]),s.hd);gz=empty('gaze',(0,0,0),e)
+            co_,pe_=eyekit.ramp(im);ir=eyekit.Eye(gz,e,sd,ER,s.IR,pe_,co_,tuple(wm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value)[:3],(.52,.24,.21))
             eu,el=s.edges(-.30,-.55,0,0,sd);uf=s.lid();lu=add_mesh('lidU',s.lidv(1,eu),uf[0],lidm,parent=e);ll=add_mesh('lidL',s.lidv(-1,el),uf[1],lidm,parent=e)
             LP=s.lashP(eu,sd);lc=[s.hair('lash',p,r,lash,e) for p,r in LP];s.eyes.append((e,gz,ir,lu,ll,sd,s.lidfur(e,sd,q),lc))
     def iris(s,m):
@@ -406,9 +405,10 @@ class Char:
         for lp,(rx,lz) in zip(s.legs,q['leg']): lp.matrix_basis=Matrix.Translation((0,.05,-2.9+lz*.8))@Matrix.Rotation(rx*.62,4,'X')@Matrix.Translation((0,-.05,2.9))
         s.fxpose(q['fx']);hz=q['hz']*.9;s.neck.location=(q['hx'],.05,NKZ+hz);s.neck.rotation_euler=(q['pitch']-bend*.60,q['roll'],q['yaw']);s.jaw.rotation_euler=(jv(q['jaw']),0,0)
         setv(s.head,face(s.hv,q,s.hw));setv(s.no,face(s.nv,q,0*s.nv[:,0]));qb={**q,'tilt':tuple(t*(1.7 if t<0 else 1.25) for t in q['tilt'])};s.setc(s.bc,s.bP+(face(s.bw,qb,0*s.bw[:,0])-s.bw).reshape(s.bP.shape));s.setc(s.wc,s.wP+(face(s.ww,q,0*s.ww[:,0])-s.ww).reshape(s.wP.shape))
+        bpy.context.view_layer.update()
         for i,(e,gz,ir,lu,ll,sd,lf,lc) in enumerate(s.eyes):
-            gz.rotation_euler=(-q['gz'],0,q['gx']);h_=s.ith*(1+(q['pup']-1)*.8);R_=ER*1.006;setv(ir,np.stack([R_*np.sin(h_)*np.cos(s.iph),-R_*np.cos(h_),R_*np.sin(h_)*np.sin(s.iph)],1))
-            eu,el=s.edges(q['lu'][i],q['ll'][i],q['cu'][i],q['tilt'][i],sd);setv(lu,s.lidv(1,eu));setv(ll,s.lidv(-1,el));s.lidfurpose(lf[0],eu);s.lidfurpose(lf[1],el);[s.setc(c,p) for c,(p,_) in zip(lc,s.lashP(eu,sd))]
+            th_,ph_=eyekit.aim(e,s.hd,np.array([0,EY[1],EY[2]]),q['gx'],q['gz'],q.get('look'),q.get('lookw',1.))
+            eu,el=s.edges(q['lu'][i],q['ll'][i],q['cu'][i],q['tilt'][i],sd);vu,vl=s.lidv(1,eu),s.lidv(-1,el);setv(lu,vu);setv(ll,vl);ir.pose(1+(q['pup']-1)*.8,th_,ph_,vu,vl,(s.NU,s.NV));s.lidfurpose(lf[0],eu);s.lidfurpose(lf[1],el);[s.setc(c,p) for c,(p,_) in zip(lc,s.lashP(eu,sd))]
         b=1+.018*q['breath']
         for o,v0 in s.brs: v=v0.copy();m=ss(-2.5,-2.0,v[:,2])*ss(-1.1,-1.5,v[:,2]);v[:,0]*=1+(b-1)*m;v[:,1]*=1+(b-1)*1.8*m;setv(o,v)
         H=[s.hand((sd*1.22,-.42,-2.42) if h is None else h,sd,c,q['hx'],hz,bend) for h,sd,c in zip(q['hands'],(-1,1),cv)];d=H[1][0]-H[0][0];n=np.linalg.norm(d);ov=.30

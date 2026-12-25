@@ -3,7 +3,8 @@
 캐릭터와 무대를 한 장면으로 계산해 그림자·불빛이 진짜로 생긴다. 배경은 고화질 한 장(plate) + 프레임마다 (사람 있음 − 없음) 차이를 더한다."""
 import sys,json,time,subprocess,cv2
 from zoo import *
-import act,nature,props3d,sets
+import act,nature,props3d,sets,eyekit
+_fu=Fur.update;Fur.update=lambda s,*a,**k:None if s.o.hide_render else _fu(s,*a,**k)      # 안 그리는 털은 계산도 안 한다
 SC=4.225;FPS=15;W,H=1080,1920;LOOP=('walk','run','sneak','idle','dance','doze')
 def build_set(n):
     getattr(sets,n)();E=empty('set',(0,0,-5.2));E.scale=(SC,)*3;ob=[]
@@ -15,27 +16,49 @@ def build_set(n):
         if o.type=='LIGHT': l=o.data;o.location=Vector(o.location)*SC+Vector((0,0,-5.2));l.energy*=SC*SC;(setattr(l,'size',l.size*SC) if l.type=='AREA' else setattr(l,'shadow_soft_size',l.shadow_soft_size*SC))
         else: o.parent=E
     return ob
-KEY=dict(hall=((1,.80,.60),(.52,.66,1),1.0),room=((1,.80,.60),(1,.66,.40),1.05),living=((1,.95,.88),(.85,.93,1),.9))
-def char_lights(n,cs,cam):
-    """캐릭터에만 닿는 얼굴 조명과 윤곽 빛(무대 밝기는 그대로)"""
+OR,WW,CW,BL=(1,.55,.24),(1,.84,.66),(.86,.93,1),(.45,.62,1)     # 문틈·스탠드 주황 / 따뜻한 흰 / 창가 흰 / 달빛
+# set: 무대 조명 배율(만든 순서), emit: 창·갓·문틈 발광 배율. 나머지 (위치 m, 볼 곳, 세기, 크기 m, 색, 'C' 배우만|'A' 방 전체). 위치의 x·y 는 'c' 표시가 있으면 배우 기준, 없으면 무대 기준
+LOOK=dict(
+ hall=dict(set=(1.5,1.4,.8,.7,.4),emit=1.3,L=[('c',(1.3,-1.5,1.9),.9,15.5,.8,CW,'C'),('c',(.5,-1.8,.55),.35,3,.9,CW,'C'),('c',(-1.3,-1.5,1.9),.9,9,.8,(1,.74,.48),'C'),('c',(0,-.75,.04),.8,1.6,1.,OR,'C'),('s',(-.95,1.05,.95),.8,55,.5,OR,'C'),('s',(1.2,1.2,2.),1.,48,.6,BL,'C'),('s',(-.62,1.45,.8),.3,12,.35,OR,'A'),('c',(-.15,-.25,2.5),0,8,.7,CW,'A')]),
+ room=dict(set=(1.3,1.2,.50,.78,.30),emit=1.25,L=[('c',(1.3,-1.5,1.9),.9,22.5,.8,(1,.77,.54),'C'),('c',(.5,-1.8,.55),.35,6,.9,(1,.80,.60),'C'),('c',(-1.3,-1.5,1.9),.9,4,.8,BL,'C'),('c',(0,-.75,.04),.8,2.4,1.,(1,.70,.42),'C'),('s',(-.05,1.2,1.25),1.,30,.45,(1,.62,.32),'C'),('s',(-1.45,1.0,2.),1.,32,.6,BL,'C'),('c',(-.15,-.25,2.5),0,15,.7,WW,'A'),('c',(-.6,-1.3,2.5),.4,7,.55,WW,'A')]),
+ living=dict(set=(1.4,.6,.5,1),emit=1.15,L=[('c',(-1.3,-1.5,1.9),.9,22.5,.8,CW,'C'),('c',(-.5,-1.8,.55),.35,5,.9,WW,'C'),('c',(1.3,-1.5,1.9),.9,4,.8,WW,'C'),('c',(0,-.75,.04),.8,2.4,1.,WW,'C'),('s',(-1.5,1.1,1.8),1.,35,.9,CW,'C'),('s',(1.4,1.1,2.),1.,23,.6,WW,'C'),('s',(-1.7,-.2,2.2),.2,24,.35,(1,.88,.70),'A'),('c',(-.15,-.25,2.5),0,13,.7,WW,'A')]))
+# 감정별: 배율(set, 앞빛 key, 뒤빛 rim, 방 전체 pool) 과 앞빛 색 곱
+MOOD=dict(tense=(.72,.75,1.35,.8,(.86,.95,1.12)),warm=(1.05,1.05,1.,1.15,(1.06,1.,.88)))
+def char_lights(n,cs,cam,mood=None):
+    """방 안 광원과 방향·색을 맞춘 배우 조명 + 방에도 닿는 빛(발밑 그림자·바닥 빛웅덩이)"""
     col=bpy.data.collections.new('배우')
     for c in cs:
         for o in bpy.data.objects:
             r=o
             while r.parent: r=r.parent
             if r==c.sz and o.type in('MESH','CURVES'): col.objects.link(o)
-    k,r,g=KEY.get(n,KEY['living']);x=np.mean([c.px for c in cs])*SC;y=np.mean([c.py for c in cs])*SC
-    for loc,tgt,e,size,co in (((x-6,y-9,5.5),(x,y,-1),900*g,4.5,k),((x+5.5,y-7,1.),(x,y,-2),260*g,5.,k),((x+5,y+5.5,5.),(x,y,-1),620*g,2.4,r),((x-5.5,y+5,4.),(x,y,-1),420*g,2.4,r)):
-        l=bpy.data.lights.new('k','AREA');l.energy=e;l.size=size;l.color=co;o=bpy.data.objects.new('k',l);bpy.context.collection.objects.link(o);o.location=loc;o.rotation_euler=(Vector(tgt)-Vector(loc)).to_track_quat('-Z','Y').to_euler();o.light_linking.receiver_collection=col
+    k=LOOK.get(n,LOOK['living']);ms,mk,mr,mp,mc=MOOD.get(mood,(1,1,1,1,(1,1,1)));x=np.mean([c.px for c in cs]);y=np.mean([c.py for c in cs])
+    for o,g in zip([o for o in bpy.data.objects if o.type=='LIGHT'],k['set']): o.data.energy*=g*ms
+    for m in bpy.data.materials:
+        b=m.node_tree and m.node_tree.nodes.get('Principled BSDF')
+        if b and m.name in('불빛','갓','하늘','달'): b.inputs['Emission Strength'].default_value*=k['emit']
+    P=lambda p:Vector(p)*SC+Vector((0,0,-5.2))
+    for rel,loc,tz,e,size,co,to in k['L']:
+        front=rel=='c' and to=='C';g=mp if to=='A' else mk if front else mr;co=tuple(np.array(co)*mc) if front else co
+        l=bpy.data.lights.new('k','AREA');l.energy=e*g*SC*SC;l.size=size*SC;l.color=co;o=bpy.data.objects.new('k',l);bpy.context.collection.objects.link(o)
+        a=P((loc[0]+x*(rel=='c'),loc[1]+y*(rel=='c'),loc[2]));o.location=a;o.rotation_euler=(P((x,y,tz))-a).to_track_quat('-Z','Y').to_euler()
+        if to=='C': o.light_linking.receiver_collection=col
 def camera(sh,cs):
     f=cs[sh.get('focus',0)] if sh.get('focus',0) is not None else None;F=sh.get('frame','full');mult=dict(wide=.78,full=1.,mid=1.45,close=2.0)[F]*sh.get('zoom',1.);top=max(c.top for c in cs) if len(cs)>1 and F in('full','wide') else f.top
     lens=42;fp=1920*lens/36;h=top;px=1180*mult*(1 if h>1.3 or len(cs)>1 else .86+.14*h/1.3);d=fp*h/px;tx=sh.get('cx',np.mean([c.px for c in cs]) if len(cs)>1 else f.px);ty=min(c.py for c in cs);cz=max(.45,h*.62)
-    ca=bpy.data.cameras.new('c');ca.sensor_fit='VERTICAL';ca.sensor_height=36;ca.lens=lens;ca.shift_y=-(960-sh.get('head',650)-(h-cz)*fp/d)/1920*1.;ca.dof.use_dof=True;ca.dof.focus_distance=(d-.12)*SC;ca.dof.aperture_fstop=2.6/SC;ca.clip_end=200
+    ca=bpy.data.cameras.new('c');ca.sensor_fit='VERTICAL';ca.sensor_height=36;ca.lens=lens;ca.shift_y=-(960-sh.get('head',650)-(h-cz)*fp/d)/1920*1.;ca.dof.use_dof=True;ca.dof.focus_distance=(d-.12)*SC;ca.dof.aperture_fstop=sh.get('fstop',dict(wide=1.6,full=1.6,mid=1.8,close=2.2)[F])/SC;ca.clip_end=200
     o=bpy.data.objects.new('c',ca);bpy.context.collection.objects.link(o);o.location=(tx*SC,(ty-d)*SC,cz*SC-5.2);o.rotation_euler=(math.pi/2,0,0);bpy.context.scene.camera=o;return d
 def render(p,spp,border=None,w=W):
     s=bpy.context.scene;s.cycles.samples=spp;s.render.resolution_x=w;s.render.resolution_y=w*16//9;s.render.use_border=border is not None;s.render.use_crop_to_border=False
     if border: s.render.border_min_x,s.render.border_max_x,s.render.border_min_y,s.render.border_max_y=border
     s.render.filepath=p;bpy.ops.render.render(write_still=True);return cv2.imread(p,-1)[...,:3].astype('int32')
+def matte(p):
+    """방금 렌더에서 배우 자리(0~1). 패스는 EXR 로 한 번 더 저장해 읽는다(재계산 없음). OpenEXR 가 없으면 None → 예전 방식"""
+    try: import OpenEXR
+    except ImportError: print('OpenEXR 없음: 알파 합성 생략',flush=True);return None
+    s=bpy.context.scene;i=s.render.image_settings;q=p[:-4]+'_m.exr';i.media_type='MULTI_LAYER_IMAGE';i.file_format='OPEN_EXR_MULTILAYER';bpy.data.images['Render Result'].save_render(q,scene=s);i.media_type='IMAGE';i.file_format='PNG';i.color_depth='8'      # 깊이를 되돌리지 않으면 다음 장이 16비트로 저장된다
+    m=next(v.pixels for z in OpenEXR.File(q,separate_channels=True).parts for k,v in z.channels.items() if 'Object Index' in k);os.remove(q)
+    return cv2.GaussianBlur(cv2.medianBlur((m>.5).astype('uint8')*255,5),(0,0),1.5).astype('f')/255
 def actT(a,T,D):
     """시작 동작 뒤에는 가운데 구간을 오가며 감정을 유지"""
     if a in LOOP: return T%D
@@ -44,40 +67,41 @@ def actT(a,T,D):
     m=(T-e1)%(2*(e1-e0));return e1-m if m<=e1-e0 else e0+m-(e1-e0)
 def main():
     A=sys.argv;S=json.load(open(A[1]));k=int(A[2]);out=A[3];sh=S[k];test='--test' in A;q=.55 if test else 1.;os.makedirs(out,exist_ok=True);t0=time.time()
-    reset();sc=bpy.context.scene;sc.render.engine='CYCLES';build_set(sh['set']);cs=[]
+    reset();sc=bpy.context.scene;sc.render.engine='CYCLES';sets.CTX['cast']=[(c.get('x',0)+sx,c.get('y',0)-.05,.11) for c in sh['cast'] for sx in ((-.13,.13) if c['c']!='magpie' else (-.09,.09))];build_set(sh['set']);cs=[]
     for c in sorted(sh['cast'],key=lambda c:c['c']!='magpie'):
         g=nature.make(c['c'],q*c.get('q',1.),c.get('wear'),c.get('size'));g.px,g.py=c.get('x',0),c.get('y',0);g.spec=c;g.PR=props3d.Props(g);bz=g.sz.location.z;g.bz=bz;g.sz.location=(g.px*SC,g.py*SC,bz);g.sz.rotation_euler=(0,0,math.radians(c.get('turn',0)));g.pose(act.base(0,**act.idle(0,3)),T=0,dt=.1);bpy.context.view_layer.update()
         hv=g.g.hv;M=np.array((g.hd if c['c']!='magpie' else g.root).matrix_world);z=(np.c_[hv,np.ones(len(hv))]@M.T)[:,2].max();g.top=(z+5.2)/SC;cs.append(g)
-    c=sc.cycles;c.device='CPU';c.use_adaptive_sampling=True;c.adaptive_threshold=.035;c.use_denoising=True;c.max_bounces=5;c.diffuse_bounces=2;c.glossy_bounces=3;c.transmission_bounces=4;c.transparent_max_bounces=8;c.sample_clamp_indirect=3;c.seed=0;c.use_animated_seed=False;sc.cycles_curves.shape='RIBBONS';sc.cycles_curves.subdivisions=2
+    c=sc.cycles;c.device='CPU';c.use_adaptive_sampling=True;c.adaptive_threshold=.035;c.adaptive_min_samples=16;c.caustics_reflective=False;c.caustics_refractive=False;c.use_denoising=True;c.max_bounces=5;c.diffuse_bounces=2;c.glossy_bounces=3;c.transmission_bounces=4;c.transparent_max_bounces=8;c.sample_clamp_indirect=3;c.seed=0;c.use_animated_seed=False;sc.cycles_curves.shape='RIBBONS';sc.cycles_curves.subdivisions=2
     sc.render.use_persistent_data=True;sc.render.image_settings.file_format='PNG';sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';wd=bpy.data.worlds.new('w');sc.world=wd;wd.use_nodes=True;wd.node_tree.nodes['Background'].inputs[1].default_value=0.
-    d=camera(sh,cs);char_lights(sh['set'],cs,None);N=round(sh['dur']*FPS)+1;st=lambda v:[setattr(o,'hide_render',v or getattr(o,'hr0',False)) for o in []]
+    d=camera(sh,cs);sets.front(sh['set'],sc.camera,SC,bpy.data.objects['set'],sh.get('frame','full'));char_lights(sh['set'],cs,None,sh.get('mood'));N=round(sh['dur']*FPS)+1;st=lambda v:[setattr(o,'hide_render',v or getattr(o,'hr0',False)) for o in []]
     act_ob=[(o,o.hide_render) for g in cs for o in bpy.data.objects if (lambda r:r==g.sz)(top_(o)) and o.type in('MESH','CURVES')]
     print('준비',round(time.time()-t0,1),'초 거리',round(d,2),'키',[round(g.top,2) for g in cs],flush=True)
     def go(i):
         for h in range(-5,1) if go.last!=i-1 else (0,):
             for kk in (1,0):
                 t=(i+h-kk/2)/FPS
-                for g in cs: c=g.spec;a=c['a'];D=act.ACTS[a][0];T=actT(a,max(0,t)+c.get('skip',0),D);qq=act.base(T,**getattr(act,a)(T,D));qq['twist']=qq.get('twist',0)+(.50 if c['c']=='magpie' and a in('walk','run') else 0);g.sz.location=((g.px+c.get('dx',0)*max(0,t))*SC,g.py*SC,g.bz);g.pose(qq,T=t,dt=.5/FPS);g.PR.set(qq.get('prop') if .1<T or t>.5 else None)
+                for g in cs: c=g.spec;a=c['a'];D=act.ACTS[a][0];T=actT(a,max(0,t)+c.get('skip',0),D);qq=act.base(T,**getattr(act,a)(T,D));T2=actT(a,max(0,t-.10)+c.get('skip',0),D);qq=eyekit.direct(g,cs,qq,act.base(T2,**getattr(act,a)(T2,D)),a,max(0,t),k);qq['twist']=qq.get('twist',0)+(.50 if c['c']=='magpie' and a in('walk','run') else 0);g.sz.location=((g.px+c.get('dx',0)*max(0,t))*SC,g.py*SC,g.bz);g.pose(qq,T=t,dt=.5/FPS);g.PR.set(qq.get('prop') if .1<T or t>.5 else None)
         go.last=i
     go.last=-99
     def vis(v): [setattr(o,'hide_render',(True if not v else h)) for o,h in act_ob]
     if test:
         i=int(A[A.index('--test')+1]);w=int(A[A.index('--test')+2]);go(i);t1=time.time();render(f'{out}/t{k}_{i}.png',24,None,w);print('한 장',round(time.time()-t1,1),'초');return
     a,b=(int(A[4]),int(A[5])) if len(A)>5 else (0,N);b=min(b,N)
-    vis(False);c_=sc.cycles;c_.adaptive_threshold=.015;plate=render(f'{out}/p{k}.png',120);c_.adaptive_threshold=.035
+    vis(False);c_=sc.cycles;c_.adaptive_threshold=.015;c_.adaptive_min_samples=0;plate=render(f'{out}/p{k}.png',120);c_.adaptive_threshold=.035;c_.adaptive_min_samples=16
     # 사람이 차지하는 자리(그림자 여유 포함)
     f=1920*42/36;co=sc.camera.data;cx=sc.camera.location.x/SC;cz=(sc.camera.location.z+5.2)/SC;xs=[];zs=[]
     for g in cs:
-        for t in (0,sh['dur']): X=g.px+g.spec.get('dx',0)*t;dd=d+g.py-min(q.py for q in cs);xs+=[540+(X-cx-.62*g.top)*f/dd,540+(X-cx+.62*g.top)*f/dd];zs+=[960-(g.top*1.16-cz)*f/dd+co.shift_y*1920,960-(0-cz)*f/dd+co.shift_y*1920+90]
-    bd=(max(0,min(xs)-90)/W,min(W,max(xs)+90)/W,1-min(H,max(zs))/H,1-max(0,min(zs)-20)/H);base=render(f'{out}/b{k}.png',40,bd);Y0,Y1,X0,X1=int((1-bd[3])*H)+2,int((1-bd[2])*H)-2,int(bd[0]*W)+2,int(bd[1]*W)-2
+        for t in (0,sh['dur']): X=g.px+g.spec.get('dx',0)*t;dd=d+g.py-min(q.py for q in cs);xs+=[540+(X-cx-.62*g.top)*f/dd,540+(X-cx+.62*g.top)*f/dd];zs+=[960-(g.top*1.16-cz)*f/dd+co.shift_y*1920,960-(0-cz)*f/dd+co.shift_y*1920+170]
+    bd=(max(0,min(xs)-90)/W,min(W,max(xs)+90)/W,1-min(H,max(zs))/H,1-max(0,min(zs)-20)/H);base=render(f'{out}/b{k}.png',40,bd);Y0,Y1,X0,X1=int((1-bd[3])*H)+2*(bd[3]<1),int((1-bd[2])*H)-2*(bd[2]>0),int(bd[0]*W)+2*(bd[0]>0),int(bd[1]*W)-2*(bd[1]<1)  # 화면 끝에서는 자르지 않는다(맨 아래 두 줄이 배경으로 남던 것)
     fe=np.ones((Y1-Y0,X1-X0),'float32');m=40;r_=np.linspace(0,1,m)
     if X0>4: fe[:,:m]*=r_
     if X1<W-4: fe[:,-m:]*=r_[::-1]
     if Y0>4: fe[:m]*=r_[:,None]
     if Y1<H-4: fe[-m:]*=r_[::-1,None]
-    vis(True);t1=time.time()
+    vis(True);t1=time.time();bpy.context.view_layer.use_pass_object_index=True;dif=(plate-base)[Y0:Y1,X0:X1].astype('f')
+    for o_,_h in act_ob: o_.pass_index=1
     for i in range(a,b):
-        go(i);im=render(f'{out}/r{k}.png',40,bd);o=plate.copy();o[Y0:Y1,X0:X1]=np.clip(plate[Y0:Y1,X0:X1]+((im-base)[Y0:Y1,X0:X1]*fe[...,None]),0,255);cv2.imwrite(f'{out}/s{k:02d}_{i:04d}.jpg',o,[1,97])
+        go(i);im=render(f'{out}/r{k}.png',40,bd);al=matte(f'{out}/r{k}.png');o=plate.copy();I=im[Y0:Y1,X0:X1];J=I+dif*(1-(0 if al is None else al[Y0:Y1,X0:X1,None]));o[Y0:Y1,X0:X1]=np.clip(plate[Y0:Y1,X0:X1]*(1-fe[...,None])+J*fe[...,None]+.5,0,255);cv2.imwrite(f'{out}/s{k:02d}_{i:04d}.jpg',o,[1,97])
         if i==a: print('첫 장',round(time.time()-t1,1),'초',bd,flush=True)
     print('장당',round((time.time()-t1)/max(1,b-a),1),'초',b-a,'장')
 def top_(o):

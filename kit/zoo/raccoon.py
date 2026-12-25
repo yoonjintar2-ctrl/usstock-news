@@ -1,6 +1,7 @@
 """소곤수첩 — 너구리 아저씨(돈 빌리는 친구·말재간꾼). 베이지 체크 헌팅캡, 겨자갈색 블레이저, 흰 셔츠, 느슨한 초록 넥타이, 볼록한 배.
 deer.py/bear.py 와 같은 pose 키 + curl(손가락 0 쫙~1 주먹). 모르는 키는 무시한다. 모든 모양은 이 파일 안에서"""
 from zoo import *
+import eyekit
 from scipy.spatial import cKDTree
 GB=np.array([.105,.054,.028]);GL=np.array([.215,.135,.080]);MASK=np.array([.016,.0085,.0055]);PALE=np.array([.58,.415,.27]);DKB=np.array([.040,.022,.013])
 HS=.96;HZ=.07;FT=5.20;HIP=-2.80                          # 머리 배율·머리 중심·발바닥·허리 축
@@ -175,10 +176,8 @@ class Char:
         s.eyes=[];wm=mat('흰자',(.88,.85,.79),.12,coat=.6,sss=.12);im=bpy.data.materials.new('홍채');im.use_nodes=True;s.iris(im);s.IR=.64
         lidm=mat('눈꺼풀',(.060,.034,.022),.7,sheen=.4,bump=[('noise',38,.4,.015)]);lash=mat('눈매선',(.005,.004,.003),.45);gl=mat('눈빛',(1,.97,.93),.3,emit=2.2)
         for sd in (-1,1):
-            e=empty('eye',(sd*EY[0],EY[1],EY[2]),s.hd);a=np.linspace(0,math.pi,40);v,f=lathe([(max(1e-4,ER*math.sin(t)),-ER*math.cos(t)) for t in a],64);v=v[:,[0,2,1]];gz=empty('gaze',(0,0,0),e);add_mesh('ball',v,[x[::-1] for x in f],wm,parent=gz)
-            th=np.linspace(0,s.IR,28);R=ER*1.004;v,f=lathe([(max(1e-4,R*math.sin(t)),R*math.cos(t)) for t in th],64);v=np.c_[v[:,0],-v[:,2],v[:,1]];ir=add_mesh('iris',v,f,im,parent=gz);ra=ir.data.attributes.new('ir','FLOAT','POINT');ra.data.foreach_set('value',np.repeat(th/s.IR,64).astype('f'));s.ith=np.repeat(th,64);s.iph=np.tile(np.linspace(0,2*np.pi,64,endpoint=False),28)
-            for lon,lat,r in ((-.20,.24,.105),(.22,-.20,.040)):
-                t=np.linspace(0,r,8);v,f=lathe([(max(1e-4,ER*1.020*math.sin(k)),ER*1.020*math.cos(k)) for k in t],28);M=np.array((Matrix.Rotation(lon,3,'Z')@Matrix.Rotation(-lat,3,'X')).to_3x3());v=np.c_[v[:,0],-v[:,2],v[:,1]]@M.T;add_mesh('glint',v,f,gl,parent=gz)
+            e=empty('eye',(sd*EY[0],EY[1],EY[2]),s.hd);gz=empty('gaze',(0,0,0),e)
+            co_,pe_=eyekit.ramp(im);ir=eyekit.Eye(gz,e,sd,ER,s.IR,pe_,co_,tuple(wm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value)[:3],(.17,.08,.065))
             eu,el=s.edges(-.30,-.55,0,0,sd);uf=s.lid();lu=add_mesh('lidU',s.lidv(1,eu),uf[0],lidm,parent=e);ll=add_mesh('lidL',s.lidv(-1,el),uf[1],lidm,parent=e);p,r=s.lashP(eu,sd);s.eyes.append((e,gz,ir,lu,ll,sd,s.lidfur(e,sd,q),s.hair('lash',p,r,lash,e)))
     def iris(s,m):
         n=m.node_tree;b=n.nodes['Principled BSDF'];b.inputs['Roughness'].default_value=.08;b.inputs['Coat Weight'].default_value=.5;b.inputs['Specular IOR Level'].default_value=.3;b.inputs['Coat Roughness'].default_value=.02
@@ -418,8 +417,9 @@ class Char:
         for lp in s.lps+[s.pel]: lp.location=(0,0,-dr)
         s.up.location=(0,.1,HIP+hop-fl-dr);s.up.rotation_euler=(bend+bow,q['lean'],0)
         s.fxpose(q['fx']);s.neck.location=(q['hx'],.06-.10*bend,s.nz+q['hz']*.8+.05*max(0.,q['jaw']-.2));s.neck.rotation_euler=(q['pitch']-bend*1.05-bow*.95,q['roll'],q['yaw']);s.jaw.rotation_euler=(J0+q['jaw']*J1,0,0);setv(s.head,face(s.hv,q,s.hw));bw=face(s.bw,q)-s.bw;s.setc(s.bc,s.bP+bw.reshape(s.bP.shape)*1.15)
+        bpy.context.view_layer.update()
         for i,(e,gz,ir,lu,ll,sd,lf,lc) in enumerate(s.eyes):
-            gz.rotation_euler=(-q['gz'],0,q['gx']);h_=s.ith*(1+(q['pup']-1)*.8);R_=ER*1.006;setv(ir,np.stack([R_*np.sin(h_)*np.cos(s.iph),-R_*np.cos(h_),R_*np.sin(h_)*np.sin(s.iph)],1));eu,el=s.edges(q['lu'][i],q['ll'][i],q['cu'][i],q['tilt'][i],sd);setv(lu,s.lidv(1,eu));setv(ll,s.lidv(-1,el));s.lidfurpose(lf[0],eu);s.lidfurpose(lf[1],el);s.setc(lc,s.lashP(eu,sd)[0])
+            th_,ph_=eyekit.aim(e,s.hd,np.array([0,EY[1],EY[2]]),q['gx'],q['gz'],q.get('look'),q.get('lookw',1.));eu,el=s.edges(q['lu'][i],q['ll'][i],q['cu'][i],q['tilt'][i],sd);vu,vl=s.lidv(1,eu),s.lidv(-1,el);setv(lu,vu);setv(ll,vl);ir.pose(1+(q['pup']-1)*.8,th_,ph_,vu,vl,(s.NU,s.NV));s.lidfurpose(lf[0],eu);s.lidfurpose(lf[1],el);s.setc(lc,s.lashP(eu,sd)[0])
         for i,(e,fr,sd) in enumerate(s.ears): e.rotation_euler=(q['ear']*.35,sd*(.16+q['ear']*.50),-sd*.12)
         b=.020*q['breath']
         for o,v0 in s.brs: v=v0.copy();m=ss(-2.75,-2.3,v[:,2])*ss(-.85,-1.4,v[:,2]);v[:,0]*=1+b*m*.6;v[:,1]*=1+b*1.6*m;setv(o,v)
