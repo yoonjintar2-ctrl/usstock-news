@@ -59,6 +59,12 @@ for s in S:                                                              # 짧�
     f = [c for l in s['ls'] for c in l]
     for a in range(len(f) - 1):
         if f[a + 1][0] - f[a][1] < .45: f[a] = (f[a][0], f[a + 1][0], f[a][2])
+    a = 0                                                                 # 0.75초도 안 뜨는 조각은 옆 조각에 붙인다(어르신 읽기)
+    while len(f) > 1 and a < len(f):
+        if f[a][1] - f[a][0] < .75:
+            c = [k for k in (a - 1, a) if 0 <= k < len(f) - 1 and f[k + 1][0] - f[k][1] < .3 and len(f[k][2] + f[k + 1][2]) <= 13 and f[k][2][-1] not in '.?!']
+            if c: k = min(c, key=lambda k: len(f[k][2] + f[k + 1][2])); f[k:k + 2] = [(f[k][0], f[k + 1][1], f[k][2] + ' ' + f[k + 1][2])]; a = max(0, k); continue
+        a += 1
     f[-1] = (f[-1][0], max(f[-1][1], s['t1']), f[-1][2]); s['cap'] = f
 if SP.get('film'):
     n = 0
@@ -145,7 +151,7 @@ def cached(k, fn):
 def badge(st):
     bg, fg = STY[st]['badge']; f = PF('ExtraBold', 42); im = Image.new('RGBA', (250, 84), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle((8, 6, 242, 78), 36, fill=bg); d.text((125, 41), '소곤수첩', font=f, fill=fg, anchor='mm'); return np.asarray(im)
 def caption(t):
-    return layer(t, fit(t, lambda s: PF('Black', s), 136, 815), C['white'], 15, C['navy'])
+    return layer(t, fit(t, lambda s: PF('Black', s), 136, 760), C['white'], 15, C['navy'])
 def cardtag(t, serif=True):
     t = t.replace('|', '\n'); f = fit(t, SF, 92, 420); return layer(t, f, C['red'], lead=1.12)
 # 소품 조각
@@ -310,7 +316,7 @@ SHADE = {}
 def shade(fr, st):
     if st not in ('photo',): return fr
     if 'p' not in SHADE:
-        y = np.arange(H); a = np.clip(1 - np.abs(y - 270) / 330, 0, 1) ** .8 * .50 + np.clip(1 - np.abs(y - 1440) / 230, 0, 1) * .22; SHADE['p'] = np.repeat(np.repeat(((1 - a) * 255).astype('uint8')[:, None], W, 1)[..., None], 3, 2)
+        y = np.arange(H); a = np.clip(1 - np.abs(y - 270) / 330, 0, 1) ** .8 * .50 + np.clip(1 - np.abs(y - 1370) / 230, 0, 1) * .22; SHADE['p'] = np.repeat(np.repeat(((1 - a) * 255).astype('uint8')[:, None], W, 1)[..., None], 3, 2)
     return cv2.multiply(fr, SHADE['p'], scale=1 / 255)
 PT = [parts(s, k) for k, s in enumerate(S)]
 def scene(k, T):
@@ -327,14 +333,14 @@ def scene(k, T):
     for tx, ty, w, li in s.get('tags', []):
         t0 = s['ls'][li][0][0]
         if T >= t0 - .05: paste(fr, cached(('t', w), lambda: cardtag(w)), tx * W, ty * H + s.get('dy', 0), s=max(.02, back((T - t0 + .05) / .3)))
-    if SP.get('note'): paste(fr, cached(('n', st), lambda: layer(SP['note'], PF('Bold', 32), C['white'] if st in ('sign', 'photo', 'pop') else C['ink'], 4 if st in ('sign', 'photo', 'pop') else 0, C['ink'])), CX, s.get('capy', 1440) + 108, al=.92)
+    if SP.get('note'): paste(fr, cached(('n', st), lambda: layer(SP['note'], PF('Bold', 42), C['white'] if st in ('sign', 'photo', 'pop') else C['ink'], 4 if st in ('sign', 'photo', 'pop') else 0, C['ink'])), CX, s.get('capy', 1350) + 106, al=.92)
     for li, nm in s.get('who', {}).items():                                 # 대사 이름표: who={"줄 번호":"남편"}
         q = s['ls'][int(li)]
         if q[0][0] - .02 <= T < q[-1][1] + .1:
             def chip(): f = PF('ExtraBold', 50); w = int(f.getlength(nm)) + 64; im = Image.new('RGBA', (w, 86), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle((3, 3, w - 3, 83), 38, fill=C['must'], outline=C['navy'], width=5); d.text((w / 2, 43), nm, font=f, fill=C['navy'], anchor='mm'); return np.asarray(im)
-            paste(fr, cached(('w', nm), chip), CX, s.get('capy', 1440) - 134, s=max(.02, back((T - q[0][0] + .02) / .25)))
+            paste(fr, cached(('w', nm), chip), CX, s.get('capy', 1350) - 134, s=max(.02, back((T - q[0][0] + .02) / .25)))
     for a0, b0, c in s['cap']:
-        if a0 <= T < b0: u = seg(T, a0, a0 + .13); paste(fr, cached(('c', c), lambda: caption(c)), CX, s.get('capy', 1440), s=.86 + .14 * back(u)); break
+        if a0 <= T < b0: u = seg(T, a0, a0 + .13); paste(fr, cached(('c', c), lambda: caption(c)), CX, s.get('capy', 1350), s=.86 + .14 * back(u)); break
     return fr
 TRN = ['flip', 'slide', 'ink', 'zoom']; tr = [None]; [tr.append(rng.choice([x for x in (['flip', 'ink'] if S[k]['style'] == 'ink' else TRN) if x != tr[-1]])) for k in range(1, len(S))]
 _n = cv2.resize(np.random.default_rng(5).random((24, 14), dtype='float32'), (W, H), interpolation=cv2.INTER_CUBIC); NOI = ((_n * .45 + np.linspace(0, 1, H, dtype='float32')[:, None] * .55))
