@@ -9,12 +9,12 @@ def cotton(name,A,B_,w=.105,duty=.36,rough=.82,weave=230,sheen=.35,stitch=(.96,.
     tc=n.nodes.new('ShaderNodeTexCoord');no=n.nodes.new('ShaderNodeTexNoise');no.inputs['Scale'].default_value=60;n.links.new(tc.outputs['Object'],no.inputs['Vector']);nf=no.outputs['Fac'] if 'Fac' in no.outputs else no.outputs[0]
     fr=mt('FRACT',mt('ADD',mt('DIVIDE',at.outputs['Fac'],w),mt('MULTIPLY',nf,.05)));tri=mt('ABSOLUTE',mt('SUBTRACT',fr,.5));f=mt('SUBTRACT',1.,mt('MINIMUM',1.,mt('MAXIMUM',0.,mt('DIVIDE',mt('SUBTRACT',tri,duty/2-.03),.06))));mx=n.nodes.new('ShaderNodeMix');mx.data_type='RGBA';mx.inputs[6].default_value=(*A,1);mx.inputs[7].default_value=(*B_,1);n.links.new(f,mx.inputs[0]);P_=n.nodes['Principled BSDF'];P_.inputs['Sheen Roughness'].default_value=.55
     # 재봉선: 'ed'(가장자리에서 박음질 줄까지 거리)=0 인 곳이 살짝 눌리고 실땀이 보인다 + 큰 얼룩으로 천이 균일하지 않게
-    ed=n.nodes.new('ShaderNodeAttribute');ed.attribute_name='ed';ab=mt('ABSOLUTE',ed.outputs['Fac']);gr=mt('MAXIMUM',0.,mt('SUBTRACT',1.,mt('DIVIDE',ab,.020)));sx=n.nodes.new('ShaderNodeSeparateXYZ');n.links.new(tc.outputs['Object'],sx.inputs[0])
-    ds=mt('GREATER_THAN',mt('SINE',mt('MULTIPLY',mt('ADD',mt('ADD',sx.outputs[0],mt('MULTIPLY',sx.outputs[2],.83)),mt('MULTIPLY',sx.outputs[1],.31)),105.)),-.25);th=mt('MULTIPLY',mt('LESS_THAN',ab,.0062),ds)
+    ed=n.nodes.new('ShaderNodeAttribute');ed.attribute_name='ed';ab=mt('ABSOLUTE',ed.outputs['Fac']);gr=mt('MAXIMUM',0.,mt('SUBTRACT',1.,mt('DIVIDE',ab,.013)));sx=n.nodes.new('ShaderNodeSeparateXYZ');n.links.new(tc.outputs['Object'],sx.inputs[0])
+    ds=mt('GREATER_THAN',mt('SINE',mt('MULTIPLY',mt('ADD',mt('ADD',sx.outputs[0],mt('MULTIPLY',sx.outputs[2],.83)),mt('MULTIPLY',sx.outputs[1],.31)),175.)),-.10);th=mt('MULTIPLY',mt('MULTIPLY',.65,mt('LESS_THAN',ab,.0034)),ds)
     n2=n.nodes.new('ShaderNodeTexNoise');n2.inputs['Scale'].default_value=2.2;n.links.new(tc.outputs['Object'],n2.inputs['Vector']);n2f=n2.outputs['Fac'] if 'Fac' in n2.outputs else n2.outputs[0]
     va=mt('SUBTRACT',mt('ADD',.90,mt('MULTIPLY',n2f,.20)),mt('MULTIPLY',gr,.28));sc=n.nodes.new('ShaderNodeVectorMath');sc.operation='SCALE';n.links.new(mx.outputs[2],sc.inputs[0]);n.links.new(va,sc.inputs['Scale'])
     m3=n.nodes.new('ShaderNodeMix');m3.data_type='RGBA';m3.inputs[7].default_value=(*stitch,1);n.links.new(th,m3.inputs[0]);n.links.new(sc.outputs[0],m3.inputs[6]);n.links.new(m3.outputs[2],P_.inputs['Base Color'])
-    old=P_.inputs['Normal'].links[0].from_socket;bp=n.nodes.new('ShaderNodeBump');bp.inputs['Strength'].default_value=.8;bp.inputs['Distance'].default_value=.018;n.links.new(mt('SUBTRACT',mt('MULTIPLY',th,.35),gr),bp.inputs['Height']);n.links.new(old,bp.inputs['Normal']);n.links.new(bp.outputs['Normal'],P_.inputs['Normal']);return m
+    old=P_.inputs['Normal'].links[0].from_socket;bp=n.nodes.new('ShaderNodeBump');bp.inputs['Strength'].default_value=.8;bp.inputs['Distance'].default_value=.011;n.links.new(mt('SUBTRACT',mt('MULTIPLY',th,.35),gr),bp.inputs['Height']);n.links.new(old,bp.inputs['Normal']);n.links.new(bp.outputs['Normal'],P_.inputs['Normal']);return m
 class Piece:
     """옷 조각: off(P) 부풀림, keep(P)>0 인 곳만, 두께 th"""
     def __init__(s,N,name,off,keep,m,th=.035,res=.027,pu=None,smooth=True,seam=None):
@@ -24,14 +24,15 @@ class Piece:
         if pu is not None: a=s.o.data.attributes.new('pu','FLOAT','POINT');a.data.foreach_set('value',pu(v).astype('f'))
         a=s.o.data.attributes.new('ed','FLOAT','POINT');a.data.foreach_set('value',(keep(v)-seam if seam else np.full(len(v),9.)).astype('f'))
     def pose(s,J,T,dt): setv(s.o,s.N.B.skin(s.v,s.w,J))
+FUZZ=True
 class Fuzz:
     """천 표면의 짧은 보풀: 윤곽이 칼로 자른 듯 매끈하지 않고 빛을 머금는다"""
-    def __init__(s,N,o,q,col,n=60000,L=.019):
+    def __init__(s,N,o,q,col,n=60000,L=.0095):
         s.N=N;me=o.data;v=np.empty(len(me.vertices)*3,'f');me.vertices.foreach_get('co',v);v=v.reshape(-1,3).astype(float);me.calc_loop_triangles();f=np.empty(len(me.loop_triangles)*3,'i');me.loop_triangles.foreach_get('vertices',f);f=f.reshape(-1,3)
         out=lambda P:N.B.sdf(P)>.03                       # 겉면만
         s.f=Fur('fuzz',v,f,int(n*q),lambda P:L+0*P[:,0],col,lambda P:noise_v(P),N.g.root,rad=.0011/q**.5,mask=lambda P:out(P)*1.,clump=0.,curl=.7,lie=.30,seed=17);s.w=N.B.weights(s.f.P)
     def pose(s,J,T,dt):
-        B=s.N.B;P=B.skin(s.f.P,s.w,J);s.f.nrm((B.skin(s.f.P+s.f.N*.02,s.w,J)-P)*50);s.f.write(P,B.skin(s.f.P[:,None]+s.f.D,s.w,J)-P[:,None])
+        B=s.N.B;P=B.skin(s.f.P,s.w,J);s.f.nrm((B.skin(s.f.P+s.f.N*.02,s.w,J)-P)*50);s.f.write(P,B.skin(s.f.P[:,None]+s.f.D,s.w,J)-P[:,None],False)
 def noise_v(P): return np.stack([noise(P,9,41+k) for k in range(3)],1)+np.array([0,0,-.2])
 class Bits:
     """몸에 붙는 작은 것(단추·바이어스): 조각마다 붙은 점 하나의 움직임을 그대로 따른다"""
@@ -74,8 +75,8 @@ def pajama(N,q,A=(.50,.60,.74),S=(.095,.17,.36),T=(.80,.76,.66),short=False):
     an=B.A[2]-.20;wz=cz+.34*TL
     def op(P): z=P[:,2];n=noise(P,2.3,77);return .055+.018*n+.035*ss(cz,an,z)+.016*np.sin(z*17+4*noise(P,1.5,5))*np.exp(-((z-B.K[2])/.40)**2)+fold(z*15+5*noise(P,1.4,6)+1.5*P[:,0],.046)*np.exp(-((z-B.K[2]-.05)/.42)**2)+fold(z*17+5*noise(P,1.5,16),.044)*ss(an+.75,an+.2,z)*ss(an+.03,an+.12,z)+fold(np.abs(P[:,0])*10-z*7+3*noise(P,1.4,18),.034)*ss(.75,.15,np.abs(z-cz-.12))
     kb=lambda P:np.minimum(np.minimum(P[:,2]-an,wz-P[:,2]),np.where(arm(P),-1.,9.));out.append(Piece(N,'pjpants',op,kb,ct,seam=.095,pu=lambda P:np.arctan2(np.abs(P[:,0])-B.H[0],-P[:,1]+.05)*p['rl'][0]*1.1+10));out.append(Piece(N,'ptrim',lambda P:op(P)+.012,lambda P:np.minimum(P[:,2]-an+.004,an+.06-P[:,2]),tr,th=.045,res=.024))
-    Ac,Sc=np.array(A),np.array(S);fc=lambda pf:lambda P:np.where((np.abs(np.mod(pf(P)/.105+.02,1)-.5)<.18)[:,None],Sc,Ac)*1.05;pp=[x for x in out if x.o.name.startswith('pjpants')][0]      # 보풀 색=그 자리 줄 색
-    ppu=lambda P:np.arctan2(np.abs(P[:,0])-B.H[0],-P[:,1]+.05)*p['rl'][0]*1.1+10;fz=[Fuzz(N,out[0].o,q,fc(pu),70000),Fuzz(N,pp.o,q,fc(ppu),45000)];out+=fz
+    Ac,Sc=np.array(A),np.array(S);fc=lambda pf:lambda P:np.where((np.abs(np.mod(pf(P)/.105+.02,1)-.5)<.18)[:,None],Sc,Ac);pp=[x for x in out if x.o.name.startswith('pjpants')][0]      # 보풀 색=그 자리 줄 색
+    ppu=lambda P:np.arctan2(np.abs(P[:,0])-B.H[0],-P[:,1]+.05)*p['rl'][0]*1.1+10;fz=[Fuzz(N,out[0].o,q,fc(pu),17000),Fuzz(N,pp.o,q,fc(ppu),11000)] if FUZZ else [];out+=fz
     N.cov.append(lambda P:np.maximum.reduce([ss(-.13,-.05,np.where(arm(P),kt(P)-.34,kt(P))),ss(-.05,.03,kb(P)),ss(-.34,-.24,kn(P))*(P[:,2]>sz-.10)*(1-ss(.12,-.10,P[:,1])*ss(vw(P[:,2])*.95,vw(P[:,2])*.55,np.abs(P[:,0])))]));return out
 def dress(N,wear,q):
     o=[]

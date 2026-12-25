@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      matrix: {c: [tiger, bear, rabbit, raccoon, deer, fox, dog]}
+      matrix: {c: [tiger, bear, rabbit, raccoon, deer, fox, dog, sheep, turtle]}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

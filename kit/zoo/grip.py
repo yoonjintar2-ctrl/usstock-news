@@ -25,7 +25,7 @@ def reach(N,c):
     G=N.g.root.matrix_world;l=G.inverted()@c;B=N.B;z=max(l.z,B.S[2]-.30*B.aL);x=np.array([0,l.y-B.S[1],z-B.S[2]]);n=np.linalg.norm(x);m=.74*B.aL
     if n>m: x*=m/n
     y=B.S[1]+x[1];z=B.S[2]+x[2];f=-1.6
-    ys=np.linspace(-1.7,0,60);d=B.parts(np.c_[0*ys,ys,0*ys+z])[0];s_=ys[int(np.argmax(d<=0))] if (d<=0).any() else 0;y=min(y,s_-.38);return G@Vector((l.x,y,z))
+    ys=np.linspace(-1.7,0,60);d=B.parts(np.c_[0*ys,ys,0*ys+z])[0];s_=ys[int(np.argmax(d<=0))] if (d<=0).any() else 0;y=min(y,s_-B.p.get('gap',.38));return G@Vector((l.x,y,z))
 def hold(N,q):
     p=q.get('prop');N.pm=None;N.tg=None
     if not p: return

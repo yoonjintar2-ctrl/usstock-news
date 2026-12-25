@@ -1,0 +1,190 @@
+[
+ {
+  "set": "living",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "fox",
+    "a": "shock",
+    "x": 0
+   }
+  ],
+  "dur": 5.56
+ },
+ {
+  "set": "living",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "fox",
+    "a": "look",
+    "x": -0.33,
+    "turn": 20
+   },
+   {
+    "c": "rabbit",
+    "a": "whisper",
+    "x": 0.29,
+    "turn": -18,
+    "y": -0.05
+   }
+  ],
+  "dur": 4.49
+ },
+ {
+  "set": "living",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "fox",
+    "a": "text",
+    "x": 0
+   }
+  ],
+  "dur": 3.78
+ },
+ {
+  "set": "living",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "fox",
+    "a": "no",
+    "x": 0
+   }
+  ],
+  "dur": 4.31
+ },
+ {
+  "set": "living",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "gasp",
+    "x": 0
+   }
+  ],
+  "dur": 3.1
+ },
+ {
+  "set": "living",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "think",
+    "x": 0
+   }
+  ],
+  "dur": 2.72
+ },
+ {
+  "set": "living",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "fox",
+    "a": "whisper",
+    "x": -0.33,
+    "turn": 20
+   },
+   {
+    "c": "rabbit",
+    "a": "listen",
+    "x": 0.29,
+    "turn": -18,
+    "y": -0.05
+   }
+  ],
+  "dur": 3.8
+ },
+ {
+  "set": "living",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "fox",
+    "a": "suspect",
+    "x": 0
+   }
+  ],
+  "dur": 3.45
+ },
+ {
+  "set": "living",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "text",
+    "x": 0
+   }
+  ],
+  "dur": 3.31
+ },
+ {
+  "set": "living",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "shock",
+    "x": 0
+   }
+  ],
+  "dur": 3.83
+ },
+ {
+  "set": "living",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "fox",
+    "a": "oops",
+    "x": -0.33,
+    "turn": 20
+   },
+   {
+    "c": "rabbit",
+    "a": "angry",
+    "x": 0.29,
+    "turn": -18,
+    "y": -0.05
+   }
+  ],
+  "dur": 3.66
+ },
+ {
+  "set": "living",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "glare",
+    "x": 0
+   }
+  ],
+  "dur": 4.99
+ },
+ {
+  "set": "living",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "fox",
+    "a": "shrug",
+    "x": -0.33,
+    "turn": 20
+   },
+   {
+    "c": "rabbit",
+    "a": "suspect",
+    "x": 0.29,
+    "turn": -18,
+    "y": -0.05
+   }
+  ],
+  "dur": 5.58
+ }
+]

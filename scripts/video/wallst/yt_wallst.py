@@ -38,7 +38,7 @@ def upload(d):
     if any(x['key'] == key for x in log): return print('이미 올림 — 건너뜀', key)
     st = dict(privacyStatus='private' if pa else 'public', selfDeclaredMadeForKids=False, containsSyntheticMedia=True)
     if pa: st['publishAt'] = pa
-    meta = dict(snippet=dict(title=V['title'][:100], description=V['description'][:4900], tags=V.get('tags', [])[:15], categoryId='27',
+    meta = dict(snippet=dict(title=V['title'][:100], description=V['description'][:4900], tags=V.get('tags', [])[:15], categoryId=str(V.get('category', 24 if str(V.get('vid','')).startswith('palja') else 27)),
                              defaultLanguage='ko', defaultAudioLanguage='ko'), status=st)
     mp4 = d + '/video.mp4'
     r = requests.post(UP + '/videos?uploadType=resumable&part=snippet,status', headers={**H, 'Content-Type': 'application/json; charset=UTF-8',
@@ -61,8 +61,14 @@ def status(H):
     for v in requests.get(API + '/videos', headers=H, params=dict(part='status,processingDetails,statistics', id=','.join(ids)), timeout=30).json().get('items', []):
         a = v['status']; print('영상', v['id'], a.get('uploadStatus'), a.get('privacyStatus'), a.get('rejectionReason') or a.get('failureReason') or '', v.get('processingDetails', {}).get('processingStatus'), '조회', v.get('statistics', {}).get('viewCount'), '공개예약', a.get('publishAt') or '없음')
 
+def stats(H):                                               # 유입 경로·시청 지속(집계는 이틀쯤 늦다)
+    A = 'https://youtubeanalytics.googleapis.com/v2/reports'; b = dict(ids='channel==MINE', startDate='2026-12-20', endDate=time.strftime('%F'))
+    for nm, q in (('유입 경로', dict(metrics='views', dimensions='insightTrafficSourceType', sort='-views')), ('날짜별', dict(metrics='views,estimatedMinutesWatched,averageViewPercentage', dimensions='day')),
+                  ('영상별', dict(metrics='views,averageViewDuration,averageViewPercentage,likes,comments,subscribersGained', dimensions='video', sort='-views', maxResults=30)), ('나이', dict(metrics='viewerPercentage', dimensions='ageGroup,gender'))):
+        r = requests.get(A, headers=H, params={**b, **q}, timeout=30); print(nm, r.status_code, json.dumps(r.json().get('rows') if r.ok else r.text[:200], ensure_ascii=False))
+
 if __name__ == '__main__':
     os.makedirs(R, exist_ok=True)
     if sys.argv[1] == 'check':
-        H, c = auth(); status(H); json.dump({**c, 'checked': time.strftime('%F')}, open(CH, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        H, c = auth(); print('구독', c['subs']); status(H); stats(H); json.dump({**c, 'checked': time.strftime('%F')}, open(CH, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     else: upload(sys.argv[2].rstrip('/'))
