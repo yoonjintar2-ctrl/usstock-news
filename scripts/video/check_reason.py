@@ -14,7 +14,8 @@ for f in sys.argv[1:]:
     d = json.load(open(f))
     for t in walk([d.get('scenes', []), d.get('title', ''), d.get('description', '')]):
         for s in re.split(r'(?<=[.?!])\s|\n', t):
-            if BAD.search(s): bad += 1; print(f'✗ {f}: {s.strip()}')
+            if BAD.search(s) and '단정' not in s:   # '하나로 단정할 수 없다'는 고지문은 괜찮다
+                bad += 1; print(f'✗ {f}: {s.strip()}')
 if bad:
     print("→ '이유 없음'은 말하지 않는다. PROMPT '업종·지수도 이유를 찾는다' 순서로 다시 검색해 이유를 쓰거나, 그래도 없으면 그 문장을 빼고 숫자만 말한다."); sys.exit(7)
 print('이유 문구 점검 OK')
