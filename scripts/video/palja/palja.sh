@@ -7,6 +7,7 @@ setup) bash $R/scripts/video/daily.sh setup $R/kit/daily_kit.tgz
 job) python3 $X/job.py $S $R/tts/typecast/$J.json; cd $R; git add tts/typecast video/palja; git commit -qm "팔자수첩 목소리 작업 $KEY" --no-renames 2>/dev/null || git commit -qm "팔자수첩 목소리 작업 $KEY"; git pull -q --rebase --autostash; git push -q; sleep 5
   gh api -X POST repos/$REPO/actions/workflows/typecast.yml/dispatches -f ref=main -f "inputs[job]=tts/typecast/$J.json"; echo "$J" ;;
 fetch) bash $R/scripts/video/daily.sh fetch $J /tmp/c_$J ;;
+shoot) cd $R; python3 $X/palja.py $S /tmp/c_$J $OUTV/palja-$KEY.mp4 shots; git add video/palja; git commit -qm "소곤수첩 촬영 목록 $KEY"; git pull -q --rebase --autostash; git push -q; sleep 5; gh api -X POST repos/$REPO/actions/workflows/zoo-film.yml/dispatches -f ref=main -f "inputs[key]=$KEY" -f "inputs[only]=${3:-all}" -f 'inputs[test]=0'; echo "촬영 요청 $KEY" ;;
 film) F=$R/video/palja/filmed; mkdir -p $F; gh api repos/$REPO/releases/tags/zoo-film -q '.assets[]|.name+" "+.browser_download_url' | grep "^${KEY}_s[0-9]*\.mp4 " | while read n u; do curl -sL -o $F/$n "$u"; done; ls $F | grep -c "^${KEY}_" ;;
 still) python3 $X/palja.py $S /tmp/c_$J $OUTV/palja-$KEY.mp4 still $3 ;;
 make) python3 $X/palja.py $S /tmp/c_$J $OUTV/palja-$KEY.mp4 ;;

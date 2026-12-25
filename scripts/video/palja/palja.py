@@ -246,7 +246,7 @@ def setimg(n, blur):
         g = cv2.cvtColor(cv2.resize(g, (W, H), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB); IMG[k] = cv2.GaussianBlur(g, (0, 0), blur) if blur else g
     return IMG[k]
 FILM = os.path.join(R, 'video', 'palja', 'filmed'); FKEY = os.path.basename(SPEC)[:-5]
-def film(i, u):
+def film(i, u, need=0):
     """무대 안에서 직접 촬영한 샷(kit/zoo/film.py, releases/zoo-film). 최근 2개만 들고 있는다"""
     k = ('film', i)
     if k not in IMG:
@@ -259,12 +259,13 @@ def film(i, u):
             if not ok: break
             a.append(cv2.imencode('.jpg', x, [1, 97])[1])
         IMG[k] = a
-    a = IMG[k]; return cv2.cvtColor(cv2.imdecode(a[min(len(a) - 1, max(0, int(u * 15)))], 1), cv2.COLOR_BGR2RGB)
+    a = IMG[k]; u *= min(1, len(a) / 15 / need) if need else 1          # 목소리가 촬영본보다 길면 그만큼 천천히
+    return cv2.cvtColor(cv2.imdecode(a[min(len(a) - 1, max(0, int(u * 15)))], 1), cv2.COLOR_BGR2RGB)
 def shottimes(s):
     L = s['shots']; tb = [s['t0'] if i == 0 else s['ls'][p['line']][0][0] - .10 for i, p in enumerate(L)]; return tb + [min(s['t1'], TOT)]
 def shotdraw(s, T):
     if s.get('fi') is not None:
-        L = s['shots']; tb = shottimes(s); i = max(k for k in range(len(L)) if tb[k] <= T + 1e-6 or k == 0); p = L[i]; u = seg(T, tb[i], tb[i + 1]); fr = film(s['fi'] + i, T - tb[i]); z0, z1 = p.get('z', (1, 1.04)); z = z0 + (z1 - z0) * (u * u * (3 - 2 * u)); a = T - tb[i]; sh = 14 * math.exp(-a * 5) if p.get('shake') else 0; cx, cy = p.get('ct', (.5, .45))
+        L = s['shots']; tb = shottimes(s); i = max(k for k in range(len(L)) if tb[k] <= T + 1e-6 or k == 0); p = L[i]; u = seg(T, tb[i], tb[i + 1]); fr = film(s['fi'] + i, T - tb[i], tb[i + 1] - tb[i]); z0, z1 = p.get('z', (1, 1.04)); z = z0 + (z1 - z0) * (u * u * (3 - 2 * u)); a = T - tb[i]; sh = 14 * math.exp(-a * 5) if p.get('shake') else 0; cx, cy = p.get('ct', (.5, .45))
         return cv2.warpAffine(fr, np.float32([[z, 0, cx * W * (1 - z) + sh * math.sin(a * 70)], [0, z, cy * H * (1 - z) + sh * math.cos(a * 61)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     L = s['shots']; tb = [s['t0'] if i == 0 else s['ls'][p['line']][0][0] - .10 for i, p in enumerate(L)]; i = max(k for k in range(len(L)) if tb[k] <= T + 1e-6 or k == 0); p = L[i]; b = tb[i]; e = tb[i + 1] if i + 1 < len(L) else min(s['t1'], TOT); u = seg(T, b, e); big = max([c['h'] for c in p.get('cast', [])] or [1000])
     fr = setimg(p['set'], round(max(0, (big - 1150) / 110), 1)).copy(); bz = 1 + max(0, big - 1100) / 1100 * .55                                                     # 가까이 잡을수록 배경도 커지고 흐려진다
