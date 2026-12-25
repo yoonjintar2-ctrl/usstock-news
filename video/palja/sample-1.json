@@ -525,5 +525,11 @@
     }
    ]
   }
- ]
+ ],
+ "voice": {
+  "voice": "tc_65b21530d893c47d5751840f",
+  "model": "ssfm-v31",
+  "emotion": "toneup",
+  "tempo": 1.0
+ }
 }
