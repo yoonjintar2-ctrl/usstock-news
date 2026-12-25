@@ -20,7 +20,7 @@ def cap(P,a,b,ra,rb,bul=0.):
 # ---------- 캐릭터별 몸. nz 목, sz 어깨 높이, sx 어깨 폭, cz 가랑이, fz 바닥, rc 가슴, rb 배, ra 팔, rl 허벅지, nr 목 굵기, size 몸집(곰=1)
 # 종마다 다른 해부: tor 몸통 덩어리(중심,반지름), S 어깨 aL 팔 길이 ra 팔 굵기, H 골반 K 무릎 A 발목(뒤꿈치), foot 발 모양(plant 발바닥 전체 | digi 까치발 | hoof 발굽 | long 긴 발), neck (z0,r0,z1,r1)
 BP=dict(
- tiger=dict(nz=-1.14,fz=-6.35,tor=[((0,.06,-2.02),(1.0,.80,.80)),((0,.04,-2.95),(.92,.80,.88)),((0,.10,-3.82),(.88,.74,.62))],neck=(-1.7,.80,-1.0,.72),S=(.88,.04,-1.72),aL=2.0,ra=(.42,.36,.31),H=(.48,.08,-4.0),K=(.56,-.10,-4.95),A=(.58,.14,-5.82),rl=(.60,.43,.33),foot='plant',fl=(.40,.60),size=1.0,fur=.14),
+ tiger=dict(nz=-1.14,fz=-6.35,tor=[((0,.06,-2.02),(1.0,.80,.80)),((0,.04,-2.95),(.92,.80,.88)),((0,.10,-3.82),(.88,.74,.62))],neck=(-1.7,.80,-1.0,.72),S=(.88,.04,-1.72),aL=2.0,ra=(.42,.355,.255),H=(.48,.08,-4.0),K=(.56,-.10,-4.95),A=(.58,.14,-5.82),rl=(.60,.43,.33),foot='plant',fl=(.40,.60),size=1.0,fur=.14),
  bear=dict(nz=-.28,fz=-5.0,tor=[((0,.12,-1.12),(1.04,.86,.80)),((0,.36,-.72),(.80,.50,.46)),((0,-.08,-2.25),(1.27,1.10,1.06))],neck=(-.8,.84,-.15,.76),S=(.90,.10,-.86),aL=1.95,ra=(.47,.43,.38),H=(.60,.08,-3.15),K=(.67,-.06,-3.88),A=(.68,.06,-4.62),rl=(.67,.55,.47),foot='plant',fl=(.47,.68),size=1.06,fur=.18),
  deer=dict(nz=-.10,fz=-5.45,tor=[((0,.04,-1.18),(.60,.60,.66)),((0,.04,-1.92),(.58,.55,.62)),((0,.10,-2.50),(.62,.58,.50))],neck=(-.85,.40,.05,.28),S=(.50,.04,-.84),aL=1.78,ra=(.21,.155,.125),H=(.34,.12,-2.66),K=(.38,-.13,-3.62),A=(.38,.24,-4.55),rl=(.42,.21,.125),foot='hoof',fl=(.15,.20),size=.92,fur=.075),
  rabbit=dict(nz=-1.02,fz=-4.25,tor=[((0,.04,-1.62),(.60,.54,.52)),((0,.06,-2.62),(.98,.90,.86))],neck=(-1.5,.52,-.95,.56),S=(.52,.0,-1.46),aL=1.22,ra=(.22,.19,.175),H=(.60,.10,-2.95),K=(.80,-.24,-3.45),A=(.68,.16,-3.98),rl=(.62,.46,.25),foot='long',fl=(.27,.86),size=.78,fur=.115),
@@ -73,7 +73,7 @@ class Body:
             O=np.array([.74,.125,.013]);W=np.array([.93,.81,.64]);K=np.array([.018,.013,.011]);c=mix(O*np.ones((len(P),1)),np.array([.82,.215,.030]),.45*n1+.3)
             inl=leg*ss(p['hx']+.04,p['hx']-.22,Q[:,0])*ss(p['fz']+.6,p['fz']+1.5,z);ina=arm*0.;c=mix(c,W,np.maximum(bel,inl*.9))
             side=np.sin(z*8.2+1.3*n1+2.2*np.abs(P[:,0]))-.52+.35*n2-1.6*bel;k=np.where(arm,np.sin(sa*10.5+1.1*n1)-.50+.3*n2,np.where(leg,np.sin(z*10+1.2*n1-1.5*Q[:,0])-.45+.3*n2-1.4*inl,side));k=ss(0,.28,k)*ss(p['fz']+.42,p['fz']+.62,z)*ss(p['nz']-.05,p['nz']-.35,z)
-            c=mix(c,K,k);return mix(c,W,ss(p['fz']+.40,p['fz']+.26,z+.03*n2))
+            wr=ss(s.aL*.74,s.aL*.92,sa)*arm;c=mix(c,K,k*(1-wr));c=mix(c,np.array([.80,.150,.018]),wr);return mix(c,W,ss(p['fz']+.40,p['fz']+.26,z+.03*n2))
         if nm=='bear':
             c=mix(np.array([.055,.0175,.0070])*np.ones((len(P),1)),np.array([.190,.066,.0245]),.55+.5*n1+.2*n2);c=mix(c,np.array([.36,.150,.064]),.35*bel);cz_=p['sz']-.42;r=np.hypot(P[:,0]*1.0,(z-cz_-.42)*1.15);return mix(c,np.array([.86,.66,.40]),ss(.10,.05,np.abs(r-.47)+.02*n2)*ss(cz_+.33,cz_+.18,z)*fr)      # 반달 무늬
         if nm=='deer':
@@ -84,8 +84,10 @@ class Body:
         if nm=='raccoon':
             c=mix(np.array([.105,.054,.028])*np.ones((len(P),1)),np.array([.235,.150,.090]),.5+.5*n1+.2*n2);c=mix(c,np.array([.50,.35,.22]),.8*bel);return mix(c,np.array([.030,.017,.011]),np.where(arm,ss(s.L1*.7,s.L1*1.3,sa+.05*n2),np.where(leg,ss(p['fz']+1.2,p['fz']+.6,z+.05*n2),0)))
         c=np.array([.85,.765,.655])*(1+.05*n1)[:,None];return mix(c,np.array([.74,.51,.30]),.42*ss(.0,.5,P[:,1])*(~leg)+.10*(1-bel)*(~arm))                       # dog
-    def length(s,P):
+    def length0(s,P):
         t,a,l=s.parts(P);z=P[:,2];p=s.p;L=np.full(len(P),p['fur']);L*=1+.45*ss(p['sz']-.1,p['nz']+.1,z);L*=1-.42*(a<t-.05);L*=1-.55*ss(.30,.05,np.abs(a-t))*ss(p['sz']+.1,p['sz']-.3,z)*(z>p['cz']+.4);L*=1-.35*(l<t-.05)*ss(p['cz'],p['cz']-.6,z);return L*(1-.55*ss(p['fz']+.45,p['fz']+.2,z))
+    def wrist(s,P): t_,a,l=s.parts(P);Q=np.c_[np.abs(P[:,0]),P[:,1:]];return ss(s.aL*.76,s.aL*.90,(Q-s.S)@s.u)*(a<np.minimum(t_,l))
+    def length(s,P): return s.length0(P)*(1-(1-min(1,.055/s.p['fur']))*s.wrist(P))       # 손목 털은 손처럼 짧게
     def flow(s,P):
         t,a,l=s.parts(P);sd=np.sign(P[:,0]);F=np.tile([0,-.05,-1.],(len(P),1))+.22*P*np.array([1,1,0]);m=a<t;F[m]=np.c_[sd[m]*s.u[0],0*sd[m],np.full(m.sum(),s.u[2])];return F
 KEEP=('hand','tear','hrt','vein','tail','tfur')
@@ -126,7 +128,7 @@ class Natural:
         g.pose(act.base(0,**act.idle(0,3)),T=0,dt=.1);bpy.context.view_layer.update();s.sz.location=(0,0,-5.2-(np.array(g.root.matrix_world)@np.array([0,0,BP[nm]['fz'],1]))[2]);bpy.context.view_layer.update();Ri=np.linalg.inv(np.array(g.root.matrix_world));h=[(Ri@np.array(s.hobj(i).matrix_world))[:3,3] for i in (0,1)]
         grip.measure(s);s.ear_z=dict(rabbit=.0,deer=.0).get(nm,-.12);s.cheek=.13
         p=BP[nm];s.B=Body(nm);B=s.B;s.rest=h
-        res=.040 if q>.5 else .055;v,f=mesh_sdf(B.sdf,(-2.9,-1.6,p['fz']-.1),(2.9,1.5,p['nz']+.62),res);s.v=v;s.wv=B.weights(v);col=B.color(v)*.55;s.o=add_mesh('nbody',v,f,mat('몸피부',rough=.7,attr='Col',spec=.2),col=col,parent=g.root)
+        res=.040 if q>.5 else .055;v,f=mesh_sdf(B.sdf,(-2.9,-1.6,p['fz']-.1),(2.9,1.5,p['nz']+.62),res);s.v=v;s.wv=B.weights(v);col=B.color(v)*(.55+.35*B.wrist(v))[:,None];s.o=add_mesh('nbody',v,f,mat('몸피부',rough=.7,attr='Col',spec=.2),col=col,parent=g.root)
         if nm=='rabbit': v2,f2=mesh_sdf(lambda P:ell(P,(0,1.0,-2.95),(.27,.25,.25)),(-.4,.6,-3.3),(.4,1.4,-2.6),.03);add_mesh('cot',v2,f2,mat('꼬리',(.5,.44,.38),.8),parent=g.root);Fur('cotf',v2,f2,int(30000*q),lambda P:.20+0*P[:,0],lambda P:np.array([.93,.84,.72])+0*P,lambda P:P-np.array([0,.6,-2.9]),g.root,rad=.0042/q**.5,seed=9,lie=.35)
         s.cov=[]                                       # 옷이 덮는 곳(털 심지 않음)
         if wear:
