@@ -1,0 +1,202 @@
+[
+ {
+  "set": "living",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "deer",
+    "a": "text",
+    "x": 0
+   }
+  ],
+  "dur": 4.59
+ },
+ {
+  "set": "living",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "deer",
+    "a": "gasp",
+    "x": 0
+   }
+  ],
+  "dur": 4.35
+ },
+ {
+  "set": "living",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "deer",
+    "a": "sulk",
+    "x": 0
+   }
+  ],
+  "dur": 4.76
+ },
+ {
+  "set": "living",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "deer",
+    "a": "hello",
+    "x": -0.33,
+    "turn": 22
+   },
+   {
+    "c": "magpie",
+    "a": "shock",
+    "x": 0.34,
+    "wear": "vest",
+    "y": -0.05,
+    "turn": -18
+   }
+  ],
+  "dur": 4.89
+ },
+ {
+  "set": "living",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "magpie",
+    "a": "gasp",
+    "x": 0,
+    "wear": "vest"
+   }
+  ],
+  "dur": 2.9
+ },
+ {
+  "set": "living",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "deer",
+    "a": "wink",
+    "x": 0
+   }
+  ],
+  "dur": 2.98
+ },
+ {
+  "set": "living",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "magpie",
+    "a": "glare",
+    "x": 0,
+    "wear": "vest"
+   }
+  ],
+  "dur": 3.75
+ },
+ {
+  "set": "living",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "magpie",
+    "a": "scold",
+    "x": 0,
+    "wear": "vest"
+   }
+  ],
+  "dur": 3.39
+ },
+ {
+  "set": "living",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "deer",
+    "a": "explain",
+    "x": -0.33,
+    "turn": 22
+   },
+   {
+    "c": "magpie",
+    "a": "listen",
+    "x": 0.34,
+    "wear": "vest",
+    "y": -0.05,
+    "turn": -18
+   }
+  ],
+  "dur": 4.22
+ },
+ {
+  "set": "living",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "magpie",
+    "a": "shrug",
+    "x": 0,
+    "wear": "vest"
+   }
+  ],
+  "dur": 2.91
+ },
+ {
+  "set": "living",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "deer",
+    "a": "sigh",
+    "x": 0
+   }
+  ],
+  "dur": 3.83
+ },
+ {
+  "set": "living",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "deer",
+    "a": "happy",
+    "x": 0
+   }
+  ],
+  "dur": 3.32
+ },
+ {
+  "set": "living",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "magpie",
+    "a": "shock",
+    "x": 0,
+    "wear": "vest"
+   }
+  ],
+  "dur": 4.05
+ },
+ {
+  "set": "living",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "deer",
+    "a": "happy",
+    "x": -0.33,
+    "turn": 22
+   },
+   {
+    "c": "magpie",
+    "a": "glare",
+    "x": 0.34,
+    "wear": "vest",
+    "y": -0.05,
+    "turn": -18
+   }
+  ],
+  "dur": 5.21
+ }
+]
