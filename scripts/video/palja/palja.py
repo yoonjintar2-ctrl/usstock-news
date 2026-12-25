@@ -64,6 +64,23 @@ print('길이', round(TOT, 1), '초 · 장면', len(S));
 if TOT > 59: sys.exit('!! 59초 초과')
 def tone(f, d, dec, v): n = int(d * SR); q = np.arange(n) / SR; return v * np.sin(2 * np.pi * f * q * (1 - .15 * q / d)) * np.exp(-q / dec)
 def whoosh(d=.38, v=.10): n = int(d * SR); z = np.random.default_rng(3).normal(0, 1, n); z = np.convolve(z, np.ones(14) / 14, 'same'); return v * z * np.sin(np.pi * np.arange(n) / n) ** 2 * 2.2
+def sfx(k):                                                               # 샷 효과음 snd: door 문 벌컥 · sting 깜짝 · spark 반짝 · fail 허탈 · knock 똑똑 · tip 살금살금
+    n = lambda d: np.arange(int(d * SR)) / SR; z = np.random.default_rng(8)
+    if k == 'door': q = n(.5); b = np.convolve(z.normal(0, 1, len(q)), np.ones(30) / 30, 'same'); return 1.5 * b * np.exp(-q / .05) + .5 * np.sin(2 * np.pi * 75 * q * (1 - .3 * q)) * np.exp(-q / .11)
+    if k == 'sting': q = n(.8); return sum(.10 * np.sin(2 * np.pi * f * q) * np.exp(-q / .28) * (1 + .3 * np.sin(2 * np.pi * 6 * q)) for f in (311, 440, 622, 932))
+    if k == 'spark':
+        o = np.zeros(int(.9 * SR))
+        for i, f in enumerate((1047, 1319, 1568, 2093, 2637)): x = tone(f, .5, .13, .09); a = int(i * .07 * SR); o[a:a + len(x)] += x
+        return o
+    if k == 'fail':
+        o = np.zeros(int(1.5 * SR))
+        for i, f in enumerate((392, 370, 349, 294)): d = .20 if i < 3 else .7; q = n(d); w = np.sin(2 * np.pi * f * q + (0 if i < 3 else 2.5 * np.sin(2 * np.pi * 6 * q))); x = .13 * (w + .4 * np.sin(4 * np.pi * f * q) + .2 * np.sin(6 * np.pi * f * q)) * np.minimum(1, q / .02) * np.minimum(1, (d - q) / .06); a = int(i * .23 * SR); o[a:a + len(x)] += x
+        return o
+    if k in ('knock', 'tip'):
+        o = np.zeros(int(1.6 * SR))
+        for i in range(2 if k == 'knock' else 4): x = tone(190 if k == 'knock' else 330 + 60 * (i % 2), .12, .03, .5 if k == 'knock' else .16); a = int(i * (.17 if k == 'knock' else .36) * SR); o[a:a + len(x)] += x
+        return o
+    return np.zeros(10)
 def mix(path):
     N = int((TOT + .2) * SR); vo = np.zeros(N); fx = np.zeros(N)
     def put(a, tt, x): i = max(0, int(tt * SR)); q = x[:N - i]; a[i:i + len(q)] += q
@@ -73,6 +90,8 @@ def mix(path):
         if k: put(fx, s['t0'] - .16, whoosh())
         put(fx, s['t0'] + .12, tone(520, .16, .05, .10) + 0)
         if s.get('move') == 'beat': [put(fx, b, tone(62, .22, .07, .32)) or put(fx, b + .17, tone(55, .2, .06, .22)) for b in np.arange(s['t0'] + .5, s['t1'] - .3, .86)]
+        for i, p in enumerate(s.get('shots', [])):
+            if p.get('snd'): put(fx, (s['t0'] if i == 0 else s['ls'][p['line']][0][0] - .10) + p.get('sat', .02), sfx(p['snd']))
         for (tx, ty, w_, li) in s.get('tags', []): put(fx, s['ls'][li][0][0], tone(740, .2, .06, .14))
     q = bgm_kit.bgm(SP.get('bgm', 'kalimba'), TOT); q = q[0] if isinstance(q, tuple) and np.ndim(q[0]) > 1 else q; q = np.asarray(q, float); q = q.T if q.ndim == 2 and q.shape[0] < 5 else q; q = q.mean(1) if q.ndim == 2 else q
     sr0 = bgm_kit.SR; q = resample_poly(q, SR // math.gcd(SR, sr0), sr0 // math.gcd(SR, sr0)) if sr0 != SR else q; q = np.pad(q, (0, max(0, N - len(q))))[:N]; q *= .026 / max(1e-6, np.sqrt(np.mean(q ** 2)))
@@ -177,13 +196,19 @@ def rowcard(s, T, fr):
 # 3D 동물 클립(cast): video/palja/clips/캐릭터_동작.webm (투명, 15fps, releases/zoo-clips). {"c":"tiger","a":"laugh","x":.5,"y":.72,"h":900,"line":0,"flip":0,"loop":1}  y = 발바닥 위치
 CLIPS = os.path.join(R, 'video', 'palja', 'clips')
 def clip(c, a, h):
-    k = ('clip', c, a, h)
+    """원본 크기로 최근 4개만 들고 있다가(메모리), 쓸 때 한 장씩 키운다"""
+    k = ('clip', c, a)
     if k not in IMG:
         f = f'{CLIPS}/{c}_{a}.webm'
         if not os.path.exists(f): sys.exit('!! 클립 없음: ' + f)
-        w0, h0 = map(int, subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', f]).decode().strip().split(',')[:2]); w = int(h * w0 / h0) // 2 * 2; h2 = h // 2 * 2
-        b = subprocess.check_output(['ffmpeg', '-v', 'error', '-c:v', 'libvpx-vp9', '-i', f, '-vf', f'scale={w}:{h2}:flags=lanczos', '-pix_fmt', 'rgba', '-f', 'rawvideo', '-']); IMG[k] = np.frombuffer(b, 'uint8').reshape(-1, h2, w, 4)
+        w0, h0 = map(int, subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', f]).decode().strip().split(',')[:2])
+        old = [q for q in IMG if q[0] == 'clip']; [IMG.pop(q) for q in old[:max(0, len(old) - 3)]]
+        b = subprocess.check_output(['ffmpeg', '-v', 'error', '-c:v', 'libvpx-vp9', '-i', f, '-pix_fmt', 'rgba', '-f', 'rawvideo', '-']); IMG[k] = np.frombuffer(b, 'uint8').reshape(-1, h0, w0, 4)
     return IMG[k]
+def upsize(im, h):
+    h0, w0 = im.shape[:2]; s = h / h0; o = cv2.resize(im, (int(w0 * s), h), interpolation=cv2.INTER_CUBIC if s > 1 else cv2.INTER_AREA)
+    if s > 1.15: rgb = o[..., :3]; o[..., :3] = cv2.addWeighted(rgb, 1.35, cv2.GaussianBlur(rgb, (0, 0), 1.6), -.35, 0)      # 키운 만큼 또렷하게
+    return o
 LOOP = ('walk', 'run', 'sneak', 'idle', 'dance', 'doze')
 def clipframe(q, a, u):
     """감정이 풀려 멍하게 서는 구간 없이: 시작 동작 뒤에는 가운데 구간을 오가며 유지. 걷기류는 그대로 반복"""
@@ -196,7 +221,7 @@ def castdraw(fr, s, T, items=None, tb=None):
     for i, p in enumerate(items if items is not None else s.get('cast', [])):
         b = (s['ls'][p['line']][0][0] - .1 if 'line' in p else s['t0']) if tb is None else tb + p.get('at', 0)
         if T < b: continue
-        u = T - b; h = int(p.get('h', 1000) * 1.25); q = clip(p['c'], p['a'], h); im = clipframe(q, p['a'], u + p.get('skip', 0)); im = im[:, ::-1] if p.get('flip') else im; x, y = (p['x'] + p.get('dx', 0) * u) * W, p['y'] * H
+        u = T - b; h = int(p.get('h', 1000) * 1.25); q = clip(p['c'], p['a'], h); im = upsize(clipframe(q, p['a'], u + p.get('skip', 0)), h); im = im[:, ::-1] if p.get('flip') else im; x, y = (p['x'] + p.get('dx', 0) * u) * W, p['y'] * H
         if p.get('tint'): im = im.copy(); im[..., :3] = cv2.transform(im[..., :3], np.diag(p['tint']).astype('float32'))
         sw = int(h * .20); y0, y1, x0, x1 = int(max(0, y - 60)), int(min(H, y + 60)), int(max(0, x - sw * 1.3)), int(min(W, x + sw * 1.3))      # 바닥 그림자
         if y1 > y0 and x1 > x0: yy, xx = np.mgrid[y0:y1, x0:x1].astype('float32'); g = np.clip(1 - np.hypot((xx - x) / (sw * 1.2), (yy - y) / 44), 0, 1) ** 1.3 * (.62 if items is not None else .45); fr[y0:y1, x0:x1] = (fr[y0:y1, x0:x1] * (1 - g[..., None])).astype('uint8')
