@@ -257,7 +257,7 @@ def film(i, u, need=0):
         while True:
             ok, x = c.read()
             if not ok: break
-            a.append(cv2.imencode('.jpg', x, [1, 97])[1])
+            x = cv2.resize(x[4:-4, 3:-3], (W, H), interpolation=cv2.INTER_CUBIC); a.append(cv2.imencode('.jpg', x, [1, 97])[1])     # 합성 가장자리 몇 줄 버림
         IMG[k] = a
     a = IMG[k]; u *= min(1, len(a) / 15 / need) if need else 1          # 목소리가 촬영본보다 길면 그만큼 천천히
     return cv2.cvtColor(cv2.imdecode(a[min(len(a) - 1, max(0, int(u * 15)))], 1), cv2.COLOR_BGR2RGB)
