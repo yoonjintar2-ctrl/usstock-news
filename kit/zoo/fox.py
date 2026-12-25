@@ -19,12 +19,12 @@ def headsdf(P):
     z=P[:,2];r=.30-.02*ss(-1.,-1.3,z);nk=np.hypot(P[:,0],(P[:,1]-.12-.05*(z+1))*.95)-r;nk=np.maximum(np.maximum(nk,-z-1.60),z+.5);d=smin(d,nk,.13)
     return smax(d,-cav(P),.03)
 def lipz(x): return -.700+.95*np.clip(x,0,.4)**1.8
-def lz(P): x=np.abs(P[:,0]);return lipz(x)+.17*ss(-1.05,-.52,P[:,1])*ss(.08,.20,x)      # 옆에서 봐도 입꼬리가 올라가게
-def cav(P): x=np.abs(P[:,0]);return np.maximum(np.maximum(np.abs(P[:,2]-lz(P))-.044*np.clip(1.12-x/.31,.02,1),P[:,1]+.36),x-.325)
+def lz(P): x=np.abs(P[:,0]);return lipz(x)+.115*ss(-1.05,-.60,P[:,1])*ss(.08,.20,x)      # 옆에서 봐도 입꼬리가 올라가게
+def cav(P): x=np.abs(P[:,0]);return np.maximum(np.maximum(np.abs(P[:,2]-lz(P))-.044*np.clip(1.12-x/.31,.02,1),P[:,1]+.56),x-.30)
 JP=np.array([0,-.10,-.56])
-def jawW(P): x=np.abs(P[:,0]);zc=lz(P);return ss(-.20,-.58,P[:,1])*ss(zc+.032,zc-.032,P[:,2])*ss(.60,.30,x)
+def jawW(P): x=np.abs(P[:,0]);zc=lz(P);c=np.maximum(ss(.24,.40,x),ss(-.66,-.40,P[:,1]));h=.030+.20*c;return ss(-.34,-.92,P[:,1])*ss(zc+h*.55,zc-h,P[:,2])*ss(.56,.22,x)      # 입꼬리로 갈수록 턱 움직임이 0 으로, 경계는 넓게
 def G(P,c,r): return np.exp(-(((P-np.array(c))/np.array(r))**2).sum(1))
-J0,J1=-.080,.53
+J0,J1=-.085,.62
 def face(P,q,W=None):
     o=P.copy();w=jawW(P) if W is None else W;a=J0+q['jaw']*J1;c,s=np.cos(a*w),np.sin(a*w);y,z=o[:,1]-JP[1],o[:,2]-JP[2];o[:,1]=JP[1]+c*y-s*z;o[:,2]=JP[2]+s*y+c*z
     for sd,i in ((-1,0),(1,1)):
@@ -42,7 +42,7 @@ def headcol(P):
     thr=ss(-.80,-.95,z)*ss(.34,.22,x+.02*n2)*ss(.20,.0,y);k=np.clip(np.maximum.reduce([k,sp,thr]),0,1);c=c+(CR*(1+.05*n2)[:,None]-c)*k[:,None]
     c=c+(RD*.75-c)*(.45*np.exp(-((x-.215)/.045)**2-((z+.33)/.13)**2)*ss(-.45,-.6,y))[:,None]    # 눈물선 그늘
     rs_=np.exp(-((x-.60)/.16)**2-((z+.385)/.11)**2)*ss(.1,-.15,y);c=c+(BLUSH-c)*(.55*rs_)[:,None]
-    ll=ss(.030+.022*ss(.08,.2,x),.012,np.abs(z-lz(P)))*ss(.330,.285,x)*ss(-.5,-.65,y);c=c+(np.array([.10,.014,.014])-c)*(.9*ll)[:,None];ph=ss(.022,.006,x)*ss(-.64,-.58,z)*ss(-.50,-.54,z)*ss(-.9,-1.05,y);return c*(1-.7*ph[:,None])
+    ll=ss(.030+.022*ss(.08,.2,x),.012,np.abs(z-lz(P)))*ss(.310,.265,x)*ss(-.56,-.70,y);c=c+(np.array([.10,.014,.014])-c)*(.9*ll)[:,None];ph=ss(.022,.006,x)*ss(-.64,-.58,z)*ss(-.50,-.54,z)*ss(-.9,-1.05,y);return c*(1-.7*ph[:,None])
 def headlen(P):
     x=np.abs(P[:,0]);y,z=P[:,1],P[:,2];L=.080+.24*ss(.50,.80,x)*ss(.05,-.30,z)*ss(-.90,-.50,z)*ss(-.62,-.25,y);L=L*(1-.55*ss(-.35,-.75,y));L=L+.10*ss(-.72,-.95,z)*ss(-.45,-.15,y)
     e=np.hypot(x-EY[0],z-EY[2]);L*=1-.55*ss(.42,.27,e)*ss(.0,-.3,y);L=L*(1-.8*ss(-.80,-1.0,z)*ss(-.05,.12,y));return np.maximum(L,.025)
@@ -116,7 +116,7 @@ class Char:
         v,f=mesh_sdf(headsdf,(-1.05,-1.45,-1.9),(1.05,1.1,1.1),.021/(1 if q>.5 else .8));s.hv=v;s.hw=jawW(v)
         inn=np.exp(-np.clip(cav(v)-.002,0,1)/.007)*(v[:,1]<-.34);col=headcol(v)*.8;col=col+(np.array([.17,.022,.022])-col)*np.clip(inn*1.4,0,1)[:,None];s.head=add_mesh('head',v,f,mat('피부',rough=.6,attr='Col',spec=.25),col=col,parent=s.hd)
         vn=np.array([n.vector[:] for n in s.head.data.vertex_normals]);fm=(vn[:,1]<-.1)&(v[:,2]>-1.0)&(cav(v)>.04);s._fv=v[fm];s._kd=cKDTree(s._fv[:,[0,2]])
-        ms=lambda P:(cav(P)>.010)*(ell(np.c_[np.abs(P[:,0]),P[:,1:]],EY,(ER*1.03,)*3)>.0)*(ell(P,(0,-1.27,-.495),(.115,.11,.085))>0)*(hairline(P)<6)
+        ms=lambda P:(cav(P)>.010)*(1-(np.abs(P[:,2]-lz(P)+.012)<.056)*(np.abs(P[:,0])<.40)*(P[:,1]<-.34))*(ell(np.c_[np.abs(P[:,0]),P[:,1:]],EY,(ER*1.03,)*3)>.0)*(ell(P,(0,-1.27,-.495),(.115,.11,.085))>0)*(hairline(P)<6)
         dens=lambda P:ms(P)*(1-ss(-.90,-1.02,P[:,2])*ss(-.02,.10,P[:,1]))*(1+1.5*ss(-.2,-.7,P[:,1]))
         s.fur=Fur('hfur',v,f,int(210000*q),headlen,headcol,headflow,s.hd,mask=dens,rad=.0031/q**.5,clump=.50,curl=.12,lie=lambda P:.70+.12*ss(-.4,-.8,P[:,1])-.10*ss(.5,.8,np.abs(P[:,0]))*ss(.0,-.3,P[:,2]));s.fw=jawW(s.fur.P)
         s.brows(q);s.earmake(q);s.nosemouth();s.eyemake(q);s.wig(q);s.body(q);s.armsmake(q);s.legsmake();s.tailmake(q);s.fxmake()
