@@ -1,0 +1,63 @@
+{
+ "name": "soxl_20261226a",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "백만 원이 매일 일 퍼센트씩 오르면, 일 년 뒤엔 얼마일까요? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "꿀꿀개미의 백만 원은 지금 구십구만 팔천 원. 일 퍼센트가 참 어렵죠. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "미국장은 일 년에 약 이백오십이 일 열려요. 매일 일 퍼센트면, 천이백이십칠만 원. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "오 년이면 약 이천칠백팔십육억 원이에요. 뭔가 이상하죠? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "실제로 에스앤피 오백은 백사십팔 일 중, 일 퍼센트 넘게 오른 날이 십칠 일뿐. 연속은 사흘이 최고였어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_0_c1",
+   "text": "매일 일 퍼센트 번다는 말은, 의심부터 하세요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_1_c1",
+   "text": "다음 결과는, 화요일 아침에 공개할게요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
