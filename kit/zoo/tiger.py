@@ -51,7 +51,7 @@ class Tiger:
         inn=np.exp(-np.clip(cav(v)-.0,0,1)/(.018-.010*ss(-.80,-.95,v[:,1])))*(v[:,1]<-.36);col=headcol(v)*.55;col=col+(np.array([.16,.018,.02])-col)*np.clip(inn*1.3,0,1)[:,None];s.head=add_mesh('head',v,f,mat('피부',rough=.6,attr='Col',spec=.25),col=col,parent=s.hd)
         ms=lambda P:(cav(P)>.03-.018*ss(-.80,-.95,P[:,1])*(P[:,2]>-.49))*(ell(np.c_[np.abs(P[:,0]),P[:,1:]],EY,(ER*.98,)*3)>.012)*(ell(P,(0,-1.17,-.10),(.15,.12,.10))>0)
         dens=lambda P:ms(P)*(1+1.6*ss(-.3,-.8,P[:,1]))
-        s.fur=Fur('hfur',v,f,int(170000*q),headlen,headcol,headflow,s.hd,mask=dens,rad=.0036/ q**.5,clump=.55,curl=.16,lie=lambda P:.60+.20*ss(-.5,-.9,P[:,1]),under=.42,fly=.025);s.fw=jawW(s.fur.P)
+        s.fur=Fur('hfur',v,f,int(170000*q),headlen,headcol,headflow,s.hd,mask=dens,rad=.0036/ q**.5,clump=.55,curl=.16,lie=lambda P:.60+.20*ss(-.5,-.9,P[:,1])+.16*ss(.45,.80,P[:,2]),under=.42,fly=.008);s.fw=jawW(s.fur.P)
         # 귀
         s.ears=[]
         for sd in (-1,1):

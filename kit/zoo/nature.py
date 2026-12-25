@@ -147,7 +147,7 @@ class Natural:
             import wardrobe;s.cl=wardrobe.dress(s,wear,q)
         else: s.cl=[]
         dens=lambda P:np.prod([1-c(P) for c in s.cov],0)*(P[:,2]>p['fz']+.02) if s.cov else 1.*(P[:,2]>p['fz']+.02)
-        s.fur=Fur('nfur',v,f,int(420000*q),B.length,B.color,B.flow,g.root,mask=dens,rad=.0046/q**.5,clump=.60,curl=.16,lie=.66,seed=91,under=.42,fly=.025);s.wf=B.weights(s.fur.P);s.wd={k:x for k,x in s.wf.items()}
+        s.fur=Fur('nfur',v,f,int(420000*q),B.length,B.color,B.flow,g.root,mask=dens,rad=.0046/q**.5,clump=.60,curl=.16,lie=.66,seed=91,under=.42,fly=.015);s.wf=B.weights(s.fur.P);s.wd={k:x for k,x in s.wf.items()}
     def _hide(s,o):
         st=[o]
         while st: x=st.pop();x.hide_render=True;st+=list(x.children)
