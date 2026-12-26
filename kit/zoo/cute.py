@@ -33,7 +33,7 @@ class Cute:
             ms=lambda P:(s.cav(P)>.010)*(ell(ab(P),s.E,(s.ER*1.035,)*3)>0)*((s.nosef(P)>.0) if S['nose'] else 1)*ss(-1.10,-1.02,P[:,2])*(1+.8*ss(-.2,-.7,P[:,1]))*(1-s.wool(P)*(s.nm=='sheep'))
             s.fur=Fur('cfur',v,f,int(S['n']*q),s.length,s.color,s.flow,s.hd,mask=ms,rad=.0034/q**.5,clump=.40,curl=.10,lie=lambda P:.62+.14*ss(-.4,-.8,P[:,1]),under=.25,seed=3);s.fw=s.jawW(s.fur.P);s.furs.append(s.fur)
             if nm=='sheep':
-                import sheep;s.wf=Fur('cwool',v,f,int(150000*q),lambda P:sheep.FL*(.75+.35*ss(.3,1.,s.wool(P))),s.color,lambda P:P-np.array([0,-.2,-.2]),s.hd,mask=lambda P:s.wool(P)*ss(-1.10,-1.0,P[:,2]),rad=.0040/q**.5,seed=71,lie=.16);sheep.fluff(s.wf,int(1500*max(q,.3)));s.furs.append(s.wf)
+                import sheep;s.wf=Fur('cwool',v,f,int(150000*q),lambda P:sheep.FL*(.75+.35*ss(.3,1.,s.wool(P))),s.color,lambda P:P-np.array([0,-.2,-.2]),s.hd,mask=lambda P:s.wool(P)*ss(-1.10,-1.0,P[:,2]),rad=.0040/q**.5,seed=71,lie=.10,under=.3);sheep.fluff(s.wf,int(1500*max(q,.3)));s.furs.append(s.wf)
         s.eyes_();s.ears_();s.mouth_()
         if S['browc']=='tuft': s.tufts()
         # 옛 자리에 새 머리 점들을 알려 준다(손 피하기·카메라 여백)

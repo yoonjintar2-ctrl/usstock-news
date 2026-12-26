@@ -51,7 +51,7 @@ def puff(P):
     d,i=_CF[0].query(P,k=6);d=d/_CF[1][i];h=np.sqrt(np.clip(1.25-np.sort(d,1)[:,0]**2,0,2));return .22*(h-.62)
 def fluff(f,m=2600):
     """가까운 털끼리 느슨한 곱슬로 말리되 끝은 흩어져 보송하다"""
-    D0=f.D.copy();woolify(f,m=m,rad=.040,turn=.95,seed=6,lift=.86,down=.12);f.D=.62*f.D+.38*D0;f.write(f.P,f.D)
+    D0=f.D.copy();woolify(f,m=m,rad=.050,turn=.8,seed=6,lift=.86,down=.12);f.D=.30*f.D+.70*D0;f.write(f.P,f.D)
 def bodywool(B,P,e=.05):
     t,a,l=B.parts(P);Q=ab(P);sa=(Q-B.S)@B.u;return np.minimum(1-(a<np.minimum(t,l)+.02)*ss(B.L1*1.30-e,B.L1*1.30+e,sa),1-ss(B.K[2]-.10+e,B.K[2]-.10-e,P[:,2]))
 def bodybump(B,P): w=bodywool(B,P,.12);return w*(puff(P)+.02)
