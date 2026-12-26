@@ -92,7 +92,7 @@ class Body:
             c=mix(np.array([.055,.0175,.0070])*np.ones((len(P),1)),np.array([.190,.066,.0245]),.55+.5*n1+.2*n2);c=mix(c,np.array([.36,.150,.064]),.35*bel);cz_=p['sz']-.42;r=np.hypot(P[:,0]*1.0,(z-cz_-.42)*1.15);return mix(c,np.array([.86,.66,.40]),ss(.10,.05,np.abs(r-.47)+.02*n2)*ss(cz_+.33,cz_+.18,z)*fr)      # 반달 무늬
         if nm=='deer':
             c=mix(np.array([.55,.24,.075])*np.ones((len(P),1)),np.array([.72,.385,.145]),.5+.5*n1);c=mix(c,np.array([.95,.70,.38]),np.maximum(bel,leg*.6*ss(p['hx'],p['hx']-.2,Q[:,0])));return mix(c,np.array([.05,.028,.018]),ss(p['fz']+.30,p['fz']+.22,z))
-        if nm=='rabbit': c=np.array([.93,.825,.685])*(1+.05*n1)[:,None];return c
+        if nm=='rabbit': import cute;c=cute.BUN*(1+.08*n1)[:,None];c=mix(c,cute.CRM,bel);c=mix(c,cute.CRM,np.where(arm,ss(s.L1*1.35,s.L1*1.62,sa+.04*n2),np.where(leg,ss(p['fz']+.62,p['fz']+.34,z+.04*n2),0)));return c
         if nm=='fox':
             c=mix(np.array([.60,.120,.014])*np.ones((len(P),1)),np.array([.72,.190,.030]),.5+.5*n1);c=mix(c,np.array([.97,.78,.50]),bel);return mix(c,np.array([.030,.016,.012]),np.where(arm,ss(s.L1*1.0,s.L1*1.45,sa+.05*n2),np.where(leg,ss(p['fz']+1.05,p['fz']+.65,z+.05*n2),0)))
         if nm=='raccoon':
@@ -120,8 +120,8 @@ class Magpie:
         if 'rollers' in w: homewear.rollers(g)
     def pose(s,q,T=0.,dt=1/24): s.g.pose(q,T=T,dt=dt)
 def make(nm,q=1.,wear=None,size=None):
-    if nm=='turtle': import turtle;return turtle.Natural(q,wear,size)      # 털 없는 종: 피부 + 딱지
-    return Magpie(q,wear,size) if nm=='magpie' else Natural(nm,q,wear,size)
+    if nm=='turtle': import turtle;import cute;return cute.attach(turtle.Natural(q,wear,size),q)      # 털 없는 종: 피부 + 딱지
+    import cute;return Magpie(q,wear,size) if nm=='magpie' else cute.attach(Natural(nm,q,wear,size),q)
 class Natural:
     def __init__(s,nm,q=1.,wear=None,size=None,cap=False):
         m=s.m=importlib.import_module(nm);s.nm=nm

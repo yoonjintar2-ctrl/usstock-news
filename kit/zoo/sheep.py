@@ -2,7 +2,7 @@
 양털 = 둥근 덩어리(lump, SDF 부피) + 곱슬 타래(woolify, 타래마다 같은 나선). nature.py 가 body* 함수를 불러 몸에도 같은 양털을 입힌다"""
 from zoo import *
 from scipy.spatial import cKDTree
-WOOL=np.array([.95,.82,.61]);WOOD=np.array([.74,.52,.31]);FC=np.array([.90,.68,.45]);FD=np.array([.74,.51,.31]);PK=np.array([.70,.30,.25]);HOOF=np.array([.075,.045,.032])
+WOOL=np.array([.95,.82,.61]);WOOD=np.array([.74,.52,.31]);FC=np.array([.90,.68,.45]);FD=np.array([.74,.51,.31]);PK=np.array([.70,.30,.25]);HOOF=np.array([.23,.125,.075])
 HS=1.10;NZ=-.36;HDZ=.87;FT=5.20;HIP=-2.85
 EY=(.365,-.385,.055);ER=.225
 def ab(P): Q=P.copy();Q[:,0]=np.abs(Q[:,0]);return Q
@@ -44,19 +44,22 @@ def follow(f,m=900):
             T=rotD(f.D);X,Y=f.D[:,2::3],T[:,2::3];H=np.stack([np.bincount(i,(X[...,p]*Y[...,q]).sum(1),m) for p in range(3) for q in range(3)],1).reshape(m,3,3);U,_s,V=np.linalg.svd(H);S=np.linalg.det(np.einsum('nij,njk->nik',U,V));V=V.copy();V[:,2]*=S[:,None];R=np.einsum('nij,njk->nik',U,V);nw=np.einsum('ni,nij->nj',f.N,R[i]);f.h.attributes['wn'].data.foreach_set('vector',nw.astype('f').ravel())
         return up(P,rotD,*a,**k)
     f.update=update;return f
-# ---------- 몸(nature.py 가 부른다)
+# ---------- 몸(nature.py 가 부른다) — 뽀송한 구름털(2026-12-26): 얕고 큰 뭉게 + 길고 가는 곱슬 솜털. 골을 어둡게 하지 않는다
+CREAM=np.array([.95,.86,.71]);FL=.20
+_CF=_cells(.95,3)
+def puff(P):
+    d,i=_CF[0].query(P,k=6);d=d/_CF[1][i];h=np.sqrt(np.clip(1.25-np.sort(d,1)[:,0]**2,0,2));return .22*(h-.62)
+def fluff(f,m=2600):
+    """가까운 털끼리 느슨한 곱슬로 말리되 끝은 흩어져 보송하다"""
+    D0=f.D.copy();woolify(f,m=m,rad=.040,turn=.95,seed=6,lift=.86,down=.12);f.D=.62*f.D+.38*D0;f.write(f.P,f.D)
 def bodywool(B,P,e=.05):
-    """1=뭉친 양털, 0=짧은 털(팔꿈치 아래·무릎 아래)"""
-    t,a,l=B.parts(P);p=B.p;Q=ab(P);sa=(Q-B.S)@B.u;wv=.05*np.sin(np.arctan2(Q[:,1],Q[:,0]-.6)*4+2)
-    return np.minimum(1-(a<np.minimum(t,l)+.02)*ss(B.L1*1.20-e,B.L1*1.20+e,sa+wv),1-ss(B.K[2]+.12+e,B.K[2]+.12-e,P[:,2]+wv))
-def pit(B,P): t,a,l=B.parts(P);return ss(.42,.10,np.abs(a-np.minimum(t,l)))*ss(B.S[2]+.10,B.S[2]-.25,P[:,2])      # 팔과 몸통이 맞닿는 틈(겨드랑이)
-def bodybump(B,P): t,a,l=B.parts(P);w=bodywool(B,P,.09)*(1-.85*pit(B,P))*(1-.45*(a<t)*ss(B.S[2]+.1,B.S[2]-.2,P[:,2]));return w*(np.where(np.minimum(t,l)<a,-.045,.085)+.44*lump(P))          # 몸통 반지름(BP)은 털까지 친 크기라 살은 안쪽
+    t,a,l=B.parts(P);Q=ab(P);sa=(Q-B.S)@B.u;return np.minimum(1-(a<np.minimum(t,l)+.02)*ss(B.L1*1.30-e,B.L1*1.30+e,sa),1-ss(B.K[2]-.10+e,B.K[2]-.10-e,P[:,2]))
+def bodybump(B,P): w=bodywool(B,P,.12);return w*(puff(P)+.02)
 def bodycolor(B,P):
-    w=bodywool(B,P,.03)[:,None];h=lump(P);n=noise(P,3,3);c=WOOD+(WOOL-WOOD)*np.clip(ss(-.50,.12,h)+.08*n,0,1)[:,None];s_=FC*(1+.06*n)[:,None];c=s_+(c-s_)*w;return c+(HOOF-c)*ss(B.p['fz']+.34,B.p['fz']+.27,P[:,2]+.02*n)[:,None]
-def bodylen(B,P): w=bodywool(B,P,.03);return (.050+(.150-.050)*w*(.62+.42*ss(-.45,.15,lump(P)))*(1-.28*pit(B,P)))*(1-.75*ss(B.p['fz']+.36,B.p['fz']+.26,P[:,2]))
+    w=bodywool(B,P,.05);n=noise(P,3,3);c=FC*1.02*(1+.05*n)[:,None];c=c+(CREAM-c)*w[:,None];return c+(HOOF-c)*ss(B.p['fz']+.34,B.p['fz']+.27,P[:,2]+.02*n)[:,None]
+def bodylen(B,P): w=bodywool(B,P,.06);t,a,l=B.parts(P);return (.050+(FL-.050)*w*(1-.35*ss(.30,.05,np.abs(a-t))*(P[:,2]<B.S[2])))*(1-.75*ss(B.p['fz']+.36,B.p['fz']+.26,P[:,2]))
 def bodyfur(B,f):
-    w=bodywool(B,f.P,.03)>.5;D0=f.D.copy();woolify(f,m=2300,rad=.043,turn=1.3,seed=4);f.D[~w]=D0[~w];f.write(f.P,f.D);follow(setmat(f))
-def bodyskin(B,P): return 1-.42*bodywool(B,P,.03)*(1-.7*pit(B,P))                                 # 양털 밑 살은 그늘색
+    w=bodywool(B,f.P,.05)>.5;D0=f.D.copy();fluff(f,5200);f.D[~w]=D0[~w];f.write(f.P,f.D)
 # ---------- 머리 조각 (머리 원점 = 두개골 가운데)
 def headwool(P,e=.04):
     x=np.abs(P[:,0]);y,z=P[:,1],P[:,2];wv=.045*np.sin(x*17+1)+.075*np.sin(z*11+1.2)+.05*lump(P,_CH)

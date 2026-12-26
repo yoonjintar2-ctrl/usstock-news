@@ -1,0 +1,222 @@
+"""소곤수첩 — 귀여운 얼굴(2026-12-26 발행인 지시). 양·거북이·토끼·여우·백구의 머리를 통째로 바꾼다.
+원칙: 크고 둥근 눈을 얼굴 아래쪽에 넓게, 짧은 주둥이, 통통한 볼, 단순한 눈꺼풀. 사람 같은 속눈썹·눈화장·눈주름·가는 눈썹 없음. 눈썹은 털색 점으로만.
+몸·팔·손·자세는 옛 캐릭터 것 그대로. attach(N) 가 옛 머리를 숨기고 새 머리를 N.hd 에 붙인 뒤 g.pose 뒤에 표정을 맞춘다"""
+from zoo import *
+from scipy.spatial import cKDTree
+def ab(P): Q=P.copy();Q[:,0]=np.abs(Q[:,0]);return Q
+def G(P,c,r): return np.exp(-(((P-np.array(c))/np.array(r))**2).sum(1))
+def mx(a,b,k): return a+(np.asarray(b)-a)*np.clip(k,0,1)[:,None]
+# E 눈 가운데 · ER 눈알 · U/L 위아래 눈꺼풀 끝(라디안) · sl 바깥쪽이 올라간 정도 · pw 눈 모양(클수록 네모) · LO 눈 너비
+_B=dict(cs=1.22,off=(0,-.02,.10),E=(.385,-.555,.06),ER=.285,U=.74,L=-.74,sl=.05,pw=2.0,LO=1.10,IR=.90,iris=((.055,.020,.008),(.20,.085,.028)),
+ parts=[((0,.06,.16),(.88,.82,.80),0),((.44,-.14,-.26),(.50,.52,.44),.26),((0,-.60,-.30),(.36,.40,.27),.20),((.145,-.80,-.325),(.21,.20,.165),.09),((0,-.60,-.53),(.25,.30,.13),.12)],
+ nose=((0,-1.02,-.20),(.115,.075,.075)),nosec=(.55,.20,.17),lip=(-.475,.42),neck=(.42,.42,-1.05),fl=.055,brow=(.40,.50),browc=None,teeth=None,rim=.010,white=(.80,.78,.74),n=170000,open=1.)
+SP=dict(
+ rabbit=dict(_B,cs=1.26,off=(0,-.02,.13),parts=[((0,.08,.16),(.84,.82,.80),0),((.46,-.18,-.30),(.50,.52,.44),.26),((0,-.60,-.30),(.33,.33,.24),.20),((.150,-.74,-.330),(.225,.20,.175),.08),((0,-.58,-.53),(.22,.26,.12),.11)],
+   E=(.445,-.505,.07),ER=.300,sl=.02,nose=((0,-.955,-.215),(.088,.060,.056)),nosec=(.62,.24,.22),lip=(-.470,.40),teeth='buck',neck=(.46,.48,-.95),brow=(.44,.53)),
+ fox=dict(_B,cs=1.20,off=(0,-.04,.02),parts=[((0,.06,.16),(.86,.78,.76),0),((.52,-.10,-.24),(.50,.48,.40),.26),((0,-.66,-.30),(.31,.48,.23),.22),((.120,-.98,-.330),(.170,.18,.135),.09),((0,-.76,-.50),(.21,.32,.11),.11)],
+   E=(.385,-.540,.07),ER=.275,U=.62,L=-.62,sl=.20,iris=((.085,.030,.006),(.42,.19,.030)),nose=((0,-1.205,-.225),(.112,.075,.078)),nosec=(.020,.014,.013),lip=(-.468,.50),neck=(.38,.38,-1.05),fl=.060,brow=(.38,.47)),
+ dog=dict(_B,cs=1.20,off=(0,-.03,.05),parts=[((0,.06,.17),(.90,.82,.78),0),((.48,-.12,-.24),(.50,.52,.44),.26),((0,-.64,-.30),(.37,.44,.27),.20),((.150,-.90,-.335),(.215,.21,.165),.09),((0,-.70,-.55),(.26,.32,.13),.12)],
+   E=(.400,-.560,.10),ER=.250,U=.34,L=-.40,sl=.36,pw=1.75,LO=1.22,IR=.90,iris=((.030,.012,.006),(.105,.042,.015)),nose=((0,-1.125,-.200),(.140,.085,.095)),nosec=(.020,.014,.013),lip=(-.500,.50),neck=(.44,.40,-1.05),fl=.060,brow=(.38,.40),rim=.013),
+ sheep=dict(_B,cs=1.22,off=(0,-.02,.10),parts=[((0,.10,.12),(.80,.78,.78),0),((.42,-.16,-.28),(.47,.50,.42),.26),((0,-.66,-.27),(.36,.38,.28),.22),((.150,-.84,-.320),(.205,.20,.165),.09),((0,-.62,-.52),(.25,.30,.13),.12)],
+   E=(.420,-.535,.05),ER=.290,sl=-.03,nose=((0,-1.035,-.225),(.105,.062,.060)),nosec=(.56,.23,.20),lip=(-.470,.44),neck=(.44,.44,-1.0),brow=(.42,.50),fl=.040),
+ turtle=dict(_B,cs=1.22,off=(0,-.02,.14),parts=[((0,.04,.16),(.86,.80,.74),0),((.44,-.18,-.24),(.50,.54,.42),.28),((0,-.56,-.26),(.52,.46,.34),.26),((0,-.52,-.50),(.42,.42,.17),.16)],
+   E=(.415,-.590,.18),ER=.295,U=.62,L=-.74,sl=-.08,nose=None,lip=(-.400,.52),neck=(.40,.38,-1.15),brow=(.42,.60),browc='tuft',n=0,iris=((.060,.026,.008),(.22,.11,.030))))
+class Cute:
+    def __init__(s,N,q=1.):
+        nm=N.nm;S=s.S=SP[nm];s.N=N;s.nm=nm;s.q=q;s.ER=S['ER'];s.E=np.array(S['E']);s.LO=S['LO'];s.JP=np.array([0,-.10,-.34]);s.hd=empty('cute',tuple(np.array(S['off'])),N.hd);s.hd.scale=(S['cs'],)*3;s.dg=0.
+        b=1.08 if nm!='fox' else 1.12;v,f=mesh_sdf(s.sdf,(-b,-1.40,-1.12),(b,1.0,1.06 if nm!='sheep' else 1.10),.0195 if q>.5 else .030);s.hv=v;s.hw=s.jawW(v);inn=np.exp(-np.clip(s.cav(v)-.004,0,1)/.013)*(v[:,1]<-.42);inn=s.soft(inn,f);col=s.color(v)*(.80 if S['n'] else 1.);col=mx(col,(.20,.030,.030),inn*1.4)
+        if S['n']: s.head=add_mesh('head_c',v,f,mat('얼굴',rough=.6,attr='Col',spec=.25),col=col,parent=s.hd)
+        else:
+            m=mat('매끈피부',rough=.46,attr='Col',spec=.35,coat=.10,sss=.25,bump=[('noise',9,.05,.010)]);m.node_tree.nodes['Principled BSDF'].inputs['Coat Roughness'].default_value=.35;s.head=add_mesh('head_c',v,f,m,col=col,parent=s.hd)
+        vn=np.array([n.vector[:] for n in s.head.data.vertex_normals]);fm=(vn[:,1]<-.1)&(s.cav(v)>.04);s._fv=v[fm];s._kd=cKDTree(s._fv[:,[0,2]]);s.furs=[]
+        if S['n']:
+            ms=lambda P:(s.cav(P)>.010)*(ell(ab(P),s.E,(s.ER*1.035,)*3)>0)*((s.nosef(P)>.0) if S['nose'] else 1)*ss(-1.10,-1.02,P[:,2])*(1+.8*ss(-.2,-.7,P[:,1]))*(1-s.wool(P)*(s.nm=='sheep'))
+            s.fur=Fur('cfur',v,f,int(S['n']*q),s.length,s.color,s.flow,s.hd,mask=ms,rad=.0034/q**.5,clump=.40,curl=.10,lie=lambda P:.62+.14*ss(-.4,-.8,P[:,1]),under=.25,seed=3);s.fw=s.jawW(s.fur.P);s.furs.append(s.fur)
+            if nm=='sheep':
+                import sheep;s.wf=Fur('cwool',v,f,int(150000*q),lambda P:sheep.FL*(.75+.35*ss(.3,1.,s.wool(P))),s.color,lambda P:P-np.array([0,-.2,-.2]),s.hd,mask=lambda P:s.wool(P)*ss(-1.10,-1.0,P[:,2]),rad=.0040/q**.5,seed=71,lie=.16);sheep.fluff(s.wf,int(1500*max(q,.3)));s.furs.append(s.wf)
+        s.eyes_();s.ears_();s.mouth_()
+        if S['browc']=='tuft': s.tufts()
+        # 옛 자리에 새 머리 점들을 알려 준다(손 피하기·카메라 여백)
+        N.g.hvc=v*S['cs']+np.array(S['off']);s.sock=None
+    def soft(s,k,f,n=5):
+        """입꼬리에서 안팎 색이 한 점씩 번갈아 줄무늬가 되지 않게 이웃끼리 섞는다"""
+        c=np.zeros(len(k))
+        for j in range(3): np.add.at(c,f[:,j],2.)
+        for _ in range(n):
+            m=np.zeros(len(k))
+            for j in range(3): np.add.at(m,f[:,j],k[f[:,(j+1)%3]]+k[f[:,(j+2)%3]])
+            k=.4*k+.6*m/np.maximum(c,1)
+        return ss(.16,.50,k)
+    # ---------- 모양
+    def base(s,P):
+        Q=ab(P);d=None
+        for c,r,k in s.S['parts']: e=ell(Q,c,r);d=e if d is None else smin(d,e,k)
+        return d
+    def wool(s,P):
+        """양: 정수리·귀 뒤를 감싸는 뽀글 모자"""
+        if s.nm!='sheep': return 0*P[:,0]
+        x=np.abs(P[:,0]);y,z=P[:,1],P[:,2];w=np.maximum((z-.50-.10*np.cos(x*3.2)+.16*ss(-.35,.1,y))/.14,(y-.12+.10*ss(-.2,-.6,z))/.14);return ss(-.5,.5,w+.35*np.sin(x*15)+.2*np.sin(z*13))
+    def sdf(s,P):
+        S=s.S;Q=ab(P);E=s.E;ER=s.ER;d=s.base(P)
+        if s.nm=='sheep':
+            import sheep;cp=smin(ell(P,(0,.12,.56),(.76,.70,.50)),ell(P,(0,-.30,.70),(.40,.32,.24)),.18);d=smin(d,cp,.10);d=d-s.wool(P)*sheep.puff(P*1.25)*.8
+        d=smin(d,ell(Q,E+[0,.045,0],(ER*1.17,ER*1.12,ER*1.17)),.12);d=smax(d,-ell(Q,E+[.0,-ER*.98,ER*.02],(ER*1.03,ER*1.05,ER*(1.0 if S['U']>.48 else .80))),.045)
+        r0,r1,z1=S['neck'];z=P[:,2];nk=np.hypot(P[:,0],P[:,1]-.12)-(r1+(r0-r1)*ss(z1,-.4,z));nk=smax(nk,np.maximum(-z+z1,z+.2),.12);d=smin(d,nk,.16);return smax(d,-s.cav(P),.028)
+    def lz(s,x,y=-1.):
+        z0,a=s.S['lip'];x=np.clip(x,0,.5);return z0+a*x**1.8+.10*ss(-.95,-.45,y)-(.022*np.exp(-(x/.09)**2) if s.nm!='turtle' else 0)
+    def cav(s,P):
+        x=np.abs(P[:,0]);w=.31 if s.nm!='turtle' else .46;yb=-.46 if s.nm!='turtle' else -.34;return np.maximum(np.maximum(np.abs(P[:,2]-s.lz(x,P[:,1]))-.036*np.clip(1.10-x/w,.16,1)*(.12+.88*ss(yb,yb-.24,P[:,1])),P[:,1]-yb),x-w)
+    def jawW(s,P): x=np.abs(P[:,0]);zc=s.lz(x,P[:,1]);w=.62 if s.nm!='turtle' else .72;return ss(-.24,-.66,P[:,1])*ss(zc+.028,zc-.028,P[:,2])*ss(w,w*.5,x)
+    def ja(s,j): j=max(0.,j-.05);return -.040+.50*(j+.7*j*max(0,1-j))
+    def nosef(s,P): (c,r)=s.S['nose'];Q=ab(P);d=smin(ell(Q,(r[0]*.36,c[1],c[2]+r[2]*.22),(r[0]*.72,r[1],r[2]*.62)),ell(P,(0,c[1]+.005,c[2]-r[2]*.42),(r[0]*.42,r[1]*.92,r[2]*.62)),.045);return smax(d,-ell(Q,(r[0]*.52,c[1]-r[1]*.98,c[2]-r[2]*.02),(r[0]*.20,r[1]*.42,r[2]*.17),(0,.5,0)),.010) if s.nm!='rabbit' else d
+    def face(s,P,q,W=None):
+        o=P.copy();w=s.jawW(P) if W is None else W;a=s.ja(q['jaw']);JP=s.JP;c,n=np.cos(a*w),np.sin(a*w);y,z=o[:,1]-JP[1],o[:,2]-JP[2];o[:,1]=JP[1]+c*y-n*z;o[:,2]=JP[2]+n*y+c*z;k=1.25 if s.nm=='turtle' else 1.;mxx=.30*k;my=s.S['parts'][2][0][1]-.12;bx,bz=s.S['brow'];sm=q['smile']
+        for sd,i in ((-1,0),(1,1)):
+            g=G(P,(sd*mxx,my,-.40),(.17,.34,.15));o+=g[:,None]*np.array([sd*.070,.05,.150])*(sm-.35)
+            g=G(P,(sd*.50,-.46,-.20),(.26,.32,.18));o+=g[:,None]*np.array([sd*.045,-.055,.055])*max(0,sm)
+            g=G(P,(sd*bx,-.60,bz),(.26,.42,.14))*ss(s.E[2]+s.ER*.75,s.E[2]+s.ER*1.35,P[:,2]);o[:,2]+=g*.120*q['brow'][i];inn=np.clip((bx-sd*P[:,0])/.22,-1,1);o[:,2]+=g*inn*.115*q['tilt'][i];o[:,1]-=g*.03*abs(q['tilt'][i])
+            g=G(P,(sd*.54,-.42,-.32),(.30,.38,.24));o[:,0]+=sd*g*.12*q['puff'];o[:,1]-=g*.06*q['puff']
+        return o
+    # ---------- 색·털
+    def color(s,P):
+        nm=s.nm;x=np.abs(P[:,0]);y,z=P[:,1],P[:,2];n1=noise(P,3,3);n2=noise(P,8,4);o=np.ones((len(P),1));bx,bz=s.S['brow'];e=np.hypot(x-s.E[0],z-s.E[2]);bw=np.exp(-((x-bx)/.115)**4-((z-bz-.05*(1-((x-bx)/.12)**2))/.040)**4)*ss(0,-.3,y);bl=np.exp(-((x-.60)/.15)**2-((z+.20)/.11)**2)*ss(.05,-.2,y);ll=ss(.022,.008,np.abs(z-s.lz(x,y)))*ss(.31,.26,x)*ss(-.5,-.62,y);front=ss(.1,-.35,y)
+        if nm=='rabbit':
+            c=BUN*o*(1+.10*n1[:,None]);muz=np.maximum(ss(.10,-.12,z+.04*n2+.30*np.maximum(x-.34,0))*ss(-.30,-.62,y),ss(.115,.055,x+.03*n2)*ss(-.2,-.5,y)*ss(.62,.42,z));c=mx(c,CRM,muz);c=mx(c,CRM,.85*ss(-.46,-.62,z));c=mx(c,CRM,.75*ss(s.ER*1.42,s.ER*1.14,e)*front);c=mx(c,BUN*.42,.85*bw)
+        elif nm=='fox':
+            c=mx(np.array([.66,.150,.018])*o,(.80,.235,.040),.5+.5*n1);wz=.02-.10*ss(.2,.75,x)+.30*np.exp(-((x-.60)/.26)**2)*0;w=np.maximum(ss(wz+.05,wz-.07,z+.05*n2)*ss(.10,.22,x+.9*np.maximum(-.18-z,0)),ss(-.24,-.34,z))*ss(.30,.0,y)*(1-ss(-.56,-.72,z)*ss(.16,.32,x+.05*n2));c=mx(c,(.98,.86,.68),w);c=mx(c,(.98,.86,.68),.95*np.exp(-((x-bx)/.12)**4-((z-bz)/.055)**4)*front)
+        elif nm=='dog':
+            c=np.array([.90,.82,.71])*o*(1+.04*n1[:,None]);c=mx(c,(.80,.55,.32),.30*ss(.2,.7,z)*ss(-.5,.2,y));c=mx(c,(.62,.40,.22),.60*bw)
+        elif nm=='sheep':
+            import sheep;c=np.array([.90,.70,.53])*o*(1+.05*n1[:,None]);c=mx(c,(.95,.83,.70),.65*ss(-.55,-.85,y)*ss(-.05,-.25,z));c=mx(c,(.50,.30,.18),.70*bw);c=mx(c,sheep.CREAM,s.wool(P))
+        else:
+            c=mx(TG*o,TG2,.35+.5*n1);c=mx(c,TY,.75*ss(-.18,-.42,z+.05*n2)*ss(.3,-.2,y));c=mx(c,TG*.62,.55*ss(.45,.85,z+.10*n2)*ss(.15,.45,n2+.3));c=mx(c,TY,.55*ss(s.ER*1.42,s.ER*1.16,e)*front)
+        c=mx(c,(.86,.30,.24),(.42 if nm not in('fox','turtle') else .25)*bl);c=mx(c,(.13,.05,.04),.9*ll)
+        if s.S['nose'] and nm!='turtle': nz=s.S['nose'][0][2];c=mx(c,(.25,.10,.08),.75*ss(.016,.005,x)*ss(s.lz(0*x,y)-.01,s.lz(0*x,y)+.01,z)*ss(nz-.02,nz-.05,z)*ss(-.7,-.85,y))
+        return np.clip(c,.004,.96)
+    def length(s,P):
+        x=np.abs(P[:,0]);y,z=P[:,1],P[:,2];L=s.S['fl']*(1-.45*ss(-.45,-.85,y));e=np.hypot(x-s.E[0],z-s.E[2]);L=L*(1-.45*ss(s.ER*1.5,s.ER*1.1,e)*ss(.0,-.3,y));k=dict(fox=2.3,dog=1.5,rabbit=1.2,sheep=.2).get(s.nm,0);L=L*(1+k*ss(.62,.90,x)*ss(.10,-.20,z)*ss(-.45,-.1,y));L=L*(1+.6*ss(.0,.5,y))
+        return np.maximum(L*(1-.5*ss(.07,.02,np.abs(z-s.lz(x,y)))*ss(-.5,-.65,y)),.018)
+    def flow(s,P): F=P-np.array([0,-1.15,-.12]);F[:,2]-=.35*ss(.4,.9,np.abs(P[:,0]));return F
+    def surf(s,x,z,k=6): d,i=s._kd.query(np.c_[x,z],k=k);w=1/(d+.004);w/=w.sum(1)[:,None];return (s._fv[i,1]*w).sum(1)
+    # ---------- 눈
+    NU,NV=48,14
+    def edges(s,lu,ll,cu,tilt,sd):
+        S=s.S;u=np.linspace(-1,1,s.NU);o=u*sd;U0,L0=S['U'],S['L'];k=min(1.05,max(0,lu+.30)/1.3)**1.25;U=U0-(U0-L0*.62)*k if lu>-.30 else U0+(-.30-lu)*.55;Lw=L0+(ll+.55)*.40;Lw+=max(0,L0*.45-Lw)*float(ss(.35,1.,lu));g=np.clip(1-np.abs(u)**S['pw'],0,1)**.52;mid=S['sl']*o-.02;arc=cu*(.46*(1-u*u)-.14);t=-tilt*o*.26
+        el=mid+(Lw-mid)*g+arc*.9+t*.4;eu=mid+(U-mid)*g+arc+t*np.clip(g,.2,1);return np.maximum(eu,el+.012),el
+    def lid(s):
+        nu,nv=s.NU,s.NV;o=[]
+        for k in (1,-1):
+            f=[]
+            for a in range(nu-1):
+                for b in range(nv-1): i=a*nv+b;j=i+nu*nv;f.append((i,i+nv,i+nv+1,i+1) if k>0 else (i,i+1,i+nv+1,i+nv));f.append((j,j+1,j+nv+1,j+nv) if k>0 else (j,j+nv,j+nv+1,j+1))
+            for a in range(nu-1): i=a*nv+nv-1;j=i+nu*nv;f.append((i,i+nv,j+nv,j))
+            o.append(f)
+        return o
+    def lidv(s,k,ed):
+        nv=s.NV;w=np.linspace(0,1,nv)[None];lon=np.linspace(-1,1,s.NU)[:,None]*s.LO*1.02;top=1.50*k;lat=top+(ed[:,None]-top)*w;out=[]
+        for R in (s.ER*1.075,s.ER*1.022):
+            R_=R-s.ER*.028*(w>.97)*(R>s.ER*1.05);out.append(np.stack([R_*np.cos(lat)*np.sin(lon),-R_*np.cos(lat)*np.cos(lon),R_*np.sin(lat)*np.ones_like(lon)],-1).reshape(-1,3))
+        return np.concatenate(out)
+    def edge(s,ed,R=1.062): lo=np.linspace(-1,1,s.NU)*s.LO;R=s.ER*R;return np.stack([R*np.cos(ed)*np.sin(lo),-R*np.cos(ed)*np.cos(lo),R*np.sin(ed)],1)
+    def eyes_(s):
+        S=s.S;ER=s.ER;s.eyes=[];wm=mat('흰자',S['white'],.10,coat=.6,sss=.12);im=bpy.data.materials.new('홍채');im.use_nodes=True;s.iris(im);IR=S['IR'];gl=mat('눈빛',(1,.98,.95),.3,emit=3.);ln=mat('눈테',(.022,.013,.009),.45)
+        for sd in (-1,1):
+            e=empty('eye',tuple(s.E*[sd,1,1]),s.hd);a=np.linspace(0,math.pi,44);v,f=lathe([(max(1e-4,ER*math.sin(t)),-ER*math.cos(t)) for t in a],72);gz=empty('gaze',(0,0,0),e);add_mesh('ball',v[:,[0,2,1]],[x[::-1] for x in f],wm,parent=gz)
+            th=np.linspace(0,IR,30);R=ER*1.004;v,f=lathe([(max(1e-4,R*math.sin(t)),R*math.cos(t)) for t in th],72);v=np.c_[v[:,0],-v[:,2],v[:,1]];ir=add_mesh('iris',v,f,im,parent=gz);ra=ir.data.attributes.new('ir','FLOAT','POINT');ra.data.foreach_set('value',np.repeat(th/IR,72).astype('f'));s.ith=np.repeat(th,72);s.iph=np.tile(np.linspace(0,2*np.pi,72,endpoint=False),30)
+            for r_,ax,az in ((.175,-.24,-.30 if S['U']>.48 else -.17),(.075,.26,.26 if S['U']>.48 else .14)):      # 큰 빛 하나, 작은 빛 하나
+                t=np.linspace(0,r_,10);v,f=lathe([(max(1e-4,ER*1.018*math.sin(k)),ER*1.018*math.cos(k)) for k in t],32);M=np.array((Matrix.Rotation(ax,3,'Z')@Matrix.Rotation(az,3,'X')).to_3x3());add_mesh('glint',np.c_[v[:,0],-v[:,2],v[:,1]]@M.T,f,gl,parent=e)
+            ed=s.edges(-.30,-.55,0,0,sd);F=s.lid();lids=[];c0=s.color(np.array([[sd*s.E[0],s.E[1]-ER*.9,s.E[2]+ER*1.22],[sd*s.E[0],s.E[1]-ER*.9,s.E[2]-ER*1.22]]))
+            for k in (1,-1):
+                v=s.lidv(k,ed[0 if k>0 else 1]);cc=c0[0 if k>0 else 1];o=add_mesh('lid',v,F[0 if k>0 else 1],mat('눈꺼풀',tuple(cc*(.85 if S['n'] else .97)),.6,sheen=.3 if S['n'] else 0,sss=0 if S['n'] else .2),parent=e);fr=None
+                if S['n']:
+                    v1=s.lidv(k,s.edges(.75,-.55,0,0,sd)[0 if k>0 else 1]);f=np.array(F[0 if k>0 else 1][:-(s.NU-1)])[::2];tr=np.concatenate([f[:,[0,1,2]],f[:,[0,2,3]]]);a_=v1[tr];nr=np.cross(a_[:,1]-a_[:,0],a_[:,2]-a_[:,0]);tr=tr[:,::-1] if (nr*a_.mean(1)).sum()<0 else tr
+                    fr=Fur('clid',v1,tr,int(6500*s.q),lambda P:.026+0*P[:,0],lambda P,cc=cc:cc+0*P,lambda P,k=k:np.array([sd*.6,0,.7*k])+0*P,e,rad=.0031/s.q**.5,seed=60+k+sd,lie=.78,clump=.2);lon=np.arctan2(fr.P[:,0],-fr.P[:,1]);lat=np.arcsin(np.clip(fr.P[:,2]/np.linalg.norm(fr.P,axis=1),-1,1));fr.ul=np.linspace(-1,1,s.NU)*s.LO;eg=np.interp(lon,fr.ul,s.edges(.75,-.55,0,0,sd)[0 if k>0 else 1]);top=1.50*k;fr.w=np.clip((lat-top)/(eg-top+1e-9),0,.985);fr.lon=lon;fr.lat=lat;fr.k=k
+                lids.append((o,fr,k))
+            rim=[add_mesh('rim',*tube(s.edge(ed[i]),np.full(s.NU,.01),8),ln,parent=e) for i in (0,1)];s.eyes.append((e,gz,ir,lids,rim,sd))
+    def iris(s,m):
+        a_,b_=s.S['iris'];n=m.node_tree;b=n.nodes['Principled BSDF'];b.inputs['Roughness'].default_value=.06;b.inputs['Coat Weight'].default_value=.12;b.inputs['Coat Roughness'].default_value=.02;b.inputs['Specular IOR Level'].default_value=.12;r=n.nodes.new('ShaderNodeValToRGB');e=r.color_ramp.elements;at=n.nodes.new('ShaderNodeAttribute');at.attribute_name='ir';n.links.new(at.outputs['Fac'],r.inputs[0])
+        e[0].position=.0;e[0].color=(.003,.002,.002,1);e[1].position=.60;e[1].color=(.003,.002,.002,1)
+        for p,co in ((.66,(*a_,1)),(.86,(*b_,1)),(.94,(*a_,1)),(1.,(.008,.005,.004,1))): x=e.new(p);x.color=co
+        n.links.new(r.outputs[0],b.inputs['Base Color'])
+    def lidfur(s,fr,ed):
+        eg=np.interp(fr.lon,fr.ul,ed);top=1.50*fr.k;lat=top+(eg-top)*fr.w;R=s.ER*1.075;P=np.stack([R*np.cos(lat)*np.sin(fr.lon),-R*np.cos(lat)*np.cos(fr.lon),R*np.sin(lat)],1);d=lat-fr.lat;ax=np.stack([np.cos(fr.lon),np.sin(fr.lon),0*d],1)*-1;c,n=np.cos(d)[:,None,None],np.sin(d)[:,None,None];D=fr.D;A=ax[:,None];fr.write(P,D*c+np.cross(np.broadcast_to(A,D.shape),D)*n+A*(D*A).sum(-1,keepdims=True)*(1-c))
+    # ---------- 귀: (자리, 길이, 너비, 두께비, 벌어짐, 앞뒤 기울기, 접힘)
+    EAR=dict(rabbit=((.34,.12,.72),1.32,.235,.50,.20,-.10,0.),fox=((.50,.08,.60),.92,.36,.42,.36,-.02,0.),dog=((.54,.06,.66),.62,.31,.46,.34,-.10,.0),sheep=((.80,.06,.34),.66,.215,.50,1.95,-.12,.35))
+    def prof(s,t):
+        t=np.clip(t,0,1)
+        if s.nm in('fox','dog'): return np.maximum(1-t**(1.35 if s.nm=='fox' else 1.55),0)**(.85 if s.nm=='fox' else .75)*(.94+.06*ss(0,.2,t))
+        return np.clip(np.sin(np.pi*np.clip(t*(.93 if s.nm=='rabbit' else .95)+(.12 if s.nm=='rabbit' else .06),0,1)**.86),0,1)**.6
+    def ears_(s):
+        s.ears=[]
+        if s.nm not in s.EAR: return
+        loc,EL,Wd,th,sp,fw,fo=s.EAR[s.nm];T_=lambda P:(P[:,2]+.12)/(EL+.12);wf=lambda t:Wd*s.prof(t)+.020;q=s.q
+        for sd in (-1,1):
+            e=empty('ear',(sd*loc[0],loc[1],loc[2]),s.hd)
+            def b(P):
+                w=wf(T_(P));d=(np.hypot(P[:,0]/w,(P[:,1]-.02)/(w*th+.030))-1)*w*(th+.05);d=smax(d,np.maximum(-P[:,2]-.12,P[:,2]-EL),.03);wi=np.maximum(w-.050,.004);i=(np.hypot(P[:,0]/wi,(P[:,1]+.62*w+.02)/(wi*.92+.01))-1)*wi*.8;i=np.maximum(i,.04-P[:,2]);return smax(d,-i,.03)
+            v,f=mesh_sdf(b,(-Wd-.1,-Wd*.8-.08,-.16),(Wd+.1,Wd*.8+.08,EL+.05),.017);nn=np.zeros_like(v);NN=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]);[np.add.at(nn,f[:,k],NN) for k in range(3)];nn/=np.linalg.norm(nn,axis=1)[:,None]+1e-9;kd=cKDTree(v);rel=lambda P:np.abs(P[:,0])/np.maximum(wf(T_(P))-.030,.012)
+            I=lambda P,nn=nn,kd=kd:ss(1.02,.80,rel(P))*ss(.0,.10,P[:,2])*ss(EL-.01,EL-.14,P[:,2])*ss(.05,-.30,nn[kd.query(P)[1],1])
+            def cf(P,I=I):
+                k=I(P);o=np.ones((len(P),1));import sheep
+                out=dict(rabbit=BUN*o,fox=mx(np.array([.70,.170,.022])*o,(.030,.017,.013),ss(EL*.52,EL*.72,P[:,2]+.04*noise(P,6,2))),dog=mx(np.array([.90,.82,.71])*o,(.80,.55,.32),.35+0*k),sheep=np.array([.92,.74,.58])*o)[s.nm];inn=dict(rabbit=(.90,.52,.44),fox=(.97,.86,.70),dog=(.90,.62,.52),sheep=(.88,.48,.40))[s.nm];return np.clip(mx(out,inn,k*(.95 if s.nm!='fox' else 1-ss(EL*.60,EL*.82,P[:,2])*.9)),.004,.95)
+            o=add_mesh('ear',v,f,mat('귀',rough=.65,attr='Col',spec=.25,sss=.15),col=cf(v)*.85,parent=e);tuf=dict(fox=.17,dog=.09,rabbit=.03,sheep=.02)[s.nm]
+            fr=Fur('cefur',v,f,int(34000*q),lambda P,I=I:.050+I(P)*(-.020+tuf*ss(.55,.98,rel(P))*ss(EL*.8,EL*.45,P[:,2])),cf,lambda P,I=I:np.c_[-.8*np.sign(P[:,0])*I(P),0*P[:,0],np.ones(len(P))],e,rad=.0034/q**.5,seed=5+sd,mask=lambda P,I=I:1-.45*I(P)*ss(.95,.7,rel(P)),lie=.72,clump=.42);s.ears.append((e,fr,sd,o,v,(EL,sp,fw,fo)))
+    def fold(s,P,k,EL,D=None):
+        w=ss(EL*.36,EL*.72,P[:,2])*k;c,n=np.cos(w),np.sin(w);z0=EL*.52;y,z=P[:,1]-.02,P[:,2]-z0;m=ss(EL*.32,EL*.44,P[:,2]);o=P.copy();o[:,1]=P[:,1]*(1-m)+m*(.02+c*y-n*z);o[:,2]=P[:,2]*(1-m)+m*(z0+n*y+c*z)
+        if D is None: return o
+        c,n=c[:,None],n[:,None];E=D.copy();E[...,1]=c*D[...,1]-n*D[...,2];E[...,2]=n*D[...,1]+c*D[...,2];return o,E
+    # ---------- 코·입
+    def mouth_(s):
+        S=s.S
+        if S['nose']:
+            c,r=S['nose'];v,f=mesh_sdf(s.nosef,(-r[0]*1.6,c[1]-.16,c[2]-.16),(r[0]*1.6,c[1]+.16,c[2]+.14),.0085);dk=S['nosec'][0]<.1;add_mesh('nose',v,f,mat('코',S['nosec'],.30 if dk else .42,bump=[('noise',60,.14,.006)],coat=.55 if dk else .25,spec=.45,sss=0 if dk else .2),parent=s.hd)
+        else: s.nost=[add_mesh('nost',*mesh_sdf(lambda P,sd=sd:ell(P,(sd*.075,float(s.surf(np.array([sd*.075]),np.array([-.16]))[0])-.002,-.16),(.024,.014,.018)),(-.2,-1.3,-.3),(.2,-.7,0),.007),mat('콧구멍',(.05,.06,.02),.6),parent=s.hd) for sd in (-1,1)]
+        s.jaw=empty('jaw',tuple(s.JP),s.hd);z0=S['lip'][0];y0=S['parts'][-1][0][1];w=.19 if s.nm!='turtle' else .30;tv,tf=mesh_sdf(lambda P:smax(ell(P,(0,y0-.02,z0-.075),(w,.31,.060)),-ell(P,(0,y0-.15,z0),(.016,.35,.03)),.05),(-.4,y0-.45,z0-.2),(.4,y0+.4,z0+.05),.016);add_mesh('tongue',tv-s.JP,tf,mat('혀',(.72,.20,.19),.36,sss=.3,coat=.35),parent=s.jaw)
+        if S['teeth']=='buck':
+            y1=-.905;f_=lambda P:np.minimum(*[np.linalg.norm(np.maximum(np.abs(P-np.array([sd*.045,y1,z0-.045]))-np.array([.022,.004,.050]),0),axis=1)-.020 for sd in (-1,1)]);v,f=mesh_sdf(f_,(-.14,y1-.05,z0-.16),(.14,y1+.05,z0+.06),.007);add_mesh('teeth',v,f,mat('이',(.86,.82,.74),.24,coat=.4,sss=.1),parent=s.hd)
+    def tufts(s):
+        """거북이 할아버지: 폭신한 흰 눈썹"""
+        bx,bz=s.S['brow'];s.tv=[]
+        for sd in (-1,1):
+            y=float(s.surf(np.array([sd*bx]),np.array([bz]))[0]);v,f=mesh_sdf(lambda P:ell(P,(0,0,0),(.175,.050,.058),(0,-sd*-.22,0)),(-.25,-.12,-.16),(.25,.12,.16),.014);e=empty('tuft',(sd*bx,y-.012,bz),s.hd);add_mesh('tuftm',v,f,mat('눈썹살',(.7,.68,.62),.8),parent=e);fr=Fur('tuftf',v,f,int(9000*s.q),lambda P:.115+0*P[:,0],lambda P:np.array([.93,.90,.84])+0*P,lambda P:np.array([sd*1.,-.15,-.25])+0*P,e,rad=.0040/s.q**.5,seed=8,lie=.55,clump=.45,curl=.25);s.tv.append((e,fr,sd,(sd*bx,y-.012,bz)))
+    # ---------- 표정
+    def pose(s,q,T,dt):
+        S=s.S;q={**dict(jaw=.05,smile=.75,brow=(0,0),tilt=(0,0),puff=0,lu=(-.30,-.30),ll=(-.55,-.55),cu=(0,0),gx=0,gz=0,pup=1,ear=0,wind=.012),**{k:v for k,v in q.items() if v is not None}};two=lambda x:(x,x) if np.isscalar(x) else x
+        for k in ('lu','ll','cu','brow','tilt'): q[k]=two(q[k])
+        setv(s.head,s.face(s.hv,q,s.hw));s.jaw.rotation_euler=(s.ja(q['jaw']),0,0);ER=s.ER
+        for i,(e,gz,ir,lids,rim,sd) in enumerate(s.eyes):
+            gz.rotation_euler=(-q['gz']*.9,0,q['gx']*.9);h=s.ith*(1+(q['pup']-1)*.55);R=ER*1.006;setv(ir,np.stack([R*np.sin(h)*np.cos(s.iph),-R*np.cos(h),R*np.sin(h)*np.sin(s.iph)],1));ed=s.edges(q['lu'][i],q['ll'][i],q['cu'][i],q['tilt'][i],sd)
+            for (o,fr,k),x in zip(lids,ed): setv(o,s.lidv(k,x));fr and s.lidfur(fr,x)
+            r=S['rim'];p=np.sin(np.linspace(.12,3.02,s.NU))**.5;setv(rim[0],tube(s.edge(ed[0]),r*p+.001,8)[0]);setv(rim[1],tube(s.edge(ed[1]),r*.55*p+.001,8)[0])
+        bpy.context.view_layer.update();W=lambda o:np.array(o.matrix_world);A=dict(T=T,dt=dt,wind=q['wind']);pr=q.get('prop');call=lambda i:float(np.clip(q.get('gk',1),0,1)) if pr and pr[0]=='call' and pr[1]==i else 0.
+        if S['n']:
+            w=s.fw;a=s.ja(q['jaw'])
+            def rd(D): c,n=np.cos(a*w)[:,None],np.sin(a*w)[:,None];o=D.copy();o[...,1]=c*D[...,1]-n*D[...,2];o[...,2]=n*D[...,1]+c*D[...,2];return o
+            s.fur.update(s.face(s.fur.P,q,w),rd,W(s.hd),**A)
+            if s.nm=='sheep': s.wf.update(None,None,W(s.hd),**{**A,'gain':.5})
+        ea=float(np.clip(q['ear'],-1,1))
+        for i,(e,fr,sd,o,v0,(EL,sp,fw,fo)) in enumerate(s.ears):
+            kc=call(i);d=dict(rabbit=.95,fox=.60,dog=.55,sheep=.45)[s.nm];e.rotation_euler=(fw+(.25 if s.nm=='rabbit' else .1)*max(0,ea)+.35*kc,sd*(sp+d*max(0,ea)+.25*min(0,ea)-(.0 if s.nm!='sheep' else .6*kc)),sd*(-.22+(.5*kc)));fk=fo+dict(rabbit=.9,dog=.8,fox=.2,sheep=.3)[s.nm]*float(ss(.1,1.,ea))+(.18 if s.nm=='rabbit' and sd>0 else 0);bpy.context.view_layer.update();setv(o,s.fold(v0,fk,EL));P,D=s.fold(fr.P,fk,EL,fr.D);fr.update(P,lambda _,D=D:D,W(e),**A)
+        for i,(e,fr,sd,p) in enumerate(getattr(s,'tv',())): e.location=(p[0],p[1],p[2]+.115*q['brow'][i]);e.rotation_euler=(0,sd*(.42*q['tilt'][i])*1.,0)
+        # 눈물·하트·핏대는 새 얼굴 겉으로 옮긴다
+        cs=S['cs'];off=np.array(S['off'])
+        for k,l in getattr(s.N.g,'fxo',{}).items():
+            for o in l:
+                if o.hide_render or o.parent!=s.N.hd: continue
+                x,z=(o.location.x-off[0])/cs,(o.location.z-off[2])/cs
+                if k in('tear','vein'):
+                    if k=='tear' and abs(x)<.62: x=math.copysign(max(abs(x),s.E[0]+.06),x);z=min(z,s.E[2]-s.ER*.9)
+                    y=float(s.surf(np.array([x]),np.array([max(z,-.62)]))[0])-.05
+                    o.location=(x*cs+off[0],y*cs+off[1],z*cs+off[2])
+BUN=np.array([.50,.285,.145]);CRM=np.array([.95,.86,.74]);TG=np.array([.30,.42,.12]);TG2=np.array([.42,.53,.18]);TY=np.array([.80,.74,.42])
+def attach(N,q=1.):
+    """옛 머리를 숨기고 새 머리를 단다"""
+    if N.nm not in SP: return N
+    old=[];st=list(N.hd.children);fx=set(o for l in getattr(N.g,'fxo',{}).values() for o in l)
+    while st:
+        o=st.pop();st+=list(o.children)
+        if o in fx: continue
+        o.name='old_'+o.name;o.hide_render=True;o.hide_viewport=False;old.append(o)
+    c=N.cute=Cute(N,q);g=N.g;p0=g.pose;g.eyes_old=g.eyes
+    def pose(qq,T=0.,dt=1/24): p0(qq,T=T,dt=dt);bpy.context.view_layer.update();c.pose(qq,T,dt)
+    g.pose=pose;return N

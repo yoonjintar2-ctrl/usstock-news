@@ -3,7 +3,7 @@
 from zoo import *
 from scipy.spatial import cKDTree
 import act,grip,nature
-OL=np.array([.205,.198,.066]);OD=np.array([.068,.078,.028]);OY=np.array([.44,.365,.145]);CR=np.array([.74,.64,.36]);NAIL=np.array([.50,.38,.20]);WT=OL*.85+OD*.15
+OL=np.array([.205,.198,.066]);OD=np.array([.068,.078,.028]);OY=np.array([.44,.365,.145]);CR=np.array([.74,.64,.36]);NAIL=np.array([.86,.80,.62]);WT=np.array([.36,.47,.15])
 HIP=-2.55;NKZ=-1.15;HDZ=1.05;EY=(.347,-.650,.165);ER=.232
 nature.BP['turtle']=dict(nz=NKZ,fz=-3.92,tor=[((0,.02,-3.02),(.62,.52,.40)),((0,.02,-2.02),(.86,.66,.70)),((0,-.05,-2.58),(1.09,.85,.72))],neck=(-1.75,.64,-.85,.445),S=(.90,-.24,-1.80),aL=1.52,ra=(.265,.255,.225),H=(.56,.0,-2.80),K=(.68,-.14,-3.22),A=(.66,.02,-3.58),rl=(.54,.45,.40),foot='plant',fl=(.43,.58),size=.74,fur=.05)
 _p=nature.BP['turtle'];_p['sz']=_p['S'][2];_p['cz']=HIP-.35;_p['rb']=1.14;_p['hx']=_p['H'][0]
@@ -20,7 +20,8 @@ def capl(P,p,rr,k=.02):
     for i in range(len(p)-1): b=p[i+1]-p[i];t=np.clip((P-p[i])@b/(b@b),0,1);d=smin(d,np.linalg.norm(P-p[i]-t[:,None]*b,axis=1)-(rr[i]+(rr[i+1]-rr[i])*t),k)
     return d
 # ---------- 피부: 비늘 결. rp=쉬는 자세 좌표(움직여도 무늬가 미끄러지지 않게), bs=비늘 세기
-def skinmat(name,sc=13.,rough=.50,sss=.22,st=.42,coat=.06):
+def skinmat(name,sc=13.,rough=.48,sss=.25,st=.10,coat=.08):
+    st=min(st,.10)
     m=mat(name,rough=rough,attr='Col',spec=.38,coat=coat);m.node_tree.nodes['Principled BSDF'].inputs['Coat Roughness'].default_value=.35;nt=m.node_tree;N=nt.nodes;I=N['Principled BSDF'].inputs;L=nt.links.new
     I['Subsurface Weight'].default_value=sss;I['Subsurface Radius'].default_value=(.10,.055,.022);I['Subsurface Scale'].default_value=.6
     rp=N.new('ShaderNodeAttribute');rp.attribute_name='rp';bs=N.new('ShaderNodeAttribute');bs.attribute_name='bs'
@@ -30,11 +31,12 @@ def skinmat(name,sc=13.,rough=.50,sss=.22,st=.42,coat=.06):
     b1=N.new('ShaderNodeBump');b1.inputs['Strength'].default_value=st;b1.inputs['Distance'].default_value=.016;L(mu.outputs[0],b1.inputs['Height'])
     n2=N.new('ShaderNodeTexNoise');n2.inputs['Scale'].default_value=34.;n2.inputs['Detail'].default_value=4;L(rp.outputs['Vector'],n2.inputs['Vector']);b2=N.new('ShaderNodeBump');b2.inputs['Strength'].default_value=.22;b2.inputs['Distance'].default_value=.010;L(n2.outputs['Fac'],b2.inputs['Height']);L(b1.outputs[0],b2.inputs['Normal']);L(b2.outputs[0],I['Normal'])
     # 비늘 틈은 살짝 어둡게
-    mx=N.new('ShaderNodeMix');mx.data_type='RGBA';mx.blend_type='MULTIPLY';at=[x for x in N if x.type=='ATTRIBUTE' and x.attribute_name=='Col'][0];iv=N.new('ShaderNodeMath');iv.operation='MULTIPLY_ADD';L(mr.outputs[0],iv.inputs[0]);iv.inputs[1].default_value=-1;iv.inputs[2].default_value=1;m2=N.new('ShaderNodeMath');m2.operation='MULTIPLY';L(iv.outputs[0],m2.inputs[0]);L(bs.outputs['Fac'],m2.inputs[1]);L(m2.outputs[0],mx.inputs[0]);L(at.outputs['Color'],mx.inputs[6]);mx.inputs[7].default_value=(.74,.74,.68,1);L(mx.outputs[2],I['Base Color']);return m
+    mx=N.new('ShaderNodeMix');mx.data_type='RGBA';mx.blend_type='MULTIPLY';at=[x for x in N if x.type=='ATTRIBUTE' and x.attribute_name=='Col'][0];iv=N.new('ShaderNodeMath');iv.operation='MULTIPLY_ADD';L(mr.outputs[0],iv.inputs[0]);iv.inputs[1].default_value=-1;iv.inputs[2].default_value=1;m2=N.new('ShaderNodeMath');m2.operation='MULTIPLY';L(iv.outputs[0],m2.inputs[0]);L(bs.outputs['Fac'],m2.inputs[1]);L(m2.outputs[0],mx.inputs[0]);L(at.outputs['Color'],mx.inputs[6]);mx.inputs[7].default_value=(.94,.95,.90,1);L(mx.outputs[2],I['Base Color']);return m
 def attrs(o,v,bs):
     a=o.data.attributes.new('rp','FLOAT_VECTOR','POINT');a.data.foreach_set('vector',v.astype('f').ravel());a=o.data.attributes.new('bs','FLOAT','POINT');a.data.foreach_set('value',np.broadcast_to(bs,len(v)).astype('f').ravel());return o
 def mot(P,s=0):
     """얼룩진 올리브색: 짙은 얼룩 + 누런 기운"""
+    import cute;n1=noise(P,2.2,31+s);n2=noise(P,3.2,32+s,2);c=cute.mx(cute.TG*np.ones((len(P),1)),cute.TG2,.35+.5*n1);return cute.mx(c,cute.TG*.62,.55*ss(.12,.42,n2))      # 맑은 연두 + 둥근 얼룩(2026-12-26)
     n1=noise(P,2.1,31+s);n2=noise(P,7.5,32+s);n3=noise(P,13,33+s,2);c=OL*np.ones((len(P),1));c=c+(OY-c)*(.42*ss(-.25,.75,n1+.35*n2))[:,None];c=c+(OD-c)*(.80*ss(.10,.50,n2-.35*n1+.30*n3))[:,None];return c*(1+.10*n3)[:,None]
 # ---------- 머리 (머리 원점 = 두개골 가운데)
 def lipz(x): x=np.clip(x,0,.60);return -.375-.048*np.exp(-(x/.085)**2)+.50*np.clip(x-.11,0,.5)**1.55
@@ -146,7 +148,7 @@ class Char:
             h=empty('hand',(0,0,0),s.b);h.scale=(s.PS,)*3;FN=[((.108,-.005,-.20),(.120,-.008,-.325),(.122,.006,-.405)),((.0,-.014,-.21),(.0,-.016,-.350),(.0,.004,-.440)),((-.108,-.005,-.20),(-.120,-.008,-.325),(-.122,.006,-.400))];TH=((-sd*.100,.02,-.07),(-sd*.205,.040,-.165),(-sd*.225,.058,-.245))
             tips=[np.array(p[2])+[0,-.034,-.044] for p in FN]+[np.array(TH[2])+[-sd*.016,-.036,-.034]];nl=lambda P:np.minimum.reduce([ell(P,t,(.034,.020,.040),(.35,0,0)) for t in tips])
             def base(P): d=smin(ell(P,(0,0,-.140),(.180,.112,.165)),ell(P,(0,0,.0),(.178,.178,.178)),.10);d=smin(d,np.minimum.reduce([capl(P,p,(.066,.064,.060)) for p in FN]),.026);d=smin(d,capl(P,TH,(.070,.064,.056)),.05);g=ab(P);d=d+.006*(np.exp(-((P[:,2]+.335)/.010)**2)+np.exp(-((P[:,2]+.31)/.008)**2))*ss(.0,-.05,P[:,1]);return d
-            pw=lambda P:smin(base(P),nl(P),.007);v,f=mesh_sdf(pw,(-.33,-.24,-.54),(.33,.24,.235),r_);c=mot(v+[sd*3.,0,0],1);pm=ss(.0,.05,v[:,1])*ss(.02,-.06,v[:,2]);c=c+(np.array([.50,.40,.19])-c)*(.60*pm)[:,None];nm=ss(.010,-.002,nl(v))*(v[:,1]<.03);c=c+(NAIL-c)*nm[:,None];c=c+(WT-c)*(.75*ss(-.20,-.02,v[:,2]))[:,None]
+            pw=lambda P:smin(base(P),nl(P),.007);v,f=mesh_sdf(pw,(-.33,-.24,-.54),(.33,.24,.235),r_);c=mot(v+[sd*3.,0,0],1);pm=ss(.0,.05,v[:,1])*ss(.02,-.06,v[:,2]);c=c+(np.array([.80,.74,.42])-c)*(.60*pm)[:,None];nm=ss(.010,-.002,nl(v))*(v[:,1]<.03);c=c+(NAIL-c)*nm[:,None];c=c+(WT-c)*(.75*ss(-.20,-.02,v[:,2]))[:,None]
             po=attrs(add_mesh('paw',v,f,hm,col=np.clip(c,.004,.95),parent=h),v+[sd*3.,0,0],(1-nm)*(1-.65*pm));s.arms.append((h,sd,po,v,s.fingw(v,sd)))
     def fxmake(s):
         wa=mat('물',(.42,.74,.97),.06,trans=.20,coat=1,emit=.14);re=mat('하트',(.75,.012,.03),.18,coat=1,sss=.2);an=mat('핏대',(.80,.02,.015),.3,coat=.6,emit=.12);drop=lambda P:smin(ell(P,(0,0,-.03),(.10,.10,.105)),ell(P,(0,0,.09),(.035,.035,.13)),.10);dv=mesh_sdf(drop,(-.18,-.18,-.2),(.18,.18,.3),.016)
@@ -277,11 +279,12 @@ class Body(nature.Body):
         p=s.p;z=P[:,2];Q=ab(P);n=noise(P,3.5,61,2);t,a,l=s.parts(P);nk=ss(-1.62,-1.45,z)*(a>.02);k=nk*(.5+.5*np.sin((z+.10*n+.10*P[:,1])*2*np.pi/.125))**2
         sa=(Q-s.S)@s.u;ar=(a<np.minimum(t,l)+.02);k=np.maximum(k,ar*np.exp(-((sa-s.L1)/.17)**2)*(.5+.5*np.sin((sa+.03*n)*2*np.pi/.10))**2*.75);k=np.maximum(k,ar*np.exp(-((sa-s.aL+.10)/.10)**2)*(.5+.5*np.sin((sa+.02*n)*2*np.pi/.075))**2*.22)
         lg=(l<np.minimum(t,a)+.02);return np.maximum(k,lg*np.exp(-((z-p['fz']-.52)/.20)**2)*(.5+.5*np.sin((z+.05*n+.1*P[:,1])*2*np.pi/.12))**2*.8)
-    def sdf(s,P): d=super().sdf(P);return smin(d-.030*s.folds(P)+.012,s.toes(P),.012)
+    def sdf(s,P): d=super().sdf(P);return smin(d+.004,s.toes(P),.03)
     def weights(s,P): w=super().weights(P);z=P[:,2];w['B']=ss(-3.10,-2.72,z)*(1-w['H']);w['N']=ss(-1.66,-1.16,z)*(P[:,1]>-9)*ss(.62,.50,np.hypot(P[:,0],P[:,1]-.05));w['z0']=z;return w
     def skin(s,P,w,J):
         d=J.get('duck',0.);P=P.copy();z=P[:,2];m=np.exp(-((z+1.42)/.17)**2)*w['N']**.5*(1+0*z);k=(max(0,d)*.55-max(0,-d)*.35)*m;P[:,0]*=1+k;P[:,1]=.07+(P[:,1]-.07)*(1+k);return super().skin(P,w,J)
     def color(s,P):
+        import cute;t,a,l=s.parts(P);z=P[:,2];c=mot(P+[0,0,-HDZ-NKZ]);bel=ss(.05,-.35,P[:,1])*(~((a<np.minimum(t,l))))*(~((l<np.minimum(t,a))));c=cute.mx(c,cute.TY,.8*np.maximum(bel,ss(-1.75,-1.5,z)*ss(.30,.05,np.abs(P[:,0]))*ss(0,-.2,P[:,1])));nl=ss(.012,-.004,s.toes(P));return np.clip(cute.mx(c,(.86,.80,.62),nl),.004,.95)
         t,a,l=s.parts(P);p=s.p;z=P[:,2];Q=ab(P);c=mot(P+[0,0,-HDZ-NKZ]);sa=(Q-s.S)@s.u;ar=(a<np.minimum(t,l));lg=(l<np.minimum(t,a));bel=ss(.05,-.35,P[:,1])*(~ar)*(~lg);c=c+(OY-c)*(.45*bel)[:,None]
         c=c+(OD*1.15-c)*(.35*lg*ss(p['fz']+.7,p['fz']+.2,z))[:,None];c=c+(WT-c)*(.75*ar*ss(s.aL-.28,s.aL-.05,sa))[:,None];an=np.arctan2(P[:,0],-(P[:,1]-.07));n=noise(P,4,44,2);nk=ss(-1.66,-1.50,z);st=ss(.55,.85,np.sin(np.abs(an)*7.+.5*n+1.2*(z+1.3))+.10*n);c=c+(CR-c)*(.55*st*nk*(np.abs(an)>.35))[:,None];c=c+(OY*1.05-c)*(.55*nk*ss(.7,.2,np.abs(an)))[:,None]
         # 팔·다리 바깥쪽 크림 반점
