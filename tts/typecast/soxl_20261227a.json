@@ -1,0 +1,56 @@
+{
+ "name": "soxl_20261227a",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "백만 원이 반토막 나면, 몇 퍼센트 올라야 본전일까요? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "오십 퍼센트? 아니에요. 오십만 원에서 오십 퍼센트 올라도 칠십오만 원. 백 퍼센트, 두 배가 돼야 본전이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "십 퍼센트 빠지면 십일 퍼센트면 되는데, 칠십 퍼센트 빠지면 이백삼십삼 퍼센트가 필요해요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "엔비디아도 시월 최고가에서 두 달 만에 반토막. 조금 올라왔지만, 본전까진 아직 육십팔 점 칠 퍼센트가 더 필요해요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "꿀꿀개미의 백만 원은 지금 구십구만 팔천 원. 본전까지 영 점 일오 퍼센트 남았어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_1_c1",
+   "text": "다음 결과는, 화요일 아침에 공개할게요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
