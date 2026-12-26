@@ -53,4 +53,7 @@ def phonelaugh(T,D):
     q=laugh(T,D);a=io(D)(T);q.update(roll=-.10*a+q['roll']*.6,pitch=q['pitch']*.55,hands=hands(a,(-.96,-1.18,-.92),(.42,-1.22,-2.38)),curl=(.7,.3),prop=('call',0,1),gk=min(1,a));return q
 def shytalk(T,D):
     q=shy(T,D);a=io(D,.15,.5)(T);m=a*talk_(T,5.4);q.update(jaw=.05+.34*m,smile=.75+.3*a-.2*m,lu=-.30+.32*a,gx=.45*a*(1-.9*e(1.0,1.2,T)),yaw=-.24*a*(1-.8*e(1.0,1.2,T)));return q
-NEW=dict(talk=(3.2,'말하기'),happy=(2.8,'신나서 말하기'),scold=(2.6,'따지기'),gossip=(3.0,'수군수군'),phone=(3.2,'전화 통화'),text=(2.6,'휴대폰 보기'),listen=(2.4,'귀 기울이기'),shrug=(2.0,'으쓱'),bow=(2.0,'꾸벅 인사'),beg=(2.4,'싹싹 빌기'),dance=(2.4,'덩실덩실'),doze=(3.0,'꾸벅꾸벅 졸기'),cough=(2.2,'콜록콜록'),backache=(2.4,'허리 통증'),nervous=(2.4,'진땀'),wink=(1.8,'윙크'),money=(2.6,'돈 세기'),eat=(2.4,'냠냠'),drink=(2.8,'차 마시기'),look=(2.2,'두리번'),gasp=(2.0,'입 틀어막기'),proud=(2.4,'으스대기'),run=(1.36,'허둥지둥 뛰기'),relief=(2.4,'안도의 한숨'),glare=(2.2,'째려보기'),phonelaugh=(2.4,'전화하며 웃기'),shytalk=(2.6,'수줍게 말하기'))
+def cheeks(T,D):
+    # 충격과 같되 손을 볼 아래에 둬서 눈을 가리지 않는다(토끼 얼굴 클로즈업용, 2026-12-27)
+    q=shock(T,D);a=back(.12,.44,T,2.0)*(1-e(D-.4,D-.1,T));q['hands']=hands(a,(-1.02,-1.45,-1.78),(1.02,-1.45,-1.78));return q
+NEW=dict(cheeks=(1.8,'볼 감싸고 충격'),talk=(3.2,'말하기'),happy=(2.8,'신나서 말하기'),scold=(2.6,'따지기'),gossip=(3.0,'수군수군'),phone=(3.2,'전화 통화'),text=(2.6,'휴대폰 보기'),listen=(2.4,'귀 기울이기'),shrug=(2.0,'으쓱'),bow=(2.0,'꾸벅 인사'),beg=(2.4,'싹싹 빌기'),dance=(2.4,'덩실덩실'),doze=(3.0,'꾸벅꾸벅 졸기'),cough=(2.2,'콜록콜록'),backache=(2.4,'허리 통증'),nervous=(2.4,'진땀'),wink=(1.8,'윙크'),money=(2.6,'돈 세기'),eat=(2.4,'냠냠'),drink=(2.8,'차 마시기'),look=(2.2,'두리번'),gasp=(2.0,'입 틀어막기'),proud=(2.4,'으스대기'),run=(1.36,'허둥지둥 뛰기'),relief=(2.4,'안도의 한숨'),glare=(2.2,'째려보기'),phonelaugh=(2.4,'전화하며 웃기'),shytalk=(2.6,'수줍게 말하기'))
