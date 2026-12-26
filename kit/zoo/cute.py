@@ -65,9 +65,9 @@ class Cute:
     def lz(s,x,y=-1.):
         z0,a=s.S['lip'];x=np.clip(x,0,.5);return z0+a*x**1.8+.10*ss(-.95,-.45,y)-(.022*np.exp(-(x/.09)**2) if s.nm!='turtle' else 0)
     def cav(s,P):
-        x=np.abs(P[:,0]);w=.31 if s.nm!='turtle' else .46;yb=-.46 if s.nm!='turtle' else -.34;return np.maximum(np.maximum(np.abs(P[:,2]-s.lz(x,P[:,1]))-.036*np.clip(1.10-x/w,.16,1)*(.12+.88*ss(yb,yb-.24,P[:,1])),P[:,1]-yb),x-w)
-    def jawW(s,P): x=np.abs(P[:,0]);zc=s.lz(x,P[:,1]);w=.62 if s.nm!='turtle' else .72;return ss(-.24,-.66,P[:,1])*ss(zc+.028,zc-.028,P[:,2])*ss(w,w*.5,x)
-    def ja(s,j): j=max(0.,j-.05);return -.040+.50*(j+.7*j*max(0,1-j))
+        x=np.abs(P[:,0]);w=.31 if s.nm!='turtle' else .46;yb=-.46 if s.nm!='turtle' else -.34;return np.maximum(np.maximum(np.abs(P[:,2]-s.lz(x,P[:,1]))-.036*np.clip(1.10-x/w,.50,1)*(.12+.88*ss(yb,yb-.24,P[:,1])),P[:,1]-yb),x-w)
+    def jawW(s,P): x=np.abs(P[:,0]);zc=s.lz(x,P[:,1]);w=.36 if s.nm!='turtle' else .52;return ss(-.24,-.66,P[:,1])*ss(zc+.011,zc-.011,P[:,2])*np.clip(1-(x/w)**2.2,0,1)**.8
+    def ja(s,j): j=max(0.,j-.05);return -.052+.50*(j+.7*j*max(0,1-j))
     def nosef(s,P): (c,r)=s.S['nose'];Q=ab(P);d=smin(ell(Q,(r[0]*.36,c[1],c[2]+r[2]*.22),(r[0]*.72,r[1],r[2]*.62)),ell(P,(0,c[1]+.005,c[2]-r[2]*.42),(r[0]*.42,r[1]*.92,r[2]*.62)),.045);return smax(d,-ell(Q,(r[0]*.52,c[1]-r[1]*.98,c[2]-r[2]*.02),(r[0]*.20,r[1]*.42,r[2]*.17),(0,.5,0)),.010) if s.nm!='rabbit' else d
     def face(s,P,q,W=None):
         o=P.copy();w=s.jawW(P) if W is None else W;a=s.ja(q['jaw']);JP=s.JP;c,n=np.cos(a*w),np.sin(a*w);y,z=o[:,1]-JP[1],o[:,2]-JP[2];o[:,1]=JP[1]+c*y-n*z;o[:,2]=JP[2]+n*y+c*z;k=1.25 if s.nm=='turtle' else 1.;mxx=.30*k;my=s.S['parts'][2][0][1]-.12;bx,bz=s.S['brow'];sm=q['smile']
@@ -153,7 +153,7 @@ class Cute:
         for sd in (-1,1):
             e=empty('ear',(sd*loc[0],loc[1],loc[2]),s.hd)
             def b(P):
-                w=wf(T_(P));d=(np.hypot(P[:,0]/w,(P[:,1]-.02)/(w*th+.030))-1)*w*(th+.05);d=smax(d,np.maximum(-P[:,2]-.12,P[:,2]-EL),.03);wi=np.maximum(w-.050,.004);i=(np.hypot(P[:,0]/wi,(P[:,1]+.62*w+.02)/(wi*.92+.01))-1)*wi*.8;i=np.maximum(i,.04-P[:,2]);return smax(d,-i,.03)
+                w=wf(T_(P));d=(np.hypot(P[:,0]/w,(P[:,1]-.02)/(w*th+.030))-1)*w*(th+.05);d=smax(d,np.maximum(-P[:,2]-.12,P[:,2]-EL*(.93 if s.nm in('rabbit','sheep') else 1.)),.09 if s.nm in('rabbit','sheep') else .03);wi=np.maximum(w-.050,.004);i=(np.hypot(P[:,0]/wi,(P[:,1]+.62*w+.02)/(wi*.92+.01))-1)*wi*.8;i=np.maximum(i,.04-P[:,2]);return smax(d,-i,.03)
             v,f=mesh_sdf(b,(-Wd-.1,-Wd*.8-.08,-.16),(Wd+.1,Wd*.8+.08,EL+.05),.017);nn=np.zeros_like(v);NN=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]);[np.add.at(nn,f[:,k],NN) for k in range(3)];nn/=np.linalg.norm(nn,axis=1)[:,None]+1e-9;kd=cKDTree(v);rel=lambda P:np.abs(P[:,0])/np.maximum(wf(T_(P))-.030,.012)
             I=lambda P,nn=nn,kd=kd:ss(1.02,.80,rel(P))*ss(.0,.10,P[:,2])*ss(EL-.01,EL-.14,P[:,2])*ss(.05,-.30,nn[kd.query(P)[1],1])
             def cf(P,I=I):
