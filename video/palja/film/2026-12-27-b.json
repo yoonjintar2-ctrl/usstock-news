@@ -76,10 +76,11 @@
   "cast": [
    {
     "c": "rabbit",
-    "a": "think",
+    "a": "chest",
     "x": 0
    }
   ],
+  "zoom": 0.88,
   "dur": 2.72
  },
  {

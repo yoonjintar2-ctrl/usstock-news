@@ -58,15 +58,16 @@
  },
  {
   "set": "living",
-  "frame": "close",
+  "frame": "mid",
   "cast": [
    {
     "c": "magpie",
-    "a": "gasp",
+    "a": "point",
     "x": 0,
     "wear": "vest"
    }
   ],
+  "zoom": 0.9,
   "dur": 2.9
  },
  {
@@ -79,6 +80,7 @@
     "x": 0
    }
   ],
+  "zoom": 0.9,
   "dur": 2.98
  },
  {
