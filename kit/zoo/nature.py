@@ -39,7 +39,7 @@ TRUE_COLOR=True
 class Body:
     """몸 모양·무게·색. P 는 쉬는 자세 좌표(루트 공간)"""
     def __init__(s,nm):
-        s.nm=nm;p=s.p=BP[nm];s.mod=importlib.import_module(nm);s.S=np.array(p['S'],float);s.u=np.array([.80,-.02,-.60]);s.u/=np.linalg.norm(s.u);s.aL=p['aL'];s.L1=s.aL*.5;s.E=s.S+s.u*s.L1;s.W=s.E+s.u*s.L1
+        s.nm=nm;p=s.p=BP[nm];s.mod=importlib.import_module(nm);s.S=np.array(p['S'],float);s.u=np.array(p.get('u',(.94,-.02,-.34)));s.u/=np.linalg.norm(s.u);s.aL=p['aL'];s.L1=s.aL*.5;s.E=s.S+s.u*s.L1;s.W=s.E+s.u*s.L1
         s.H,s.K,s.A=(np.array(p[k],float) for k in 'HKA');s.ld=(s.A-s.H)/np.linalg.norm(s.A-s.H);s.lL=np.linalg.norm(s.A-s.H);s.kt=float((s.K-s.H)@s.ld);s.TL=p['nz']-p['cz']
     def parts(s,P):
         p=s.p;Q=np.c_[np.abs(P[:,0]),P[:,1:]];t=None
@@ -145,7 +145,7 @@ class Natural:
         g.pose(act.base(0,**act.idle(0,3)),T=0,dt=.1);bpy.context.view_layer.update();s.sz.location=(0,0,-5.2-(np.array(g.root.matrix_world)@np.array([0,0,BP[nm]['fz'],1]))[2]);bpy.context.view_layer.update();Ri=np.linalg.inv(np.array(g.root.matrix_world));h=[(Ri@np.array(s.hobj(i).matrix_world))[:3,3] for i in (0,1)]
         grip.measure(s);s.ear_z=dict(rabbit=.0,deer=.0).get(nm,-.12);s.cheek=.13
         p=BP[nm];s.B=Body(nm);B=s.B;s.rest=h
-        res=.040 if q>.5 else .055;v,f=mesh_sdf(B.sdf,(-2.9,-1.6,p['fz']-.1),(2.9,1.5,p['nz']+.62),res);s.v=v;s.wv=B.weights(v);col=B.color(v)*((.55+.45*(B.color(v).min(1)>.5)*ss(.62,1.,B.length(v)/p['fur']))+(.35 if nm in('tiger','fox','bear','raccoon') else .12)*B.wrist(v)).clip(0,1)[:,None];col=col*m.bodyskin(B,v)[:,None] if hasattr(m,'bodyskin') else col;s.o=add_mesh('nbody',v,f,mat('몸피부',rough=.7,attr='Col',spec=.2),col=col,parent=g.root)
+        res=.040 if q>.5 else .055;v,f=mesh_sdf(B.sdf,(-3.4,-1.6,p['fz']-.1),(3.4,1.5,p['nz']+.62),res);s.v=v;s.wv=B.weights(v);col=B.color(v)*((.55+.45*(B.color(v).min(1)>.5)*ss(.62,1.,B.length(v)/p['fur']))+(.35 if nm in('tiger','fox','bear','raccoon') else .12)*B.wrist(v)).clip(0,1)[:,None];col=col*m.bodyskin(B,v)[:,None] if hasattr(m,'bodyskin') else col;s.o=add_mesh('nbody',v,f,mat('몸피부',rough=.7,attr='Col',spec=.2),col=col,parent=g.root)
         if nm=='rabbit': v2,f2=mesh_sdf(lambda P:ell(P,(0,1.0,-2.95),(.27,.25,.25)),(-.4,.6,-3.3),(.4,1.4,-2.6),.03);add_mesh('cot',v2,f2,mat('꼬리',(.5,.44,.38),.8),parent=g.root);Fur('cotf',v2,f2,int(30000*q),lambda P:.20+0*P[:,0],lambda P:np.array([.93,.84,.72])+0*P,lambda P:P-np.array([0,.6,-2.9]),g.root,rad=.0042/q**.5,seed=9,lie=.35)
         s.cov=[]                                       # 옷이 덮는 곳(털 심지 않음)
         if wear:

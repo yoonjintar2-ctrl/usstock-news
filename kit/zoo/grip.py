@@ -31,8 +31,8 @@ def hold(N,q):
     if not p: return
     kind,i,sc=p[:3];k=float(np.clip(q.get('gk',1),0,1));sd=-1 if i==0 else 1;G=N.g.root.matrix_world;Rg=G.to_quaternion();S=N.hobj(i).matrix_world.to_scale().x;s=S*sc*1.4;h=[N.hobj(j).matrix_world.translation.copy() for j in (0,1)]
     if kind=='call':                                   # 귀에 대고 통화: 화면은 볼 쪽, 손은 바깥에서 감싼다
-        H=N.hd.matrix_world;hv=getattr(N.g,'hvc',N.g.hv);zt=N.ear_z;b=hv[(np.abs(hv[:,2]-zt)<.16)&(np.abs(hv[:,1]+.25)<.22)];x=np.percentile(np.abs(b[:,0]),95) if len(b) else .9;Rh=H.to_quaternion();Sh=H.to_scale().x
-        n=Rh@Vector((-sd,.62,.05));u=Rh@Vector((sd*.16,.30,1));M=frame(n,u);c=H@Vector((sd*(x+N.cheek),-.34,zt));put(N,i,c,M.col[1],M.col[2]+M.col[0]*(-sd)*.35,.05*s,k);N.tg=(i,N.hobj(i).matrix_world.translation.copy(),Rh@Vector((sd,-.25,0)),S)
+        H=N.hd.matrix_world;hv=getattr(N.g,'hvc',N.g.hv);zt=N.ear_z-.30;b=hv[(np.abs(hv[:,2]-zt)<.16)&(np.abs(hv[:,1]+.25)<.22)];x=np.percentile(np.abs(b[:,0]),95) if len(b) else .9;Rh=H.to_quaternion();Sh=H.to_scale().x
+        n=Rh@Vector((-sd,.62,.05));u=Rh@Vector((sd*.16,.30,1));M=frame(n,u);c=H@Vector((sd*(x+N.cheek),-.34,zt));put(N,i,c-M.col[2]*.26*s,M.col[1],M.col[2]*.8+Rh@Vector((-sd*.10,.55,.0)),.05*s,k)      # 아래쪽을 쥐고 손끝은 귀 뒤로;N.tg=(i,N.hobj(i).matrix_world.translation.copy(),Rh@Vector((sd,-.25,0)),S)
     elif kind=='phone':                                  # 두 손으로 받쳐 들고 화면 보기
         c=reach(N,(h[0]+h[1])/2);e=N.hd.matrix_world@Vector((0,-.6,-.1));n=(e-c).normalized()+Rg@Vector((0,.5,0));M=frame(n,Rg@Vector((0,0,1)))
         for j,d in ((0,-1),(1,1)): put(N,j,c+M.col[0]*(-d if (M.col[0]@(Rg@Vector((1,0,0))))<0 else d)*.27*s-M.col[2]*.16*s,M.col[1],M.col[2]+(Rg@Vector((-d*.45,0,0))),.05*s,k)
