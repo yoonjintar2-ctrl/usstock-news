@@ -21,16 +21,26 @@ SP=dict(
    E=(.395,-.590,.04),ER=.212,sl=-.03,nose=((0,-1.035,-.225),(.105,.062,.060)),nosec=(.56,.23,.20),lip=(-.470,.44),neck=(.44,.44,-1.0),brow=(.40,.40),fl=.040),
  turtle=dict(_B,cs=1.22,off=(0,-.02,.14),parts=[((0,.04,.16),(.86,.80,.74),0),((.44,-.18,-.24),(.50,.54,.42),.28),((0,-.56,-.26),(.52,.46,.34),.26),((0,-.52,-.50),(.42,.42,.17),.16)],
    E=(.400,-.655,.15),ER=.220,U=.62,L=-.74,sl=-.08,nose=None,lip=(-.400,.52),neck=(.40,.38,-1.15),brow=(.41,.50),browc='tuft',n=0,iris=((.060,.026,.008),(.22,.11,.030))))
+_IR=((.045,.017,.007),(.175,.070,.024))
+for _k in ('rabbit','sheep','turtle'): SP[_k]['iris']=_IR
+SP['fox'].update(ER=.235,E=(.385,-.575,.06),U=.54,L=-.62,sl=.20,iris=((.070,.026,.006),(.30,.125,.022)),teeth='row',brow=(.38,.44))
+SP['sheep'].update(sl=-.07);SP['turtle'].update(U=.40,sl=-.12)
+SP['bear']=dict(_B,cs=1.26,off=(0,-.02,.02),parts=[((0,.08,.14),(.90,.84,.78),0),((.46,-.10,-.26),(.52,.54,.46),.26),((0,-.62,-.28),(.40,.44,.30),.20),((.165,-.86,-.330),(.235,.22,.185),.10),((0,-.66,-.54),(.28,.32,.14),.12)],
+   E=(.350,-.625,.09),ER=.190,U=.66,L=-.72,sl=-.05,iris=((.036,.014,.006),(.135,.052,.018)),nose=((0,-1.085,-.175),(.155,.090,.095)),nosec=(.020,.014,.013),lip=(-.480,.42),teeth='row',neck=(.52,.60,-1.0),fl=.085,brow=(.36,.42))
+SP['raccoon']=dict(_B,cs=1.22,off=(0,-.03,.06),parts=[((0,.08,.14),(.86,.80,.74),0),((.52,-.08,-.24),(.50,.50,.40),.26),((0,-.64,-.29),(.33,.44,.25),.21),((.130,-.90,-.325),(.185,.19,.150),.09),((0,-.70,-.50),(.22,.31,.12),.11)],
+   E=(.365,-.590,.07),ER=.205,U=.58,L=-.66,sl=.08,iris=((.045,.018,.008),(.18,.078,.026)),nose=((0,-1.110,-.205),(.120,.078,.080)),nosec=(.020,.014,.013),lip=(-.465,.46),teeth='row',neck=(.50,.56,-1.0),fl=.075,brow=(.38,.42))
+SP['deer']=dict(_B,cs=1.16,off=(0,-.02,.04),parts=[((0,.08,.16),(.80,.80,.78),0),((.42,-.14,-.24),(.46,.50,.42),.26),((0,-.66,-.31),(.30,.44,.24),.21),((.120,-.92,-.340),(.175,.18,.150),.09),((0,-.70,-.52),(.21,.31,.12),.11)],
+   E=(.425,-.545,.05),ER=.232,U=.80,L=-.72,sl=.10,LO=1.16,iris=((.038,.014,.006),(.145,.054,.020)),nose=((0,-1.120,-.215),(.105,.072,.070)),nosec=(.022,.015,.013),lip=(-.470,.44),neck=(.36,.40,-1.36),zb=-1.46,fl=.045,brow=(.42,.45))
 class Cute:
     def __init__(s,N,q=1.):
-        nm=N.nm;S=s.S=SP[nm];s.N=N;s.nm=nm;s.q=q;s.ER=S['ER'];s.E=np.array(S['E']);s.LO=S['LO'];s.mw=dict(rabbit=.215,sheep=.245,turtle=.36,fox=.27,dog=.27)[nm];s.JP=np.array([0,-.10,-.34]);s.hd=empty('cute',tuple(np.array(S['off'])),N.hd);s.hd.scale=(S['cs'],)*3;s.dg=0.
-        b=1.08 if nm!='fox' else 1.12;v,f=mesh_sdf(s.sdf,(-b,-1.40,-1.12),(b,1.0,1.06 if nm!='sheep' else 1.10),.0165 if q>.45 else .030);s.hv=v;s.hw=s.jawW(v);inn=np.exp(-np.clip(s.cav(v)-.004,0,1)/.013)*(v[:,1]<(-.42 if nm!='turtle' else -.24));inn=s.soft(inn,f);col=s.color(v)*(.80 if S['n'] else 1.);col=mx(col,(.13,.018,.020),inn*1.4)
+        nm=N.nm;S=s.S=SP[nm];s.N=N;s.nm=nm;s.q=q;s.ER=S['ER'];s.E=np.array(S['E']);s.LO=S['LO'];s.mw=dict(rabbit=.215,sheep=.245,turtle=.36,fox=.27,dog=.27,bear=.285,raccoon=.255,deer=.215)[nm];s.JP=np.array([0,-.10,-.34]);s.hd=empty('cute',tuple(np.array(S['off'])),N.hd);s.hd.scale=(S['cs'],)*3;s.dg=0.
+        b=1.08 if nm!='fox' else 1.12;v,f=mesh_sdf(s.sdf,(-b,-1.40,S.get('zb',-1.12)),(b,1.0,1.06 if nm!='sheep' else 1.10),.0165 if q>.45 else .030);s.hv=v;s.hw=s.jawW(v);inn=np.exp(-np.clip(s.cav(v)-.004,0,1)/.013)*(v[:,1]<(-.42 if nm!='turtle' else -.24));inn=s.soft(inn,f);col=s.color(v)*(.80 if S['n'] else 1.);col=mx(col,(.13,.018,.020),inn*1.4)
         if S['n']: s.head=add_mesh('head_c',v,f,mat('얼굴',rough=.6,attr='Col',spec=.25),col=col,parent=s.hd)
         else:
             m=mat('매끈피부',rough=.46,attr='Col',spec=.35,coat=.10,sss=.25,bump=[('noise',9,.05,.010)]);m.node_tree.nodes['Principled BSDF'].inputs['Coat Roughness'].default_value=.35;s.head=add_mesh('head_c',v,f,m,col=col,parent=s.hd)
         vn=np.array([n.vector[:] for n in s.head.data.vertex_normals]);fm=(vn[:,1]<-.1)&(s.cav(v)>.04);s._fv=v[fm];s._kd=cKDTree(s._fv[:,[0,2]]);s.furs=[]
         if S['n']:
-            ms=lambda P:(s.cav(P)>.020)*(ell(ab(P),s.E,(s.ER*1.035,)*3)>0)*((s.nosef(P)>.0) if S['nose'] else 1)*ss(-1.10,-1.02,P[:,2])*(1+.8*ss(-.2,-.7,P[:,1]))*(1-s.wool(P)*(s.nm=='sheep'))
+            ms=lambda P:(s.cav(P)>.020)*(ell(ab(P),s.E,(s.ER*1.035,)*3)>0)*((s.nosef(P)>.0) if S['nose'] else 1)*ss(S.get('zb',-1.12)+.02,S.get('zb',-1.12)+.10,P[:,2])*(1+.8*ss(-.2,-.7,P[:,1]))*(1-s.wool(P)*(s.nm=='sheep'))
             s.fur=Fur('cfur',v,f,int(S['n']*q),s.length,s.color,s.flow,s.hd,mask=ms,rad=.0034/q**.5,clump=.40,curl=.10,lie=lambda P:.62+.14*ss(-.4,-.8,P[:,1]),under=.25,seed=3);s.fw=s.jawW(s.fur.P);s.furs.append(s.fur)
             if nm=='sheep':
                 import sheep;s.wf=Fur('cwool',v,f,int(150000*q),lambda P:sheep.FL*(.75+.35*ss(.3,1.,s.wool(P))),s.color,lambda P:P-np.array([0,-.2,-.2]),s.hd,mask=lambda P:s.wool(P)*ss(-1.10,-1.0,P[:,2]),rad=.0040/q**.5,seed=71,lie=.10,under=.3);sheep.fluff(s.wf,int(1500*max(q,.3)));s.furs.append(s.wf)
@@ -66,13 +76,17 @@ class Cute:
         z0,a=s.S['lip'];x=np.clip(x,0,.5);r=np.clip(x/s.mw,0,1.4);return z0+(.050*r**2.4+(-.010*np.exp(-(x/.075)**2)+.0*r) if s.nm!='turtle' else .085*r**2.2)+.10*ss(-.95,-.45,y)
     def cav(s,P):
         x=np.abs(P[:,0]);w=s.mw;yb=-.46 if s.nm!='turtle' else -.34;return np.maximum(np.maximum(np.abs(P[:,2]-s.lz(x,P[:,1]))-.036*np.clip(1.10-x/w,.50,1)*(.12+.88*ss(yb,yb-.24,P[:,1])),P[:,1]-yb),x-w)
-    def jawW(s,P): x=np.abs(P[:,0]);zc=s.lz(x,P[:,1]);w=s.mw*1.14;return ss(-.24,-.66,P[:,1])*ss(zc+.011,zc-.011,P[:,2])*np.clip(1-(x/w)**2.8,0,1)**.62
+    def jawW(s,P): x=np.abs(P[:,0]);zc=s.lz(x,P[:,1]);w=s.mw*1.14;return ss(-.24,-.66,P[:,1])*ss(zc+.011,zc-.011,P[:,2])*np.clip(1-(x/w)**3.4,0,1)**.55
+    def row_(s,j):
+        r=getattr(s,'row',None)
+        if r is None: return
+        k=float(ss(.14,.34,j));r.hide_render=k<.02;z=s.S['lip'][0]+.055;r.scale=(1,1,max(k,.02));r.location=(0,0,z*(1-max(k,.02)))
     def ja(s,j): j=max(0.,j-.05);return -.052+.50*(j+.7*j*max(0,1-j))
     def nosef(s,P): (c,r)=s.S['nose'];Q=ab(P);d=smin(ell(Q,(r[0]*.36,c[1],c[2]+r[2]*.22),(r[0]*.72,r[1],r[2]*.62)),ell(P,(0,c[1]+.005,c[2]-r[2]*.42),(r[0]*.42,r[1]*.92,r[2]*.62)),.045);return smax(d,-ell(Q,(r[0]*.52,c[1]-r[1]*.98,c[2]-r[2]*.02),(r[0]*.20,r[1]*.42,r[2]*.17),(0,.5,0)),.010) if s.nm!='rabbit' else d
     def face(s,P,q,W=None):
-        o=P.copy();zl=s.lz(np.abs(P[:,0]),P[:,1]);nr=ss(.075,.030,np.abs(P[:,2]-zl))*ss(s.mw+.05,s.mw-.01,np.abs(P[:,0]))*ss(-.40,-.55,P[:,1]);cl=1-float(ss(.10,.32,q['jaw']));o[:,2]=zl+(P[:,2]-zl)*(1-.90*nr*cl);P0=P;w=s.jawW(P) if W is None else W;a=s.ja(q['jaw']);JP=s.JP;c,n=np.cos(a*w),np.sin(a*w);y,z=o[:,1]-JP[1],o[:,2]-JP[2];o[:,1]=JP[1]+c*y-n*z;o[:,2]=JP[2]+n*y+c*z;k=1.25 if s.nm=='turtle' else 1.;mxx=s.mw*1.05;my=s.S['parts'][2][0][1]-.12;bx,bz=s.S['brow'];sm=q['smile']
+        o=P.copy();zl=s.lz(np.abs(P[:,0]),P[:,1]);nr=ss(.075,.030,np.abs(P[:,2]-zl))*ss(s.mw+.05,s.mw-.01,np.abs(P[:,0]))*ss(-.40,-.55,P[:,1]);cl=1-float(ss(.16,.34,q['jaw']));o[:,2]=zl+(P[:,2]-zl)*(1-.90*nr*cl);P0=P;w=s.jawW(P) if W is None else W;a=s.ja(q['jaw']);JP=s.JP;c,n=np.cos(a*w),np.sin(a*w);y,z=o[:,1]-JP[1],o[:,2]-JP[2];o[:,1]=JP[1]+c*y-n*z;o[:,2]=JP[2]+n*y+c*z;k=1.25 if s.nm=='turtle' else 1.;mxx=s.mw*1.05;my=s.S['parts'][2][0][1]-.12;bx,bz=s.S['brow'];sm=q['smile']
         for sd,i in ((-1,0),(1,1)):
-            g=G(P,(sd*mxx,my,-.40),(.150*k,.34,.13));o+=g[:,None]*np.array([sd*.050,.035,.080])*(sm-.35)
+            g=G(P,(sd*mxx,my,-.40),(.150*k,.34,.13));o+=g[:,None]*np.array([sd*.050,.035,.080])*((sm-.35)*(1.14 if sd>0 else .88))
             g=G(P,(sd*.50,-.46,-.20),(.26,.32,.18));o+=g[:,None]*np.array([sd*.045,-.055,.055])*max(0,sm)
             g=G(P,(sd*bx,-.60,bz),(.26,.42,.14))*ss(s.E[2]+s.ER*.75,s.E[2]+s.ER*1.35,P[:,2]);o[:,2]+=g*.120*q['brow'][i];inn=np.clip((bx-sd*P[:,0])/.22,-1,1);o[:,2]+=g*inn*.115*q['tilt'][i];o[:,1]-=g*.03*abs(q['tilt'][i])
             g=G(P,(sd*.54,-.42,-.32),(.30,.38,.24));o[:,0]+=sd*g*.12*q['puff'];o[:,1]-=g*.06*q['puff']
@@ -86,15 +100,21 @@ class Cute:
             c=mx(np.array([.66,.150,.018])*o,(.80,.235,.040),.5+.5*n1);wz=.02-.10*ss(.2,.75,x)+.30*np.exp(-((x-.60)/.26)**2)*0;w=np.maximum(ss(wz+.05,wz-.07,z+.05*n2)*ss(.10,.22,x+.9*np.maximum(-.18-z,0)),ss(-.24,-.34,z))*ss(.30,.0,y)*(1-ss(-.56,-.72,z)*ss(.16,.32,x+.05*n2));c=mx(c,(.98,.86,.68),w);c=mx(c,(.98,.86,.68),.95*np.exp(-((x-bx)/.12)**4-((z-bz)/.055)**4)*front)
         elif nm=='dog':
             c=np.array([.90,.82,.71])*o*(1+.04*n1[:,None]);c=mx(c,(.80,.55,.32),.30*ss(.2,.7,z)*ss(-.5,.2,y));c=mx(c,(.62,.40,.22),.60*bw)
+        elif nm=='bear':
+            import bear as M;c=mx(M.DK*o,M.MD,ss(-.75,.30,.55*n1+.55*n2+.20*z));c=mx(c,M.LT,.80*ss(.0,.70,.6*n2+.5*n1));muz=ss(.05,-.06,ell(np.c_[x,y,z],(0,-.88,-.36),(.40,.42,.30))+.02*n2);c=mx(c,M.TN*1.08,muz);c=mx(c,M.LT*1.15,.55*ss(s.ER*1.9,s.ER*1.2,e)*front*(1-muz));c=mx(c,M.DK*.55,.85*bw)
+        elif nm=='raccoon':
+            import raccoon as M;c=mx(M.GB*o,M.GL,ss(-.35,.60,.55*n1+.55*n2));c=mx(c,M.PALE*.95,.95*np.exp(-((x-.42)/.34)**4-((z-.36+.25*np.maximum(x-.5,0))/.085)**2)*front);c=mx(c,M.PALE*.85,.9*ss(.52,.72,x)*ss(.10,-.10,z)*front);muz=ss(.04,-.05,ell(np.c_[x,y,z],(0,-.88,-.38),(.34,.42,.25))+.02*n2);mk=ss(.045,-.03,ell(np.c_[x,0*y,z+.42*np.maximum(x-.40,0)],(.42,0,.045),(.36,1,.205))+.018*n2)*ss(.10,.17,x)*ss(.05,-.25,y);c=mx(c,M.MASK*1.5,mk*(1-muz));c=mx(c,M.PALE,muz);c=mx(c,M.GB*.8,.8*ss(.13,.05,x)*ss(-.02,.05,z+.30)*ss(-.3,-.6,y))
+        elif nm=='deer':
+            import deer as M;c=mx(M.TAN*o,M.TAL,.5+.45*n1);c=mx(c,M.CR,.88*ss(s.ER*1.55,s.ER*1.18,e)*front);c=mx(c,M.CR,ss(-.22,-.40,z+.05*n2-.10*ss(.5,.2,x))*ss(.2,-.2,y)*ss(-1.0,-.85,z));c=mx(c,M.CR,ss(.25,.17,x)*ss(-.90,-1.05,z)*ss(.05,-.1,y));c=mx(c,M.TAN*.60,.50*ss(.16,.0,x)*ss(.15,.42,z)*front);c=mx(c,M.TAN*.45,.75*bw)
         elif nm=='sheep':
             import sheep;c=np.array([.90,.70,.53])*o*(1+.05*n1[:,None]);c=mx(c,(.95,.83,.70),.65*ss(-.55,-.85,y)*ss(-.05,-.25,z));c=mx(c,(.50,.30,.18),.70*bw);c=mx(c,sheep.CREAM,s.wool(P))
         else:
             c=mx(TG*o,TG2,.35+.5*n1);c=mx(c,TY,.75*ss(-.18,-.42,z+.05*n2)*ss(.3,-.2,y));c=mx(c,TG*.62,.55*ss(.45,.85,z+.10*n2)*ss(.15,.45,n2+.3));c=mx(c,TY,.55*ss(s.ER*1.42,s.ER*1.16,e)*front)
-        c=mx(c,(.86,.30,.24),(.42 if nm not in('fox','turtle') else .25)*bl);c=mx(c,(.13,.05,.04),.9*ll)
+        c=mx(c,(.86,.30,.24),dict(fox=.25,turtle=.25,bear=.15,raccoon=0.,deer=.55).get(nm,.42)*bl);c=mx(c,(.13,.05,.04),.9*ll)
         if s.S['nose'] and nm!='turtle': nz=s.S['nose'][0][2];c=mx(c,(.25,.10,.08),.75*ss(.016,.005,x)*ss(s.lz(0*x,y)-.01,s.lz(0*x,y)+.01,z)*ss(nz-.02,nz-.05,z)*ss(-.7,-.85,y))
         return np.clip(c,.004,.96)
     def length(s,P):
-        x=np.abs(P[:,0]);y,z=P[:,1],P[:,2];L=s.S['fl']*(1-.45*ss(-.45,-.85,y));e=np.hypot(x-s.E[0],z-s.E[2]);L=L*(1-.45*ss(s.ER*1.5,s.ER*1.1,e)*ss(.0,-.3,y));k=dict(fox=2.3,dog=1.5,rabbit=1.2,sheep=.2).get(s.nm,0);L=L*(1+k*ss(.62,.90,x)*ss(.10,-.20,z)*ss(-.45,-.1,y));L=L*(1+.6*ss(.0,.5,y))
+        x=np.abs(P[:,0]);y,z=P[:,1],P[:,2];L=s.S['fl']*(1-.45*ss(-.45,-.85,y));e=np.hypot(x-s.E[0],z-s.E[2]);L=L*(1-.45*ss(s.ER*1.5,s.ER*1.1,e)*ss(.0,-.3,y));k=dict(fox=2.3,dog=1.5,rabbit=1.2,sheep=.2,bear=1.3,raccoon=1.9,deer=.5).get(s.nm,0);L=L*(1+k*ss(.62,.90,x)*ss(.10,-.20,z)*ss(-.45,-.1,y));L=L*(1+.6*ss(.0,.5,y))
         return np.maximum(L*(1-.72*ss(.10,.02,np.abs(z-s.lz(x,y)))*ss(-.5,-.65,y)*ss(s.mw+.10,s.mw,x)),.013)
     def flow(s,P): F=P-np.array([0,-1.15,-.12]);F[:,2]-=.35*ss(.4,.9,np.abs(P[:,0]));return F
     def surf(s,x,z,k=6): d,i=s._kd.query(np.c_[x,z],k=k);w=1/(d+.004);w/=w.sum(1)[:,None];return (s._fv[i,1]*w).sum(1)
@@ -119,14 +139,16 @@ class Cute:
         return np.concatenate(out)
     def edge(s,ed,R=1.062): lo=np.linspace(-1,1,s.NU)*s.LO;R=s.ER*R;return np.stack([R*np.cos(ed)*np.sin(lo),-R*np.cos(ed)*np.cos(lo),R*np.sin(ed)],1)
     def eyes_(s):
-        S=s.S;ER=s.ER;s.eyes=[];wm=mat('흰자',S['white'],.10,coat=.6,sss=.12);im=bpy.data.materials.new('홍채');im.use_nodes=True;s.iris(im);IR=S['IR'];blk='glint' in S;gl=mat('눈빛',(1,.98,.95),.3,emit=3.);ln=mat('눈테',(.022,.013,.009) if not blk else (.006,.004,.003),.45 if not blk else .75,spec=.5 if not blk else .1)
+        S=s.S;ER=s.ER;s.eyes=[];wm=mat('흰자',S['white'],.35,coat=0,spec=.1,sss=.12);im=bpy.data.materials.new('홍채');im.use_nodes=True;s.iris(im);IR=S['IR'];blk='glint' in S;gl=mat('눈빛',(1,.98,.95),.3,emit=3.);ln=mat('눈테',(.022,.013,.009) if not blk else (.006,.004,.003),.45 if not blk else .75,spec=.5 if not blk else .1)
         if blk: wm=mat('검은눈',(.006,.004,.003),.8,spec=.08);im=wm
         for sd in (-1,1):
             e=empty('eye',tuple(s.E*[sd,1,1]),s.hd);a=np.linspace(0,math.pi,44);v,f=lathe([(max(1e-4,ER*math.sin(t)),-ER*math.cos(t)) for t in a],72);gz=empty('gaze',(0,0,0),e);add_mesh('ball',v[:,[0,2,1]],[x[::-1] for x in f],wm,parent=gz)
-            th=np.linspace(0,IR,30);R=ER*1.004;v,f=lathe([(max(1e-4,R*math.sin(t)),R*math.cos(t)) for t in th],72);v=np.c_[v[:,0],-v[:,2],v[:,1]];ir=add_mesh('iris',v,f,im,parent=gz);ra=ir.data.attributes.new('ir','FLOAT','POINT');ra.data.foreach_set('value',np.repeat(th/IR,72).astype('f'));s.ith=np.repeat(th,72);s.iph=np.tile(np.linspace(0,2*np.pi,72,endpoint=False),30)
-            for r_,ax,az in S['glint'] if 'glint' in S else ((.175,-.24,-.30 if S['U']>.48 else -.17),(.075,.26,.26 if S['U']>.48 else .14)):      # 큰 빛 하나, 작은 빛 하나
+            th=np.linspace(0,IR,30);R=ER*1.004;v,f=lathe([(max(1e-4,R*math.sin(t)),R*math.cos(t)) for t in th],72);v=np.c_[v[:,0],-v[:,2],v[:,1]];ir=add_mesh('iris',v,f,im,parent=gz);ra=ir.data.attributes.new('ir','FLOAT','POINT');ra.data.foreach_set('value',np.repeat(th/IR,72).astype('f'));s.ith=np.repeat(th,72);s.iph=np.tile(np.linspace(0,2*np.pi,72,endpoint=False),30);rv=ir.data.attributes.new('iv','FLOAT','POINT');rv.data.foreach_set('value',(1.02-.62*np.sin(s.ith)/math.sin(IR)*np.sin(s.iph)).astype('f'))
+            for r_,ax,az in S['glint'] if 'glint' in S else ((.165,-.26,-.27 if S['U']>.48 else -.12),):      # 큰 빛 하나, 작은 빛 하나
                 t=np.linspace(0,r_,10);v,f=lathe([(max(1e-4,ER*1.018*math.sin(k)),ER*1.018*math.cos(k)) for k in t],32);M=np.array((Matrix.Rotation(ax,3,'Z')@Matrix.Rotation(az,3,'X')).to_3x3());add_mesh('glint',np.c_[v[:,0],-v[:,2],v[:,1]]@M.T,f,gl,parent=e)
             ed=s.edges(-.30,-.55,0,0,sd);F=s.lid();lids=[];c0=s.color(np.array([[sd*s.E[0],s.E[1]-ER*.9,s.E[2]+ER*1.22],[sd*s.E[0],s.E[1]-ER*.9,s.E[2]-ER*1.22]]))
+            if s.nm=='raccoon': c0=np.array([[.085,.048,.028]]*2)
+            if s.nm in('fox','bear'): c0[1]=c0[1]*.5+c0[0]*.5 if s.nm=='bear' else c0[0]*.88
             for k in (1,-1):
                 v=s.lidv(k,ed[0 if k>0 else 1]);cc=c0[0 if k>0 else 1];o=add_mesh('lid',v,F[0 if k>0 else 1],mat('눈꺼풀',tuple(cc*(.85 if S['n'] else .97)),.6,sheen=.3 if S['n'] else 0,sss=0 if S['n'] else .2),parent=e);fr=None
                 if S['n']:
@@ -135,17 +157,19 @@ class Cute:
                 lids.append((o,fr,k))
             rim=[add_mesh('rim',*tube(s.edge(ed[i]),np.full(s.NU,.01),8),ln,parent=e) for i in (0,1)];s.eyes.append((e,gz,ir,lids,rim,sd))
     def iris(s,m):
-        a_,b_=s.S['iris'];n=m.node_tree;b=n.nodes['Principled BSDF'];b.inputs['Roughness'].default_value=.06;b.inputs['Coat Weight'].default_value=.12;b.inputs['Coat Roughness'].default_value=.02;b.inputs['Specular IOR Level'].default_value=.12;r=n.nodes.new('ShaderNodeValToRGB');e=r.color_ramp.elements;at=n.nodes.new('ShaderNodeAttribute');at.attribute_name='ir';n.links.new(at.outputs['Fac'],r.inputs[0])
-        e[0].position=.0;e[0].color=(.003,.002,.002,1);e[1].position=.60;e[1].color=(.003,.002,.002,1)
-        for p,co in ((.66,(*a_,1)),(.86,(*b_,1)),(.94,(*a_,1)),(1.,(.008,.005,.004,1))): x=e.new(p);x.color=co
-        n.links.new(r.outputs[0],b.inputs['Base Color'])
+        a_,b_=s.S['iris'];n=m.node_tree;b=n.nodes['Principled BSDF'];b.inputs['Roughness'].default_value=.06;b.inputs['Coat Weight'].default_value=0;b.inputs['Coat Roughness'].default_value=.02;b.inputs['Specular IOR Level'].default_value=.03;r=n.nodes.new('ShaderNodeValToRGB');e=r.color_ramp.elements;at=n.nodes.new('ShaderNodeAttribute');at.attribute_name='ir';n.links.new(at.outputs['Fac'],r.inputs[0])
+        e[0].position=.0;e[0].color=(.003,.002,.002,1);e[1].position=.55;e[1].color=(.003,.002,.002,1)
+        for p,co in ((.64,(*a_,1)),(.82,(*b_,1)),(.93,(*[x*.8 for x in b_],1)),(1.,(.012,.007,.005,1))): x=e.new(p);x.color=co
+        av=n.nodes.new('ShaderNodeAttribute');av.attribute_name='iv';mu=n.nodes.new('ShaderNodeVectorMath');mu.operation='SCALE';n.links.new(r.outputs[0],mu.inputs[0]);n.links.new(av.outputs['Fac'],mu.inputs['Scale']);n.links.new(mu.outputs[0],b.inputs['Base Color'])
     def lidfur(s,fr,ed):
         eg=np.interp(fr.lon,fr.ul,ed);top=1.50*fr.k;lat=top+(eg-top)*fr.w;R=s.ER*1.075;P=np.stack([R*np.cos(lat)*np.sin(fr.lon),-R*np.cos(lat)*np.cos(fr.lon),R*np.sin(lat)],1);d=lat-fr.lat;ax=np.stack([np.cos(fr.lon),np.sin(fr.lon),0*d],1)*-1;c,n=np.cos(d)[:,None,None],np.sin(d)[:,None,None];D=fr.D;A=ax[:,None];fr.write(P,D*c+np.cross(np.broadcast_to(A,D.shape),D)*n+A*(D*A).sum(-1,keepdims=True)*(1-c))
     # ---------- 귀: (자리, 길이, 너비, 두께비, 벌어짐, 앞뒤 기울기, 접힘)
-    EAR=dict(rabbit=((.34,.12,.72),1.32,.235,.50,.20,-.10,0.),fox=((.50,.08,.60),.92,.36,.42,.36,-.02,0.),dog=((.54,.06,.66),.62,.31,.46,.34,-.10,.0),sheep=((.80,.06,.34),.66,.215,.50,1.95,-.12,.35))
+    EAR=dict(rabbit=((.34,.12,.72),1.32,.235,.50,.20,-.10,0.),fox=((.50,.08,.60),.92,.36,.42,.36,-.02,0.),dog=((.54,.06,.66),.62,.31,.46,.34,-.10,.0),sheep=((.80,.06,.34),.66,.215,.50,1.95,-.12,.35),bear=((.62,.10,.60),.40,.275,.50,.52,-.06,0.),raccoon=((.60,.08,.58),.40,.255,.45,.50,-.06,0.),deer=((.64,.08,.52),.92,.275,.42,1.02,-.08,0.))
     def prof(s,t):
         t=np.clip(t,0,1)
         if s.nm in('fox','dog'): return np.maximum(1-t**(1.35 if s.nm=='fox' else 1.55),0)**(.85 if s.nm=='fox' else .75)*(.94+.06*ss(0,.2,t))
+        if s.nm in('bear','raccoon'): return np.sqrt(np.clip(1-(np.maximum(t-.42,0)/.58)**2,0,1))*(.90+.10*ss(0,.3,t))
+        if s.nm=='deer': return np.clip(np.sin(np.pi*np.clip(.16+t*.84,0,1)**1.05),0,1)**.72
         return np.clip(np.sin(np.pi*np.clip(t*(.93 if s.nm=='rabbit' else .95)+(.12 if s.nm=='rabbit' else .06),0,1)**.86),0,1)**.6
     def ears_(s):
         s.ears=[]
@@ -158,9 +182,9 @@ class Cute:
             v,f=mesh_sdf(b,(-Wd-.1,-Wd*.8-.08,-.16),(Wd+.1,Wd*.8+.08,EL+.05),.017);nn=np.zeros_like(v);NN=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]);[np.add.at(nn,f[:,k],NN) for k in range(3)];nn/=np.linalg.norm(nn,axis=1)[:,None]+1e-9;kd=cKDTree(v);rel=lambda P:np.abs(P[:,0])/np.maximum(wf(T_(P))-.030,.012)
             I=lambda P,nn=nn,kd=kd:ss(1.02,.80,rel(P))*ss(.0,.10,P[:,2])*ss(EL-.01,EL-.14,P[:,2])*ss(.05,-.30,nn[kd.query(P)[1],1])
             def cf(P,I=I):
-                k=I(P);o=np.ones((len(P),1));import sheep
-                out=dict(rabbit=BUN*o,fox=mx(np.array([.70,.170,.022])*o,(.030,.017,.013),ss(EL*.52,EL*.72,P[:,2]+.04*noise(P,6,2))),dog=mx(np.array([.90,.82,.71])*o,(.80,.55,.32),.35+0*k),sheep=np.array([.92,.74,.58])*o)[s.nm];inn=dict(rabbit=(.90,.52,.44),fox=(.97,.86,.70),dog=(.90,.62,.52),sheep=(.88,.48,.40))[s.nm];return np.clip(mx(out,inn,k*(.95 if s.nm!='fox' else 1-ss(EL*.60,EL*.82,P[:,2])*.9)),.004,.95)
-            o=add_mesh('ear',v,f,mat('귀',rough=.65,attr='Col',spec=.25,sss=.15),col=cf(v)*.85,parent=e);tuf=dict(fox=.17,dog=.09,rabbit=.03,sheep=.02)[s.nm]
+                k=I(P);o=np.ones((len(P),1));import sheep,bear,deer,raccoon
+                out=dict(rabbit=BUN*o,fox=mx(np.array([.70,.170,.022])*o,(.030,.017,.013),ss(EL*.52,EL*.72,P[:,2]+.04*noise(P,6,2))),dog=mx(np.array([.90,.82,.71])*o,(.80,.55,.32),.35+0*k),sheep=np.array([.92,.74,.58])*o,bear=mx(bear.DK*o,bear.LT,.45+0*k),raccoon=mx(raccoon.PALE*o,raccoon.MASK*1.6,ss(.90,.62,rel(P))*0),deer=deer.TAN*o)[s.nm];inn=dict(rabbit=(.90,.52,.44),fox=(.97,.86,.70),dog=(.90,.62,.52),sheep=(.88,.48,.40),bear=(.62,.36,.20),raccoon=(.10,.06,.045),deer=(.90,.55,.46))[s.nm];return np.clip(mx(out,inn,k*(.95 if s.nm!='fox' else 1-ss(EL*.60,EL*.82,P[:,2])*.9)),.004,.95)
+            o=add_mesh('ear',v,f,mat('귀',rough=.65,attr='Col',spec=.25,sss=.15),col=cf(v)*.85,parent=e);tuf=dict(fox=.17,dog=.09,rabbit=.03,sheep=.02,deer=.10,bear=.03,raccoon=.03)[s.nm]
             fr=Fur('cefur',v,f,int(34000*q),lambda P,I=I:.050+I(P)*(-.020+tuf*ss(.55,.98,rel(P))*ss(EL*.8,EL*.45,P[:,2])),cf,lambda P,I=I:np.c_[-.8*np.sign(P[:,0])*I(P),0*P[:,0],np.ones(len(P))],e,rad=.0034/q**.5,seed=5+sd,mask=lambda P,I=I:1-.45*I(P)*ss(.95,.7,rel(P)),lie=.72,clump=.42);s.ears.append((e,fr,sd,o,v,(EL,sp,fw,fo)))
     def fold(s,P,k,EL,D=None):
         w=ss(EL*.36,EL*.72,P[:,2])*k;c,n=np.cos(w),np.sin(w);z0=EL*.52;y,z=P[:,1]-.02,P[:,2]-z0;m=ss(EL*.32,EL*.44,P[:,2]);o=P.copy();o[:,1]=P[:,1]*(1-m)+m*(.02+c*y-n*z);o[:,2]=P[:,2]*(1-m)+m*(z0+n*y+c*z)
@@ -172,7 +196,9 @@ class Cute:
         if S['nose']:
             c,r=S['nose'];v,f=mesh_sdf(s.nosef,(-r[0]*1.6,c[1]-.16,c[2]-.16),(r[0]*1.6,c[1]+.16,c[2]+.14),.0085);dk=S['nosec'][0]<.1;add_mesh('nose',v,f,mat('코',S['nosec'],.30 if dk else .42,bump=[('noise',60,.14,.006)],coat=.55 if dk else .25,spec=.45,sss=0 if dk else .2),parent=s.hd)
         else: s.nost=[add_mesh('nost',*mesh_sdf(lambda P,sd=sd:ell(P,(sd*.075,float(s.surf(np.array([sd*.075]),np.array([-.16]))[0])-.002,-.16),(.024,.014,.018)),(-.2,-1.3,-.3),(.2,-.7,0),.007),mat('콧구멍',(.05,.06,.02),.6),parent=s.hd) for sd in (-1,1)]
-        s.jaw=empty('jaw',tuple(s.JP),s.hd);z0=S['lip'][0];y0=S['parts'][-1][0][1];w=s.mw*.62;tv,tf=mesh_sdf(lambda P:smax(ell(P,(0,y0-(.01 if s.nm in('fox','dog') else -.03),z0-(.048 if s.nm in('fox','dog') else .070)),(w*1.05,.27,.062)),-ell(P,(0,y0-.15,z0),(.016,.35,.03)),.05),(-.4,y0-.45,z0-.2),(.4,y0+.4,z0+.05),.016);add_mesh('tongue',tv-s.JP,tf,mat('혀',(.72,.20,.19),.36,sss=.3,coat=.35),parent=s.jaw)
+        s.jaw=empty('jaw',tuple(s.JP),s.hd);z0=S['lip'][0];y0=S['parts'][-1][0][1];cf_=S['parts'][-1][0][1]-S['parts'][-1][1][1];s.tong=add_mesh('tongue',*mesh_sdf(lambda P:ell(P,(0,cf_+.38,z0-.080),(s.mw*.74,.27,.055)),(-.4,cf_-.05,z0-.2),(.4,cf_+.65,z0+.05),.014),mat('혀',(.78,.27,.25),.42,sss=.3,coat=.15),parent=s.jaw);s.tong.data.transform(Matrix.Translation(tuple(-s.JP)))
+        if S['teeth']=='row':
+            fy=S['parts'][3][0][1]-S['parts'][3][1][1]+.10;R=s.mw*.66;f_=lambda P:np.maximum(np.maximum(np.abs(P[:,1]-(fy+.55*P[:,0]**2/R))-.016,np.abs(P[:,2]-(z0+.052+.10*P[:,0]**2/R))-.040*np.clip(1.12-(np.abs(P[:,0])/R)**2,.05,1)),np.abs(P[:,0])-R)-.008;v,f=mesh_sdf(f_,(-.3,fy-.06,z0-.08),(.3,fy+.25,z0+.13),.008);s.row=add_mesh('teeth',v,f,mat('이',(.88,.85,.78),.28,coat=.3,sss=.1),parent=s.hd)
         if S['teeth']=='buck':
             y1=-.905;f_=lambda P:np.minimum(*[np.linalg.norm(np.maximum(np.abs(P-np.array([sd*.037,y1+.012,z0-.012]))-np.array([.014,.002,.046]),0),axis=1)-.022 for sd in (-1,1)]);v,f=mesh_sdf(f_,(-.14,y1-.05,z0-.16),(.14,y1+.05,z0+.06),.007);add_mesh('teeth',v,f,mat('이',(.86,.82,.74),.24,coat=.4,sss=.1),parent=s.hd)
     def tufts(s):
@@ -184,11 +210,11 @@ class Cute:
     def pose(s,q,T,dt):
         S=s.S;q={**dict(jaw=.05,smile=.75,brow=(0,0),tilt=(0,0),puff=0,lu=(-.30,-.30),ll=(-.55,-.55),cu=(0,0),gx=0,gz=0,pup=1,ear=0,wind=.012),**{k:v for k,v in q.items() if v is not None}};two=lambda x:(x,x) if np.isscalar(x) else x
         for k in ('lu','ll','cu','brow','tilt'): q[k]=two(q[k])
-        setv(s.head,s.face(s.hv,q,s.hw));s.jaw.rotation_euler=(s.ja(q['jaw']),0,0);ER=s.ER
+        setv(s.head,s.face(s.hv,q,s.hw));s.jaw.rotation_euler=(s.ja(q['jaw']),0,0);s.row_(q['jaw']);s.tong.location=(0,-.05*float(ss(.12,.45,q['jaw'])),.085*float(ss(.12,.45,q['jaw'])));ER=s.ER
         for i,(e,gz,ir,lids,rim,sd) in enumerate(s.eyes):
             gz.rotation_euler=(-q['gz']*.9,0,q['gx']*.9);h=s.ith*(1+(q['pup']-1)*.55);R=ER*1.006;setv(ir,np.stack([R*np.sin(h)*np.cos(s.iph),-R*np.cos(h),R*np.sin(h)*np.sin(s.iph)],1));ed=s.edges(q['lu'][i],q['ll'][i],q['cu'][i],q['tilt'][i],sd)
             for (o,fr,k),x in zip(lids,ed): setv(o,s.lidv(k,x));fr and s.lidfur(fr,x)
-            r=S['rim'];p=np.sin(np.linspace(.12,3.02,s.NU))**.5;setv(rim[0],tube(s.edge(ed[0]),r*p+.001,8)[0]);setv(rim[1],tube(s.edge(ed[1]),r*.55*p+.001,8)[0])
+            r=S['rim'];p=np.sin(np.linspace(.12,3.02,s.NU))**.5;setv(rim[0],tube(s.edge(ed[0]),r*p+.001,8)[0]);setv(rim[1],tube(s.edge(ed[1]),r*.30*p+.0005,8)[0])
         bpy.context.view_layer.update();W=lambda o:np.array(o.matrix_world);A=dict(T=T,dt=dt,wind=q['wind']);pr=q.get('prop');call=lambda i:float(np.clip(q.get('gk',1),0,1)) if pr and pr[0]=='call' and pr[1]==i else 0.
         if S['n']:
             w=s.fw;a=s.ja(q['jaw'])
@@ -197,7 +223,7 @@ class Cute:
             if s.nm=='sheep': s.wf.update(None,None,W(s.hd),**{**A,'gain':.5})
         ea=float(np.clip(q['ear'],-1,1))
         for i,(e,fr,sd,o,v0,(EL,sp,fw,fo)) in enumerate(s.ears):
-            kc=call(i);d=dict(rabbit=.95,fox=.60,dog=.55,sheep=.45)[s.nm];e.rotation_euler=(fw+(.25 if s.nm=='rabbit' else .1)*max(0,ea)+.35*kc,sd*(sp+d*max(0,ea)+.25*min(0,ea)-(.0 if s.nm!='sheep' else .6*kc)),sd*(-.22+(.5*kc)));fk=fo+dict(rabbit=.9,dog=.8,fox=.2,sheep=.3)[s.nm]*float(ss(.1,1.,ea))+(.18 if s.nm=='rabbit' and sd>0 else 0);bpy.context.view_layer.update();setv(o,s.fold(v0,fk,EL));P,D=s.fold(fr.P,fk,EL,fr.D);fr.update(P,lambda _,D=D:D,W(e),**A)
+            kc=call(i);d=dict(rabbit=.95,fox=.60,dog=.55,sheep=.45,deer=.50).get(s.nm,.25);e.rotation_euler=(fw+(.25 if s.nm=='rabbit' else .1)*max(0,ea)+.35*kc,sd*(sp+d*max(0,ea)+.25*min(0,ea)-(.0 if s.nm!='sheep' else .6*kc)),sd*(-.22+(.5*kc)));fk=fo+dict(rabbit=.9,dog=.8,fox=.2,sheep=.3).get(s.nm,.1)*float(ss(.1,1.,ea))+(.18 if s.nm=='rabbit' and sd>0 else 0);bpy.context.view_layer.update();setv(o,s.fold(v0,fk,EL));P,D=s.fold(fr.P,fk,EL,fr.D);fr.update(P,lambda _,D=D:D,W(e),**A)
         for i,(e,fr,sd,p) in enumerate(getattr(s,'tv',())): e.location=(p[0],p[1],p[2]+.115*q['brow'][i]);e.rotation_euler=(0,sd*(.42*q['tilt'][i])*1.,0)
         # 눈물·하트·핏대는 새 얼굴 겉으로 옮긴다
         cs=S['cs'];off=np.array(S['off'])
