@@ -57,7 +57,7 @@ class Body:
     def sdf(s,P): t,a,l=s.parts(P);d=smin(smin(t,l,.20),a,.13);d=d-s.mod.bodybump(s,P) if hasattr(s.mod,'bodybump') else d;return smax(smax(d,P[:,2]-s.p['nz']-(.04 if s.nm in('tiger','bear','rabbit','raccoon') else .22),.06),-(P[:,2]-s.p['fz']),.03)
     def weights(s,P):
         t,a,l=s.parts(P);Q=np.c_[np.abs(P[:,0]),P[:,1:]];sd=np.where(P[:,0]<0,-1,1);p=s.p
-        ga=ss(.10,-.12,a-np.minimum(t,l));sa=(Q-s.S)@s.u;wS=ga*ss(-.18,.42,sa);wE=ga*ss(s.L1-.30,s.L1+.30,sa)
+        ga=ss(.10,-.12,a-np.minimum(t,l));sa=(Q-s.S)@s.u;kj=float(np.clip(p['ra'][0]/.36,.55,1));wS=ga*ss(-.18*kj,.42*kj,sa);wE=ga*ss(s.L1-.30*kj,s.L1+.30*kj,sa)      # 가는 팔은 관절 구간도 짧게
         gl=ss(.10,-.16,l-t)*(P[:,2]<p['cz']+.9)*(1-ga);sl=(Q-s.H)@s.ld;wH=gl*ss(-.30,.45,sl);wK=gl*ss(s.kt-.26,s.kt+.26,sl);wA=gl*ss(s.lL-.16,s.lL+.10,sl)
         return dict(sd=sd,S=wS,E=wE,H=wH,K=wK,A=wA,B=ss(p['cz']+.15,p['cz']+1.25,P[:,2])*(1-wH),N=ss(p['nz']-.42,p['nz']+.12,P[:,2])*(1-ga),br=ss(p['cz'],p['cz']+.5*s.TL,P[:,2])*ss(p['nz']-.1,p['sz']-.2,P[:,2])*(1-ga))
     def skin(s,P,w,J):
@@ -164,7 +164,8 @@ class Natural:
             J=s.J=s.joints(q)
         grip.apart(s,.06,one);return J
     def elbow(s,S1,d,L,sd,up):
-        l=s.B.L1*max(1.,L/(s.B.aL*.995));hh=math.sqrt(max(1e-4,l*l-(L/2)**2));pole=np.array([sd*.75,.55,-.55+.3*up]);pole-=d*(pole@d);pole/=np.linalg.norm(pole);return S1+d*L/2+pole*hh,l
+        l=s.B.L1*max(1.,L/(s.B.aL*.995));hh=math.sqrt(max(1e-4,l*l-(L/2)**2));pole=np.array([sd*(.75-.45*up),.55-1.35*up,-.55-.45*up]);      # 손을 들수록 팔꿈치는 아래로
+        pole-=d*(pole@d);pole/=np.linalg.norm(pole);return S1+d*L/2+pole*hh,l
     def joints(s,q):
         g,B,p=s.g,s.B,s.B.p;R=np.linalg.inv(np.array(g.root.matrix_world));par=R@np.array(g.neck.parent.matrix_world);bR=par[:3,:3];ax,an=aa(bR);piv=np.array([0,.08,p['cz']+.35])
         J=dict(breath=.020*q.get('breath',0),bend=dict(p=piv,r=(ax,an)));ub=lambda x:piv+rm(ax,-an)@(np.asarray(x)-piv)
