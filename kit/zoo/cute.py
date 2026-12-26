@@ -31,10 +31,15 @@ SP['raccoon']=dict(_B,cs=1.22,off=(0,-.03,.06),parts=[((0,.08,.14),(.86,.80,.74)
    E=(.365,-.590,.07),ER=.205,U=.58,L=-.66,sl=.08,iris=((.045,.018,.008),(.18,.078,.026)),nose=((0,-1.110,-.205),(.120,.078,.080)),nosec=(.020,.014,.013),lip=(-.465,.46),teeth='row',neck=(.50,.56,-1.0),fl=.075,brow=(.38,.42))
 SP['deer']=dict(_B,cs=1.16,off=(0,-.02,.04),parts=[((0,.08,.16),(.80,.80,.78),0),((.42,-.14,-.24),(.46,.50,.42),.26),((0,-.66,-.31),(.30,.44,.24),.21),((.120,-.92,-.340),(.175,.18,.150),.09),((0,-.70,-.52),(.21,.31,.12),.11)],
    E=(.425,-.545,.05),ER=.232,U=.80,L=-.72,sl=.10,LO=1.16,iris=((.038,.014,.006),(.145,.054,.020)),nose=((0,-1.120,-.215),(.105,.072,.070)),nosec=(.022,.015,.013),lip=(-.470,.44),neck=(.36,.40,-1.36),zb=-1.46,fl=.045,brow=(.42,.45))
+# 2026-12-26 저녁: 토끼=늘어진 귀(롭이어) 아기 얼굴, 거북이=동그란 얼굴·발그레한 볼
+SP['rabbit'].update(cs=1.34,off=(0,-.02,.08),parts=[((0,.06,.10),(.90,.82,.74),0),((.50,-.20,-.26),(.50,.52,.40),.28),((0,-.60,-.29),(.30,.32,.20),.20),((.110,-.76,-.315),(.165,.17,.130),.08),((0,-.60,-.47),(.19,.25,.10),.11)],
+   E=(.435,-.560,-.03),ER=.225,U=.78,L=-.74,sl=-.02,nose=((0,-.955,-.215),(.082,.058,.052)),lip=(-.415,.42),brow=(.42,.34),fl=.070)
+SP['turtle'].update(cs=1.32,off=(0,-.03,-.05),parts=[((0,.04,.10),(.92,.82,.70),0),((.50,-.20,-.24),(.48,.52,.38),.28),((0,-.60,-.25),(.37,.38,.24),.24),((0,-.56,-.43),(.30,.36,.13),.15)],
+   E=(.455,-.560,.02),ER=.225,U=.66,L=-.74,sl=-.05,brow=(.45,.42),lip=(-.375,.42))
 class Cute:
     def __init__(s,N,q=1.):
-        nm=N.nm;S=s.S=SP[nm];s.N=N;s.nm=nm;s.q=q;s.ER=S['ER'];s.E=np.array(S['E']);s.LO=S['LO'];s.mw=dict(rabbit=.215,sheep=.245,turtle=.36,fox=.27,dog=.27,bear=.285,raccoon=.255,deer=.215)[nm];s.JP=np.array([0,-.10,-.34]);s.hd=empty('cute',tuple(np.array(S['off'])),N.hd);s.hd.scale=(S['cs'],)*3;s.dg=0.
-        b=1.08 if nm!='fox' else 1.12;v,f=mesh_sdf(s.sdf,(-b,-1.40,S.get('zb',-1.12)),(b,1.0,1.06 if nm!='sheep' else 1.10),.0165 if q>.45 else .030);s.hv=v;s.hw=s.jawW(v);inn=np.exp(-np.clip(s.cav(v)-.004,0,1)/.013)*(v[:,1]<(-.42 if nm!='turtle' else -.24));inn=s.soft(inn,f);col=s.color(v)*(.80 if S['n'] else 1.);col=mx(col,(.13,.018,.020),inn*1.4)
+        nm=N.nm;S=s.S=SP[nm];s.N=N;s.nm=nm;s.q=q;s.ER=S['ER'];s.E=np.array(S['E']);s.LO=S['LO'];s.mw=dict(rabbit=.165,sheep=.245,turtle=.27,fox=.27,dog=.27,bear=.285,raccoon=.255,deer=.215)[nm];s.JP=np.array([0,-.10,-.34]);s.hd=empty('cute',tuple(np.array(S['off'])),N.hd);s.hd.scale=(S['cs'],)*3;s.dg=0.
+        b=1.08 if nm!='fox' else 1.12;v,f=mesh_sdf(s.sdf,(-b,-1.40,S.get('zb',-1.12)),(b,1.0,1.06 if nm!='sheep' else 1.10),(.0120 if nm=='turtle' else .0165) if q>.45 else .030);s.hv=v;s.hw=s.jawW(v);inn=np.exp(-np.clip(s.cav(v)-.004,0,1)/.013)*(v[:,1]<(-.42 if nm!='turtle' else -.24));inn=s.soft(inn,f);col=s.color(v)*(.80 if S['n'] else 1.);col=mx(col,(.13,.018,.020),inn*1.4)
         if S['n']: s.head=add_mesh('head_c',v,f,mat('얼굴',rough=.6,attr='Col',spec=.25),col=col,parent=s.hd)
         else:
             m=mat('매끈피부',rough=.46,attr='Col',spec=.35,coat=.10,sss=.25,bump=[('noise',9,.05,.010)]);m.node_tree.nodes['Principled BSDF'].inputs['Coat Roughness'].default_value=.35;s.head=add_mesh('head_c',v,f,m,col=col,parent=s.hd)
@@ -71,7 +76,7 @@ class Cute:
         if s.nm=='sheep':
             import sheep;cp=smin(ell(P,(0,.12,.56),(.76,.70,.50)),ell(P,(0,-.30,.70),(.40,.32,.24)),.18);d=smin(d,cp,.10);d=d-s.wool(P)*sheep.puff(P*1.25)*.8
         d=smin(d,ell(Q,E+[0,.045,0],(ER*1.17,ER*1.12,ER*1.17)),.12);d=smax(d,-ell(Q,E+[.0,-ER*.98,ER*.02],(ER*1.03,ER*1.05,ER*S.get('carve',1.0 if S['U']>.48 else .80))),.045)
-        r0,r1,z1=S['neck'];z=P[:,2];nk=np.hypot(P[:,0],P[:,1]-.12)-(r1+(r0-r1)*ss(z1,-.4,z));nk=smax(nk,np.maximum(-z+z1,z+.2),.12);d=smin(d,nk,.16);return smax(d,-s.cav(P),.028)
+        r0,r1,z1=S['neck'];z=P[:,2];nk=np.hypot(P[:,0],P[:,1]-.12)-(r1+(r0-r1)*ss(z1,-.4,z));nk=smax(nk,np.maximum(-z+z1,z+.2),.12);d=smin(d,nk,.16);return smax(d,-s.cav(P),.028 if s.nm!='turtle' else .040)
     def lz(s,x,y=-1.):
         z0,a=s.S['lip'];x=np.clip(x,0,.5);r=np.clip(x/s.mw,0,1.4);return z0+(.050*r**2.4+(-.010*np.exp(-(x/.075)**2)+.0*r) if s.nm!='turtle' else .085*r**2.2)+.10*ss(-.95,-.45,y)
     def cav(s,P):
@@ -109,8 +114,10 @@ class Cute:
         elif nm=='sheep':
             import sheep;c=np.array([.90,.70,.53])*o*(1+.05*n1[:,None]);c=mx(c,(.95,.83,.70),.65*ss(-.55,-.85,y)*ss(-.05,-.25,z));c=mx(c,(.50,.30,.18),.70*bw);c=mx(c,sheep.CREAM,s.wool(P))
         else:
-            c=mx(TG*o,TG2,.35+.5*n1);c=mx(c,TY,.75*ss(-.18,-.42,z+.05*n2)*ss(.3,-.2,y));c=mx(c,TG*.62,.55*ss(.45,.85,z+.10*n2)*ss(.15,.45,n2+.3));c=mx(c,TY,.55*ss(s.ER*1.42,s.ER*1.16,e)*front)
-        c=mx(c,(.86,.30,.24),dict(fox=.25,turtle=.25,bear=.15,raccoon=0.,deer=.55).get(nm,.42)*bl);c=mx(c,(.13,.05,.04),.9*ll)
+            c=mx(TG*o,TG2,.35+.5*n1);c=mx(c,TY,.75*ss(-.18,-.42,z+.05*n2)*ss(.3,-.2,y));sp=0*x
+            for a_,b_,r_ in ((.16,.66,.070),(.36,.70,.050),(.02,.50,.045),(.60,.56,.055)): sp=np.maximum(sp,ss(r_+.02,r_-.02,np.hypot(x-a_,z-b_)))
+            c=mx(c,TG*.70,.75*sp*ss(.45,.2,y));c=mx(c,TY,.55*ss(s.ER*1.42,s.ER*1.16,e)*front)
+        c=mx(c,(.86,.30,.24),dict(fox=.25,turtle=.50,bear=.15,raccoon=0.,deer=.55).get(nm,.42)*bl);c=mx(c,(.13,.05,.04),.9*ll)
         if s.S['nose'] and nm!='turtle': nz=s.S['nose'][0][2];c=mx(c,(.25,.10,.08),.75*ss(.016,.005,x)*ss(s.lz(0*x,y)-.01,s.lz(0*x,y)+.01,z)*ss(nz-.02,nz-.05,z)*ss(-.7,-.85,y))
         return np.clip(c,.004,.96)
     def length(s,P):
@@ -147,6 +154,7 @@ class Cute:
             for r_,ax,az in S['glint'] if 'glint' in S else ((.165,-.26,-.27 if S['U']>.48 else -.12),):      # 큰 빛 하나, 작은 빛 하나
                 t=np.linspace(0,r_,10);v,f=lathe([(max(1e-4,ER*1.018*math.sin(k)),ER*1.018*math.cos(k)) for k in t],32);M=np.array((Matrix.Rotation(ax,3,'Z')@Matrix.Rotation(az,3,'X')).to_3x3());add_mesh('glint',np.c_[v[:,0],-v[:,2],v[:,1]]@M.T,f,gl,parent=e)
             ed=s.edges(-.30,-.55,0,0,sd);F=s.lid();lids=[];c0=s.color(np.array([[sd*s.E[0],s.E[1]-ER*.9,s.E[2]+ER*1.22],[sd*s.E[0],s.E[1]-ER*.9,s.E[2]-ER*1.22]]))
+            if s.nm=='turtle': c0=np.array([TG2*.95+TY*.05,TG2*.75+TY*.25])
             if s.nm=='raccoon': c0=np.array([[.085,.048,.028]]*2)
             if s.nm in('fox','bear'): c0[1]=c0[1]*.5+c0[0]*.5 if s.nm=='bear' else c0[0]*.88
             for k in (1,-1):
@@ -164,7 +172,7 @@ class Cute:
     def lidfur(s,fr,ed):
         eg=np.interp(fr.lon,fr.ul,ed);top=1.50*fr.k;lat=top+(eg-top)*fr.w;R=s.ER*1.075;P=np.stack([R*np.cos(lat)*np.sin(fr.lon),-R*np.cos(lat)*np.cos(fr.lon),R*np.sin(lat)],1);d=lat-fr.lat;ax=np.stack([np.cos(fr.lon),np.sin(fr.lon),0*d],1)*-1;c,n=np.cos(d)[:,None,None],np.sin(d)[:,None,None];D=fr.D;A=ax[:,None];fr.write(P,D*c+np.cross(np.broadcast_to(A,D.shape),D)*n+A*(D*A).sum(-1,keepdims=True)*(1-c))
     # ---------- 귀: (자리, 길이, 너비, 두께비, 벌어짐, 앞뒤 기울기, 접힘)
-    EAR=dict(rabbit=((.34,.12,.72),1.32,.235,.50,.20,-.10,0.),fox=((.50,.08,.60),.92,.36,.42,.36,-.02,0.),dog=((.54,.06,.66),.62,.31,.46,.34,-.10,.0),sheep=((.80,.06,.34),.66,.215,.50,1.95,-.12,.35),bear=((.62,.10,.60),.40,.275,.50,.52,-.06,0.),raccoon=((.60,.08,.58),.40,.255,.45,.50,-.06,0.),deer=((.64,.08,.52),.92,.275,.42,1.02,-.08,0.))
+    EAR=dict(rabbit=((.60,.10,.60),1.22,.285,.42,2.42,-.10,0.),fox=((.50,.08,.60),.92,.36,.42,.36,-.02,0.),dog=((.54,.06,.66),.62,.31,.46,.34,-.10,.0),sheep=((.80,.06,.34),.66,.215,.50,1.95,-.12,.35),bear=((.62,.10,.60),.40,.275,.50,.52,-.06,0.),raccoon=((.60,.08,.58),.40,.255,.45,.50,-.06,0.),deer=((.64,.08,.52),.92,.275,.42,1.02,-.08,0.))
     def prof(s,t):
         t=np.clip(t,0,1)
         if s.nm in('fox','dog'): return np.maximum(1-t**(1.35 if s.nm=='fox' else 1.55),0)**(.85 if s.nm=='fox' else .75)*(.94+.06*ss(0,.2,t))
@@ -200,7 +208,7 @@ class Cute:
         if S['teeth']=='row':
             fy=S['parts'][3][0][1]-S['parts'][3][1][1]+.10;R=s.mw*.66;f_=lambda P:np.maximum(np.maximum(np.abs(P[:,1]-(fy+.55*P[:,0]**2/R))-.016,np.abs(P[:,2]-(z0+.052+.10*P[:,0]**2/R))-.040*np.clip(1.12-(np.abs(P[:,0])/R)**2,.05,1)),np.abs(P[:,0])-R)-.008;v,f=mesh_sdf(f_,(-.3,fy-.06,z0-.08),(.3,fy+.25,z0+.13),.008);s.row=add_mesh('teeth',v,f,mat('이',(.88,.85,.78),.28,coat=.3,sss=.1),parent=s.hd)
         if S['teeth']=='buck':
-            y1=-.905;f_=lambda P:np.minimum(*[np.linalg.norm(np.maximum(np.abs(P-np.array([sd*.037,y1+.012,z0-.012]))-np.array([.014,.002,.046]),0),axis=1)-.022 for sd in (-1,1)]);v,f=mesh_sdf(f_,(-.14,y1-.05,z0-.16),(.14,y1+.05,z0+.06),.007);add_mesh('teeth',v,f,mat('이',(.86,.82,.74),.24,coat=.4,sss=.1),parent=s.hd)
+            y1=-.845;f_=lambda P:np.minimum(*[np.linalg.norm(np.maximum(np.abs(P-np.array([sd*.028,y1+.012,z0+.030]))-np.array([.010,.002,.056]),0),axis=1)-.017 for sd in (-1,1)]);v,f=mesh_sdf(f_,(-.14,y1-.05,z0-.16),(.14,y1+.05,z0+.06),.007);add_mesh('teeth',v,f,mat('이',(.86,.82,.74),.24,coat=.4,sss=.1),parent=s.hd)
     def tufts(s):
         """거북이 할아버지: 폭신한 흰 눈썹"""
         bx,bz=s.S['brow'];s.tv=[]
@@ -223,8 +231,8 @@ class Cute:
             if s.nm=='sheep': s.wf.update(None,None,W(s.hd),**{**A,'gain':.5})
         ea=float(np.clip(q['ear'],-1,1))
         for i,(e,fr,sd,o,v0,(EL,sp,fw,fo)) in enumerate(s.ears):
-            kc=call(i);d=dict(rabbit=.95,fox=.60,dog=.55,sheep=.45,deer=.50).get(s.nm,.25);e.rotation_euler=(fw+(.25 if s.nm=='rabbit' else .1)*max(0,ea)+.35*kc,sd*(sp+d*max(0,ea)+.25*min(0,ea)-(.0 if s.nm!='sheep' else .6*kc)),sd*(-.22+(.5*kc)));fk=fo+dict(rabbit=.9,dog=.8,fox=.2,sheep=.3).get(s.nm,.1)*float(ss(.1,1.,ea))+(.18 if s.nm=='rabbit' and sd>0 else 0);bpy.context.view_layer.update();setv(o,s.fold(v0,fk,EL));P,D=s.fold(fr.P,fk,EL,fr.D);fr.update(P,lambda _,D=D:D,W(e),**A)
-        for i,(e,fr,sd,p) in enumerate(getattr(s,'tv',())): e.location=(p[0],p[1],p[2]+.115*q['brow'][i]);e.rotation_euler=(0,sd*(.42*q['tilt'][i])*1.,0)
+            kc=call(i);d=dict(rabbit=-.32,fox=.60,dog=.55,sheep=.45,deer=.50).get(s.nm,.25);e.rotation_euler=(fw+.1*max(0,ea)+.35*kc,sd*(sp+d*max(0,ea)+.25*min(0,ea)-(.0 if s.nm!='sheep' else .6*kc)),sd*(-.22+(.5*kc)));fk=fo+dict(rabbit=.0,dog=.8,fox=.2,sheep=.3).get(s.nm,.1)*float(ss(.1,1.,ea));bpy.context.view_layer.update();setv(o,s.fold(v0,fk,EL));P,D=s.fold(fr.P,fk,EL,fr.D);fr.update(P,lambda _,D=D:D,W(e),**A)
+        for i,(e,fr,sd,p) in enumerate(getattr(s,'tv',())): zb_=p[2]+.060*q['brow'][i];e.location=(p[0],float(s.surf(np.array([p[0]]),np.array([zb_]))[0])-.012,zb_);e.rotation_euler=(0,sd*(.42*q['tilt'][i])*1.,0)
         # 눈물·하트·핏대는 새 얼굴 겉으로 옮긴다
         cs=S['cs'];off=np.array(S['off'])
         for k,l in getattr(s.N.g,'fxo',{}).items():
@@ -235,7 +243,7 @@ class Cute:
                     if k=='tear' and abs(x)<.62: x=math.copysign(max(abs(x),s.E[0]+.06),x);z=min(z,s.E[2]-s.ER*.9)
                     y=float(s.surf(np.array([x]),np.array([max(z,-.62)]))[0])-.05
                     o.location=(x*cs+off[0],y*cs+off[1],z*cs+off[2])
-BUN=np.array([.50,.285,.145]);CRM=np.array([.95,.86,.74]);TG=np.array([.30,.42,.12]);TG2=np.array([.42,.53,.18]);TY=np.array([.80,.74,.42])
+BUN=np.array([.50,.285,.145]);CRM=np.array([.95,.86,.74]);TG=np.array([.30,.45,.13]);TG2=np.array([.43,.58,.20]);TY=np.array([.80,.74,.42])
 def attach(N,q=1.):
     """옛 머리를 숨기고 새 머리를 단다"""
     if N.nm not in SP: return N
