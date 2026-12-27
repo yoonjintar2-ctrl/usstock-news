@@ -68,12 +68,12 @@ for s in S:                                                              # 짧�
     f[-1] = (f[-1][0], max(f[-1][1], s['t1']), f[-1][2]); s['cap'] = f
 if SP.get('film'):
     n = 0
-    for s in S: s['fi'] = n; n += len(s['shots'])
+    for s in S: s['fi'] = n; n += len(s.get('shots', []))
     if 'shots' in sys.argv:                                              # 촬영 목록: palja.py 대본 음성 결과 shots → video/palja/film/KEY.json
         o = []
         for s in S:
-            tb = [s['t0'] if i == 0 else s['ls'][p['line']][0][0] - .10 for i, p in enumerate(s['shots'])] + [min(s['t1'], TOT)]
-            for i, p in enumerate(s['shots']): o.append(dict({k: v for k, v in p.items() if k in ('set', 'frame', 'focus', 'zoom', 'cx', 'head', 'cast')}, dur=round(tb[i + 1] - tb[i] + .4, 2)))
+            tb = [s['t0'] if i == 0 else s['ls'][p['line']][0][0] - .10 for i, p in enumerate(s.get('shots', []))] + [min(s['t1'], TOT)]
+            for i, p in enumerate(s.get('shots', [])): o.append(dict({k: v for k, v in p.items() if k in ('set', 'frame', 'focus', 'zoom', 'cx', 'head', 'cast')}, dur=round(tb[i + 1] - tb[i] + .4, 2)))
         os.makedirs(R + '/video/palja/film', exist_ok=True); json.dump(o, open(f"{R}/video/palja/film/{os.path.basename(SPEC)}", 'w'), ensure_ascii=False, indent=1); print('샷', len(o), '프레임', sum(round(x['dur'] * 15) + 1 for x in o)); sys.exit()
 print('길이', round(TOT, 1), '초 · 장면', len(S)); 
 if TOT > 59: sys.exit('!! 59초 초과')
@@ -340,7 +340,8 @@ def scene(k, T):
     for tx, ty, w, li in s.get('tags', []):
         t0 = s['ls'][li][0][0]
         if T >= t0 - .05: paste(fr, cached(('t', w), lambda: cardtag(w)), tx * W, ty * H + s.get('dy', 0), s=max(.02, back((T - t0 + .05) / .3)))
-    if SP.get('note'): paste(fr, cached(('n', st), lambda: layer(SP['note'], PF('Bold', 42), C['white'] if st in ('sign', 'photo', 'pop') else C['ink'], 4 if st in ('sign', 'photo', 'pop') else 0, C['ink'])), CX, s.get('capy', 1350) + 106, al=.92)
+    if SP.get('note') and T > TOT - 2.4: paste(      # 하단 문구는 끝에 한 번만(2026-12-27 발행인)
+        fr, cached(('n', st), lambda: layer(SP['note'], PF('Bold', 42), C['white'] if st in ('sign', 'photo', 'pop') else C['ink'], 4 if st in ('sign', 'photo', 'pop') else 0, C['ink'])), CX, s.get('capy', 1350) + 106, al=.85 * min(1, (T - TOT + 2.4) / .4))
     for li, nm in s.get('who', {}).items():                                 # 대사 이름표: who={"줄 번호":"남편"}
         q = s['ls'][int(li)]
         if q[0][0] - .02 <= T < q[-1][1] + .1:
