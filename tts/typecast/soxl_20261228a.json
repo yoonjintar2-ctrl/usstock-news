@@ -1,0 +1,56 @@
+{
+ "name": "soxl_20261228a",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "백만 원이 하루 십 퍼센트 오르고, 다음 날 십 퍼센트 내리면 본전일까요? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "정답은 구십구만 원. 오를 땐 십만 원 벌었는데, 내릴 땐 백십만 원의 십 퍼센트, 십일만 원이 빠지거든요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "이걸 이십 일 반복하면 구십만 원, 일 년이면 이십팔만 원만 남아요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "실제로 샌디스크가 그랬어요. 십 점 구 퍼센트 오르고 다음 날 십 점 육 퍼센트 내렸는데, 결과는 구십구만 천 원. 더 많이 올랐는데도 손해였죠. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "꿀꿀개미의 백만 원은 지금 구십구만 팔천 원이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_1_c1",
+   "text": "미국장은 오늘 밤 다시 열려요. 결과는, 내일 아침에 공개할게요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
