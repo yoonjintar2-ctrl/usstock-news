@@ -54,7 +54,7 @@ for i, sc in enumerate(SP['scenes']):
         x, sr = rd(f'{VO}/s{i:02d}_{j}_c1.wav'); x = narr_prep.clean(x, sr, s); x = np.asarray(x[0] if isinstance(x, tuple) else x, float); x = resample_poly(x, SR, sr)
         ls.append([(t + a, t + b, c) for a, b, c in chunks(x, d.split('|'), s.split('|'))]); voice.append((t, x)); t += len(x) / SR + (.30 if len(syl_ := s) > 4 else .24)
     t += .10; S.append(dict(sc, t0=st, t1=t, ls=ls))
-TOT = t + .9; S[-1]['t1'] = TOT + 1
+TOT = t + SP.get('tail', .25); S[-1]['t1'] = TOT + 1      # 마지막 말 뒤 0.35초에 뚝 끊는다(2026-12-27 발행인 참고 영상)
 for s in S:                                                              # 짧은 틈에는 앞 자막을 유지
     f = [c for l in s['ls'] for c in l]
     for a in range(len(f) - 1):
@@ -112,7 +112,7 @@ def mix(path):
         for (tx, ty, w_, li) in s.get('tags', []): put(fx, s['ls'][li][0][0], tone(740, .2, .06, .14))
     q = bgm_kit.bgm(SP.get('bgm', 'kalimba'), TOT); q = q[0] if isinstance(q, tuple) and np.ndim(q[0]) > 1 else q; q = np.asarray(q, float); q = q.T if q.ndim == 2 and q.shape[0] < 5 else q; q = q.mean(1) if q.ndim == 2 else q
     sr0 = bgm_kit.SR; q = resample_poly(q, SR // math.gcd(SR, sr0), sr0 // math.gcd(SR, sr0)) if sr0 != SR else q; q = np.pad(q, (0, max(0, N - len(q))))[:N]; q *= .026 / max(1e-6, np.sqrt(np.mean(q ** 2)))
-    env = np.convolve(np.abs(vo), np.ones(SR // 5) / (SR // 5), 'same'); q *= 1 - .45 * np.clip(env / .05, 0, 1); q *= np.clip((TOT - np.arange(N) / SR) / 1.0, 0, 1)
+    env = np.convolve(np.abs(vo), np.ones(SR // 5) / (SR // 5), 'same'); q *= 1 - .45 * np.clip(env / .05, 0, 1); q *= np.clip((TOT - np.arange(N) / SR) / .12, 0, 1)
     y = np.clip(vo + q + fx * .7, -1, 1); w = wave.open(path, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((y * 32000).astype('<i2').tobytes()); w.close()
 
 # ---------------- 글자 층(RGBA, 캐시)
