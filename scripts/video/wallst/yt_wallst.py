@@ -71,4 +71,8 @@ if __name__ == '__main__':
     os.makedirs(R, exist_ok=True)
     if sys.argv[1] == 'check':
         H, c = auth(); print('구독', c['subs']); status(H); stats(H); json.dump({**c, 'checked': time.strftime('%F')}, open(CH, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    elif sys.argv[1] == 'hold':                              # 예약해 둔 영상의 예약을 풀고 비공개로 둔다(교체할 때). 이미 공개된 영상은 건드리지 않는다
+        H, c = auth(); v = requests.get(API + '/videos', headers=H, params=dict(part='status', id=sys.argv[2]), timeout=30).json()['items'][0]['status']
+        if v['privacyStatus'] == 'public': sys.exit('이미 공개된 영상이라 그대로 둔다')
+        r = requests.put(API + '/videos', headers=H, params=dict(part='status'), json=dict(id=sys.argv[2], status=dict(privacyStatus='private', selfDeclaredMadeForKids=False, containsSyntheticMedia=True)), timeout=30); print('예약 해제', sys.argv[2], r.status_code, json.dumps(r.json().get('status', r.text[:200]), ensure_ascii=False)); r.raise_for_status()
     else: upload(sys.argv[2].rstrip('/'))

@@ -23,6 +23,7 @@ jobs:
           set -o pipefail
           pip install -q requests
           git config user.name "yt-bot"; git config user.email "yt-bot@users.noreply.github.com"
+          if [[ "$MODE" == hold:* ]]; then python3 scripts/video/wallst/yt_wallst.py hold "${MODE#hold:}"; exit 0; fi
           if [ "$MODE" != "upload" ]; then python3 scripts/video/wallst/yt_wallst.py check; else
             git fetch -q origin wallst-queue && git worktree add -q /tmp/q origin/wallst-queue; FAIL=0
             for d in /tmp/q/q/*/; do [ -f "$d/job.json" ] || continue
