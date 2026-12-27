@@ -1,0 +1,209 @@
+[
+ {
+  "cx": 0,
+  "set": "hall",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "sneak",
+    "x": -0.1,
+    "wear": "pajama",
+    "y": 0,
+    "dx": 0.05,
+    "turn": 20
+   }
+  ],
+  "dur": 4.72
+ },
+ {
+  "set": "room",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "bear",
+    "a": "suspect",
+    "x": 0,
+    "wear": "pajama",
+    "y": -0.42
+   }
+  ],
+  "dur": 4.31
+ },
+ {
+  "set": "room",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "bear",
+    "a": "listen",
+    "x": 0,
+    "wear": "pajama",
+    "y": -0.42
+   }
+  ],
+  "dur": 3.98
+ },
+ {
+  "set": "room",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "bear",
+    "a": "text",
+    "x": 0,
+    "wear": "pajama",
+    "y": -0.42
+   }
+  ],
+  "dur": 3.91
+ },
+ {
+  "set": "hall",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "bear",
+    "a": "nervous",
+    "x": 0,
+    "wear": "pajama",
+    "y": 0
+   }
+  ],
+  "dur": 5.04
+ },
+ {
+  "cx": -0.03,
+  "set": "hall",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "sneak",
+    "x": -0.15,
+    "wear": "pajama",
+    "y": 0,
+    "dx": 0.07,
+    "turn": 20
+   }
+  ],
+  "dur": 4.24
+ },
+ {
+  "set": "hall",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "text",
+    "x": 0,
+    "wear": "pajama"
+   }
+  ],
+  "zoom": 0.88,
+  "dur": 4.47
+ },
+ {
+  "set": "hall",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "bear",
+    "a": "shock",
+    "x": 0,
+    "wear": "pajama"
+   }
+  ],
+  "dur": 3.31
+ },
+ {
+  "cx": -0.04,
+  "set": "hall",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "bear",
+    "a": "gasp",
+    "x": -0.33,
+    "wear": "pajama",
+    "turn": 22
+   },
+   {
+    "c": "rabbit",
+    "a": "glare",
+    "x": 0.38,
+    "wear": "pajama",
+    "y": -0.05,
+    "turn": -18
+   }
+  ],
+  "dur": 3.59
+ },
+ {
+  "set": "hall",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "bear",
+    "a": "scold",
+    "x": 0,
+    "wear": "pajama"
+   }
+  ],
+  "dur": 2.76
+ },
+ {
+  "set": "hall",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "glare",
+    "x": 0,
+    "wear": "pajama"
+   }
+  ],
+  "zoom": 0.72,
+  "dur": 2.09
+ },
+ {
+  "set": "hall",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "bear",
+    "a": "nervous",
+    "x": 0,
+    "wear": "pajama"
+   }
+  ],
+  "dur": 3.15
+ },
+ {
+  "set": "hall",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "bear",
+    "a": "suspect",
+    "x": 0,
+    "wear": "pajama"
+   }
+  ],
+  "dur": 2.6
+ },
+ {
+  "set": "hall",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "suspect",
+    "x": 0,
+    "wear": "pajama"
+   }
+  ],
+  "zoom": 0.72,
+  "dur": 3.36
+ }
+]
