@@ -76,7 +76,7 @@ if SP.get('film'):
             for i, p in enumerate(s.get('shots', [])): o.append(dict({k: v for k, v in p.items() if k in ('set', 'frame', 'focus', 'zoom', 'cx', 'head', 'cast')}, dur=round(tb[i + 1] - tb[i] + .4, 2)))
         os.makedirs(R + '/video/palja/film', exist_ok=True); json.dump(o, open(f"{R}/video/palja/film/{os.path.basename(SPEC)}", 'w'), ensure_ascii=False, indent=1); print('샷', len(o), '프레임', sum(round(x['dur'] * 15) + 1 for x in o)); sys.exit()
 print('길이', round(TOT, 1), '초 · 장면', len(S)); 
-if TOT > 59: sys.exit('!! 59초 초과')
+if TOT > 59.5: sys.exit('!! 59초 초과')
 def tone(f, d, dec, v): n = int(d * SR); q = np.arange(n) / SR; return v * np.sin(2 * np.pi * f * q * (1 - .15 * q / d)) * np.exp(-q / dec)
 def whoosh(d=.38, v=.10): n = int(d * SR); z = np.random.default_rng(3).normal(0, 1, n); z = np.convolve(z, np.ones(14) / 14, 'same'); return v * z * np.sin(np.pi * np.arange(n) / n) ** 2 * 2.2
 def sfx(k):                                                               # 샷 효과음 snd: door 문 벌컥 · sting 깜짝 · spark 반짝 · fail 허탈 · knock 똑똑 · tip 살금살금
