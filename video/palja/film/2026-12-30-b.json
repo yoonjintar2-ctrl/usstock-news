@@ -1,0 +1,154 @@
+[
+ {
+  "set": "living",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "raccoon",
+    "a": "hello",
+    "x": 0
+   }
+  ],
+  "dur": 5.4
+ },
+ {
+  "set": "living",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "text",
+    "x": 0
+   }
+  ],
+  "zoom": 0.88,
+  "dur": 3.43
+ },
+ {
+  "set": "living",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "raccoon",
+    "a": "whisper",
+    "x": 0
+   }
+  ],
+  "dur": 3.93
+ },
+ {
+  "set": "living",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "look",
+    "x": -0.3,
+    "turn": 20
+   },
+   {
+    "c": "fox",
+    "a": "whisper",
+    "x": 0.275,
+    "turn": -18,
+    "y": -0.05
+   }
+  ],
+  "cx": 0.02,
+  "dur": 4.32
+ },
+ {
+  "set": "living",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "fox",
+    "a": "whisper",
+    "x": 0
+   }
+  ],
+  "dur": 3.11
+ },
+ {
+  "set": "living",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "cheeks",
+    "x": 0
+   }
+  ],
+  "zoom": 0.88,
+  "dur": 4.7
+ },
+ {
+  "set": "living",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "raccoon",
+    "a": "happy",
+    "x": 0
+   }
+  ],
+  "dur": 4.63
+ },
+ {
+  "set": "living",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "raccoon",
+    "a": "wink",
+    "x": 0
+   }
+  ],
+  "dur": 3.1
+ },
+ {
+  "set": "living",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "bear",
+    "a": "walk",
+    "x": 0
+   }
+  ],
+  "dur": 4.08
+ },
+ {
+  "set": "living",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "bear",
+    "a": "talk",
+    "x": 0
+   }
+  ],
+  "dur": 3.63
+ },
+ {
+  "set": "living",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "hello",
+    "x": -0.3,
+    "turn": 20
+   },
+   {
+    "c": "fox",
+    "a": "hello",
+    "x": 0.275,
+    "turn": -18,
+    "y": -0.05
+   }
+  ],
+  "cx": 0.02,
+  "dur": 4.75
+ }
+]
