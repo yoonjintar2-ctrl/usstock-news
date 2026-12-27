@@ -59,7 +59,7 @@ def status(H):
     ids = [x['id'] for x in (json.load(open(LOG, encoding='utf-8')) if os.path.exists(LOG) else [])[:10]]
     if not ids: return
     for v in requests.get(API + '/videos', headers=H, params=dict(part='status,processingDetails,statistics', id=','.join(ids)), timeout=30).json().get('items', []):
-        a = v['status']; print('영상', v['id'], a.get('uploadStatus'), a.get('privacyStatus'), a.get('rejectionReason') or a.get('failureReason') or '', v.get('processingDetails', {}).get('processingStatus'), '조회', v.get('statistics', {}).get('viewCount'), '공개예약', a.get('publishAt') or '없음')
+        a = v['status']; print('영상', v['id'], a.get('uploadStatus'), a.get('privacyStatus'), a.get('publishAt') or '예약 없음', a.get('rejectionReason') or a.get('failureReason') or '', v.get('processingDetails', {}).get('processingStatus'), '조회', v.get('statistics', {}).get('viewCount'), '공개예약', a.get('publishAt') or '없음')
 
 def stats(H):                                               # 유입 경로·시청 지속(집계는 이틀쯤 늦다)
     A = 'https://youtubeanalytics.googleapis.com/v2/reports'; b = dict(ids='channel==MINE', startDate='2026-12-20', endDate=time.strftime('%F'))
