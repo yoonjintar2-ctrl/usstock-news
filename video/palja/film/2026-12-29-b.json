@@ -1,0 +1,99 @@
+[
+ {
+  "set": "room",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "whisper",
+    "x": 0,
+    "wear": "pajama",
+    "y": -0.47
+   }
+  ],
+  "zoom": 0.88,
+  "dur": 2.41
+ },
+ {
+  "set": "room",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "bear",
+    "a": "doze",
+    "x": 0,
+    "wear": "pajama",
+    "y": -0.42
+   }
+  ],
+  "dur": 3.62
+ },
+ {
+  "set": "room",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "talk",
+    "x": 0,
+    "wear": "pajama",
+    "y": -0.47
+   }
+  ],
+  "zoom": 0.88,
+  "dur": 4.54
+ },
+ {
+  "cx": -0.04,
+  "set": "room",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "bear",
+    "a": "gasp",
+    "x": -0.33,
+    "wear": "pajama",
+    "y": -0.42,
+    "turn": 22
+   },
+   {
+    "c": "rabbit",
+    "a": "look",
+    "x": 0.38,
+    "wear": "pajama",
+    "y": -0.47,
+    "turn": -18
+   }
+  ],
+  "dur": 3.74
+ },
+ {
+  "set": "room",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "bear",
+    "a": "nervous",
+    "x": 0,
+    "wear": "pajama",
+    "y": -0.42
+   }
+  ],
+  "dur": 3.12
+ },
+ {
+  "set": "room",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "wink",
+    "x": 0,
+    "wear": "pajama",
+    "y": -0.47
+   }
+  ],
+  "zoom": 0.72,
+  "dur": 4.07
+ }
+]
