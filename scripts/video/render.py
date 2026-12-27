@@ -302,9 +302,15 @@ def main(spec, outdir, dry=False):
             audio.append(a); audio.append(np.zeros(int(GAP * SR), np.float32)); t += dur + GAP
         audio.append(np.zeros(int(SCENE_GAP * SR), np.float32)); t += SCENE_GAP
         scenes.append((s0, t))
-    total = t + 0.8
-    voice_track = np.concatenate(audio + [np.zeros(int(0.8 * SR), np.float32)])
-    _b = bgm(len(voice_track) / SR); _b = np.pad(_b, (0, max(0, len(voice_track) - len(_b))))[:len(voice_track)]
+    # 12/27 발행인 참고 영상 '끝을 정리하지 말고 뚝 끊어라': 마무리(outro) 장면이 없으면 마지막 말 0.35초 뒤 음악째 끊는다
+    hard = V.get('hard_end', not any(sc.get('kind') == 'outro' for sc in V['scenes']))
+    if hard:
+        total = timeline[-1][1] + 0.35
+        voice_track = np.concatenate(audio)[:int(total * SR)]; scenes[-1] = (scenes[-1][0], total)
+    else:
+        total = t + 0.8
+        voice_track = np.concatenate(audio + [np.zeros(int(0.8 * SR), np.float32)])
+    _b = bgm(len(voice_track) / SR + (3 if hard else 0)); _b = np.pad(_b, (0, max(0, len(voice_track) - len(_b))))[:len(voice_track)]
     mix = voice_track * 0.95 + _b * (0.6 if not dry else 1)
     mix = np.clip(mix, -1, 1)
     wav_p = os.path.join(tmp, 'mix.wav')
