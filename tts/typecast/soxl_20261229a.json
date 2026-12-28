@@ -1,0 +1,56 @@
+{
+ "name": "soxl_20261229a",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "구십구만 칠천 원. 꿀꿀개미의 백만 원, 삼일차 성적은 마이너스 영 점 삼 퍼센트예요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "간밤엔 아마존이 마이너스 영 점 일 퍼센트, 메타가 마이너스 일 점 일 퍼센트였어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "오픈에이아이 성장이 주춤하다는 보도에, 메타도 기술주와 함께 밀렸어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "꿀꿀개미는 나스닥을 전부 팔고, 에스앤피 오백을 이십오 퍼센트 샀어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "대통령이 반도체 규제에 서명한다길래 피했는데, 서명은 안 하겠대요. 피한 반도체는 올랐고요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_0_c1",
+   "text": "더 아픈 건요. 잃은 이천구백 원 중에 이천 원이, 사고판 비용이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}

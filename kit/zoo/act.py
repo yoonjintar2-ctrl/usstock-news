@@ -9,8 +9,21 @@ def blink(T,*at):
     return v
 def L(a,b,k): return tuple(np.array(a,float)+(np.array(b,float)-np.array(a,float))*k)
 RH,LH=(-1.22,-.42,-2.42),(1.22,-.42,-2.42)
+def clear_eyes(k):
+    """발행인 지시(12/29): 웃을 때 게슴츠레한 반눈 금지. 또렷이 뜨거나, 완전히 감은 눈웃음이거나 둘 중 하나."""
+    sm=k.get('smile',.75);w=e(.30,.50,sm)
+    if w<=0: return k
+    two=lambda x:tuple(x) if isinstance(x,(tuple,list)) else (x,x)
+    lu,ll,cu=two(k.get('lu',-.30)),two(k.get('ll',-.55)),two(k.get('cu',0));U,L,C=[],[],[]
+    for u,l,c in zip(lu,ll,cu):
+        z=e(.74,.92,max(0,u+.30)/1.3+max(0,l+.55)/1.75)
+        ou=u if u<-.30 else -.30-.25*min(1,(u+.30)/.3);ol=l if l<-.55 else -.55+(l+.55)*.22
+        u2,l2,c2=ou+(1.12-ou)*z,ol+(1.20-ol)*z,c*.5+(.95-c*.5)*z
+        U.append(u+(u2-u)*w);L.append(l+(l2-l)*w);C.append(c+(c2-c)*w)
+    t=k.get('tilt',0);k['tilt']=tuple(x*(1-.72*w) if x>0 else x for x in two(t))      # 웃는데 눈꺼풀 바깥이 처지면 졸려 보인다
+    k.update(lu=tuple(U),ll=tuple(L),cu=tuple(C));return k
 def base(T,**k):
-    b=blink(T,*k.pop('bl',(.9,)));lu=k.pop('lu',-.30);lu=lu if isinstance(lu,tuple) else (lu,lu);d=dict(hz=0,breath=S(T*2.4),sq=.006*S(T*2.4),ear=.06*S(T*1.7),tail=.5*S(T*2.0),yaw=.03*S(T*1.1),pitch=.02*S(T*1.6),lu=tuple(x+(1.0-x)*b for x in lu));d.update(k);return d
+    k=clear_eyes(k);b=blink(T,*k.pop('bl',(.9,)));lu=k.pop('lu',-.30);lu=lu if isinstance(lu,tuple) else (lu,lu);d=dict(hz=0,breath=S(T*2.4),sq=.006*S(T*2.4),ear=.06*S(T*1.7),tail=.5*S(T*2.0),yaw=.03*S(T*1.1),pitch=.02*S(T*1.6),lu=tuple(x+(1.0-x)*b for x in lu));d.update(k);return d
 
 _M=(.9,.35,1.,.5,.15,.8,.6,1.,.3,.7,.1,.95,.45,.8,.2)
 def talk_(T,r=6.2):                                       # 말하는 입: 음절마다 다르게 벌어지고 중간에 잠깐 다문다
@@ -76,7 +89,7 @@ def wavno(T,D):
 def clap(T,D):
     a=io(D)(T);b=(.5+.5*S(T*19))*a;return dict(z=.03*b,sq=.015*b,roll=.06*S(T*4.7)*a,pitch=-.05*a,jaw=.05+.30*a,smile=.75+.4*a,brow=(.6*a,)*2,lu=-.30+.95*a,ll=(-.55+1.2*a,)*2,cu=(.85*a,)*2,puff=.2*a,ear=.1*b,tail=1.1*S(T*6),hands=hands(a,(-.17-.42*b,-1.48,-1.72),(.17+.42*b,-1.48,-1.72)),hrot=((0,-.6*a,.9*a),(0,.6*a,-.9*a)))
 def cheer(T,D):
-    a=back(.16,.50,T,1.6)*(1-e(D-.4,D-.1,T));n=e(0,.14,T)*(1-e(.16,.26,T));b=abs(S(T*7.5))*a;return dict(z=.28*b,sq=-.10*n+.05*a-.05*(1-b)*a,pitch=-.14*a,jaw=.05+.70*a,smile=.75+.45*a,brow=(1.0*a,)*2,lu=-.30+.8*a*b,ll=(-.55+.9*a*b,)*2,cu=(.7*a*b,)*2,ear=.25*b,tail=1.2*S(T*7),leg=((.12*b,0),(-.12*b,0)),hands=hands(a,(-1.62,-.62,-.12+.12*b),(1.62,-.62,-.12+.12*b)),hrot=((.0,.0,0),(0,0,0)))
+    a=back(.16,.50,T,1.6)*(1-e(D-.4,D-.1,T));n=e(0,.14,T)*(1-e(.16,.26,T));b=abs(S(T*7.5))*a;return dict(z=.28*b,sq=-.10*n+.05*a-.05*(1-b)*a,pitch=-.14*a,jaw=.05+.70*a,smile=.75+.45*a,brow=(1.0*a,)*2,lu=-.30+1.42*a,ll=(-.55+1.75*a,)*2,cu=(.95*a,)*2,ear=.25*b,tail=1.2*S(T*7),leg=((.12*b,0),(-.12*b,0)),hands=hands(a,(-1.62,-.62,-.12+.12*b),(1.62,-.62,-.12+.12*b)),hrot=((.0,.0,0),(0,0,0)))
 def hello(T,D):
     a=io(D)(T);b=S(T*12)*a;return dict(roll=.11*a+.03*b,yaw=.05*a,pitch=-.03*a,z=.02*abs(b),jaw=.05+a*(.12+.34*talk_(T)),smile=.75+.35*a,brow=(.6*a,)*2,lu=-.30+.1*a,cu=(.2*a,)*2,ear=.12*b,tail=1.0*S(T*5),hands=hands(a,(-1.55+.20*b,-1.12,-.72),None),hrot=((0,-.35*b,0),(0,0,0)),curl=(0,.25))
 def walk(T,D):

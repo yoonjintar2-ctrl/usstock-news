@@ -5,15 +5,15 @@ from scipy.spatial import cKDTree
 from scipy.interpolate import CubicSpline
 from scipy.ndimage import gaussian_filter1d
 BKC=np.array([.0115,.0155,.028]);WHC=np.array([.90,.79,.62]);BLU=np.array([.0055,.0145,.029])
-WG=BKC*1.15;VEST=True                                # 어깨 깃 색(예전엔 흰색) · 조끼 입음
+APRON=False;WG=BKC*1.15;VEST=True                                # 어깨 깃 색(예전엔 흰색) · 조끼 입음
 FT=5.20;BASE=-.46                                   # 발바닥 깊이 · 기본 몸 방향(기준 그림처럼 비스듬히)
-EY=(.49,-.76,.315);ER=.250;EROT=.42;NK=np.array([0,.05,-1.0]);PV=np.array([0,-.82,-.10])
+EY=(.53,-.755,.235);ER=.250;EROT=.42;NK=np.array([0,.05,-1.0]);PV=np.array([0,-.82,-.10])
 def G(P,c,r): return np.exp(-(((P-np.array(c))/np.array(r))**2).sum(1))
 # ---------- 몸 전체 조각 (머리 원점 = 세계 0)
 def core(P):
     Q=np.c_[np.abs(P[:,0]),P[:,1:]]
-    d=smin(ell(Q,(0,.02,.18),(.99,.95,1.10)),ell(Q,(0,-.0,-.38),(1.05,.97,.80)),.30)
-    d=smin(d,ell(Q,(0,.05,-1.25),(1.04,.98,.95)),.35);d=smin(d,ell(Q,(0,.04,-2.72),(1.30,1.22,1.36)),.50);d=smin(d,ell(Q,(0,.02,-3.10),(1.10,1.08,1.12)),.25)
+    d=smin(ell(Q,(0,.04,.10),(1.15,.95,1.00)),ell(Q,(0,-.0,-.36),(1.15,.95,.72)),.30)
+    d=smin(d,ell(Q,(0,.05,-1.25),(1.10,1.00,.92)),.40);d=smin(d,ell(Q,(0,.04,-2.78),(1.36,1.24,1.30)),.45);d=smin(d,ell(Q,(0,.02,-3.10),(1.10,1.08,1.12)),.25)
     d=smin(d,ell(Q,(.40,.04,-4.02),(.17,.20,.20)),.16);d=smin(d,ell(Q,(0,.85,-3.05),(.55,.50,.55)),.35);return d
 def cav(P): return ell(P,(0,-.86,-.10),(.29,.34,.12))
 def skinsdf(P):
@@ -74,7 +74,7 @@ class Char:
         s.root=empty('root');s.neck=empty('neck',tuple(NK),s.root);s.hd=empty('head',tuple(-NK),s.neck);s.q=q;s.def_=[]
         v,f=mesh_sdf(skinsdf,(-1.5,-1.45,-4.45),(1.5,1.6,1.3),.040 if q>.5 else .05);s.hv=v;s.w=hw(v)
         inn=np.exp(-np.clip(cav(v),0,1)/.02)*(v[:,1]<-.45);col=furcol(v)*.6;col=col+(np.array([.13,.014,.016])-col)*np.clip(inn*1.3,0,1)[:,None];s.body_=add_mesh('body',v,f,mat('피부',rough=.75,attr='Col',spec=.15),col=col,parent=s.root)
-        s.vest(q)
+        s.vest(q);APRON and s.apron()
         def ms(P):
             Q=np.c_[np.abs(P[:,0]),P[:,1:]];a=np.arctan2(P[:,0],-(P[:,1]-.1));e=s.edge(a,P[:,2]) if VEST else -np.ones(len(P));bk=((P[:,1]+.70)>0)|(((P[:,0]/.45)**2+((P[:,2]+.06)/np.where(P[:,2]>-.06,.27,.20))**2)>1)
             return (cav(P)>.03)*(ell(Q,(EY[0]+.03,EY[1]-.05,EY[2]),(.255,)*3)>.012)*bk*(1-ss(.05,.12,e))*(1+.9*ss(-.4,-.8,P[:,1])*ss(-.8,-.5,P[:,2]))
@@ -107,6 +107,16 @@ class Char:
         bm=mat('단추',(.66,.17,.21),.28,coat=.6,sss=.1)
         bv,bf=mesh_sdf(lambda P:smax(ell(P,(0,0,0),(.082,.040,.082)),-ell(P,(0,-.060,0),(.052,.032,.052)),.012),(-.1,-.06,-.1),(.1,.06,.1),.0075)
         for z in (-1.84,-2.34,-2.84): a_=np.array([.105]);r_=float(s.rv(np.c_[a_,[z]])[0])+.055;c_,n_=math.cos(.105),math.sin(.105);p=np.c_[bv[:,0]*c_-bv[:,1]*n_,bv[:,0]*n_+bv[:,1]*c_,bv[:,2]]+s.vp(a_,np.array([z]),np.array([r_]));s.reg(add_mesh('btn',p,bf,bm,parent=s.root),p)
+    def apron(s):
+        """앞치마: 가슴받이+치마 한 장, 끈, 주머니"""
+        import wardrobe;m=wardrobe.cloth('까치앞치마',(.74,.60,.40));t=wardrobe.cloth('까치앞치마끈',(.50,.10,.08));na,nz=170,130;A=np.linspace(-1.5,1.5,na);Z=np.linspace(-3.92,-1.72,nz);aa,zz=[k.ravel() for k in np.meshgrid(A,Z,indexing='ij')];wz=-2.42
+        w=np.where(zz<wz,1.42-.55*ss(-3.35,-3.92,zz)**2,.44+.98*ss(wz+.16,wz-.0,zz)**3);u=np.clip(aa/1.5,-1,1);a2=u*w;rr=lambda a,z,o=0.:s.vr(a,z,.125-.055*ss(1.5,1.9,np.abs(a))+o)+.030*np.sin(a*10+1)*ss(wz,-3.8,z)
+        for nm_,o,mm in (('apron',0.,m),('apronin',-.022,m)):
+            v=s.vp(a2,zz,rr(a2,zz,o));i=np.arange((na-1)*nz).reshape(na-1,nz)[:,:-1].ravel();f=np.c_[i,i+nz,i+nz+1,i+1];ob=add_mesh(nm_,v,f if o==0 else f[:,::-1],mm,parent=s.root);at=ob.data.attributes.new('rp','FLOAT_VECTOR','POINT');at.data.foreach_set('vector',v.astype('f').ravel());e_=ob.data.attributes.new('ed','FLOAT','POINT');e_.data.foreach_set('value',np.minimum.reduce([w-np.abs(a2),zz-Z[0]]).astype('f')-.05);s.reg(ob,v)
+        def pipe(a,z,rad,out=.012): p=s.vp(a,z,rr(a,z,out));v,f=tube(p,np.full(len(p),rad),10);ob=add_mesh('apipe',v,f,t,parent=s.root);at=ob.data.attributes.new('ed','FLOAT','POINT');at.data.foreach_set('value',np.full(len(v),9.,'f'));s.reg(ob,v)
+        g=v.reshape(na,nz,3);G2=a2.reshape(na,nz);k=np.r_[[G2[0,j] for j in range(nz)][::-1],G2[1:-1,0],[G2[-1,j] for j in range(nz)]];kz=np.r_[Z[::-1],np.full(na-2,Z[0]),Z];pipe(k,kz,.030);a=np.linspace(-np.pi,np.pi,120);pipe(a,0*a+wz,.042,.02);a=np.linspace(-.44,.44,30);pipe(a,0*a+Z[-1],.030)
+        for sd in (-1,1): u=np.linspace(0,1,70);pipe(sd*(.40+(np.pi-.40)*u**1.25),Z[-1]+.92*np.sin(np.clip(u*1.9,0,np.pi/2)),.032,-.02)
+        a=np.linspace(-.36,.36,40);x=np.r_[np.full(16,-.36),a,np.full(16,.36)];z=np.r_[np.linspace(-2.72,-3.20,16),np.full(40,-3.22)+.0*a,np.linspace(-3.20,-2.72,16)];pipe(x,z,.014,.010);pipe(a,0*a-2.72,.026,.012)
     def reg(s,o,v): s.def_.append((o,v,hw(v)*.42))
     def flowers(s,D):
         W,H=4096,1536;im=np.empty((H,W,3),'f');im[:]=(.74,.335,.345);r=np.random.default_rng(5);px=W/(2*np.pi*1.2);yy,xx=np.mgrid[0:H,0:W].astype('f');S_=(xx/W-.5)*2*np.pi*1.2;Z=yy/H*3.2-3.45
@@ -132,9 +142,9 @@ class Char:
         I=bpy.data.images.new('꽃',W,H,float_buffer=True);I.colorspace_settings.name='Non-Color';I.pixels.foreach_set(np.concatenate([np.clip(im,0,1),np.ones((H,W,1),'f')],-1).astype('f').ravel());I.pack();return I
     # ---------- 부리
     def beak(s):
-        ns,na=46,30;l=np.linspace(0,1,ns)**.9;ph=np.linspace(0,np.pi,na);y0=-.68
+        ns,na=46,30;l=np.linspace(0,1,ns)**.9;ph=np.linspace(0,np.pi,na);y0=-.72
         def half(up):
-            Le=1.16 if up else 1.02;y=y0-Le*l;w=(.52 if up else .497)*np.clip(1-l**1.15,0,1)**.95*(1-.10*np.sin(np.pi*l));h=(.42 if up else .30)*np.clip(1-l**1.12,0,1)**(.92 if up else .85)*(1-.10*np.sin(np.pi*l));ed=-.10+.035*np.sin(np.pi*l)-.19*l**2.2 if up else -.10+.035*np.sin(np.pi*l)-.155*l**2.2;sg=1 if up else -1
+            Le=.88 if up else .76;y=y0-Le*l;w=(.53 if up else .505)*np.clip(1-l**1.15,0,1)**.95*(1-.10*np.sin(np.pi*l));h=(.37 if up else .26)*np.clip(1-l**1.12,0,1)**(.92 if up else .85)*(1-.10*np.sin(np.pi*l));ed=-.10+.035*np.sin(np.pi*l)-.19*l**2.2 if up else -.10+.035*np.sin(np.pi*l)-.155*l**2.2;sg=1 if up else -1
             cph,sph=np.cos(ph),np.sin(ph);O=np.stack([w[:,None]*np.sign(cph)*np.abs(cph)**.88,y[:,None]*np.ones(na),ed[:,None]+sg*h[:,None]*sph**(1.12 if up else 1.)],-1)
             if up: O[...,2]-=.0
             I=np.stack([.90*w[:,None]*cph,(y0-Le*.975*l)[:,None]*np.ones(na),ed[:,None]+sg*(.006+.50*h[:,None]*sph)],-1);v=np.r_[O.reshape(-1,3),I.reshape(-1,3)];n=ns*na;f=[]
@@ -153,7 +163,7 @@ class Char:
     def eyes_(s,q):
         s.eyes=[];lidm=mat('눈꺼풀',rough=.5,attr='Col',sheen=.3,bump=[('noise',45,.3,.012)]);lc=eyekit.edge_color(40,14,(.030,.034,.062),(.006,.006,.009),(.09,.03,.035))
         for sd in (-1,1):
-            e=empty('eye',(sd*EY[0],EY[1],EY[2]),s.hd);e.rotation_euler=(0,0,sd*EROT);gz=empty('gaze',(0,0,0),e);ir=eyekit.Eye(gz,e,sd,ER,.56,.56,((.020,.009,.004),(.150,.066,.022),(.012,.007,.005)),(.84,.82,.79),(.13,.075,.080))
+            e=empty('eye',(sd*EY[0],EY[1],EY[2]),s.hd);e.rotation_euler=(0,0,sd*EROT);gz=empty('gaze',(0,0,0),e);ir=eyekit.Eye(gz,e,sd,ER,.74,.66,((.020,.009,.004),(.150,.066,.022),(.012,.007,.005)),(.84,.82,.79),(.13,.075,.080))
             up=s.lid(1);lo=s.lid(-1);lu=add_mesh('lidU',up[0],up[1],lidm,col=lc,parent=e);ll=add_mesh('lidL',lo[0],lo[1],lidm,col=lc,parent=e);s.eyes.append((e,gz,ir,lu,ll,sd,s.lidfur(e,sd,q)))
     def iris(s,m):
         n=m.node_tree;b=n.nodes['Principled BSDF'];b.inputs['Roughness'].default_value=.08;b.inputs['Coat Weight'].default_value=1;b.inputs['Coat Roughness'].default_value=.02
@@ -321,7 +331,7 @@ class Char:
         s.jaw.rotation_euler=(la,0,0)
         bpy.context.view_layer.update()
         for i,(e,gz,ir,lu,ll,sd,lf) in enumerate(s.eyes):
-            t=-sd*(q['tilt'][i]+.18);u_=max(q['lu'][i],-.85);l_=q['ll'][i];u_+=.12*(1-float(ss(.0,.7,u_)));l_+=.42*(1-float(ss(-.2,.5,l_)));hp=.42*float(ss(.4,.8,q['cu'][i])*ss(.0,.6,u_));u_+=hp;l_+=hp*.6
+            t=-sd*(q['tilt'][i]+.40);u_=max(q['lu'][i],-.85);l_=q['ll'][i];u_+=.12*(1-float(ss(.0,.7,u_)));l_+=.42*(1-float(ss(-.2,.5,l_)));hp=.42*float(ss(.4,.8,q['cu'][i])*ss(.0,.6,u_));u_+=hp;l_+=hp*.6
             th,ph_=eyekit.aim(e,s.hd,np.array([0,EY[1],EY[2]]),q['gx']+.17,q['gz'],q.get('look'),q.get('lookw',1.),(.70,.55));u_=eyekit.follow(u_,ph_);up=s.lidv(1,u_,q['cu'][i],t);lo=s.lidv(-1,l_,q['cu'][i]*.75,0);setv(lu,up);setv(ll,lo);ir.pose(max(.70,q['pup']),th,ph_,up,lo,s._l);s.lidfurpose(lf[0],u_,q['cu'][i],t);s.lidfurpose(lf[1],l_,q['cu'][i]*.75,0)
         for e,yw,ph,lf in s.cr: e.rotation_euler=(.05+lf-q['ear']*.55+.05*math.sin(T*5+ph),0,-yw)
         bpy.context.view_layer.update();W=lambda o:np.array(o.matrix_world);M=W(s.root);A=dict(T=T,dt=dt,wind=q['wind'])

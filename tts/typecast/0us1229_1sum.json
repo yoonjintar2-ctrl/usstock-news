@@ -1,0 +1,70 @@
+{
+ "name": "0us1229_1sum",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_00_c1",
+   "text": "칩 규제가 법이 되는 날, 샌디스크는 오 퍼센트 빠졌다가 플러스로 끝났어요. 십이월 이십구일 화요일, 출근길 미장입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_00_c1",
+   "text": "트럼프 대통령은 에이아이 칩의 중국 판매를 막는 법안에, 서명은 않고 법이 되게 두겠다고 했어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_01_c1",
+   "text": "장 초반엔 반도체가 빠졌지만, 반도체 지수는 영 점 팔 퍼센트 오르며 끝났어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_00_c1",
+   "text": "미국이 쿠바를 공습했다는 소식도 나왔어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_01_c1",
+   "text": "그래도 에스앤피는 영 점 일육 퍼센트 내리는 데 그쳤고, 유가는 오히려 영 점 구 퍼센트 내렸어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_00_c1",
+   "text": "목요일 새벽 네 시엔 연준 회의록이 나오고, 금요일 새해 첫날은 휴장이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_00_c1",
+   "text": "다만 마이크론은 일 점 팔 퍼센트 내렸고, 엔비디아 블랙웰은 일월 일일부터 중국 판매가 막힌다는 보도예요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_01_c1",
+   "text": "규제가 법이 된 날, 샌디스크는 바닥에서 육 퍼센트 올랐어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}

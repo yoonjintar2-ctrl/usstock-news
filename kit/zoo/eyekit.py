@@ -70,3 +70,16 @@ def direct(g,cs,q,qd,a,t,k):
     q['look']=tg;q['lookw']=w;b=natural_blink(t,(k+1)*97+cs.index(g)*13);q['lu']=tuple(x+(1-x)*b for x in q['lu'])
     q['ear']=q.get('ear',0)*.4+qd.get('ear',0)*.6+float(np.clip(1.8*(p0-qd.get('pitch',0)),-.28,.28));q['tail']=qd.get('tail',0)
     return q
+
+def smileline(g,q,skip=()):
+    """새 얼굴(cute)을 안 쓰는 종(호랑이·까치): 감고 웃을 때 굵은 ∩ 선을 얹는다"""
+    from zoo import tube,add_mesh,setv,mat,ss
+    if not hasattr(g,'smln'):
+        m=mat('웃는선',(.012,.008,.006),.6,spec=.2);g.smln=[]
+        for x in g.eyes: o=add_mesh('smline',*tube(np.stack([np.linspace(-.1,.1,g._l[0]),0*np.linspace(0,1,g._l[0]),0*np.linspace(0,1,g._l[0])],1),np.full(g._l[0],.001),8),m,parent=x[0]);g.smln.append(o)
+    nu,nv=g._l
+    for i,x in enumerate(g.eyes):
+        lu,cu=(q[k][i] if isinstance(q.get(k),(tuple,list)) else q.get(k,d) for k,d in (('lu',-.3),('cu',0)));z=float(ss(.70,1.,lu)*ss(.45,.85,cu));o=g.smln[i];o.hide_render=z<.02
+        if z<.02: continue
+        v=np.empty(len(x[3].data.vertices)*3,'f');x[3].data.vertices.foreach_get('co',v);E=v.reshape(2,nu,nv,3)[0][:,-1];R=np.linalg.norm(E,axis=1).max();t=np.linspace(0,1,nu);k=np.clip(np.interp(np.linspace(.07,.93,nu),t,np.arange(nu)),0,nu-1);E=np.stack([np.interp(k,np.arange(nu),E[:,j]) for j in range(3)],1);E=E/np.linalg.norm(E,axis=1)[:,None]*R*1.045
+        setv(o,tube(E,.095*R*z*np.sin(np.linspace(.12,3.02,nu))**.5+.0005,8)[0])

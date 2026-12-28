@@ -71,23 +71,33 @@ def boolean(ob, cut):
 
 # ---------------------------------------------------------------- 재질
 def _nodes(m): return m.node_tree, m.node_tree.nodes['Principled BSDF']
-def rubber(name, col, rough, bump=0.06, coat=0.0, spec=0.4):
-    m = mat(name, col, rough=rough, coat=coat, spec=spec); nt, b = _nodes(m)
-    tc = nt.nodes.new('ShaderNodeTexCoord')
-    n1 = nt.nodes.new('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = 170; n1.inputs['Detail'].default_value = 2
-    n2 = nt.nodes.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 3.2; n2.inputs['Detail'].default_value = 3
-    for n in (n1, n2): nt.links.new(tc.outputs['Object'], n.inputs['Vector'])
-    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump; bp.inputs['Distance'].default_value = 0.01
-    nt.links.new(n1.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs[0], b.inputs['Normal'])
-    mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = rough - 0.07; mr.inputs['To Max'].default_value = rough + 0.07
-    nt.links.new(n2.outputs['Fac'], mr.inputs['Value']); nt.links.new(mr.outputs[0], b.inputs['Roughness'])
+def rubber(name, col, rough, bump=0.06, coat=0.0, spec=0.4, sheen=0.25, edge=1.5, grain=130, sss=0.0):
+    """소프트터치 고무: 고운 알갱이 결(가까이서 보임) + 손때처럼 고르지 않은 광택 + 닳은 모서리가 살짝 밝음 + 가장자리 보송함(sheen)"""
+    m = mat(name, col, rough=rough, coat=coat, spec=spec); nt, b = _nodes(m); N = nt.nodes.new; K = nt.links.new
+    b.inputs['Sheen Weight'].default_value = sheen; b.inputs['Sheen Roughness'].default_value = .45; b.inputs['Sheen Tint'].default_value = (1, .96, .92, 1)
+    if sss: b.inputs['Subsurface Weight'].default_value = sss; b.inputs['Subsurface Radius'].default_value = (.06, .012, .008); b.inputs['Subsurface Scale'].default_value = .5
+    tc = N('ShaderNodeTexCoord')
+    n1 = N('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = grain; n1.inputs['Detail'].default_value = 3
+    n2 = N('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 2.6; n2.inputs['Detail'].default_value = 5; n2.inputs['Distortion'].default_value = .6
+    n3 = N('ShaderNodeTexVoronoi'); n3.inputs['Scale'].default_value = grain * .42
+    for n in (n1, n2, n3): K(tc.outputs['Object'], n.inputs['Vector'])
+    ad = N('ShaderNodeMath'); ad.operation = 'ADD'; K(n1.outputs['Fac'], ad.inputs[0]); K(n3.outputs['Distance'], ad.inputs[1])
+    bp = N('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump; bp.inputs['Distance'].default_value = 0.012
+    K(ad.outputs[0], bp.inputs['Height']); K(bp.outputs[0], b.inputs['Normal'])
+    mr = N('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = .3; mr.inputs['From Max'].default_value = .7
+    mr.inputs['To Min'].default_value = rough - 0.11; mr.inputs['To Max'].default_value = rough + 0.09
+    K(n2.outputs['Fac'], mr.inputs['Value']); K(mr.outputs[0], b.inputs['Roughness'])
+    if edge > 1:                                              # 볼록한 모서리(포인티니스)만 살짝 밝게
+        g = N('ShaderNodeNewGeometry'); er = N('ShaderNodeMapRange'); er.inputs['From Min'].default_value = .505; er.inputs['From Max'].default_value = .56
+        K(g.outputs['Pointiness'], er.inputs['Value']); mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'
+        mx.inputs['A'].default_value = (*col, 1); mx.inputs['B'].default_value = (*[min(1, c * edge) for c in col], 1); K(er.outputs[0], mx.inputs['Factor']); K(mx.outputs['Result'], b.inputs['Base Color'])
     return m
 def brushed(name):
-    m = mat(name, (0.60, 0.59, 0.57), rough=0.34, metal=1.0); nt, b = _nodes(m); b.inputs['Anisotropic'].default_value = 0.45
+    m = mat(name, (0.66, 0.65, 0.63), rough=0.28, metal=1.0); nt, b = _nodes(m); b.inputs['Anisotropic'].default_value = 0.45
     tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (90, 90, 1.5)
     n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 2; n.inputs['Detail'].default_value = 4
     nt.links.new(tc.outputs['Object'], mp.inputs[0]); nt.links.new(mp.outputs[0], n.inputs['Vector'])
-    mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.27; mr.inputs['To Max'].default_value = 0.44
+    mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.17; mr.inputs['To Max'].default_value = 0.40
     nt.links.new(n.outputs['Fac'], mr.inputs['Value']); nt.links.new(mr.outputs[0], b.inputs['Roughness'])
     return m
 def iris_mat():
@@ -99,8 +109,8 @@ def iris_mat():
     nt.links.new(mr.outputs[0], r.inputs[0]); nt.links.new(r.outputs[0], b.inputs['Base Color'])
     return m
 def materials():
-    return dict(body=rubber('Charcoal', (0.0165, 0.0165, 0.0185), 0.47, 0.07, spec=.42), glove=rubber('Glove', (0.0165, 0.0165, 0.0185), 0.50, 0.05, spec=.42),
-        red=rubber('RedPlastic', (0.46, 0.006, 0.005), 0.42, 0.03, coat=0.06, spec=.35), metal=brushed('Silver'),
+    return dict(body=rubber('Charcoal', (0.0150, 0.0152, 0.0172), 0.44, 0.035, spec=.42, sheen=.12, edge=2.2, grain=210), glove=rubber('Glove', (0.0170, 0.0168, 0.0178), 0.60, 0.10, spec=.32, sheen=.40, edge=1.0, grain=150),
+        red=rubber('RedPlastic', (0.40, 0.004, 0.004), 0.36, 0.05, coat=0.10, spec=.40, sheen=.08, edge=1.25, sss=.12), metal=brushed('Silver'),
         gold=mat('Gold', (0.9, 0.62, 0.28), rough=0.3, metal=1.0), hole=mat('Hole', (0.008, 0.008, 0.009), rough=0.8),
         white=mat('EyeWhite', (0.70, 0.685, 0.65), rough=0.62), iris=iris_mat(), iris_ring=mat('IrisRing', (0.010, 0.007, 0.006), rough=0.5),
         pupil=mat('Pupil', (0.005, 0.004, 0.004), rough=0.5), hi=mat('Highlight', (0.85, 0.82, 0.78), rough=0.7, emit=(0.6, 0.58, 0.55)),
@@ -117,6 +127,11 @@ SHAPE = {
  'fist':  (1.0, 1.0, 1.0, .95, .00,  .35, -1, 0,   0, 0, 0, 0),
  'point': (.00, 1.0, 1.0, .95, .00,  .20, -1, 0,   0, 0, 0, 0),
  'shh':   (.00, 1.0, 1.0, .95, .00,  .3, 1, 0,     .05, -.25, 1, 1.0),
+ 'vee':   (.00, .00, 1.0, .95, .90,  .10, -1, 0,   0, 0, 0, 0),
+ 'grip':  (.72, .74, .78, .60, .00,  .60, -.8, 0,  0, 0, 0, 0),
+ 'fwd':   (.00, 1.0, 1.0, .20, .00,  1, 0, 0,      .10, -1, .10, 1.0),      # 앞으로 가리킴(손가락 총)
+ 'stop':  (.00, .00, .02, .05, .55,  0, -1, 0,     0, 0, 1, .85),           # 손바닥을 앞으로, 손끝 위
+ 'down':  (.10, .12, .16, .15, .35,  0, 0, -1,     .55, -.8, 0, .7),        # 손바닥 아래로
  'thumb': (1.0, 1.0, 1.0, -.35, .0,  1, 0, 0,      .30, -1, .05, 1.0),
  'in':    (.10, .10, .12, .15, .30,  1, .15, 0,    0, 0, 0, 0),
  'back':  (.18, .20, .24, .25, .45,  .1, 1, 0,     0, 0, 0, 0),
@@ -157,16 +172,43 @@ def _arm(nm, sx, off):
     R = Matrix((x, y, z)).transposed().to_quaternion()
     tw = off[3] if len(off) > 3 else 0.0
     hd.rotation_mode = 'QUATERNION'; hd.rotation_quaternion = R @ Euler((0, 0, math.radians(sx * tw * .25))).to_quaternion()
-    W = H + z * .115; dist = (W - S).length
-    mid = (S + W) / 2 + Vector((sx * max(.015, .10 - .10 * dist), 0.03, -.05 * min(1, max(0, off[2] * 2)))) + z * .05
+    up = min(1, max(0, off[2] / .8)); S = S + Vector((-sx * .02 * up, 0, .055 * up))                 # 어깨 들림
+    W = H + z * .115; dist = (W - S).length; slack = math.sqrt(max(0, .35 ** 2 - (dist / 2) ** 2))      # 팔 길이가 일정한 것처럼 접힘
+    pole = Vector((sx * (.75 - .25 * up), .55 - .2 * up, -.45 - .3 * up)).normalized()                     # 팔꿈치는 바깥·뒤·아래로
+    ax = (W - S).normalized(); pole = (pole - ax * pole.dot(ax)); pole = pole.normalized() if pole.length > .05 else Vector((sx, 0, 0))
+    mid = (S + W) / 2 + pole * (.55 * slack) + z * .03
     pts = [S + Vector((-sx * .05, 0, 0.0)), S + Vector((sx * .040, 0, -.045 + .09 * min(1, max(0, off[2])))), mid, W + z * .055, W - z * .03]
     for q, c in zip(P[f'arm_{nm}'].data.splines[0].points, pts): q.co = (*c, 1)
     set_hand(nm, sx, v)
 B._arm = _arm
 
-def pose(hand_l=None, hand_r=None, **k):
+def _leg(nm, sx, M4, off, hop):
+    """발은 바닥에, 골반 위치(M4)에서 발목까지 다리를 잇고 가까워지면 무릎이 앞으로 굽는다. off = (바깥, 앞(-), 위, 발끝 들기°)"""
+    ft = P[f'foot_{nm}']; A = Vector((sx * (HIP_X + .035 + off[0]), -.02 + off[1], -1.166 + off[2] + hop + (.235 * math.sin(math.radians(-off[3])) if off[3] < 0 else 0))); ft.location = A      # 까치발: 발끝은 바닥에 두고 뒤꿈치가 올라간다
+    ft.rotation_euler = (math.radians(-off[3]), 0, math.radians(sx * 7 + (off[4] if len(off) > 4 else 0)))
+    an = A + ft.rotation_euler.to_matrix() @ Vector((-sx * .012, -.012, .125)); hp = M4 @ Vector((sx * HIP_X, -.03, -.62))
+    d = (hp - an).length; bend = max(0, .435 - d); kn = (hp + an) / 2 + Vector((sx * (.012 + .35 * bend), -.02 - 1.25 * bend, .0))
+    for q, c in zip(P[f'leg_{nm}'].data.splines[0].points, (hp + (hp - an).normalized() * .06, hp * .72 + kn * .28, kn, an)): q.co = (*c, 1)
+
+P_LIGHT = {}
+PIV = Vector((0, 0, -.72))                                   # 몸은 골반(아래쪽)을 축으로 기울어진다
+def pose(hand_l=None, hand_r=None, sway=0.0, sink=0.0, twist=0.0, spin=0.0, foot_l=(0, 0, 0, 0), foot_r=(0, 0, 0, 0), round=0.0, wide=0.0, foothop=None, **k):
+    """추가(12/29): sway 골반 좌우 · sink 무릎 굽혀 앉기 · twist 몸 비틀기° · spin 제자리 회전° · foot_* 발 · round 오므린 입(ㅗㅜ) · wide 옆으로 벌린 입(ㅣㅡ)"""
     _hand['L'] = tuple(hand_l) if hand_l is not None else SHAPE['relax']; _hand['R'] = tuple(hand_r) if hand_r is not None else SHAPE['relax']
-    B.pose(**k)
+    lean, nod, yaw, bob, hop = (k.get(n, 0.0) for n in ('lean', 'nod', 'yaw', 'bob', 'hop'))
+    B.pose(**{**k, 'lean': 0, 'nod': 0, 'yaw': 0, 'bob': 0, 'hop': 0})
+    hip, body = P['hip'], P['body']; e1 = Euler((math.radians(nod * .35), math.radians(lean * .55), math.radians((yaw + twist) * .45))); e2 = Euler((math.radians(nod * .65), math.radians(lean * .65), math.radians((yaw + twist) * .55)))
+    hip.rotation_euler = e1; hip.location = Vector((sway, 0, hop - sink)) + PIV - e1.to_matrix() @ PIV
+    sq = k.get('squash', 0.0); sc = Vector((1 + sq * .5, 1 + sq * .5, 1 - sq)); body.rotation_euler = e2
+    body.location = Vector((0, 0, max(-.03, min(.03, bob)))) + PIV - e2.to_matrix() @ Vector((PIV.x * sc.x, PIV.y * sc.y, PIV.z * sc.z))
+    P['root'].rotation_euler = (0, 0, math.radians(spin))
+    side = min(1.0, abs(math.sin(math.radians(spin + (yaw + twist) * .8))) / .75) if abs(spin) % 360 > 1 or abs(yaw + twist) > 14 else 0.0      # 몸을 돌리면 옆 조명이 앞면에 그대로 비쳐 하얗게 번쩍임 → 그만큼 줄인다
+    for n in ('stripL', 'stripR'):
+        L = bpy.data.objects.get(n)
+        if L: L.data.energy = P_LIGHT.setdefault(n, L.data.energy) * (1 - .90 * side)
+    M4 = Matrix.LocRotScale(hip.location, e1, None) @ Matrix.LocRotScale(body.location, e2, sc); fh = hop if foothop is None else foothop
+    _leg('L', -1, M4, foot_l, fh); _leg('R', 1, M4, foot_r, fh)
+    P['mouth'].scale = (1 - .42 * round + .16 * wide, 1, 1 + .10 * round - .22 * wide)
     o = k.get('open', 0.0); shut = o < .05
     for n in ('mouth_cav',): P[n].hide_render = shut
     if shut:
@@ -249,13 +291,13 @@ def build():
         c = superq_mesh(f'cuff_{nm}', .088, .088, .033, e1=.55, e2=1.0, nu=20, nv=48); c.location = (0, 0, .105); give(c, M['red']); c.parent = hd; P[f'cuff_{nm}'] = c
     # 다리·신발
     for sx, nm in ((-1, 'L'), (1, 'R')):
-        l = tube_curve(f'leg_{nm}', [(sx * HIP_X, -.03, -.62), (sx * (HIP_X + .008), -.03, -.84), (sx * (HIP_X + .020), -.03, -1.05)], .098, M['glove'], pa=hip); l.data.bevel_resolution = 10
-        for q, r in zip(l.data.splines[0].points, (1.05, .98, 1.0)): q.radius = r
-        x = sx * (HIP_X + .035)
-        sh_ = superq_mesh(f'shoe_{nm}', .148, .205, .125, e1=.80, e2=.85, nu=36, nv=56); sh_.location = (x, -.085, -1.075); give(sh_, M['glove']); sh_.parent = hip; P[f'shoe_{nm}'] = sh_
+        l = tube_curve(f'leg_{nm}', [(sx * HIP_X, -.03, -.62), (sx * (HIP_X + .008), -.03, -.84), (sx * (HIP_X + .020), -.03, -1.05), (sx * (HIP_X + .020), -.03, -1.05)], .098, M['glove'], pa=root); l.data.bevel_resolution = 10
+        for q, r in zip(l.data.splines[0].points, (1.10, 1.02, .98, 1.0)): q.radius = r
+        x = sx * (HIP_X + .035); ft = empty(f'foot_{nm}', (x, -.02, -1.166), root)          # 발뒤꿈치 쪽 바닥이 회전 중심
+        sh_ = superq_mesh(f'shoe_{nm}', .148, .205, .125, e1=.80, e2=.85, nu=36, nv=56); sh_.location = (0, -.065, .091); give(sh_, M['glove']); sh_.parent = ft; P[f'shoe_{nm}'] = sh_
         for v in sh_.data.vertices:                          # 바닥은 평평, 발끝은 도톰
             v.co.z = max(v.co.z, -.058); v.co.z *= 1 - .18 * max(0, v.co.y / .205)
-        so = superq_mesh(f'sole_{nm}', .160, .217, .030, e1=.45, e2=.85, nu=16, nv=56); so.location = (x, -.085, -1.138); give(so, M['red']); so.parent = hip; P[f'sole_{nm}'] = so
+        so = superq_mesh(f'sole_{nm}', .160, .217, .030, e1=.45, e2=.85, nu=16, nv=56); so.location = (0, -.065, .028); give(so, M['red']); so.parent = ft; P[f'sole_{nm}'] = so
     root.location = (0, 0, 1.16); studio(); pose(); return P
 
 # ---------------------------------------------------------------- 조명: 흰 스튜디오(점심 3D A안 배경과 같은 결)
@@ -267,11 +309,12 @@ def studio(gain=None):
     def area(n, loc, e, sx, sy, col, tgt=(0, 0, 1.2)):
         d = bpy.data.lights.new(n, 'AREA'); d.shape = 'RECTANGLE'; d.size = sx; d.size_y = sy; d.energy = e * g; d.color = col
         o = bpy.data.objects.new(n, d); bpy.context.scene.collection.objects.link(o); o.location = loc; o.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
-    area('key', (-3.0, -4.0, 4.6), 620, 3.2, 3.2, (1, .97, .93)); area('fill', (3.8, -3.4, 1.8), 130, 3.5, 3.5, (.90, .95, 1))
-    area('stripL', (-3.0, 1.3, 1.9), 210, .9, 3.6, (1, .98, .95)); area('stripR', (3.0, 1.5, 2.0), 300, .9, 3.6, (1, .95, .88)); area('top', (0, .8, 5.2), 170, 2.6, 1.6, (1, 1, 1))
+    area('key', (-3.0, -4.0, 4.6), 700, 2.4, 2.4, (1, .97, .93)); area('fill', (3.8, -3.4, 1.8), 85, 3.5, 3.5, (.90, .95, 1))
+    area('stripL', (-3.0, 1.3, 1.9), 270, .8, 3.6, (1, .98, .95)); area('stripR', (3.0, 1.5, 2.0), 400, .8, 3.6, (1, .95, .88)); area('top', (0, .8, 5.2), 170, 2.6, 1.6, (1, 1, 1))
 def setup_render(mode='pip', res=520, samples=40):
     lt = os.environ.pop('LIGHT', None)                       # 옛 조명 프리셋 이름이 와도 v5 조명을 쓴다
     B.setup_render(mode, res, samples)
     if lt: os.environ['LIGHT'] = lt
     sc = bpy.context.scene; sc.view_settings.look = 'AgX - High Contrast'; sc.view_settings.exposure = .25; sc.cycles.max_bounces = 5; sc.cycles.use_adaptive_sampling = True; sc.cycles.denoising_prefilter = 'FAST'; sc.cycles.denoising_quality = 'FAST' if samples <= 12 else 'HIGH'
-    if mode == 'host': bpy.data.objects['cam'].location = (.70, -7.6, 1.9); bpy.data.objects['cam_tgt'].location.z = float(os.environ.get('HOST_TZ', 1.395))
+    if mode == 'host': sc.render.resolution_x = int(res * 4 / 3)          # 정사각 화면: 팔을 벌려도 잘리지 않게(몸 크기는 그대로)
+    if mode == 'host': bpy.data.objects['cam'].location = (.70, -7.6, 1.9); bpy.data.objects['cam_tgt'].location.z = float(os.environ.get('HOST_TZ', 1.375))
