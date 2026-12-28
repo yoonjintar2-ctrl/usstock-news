@@ -13,7 +13,7 @@ def e(a,b,x): t=min(1,max(0,(x-a)/(b-a)));return t*t*(3-2*t)
 SPC=dict(
  bear=dict(om=13,ze=.80,ant=.26,lag=(.05,.07),sway=0.2,per=3.3,kn=.075,br=1.7,bob=.9,bounce=0.),
  turtle=dict(om=11,ze=.95,ant=.16,lag=(.09,.09),sway=0.12,per=4.0,kn=.050,br=1.4,bob=.8,bounce=0.),
- rabbit=dict(om=27,ze=.48,ant=.24,lag=(.02,.04),sway=0.13,per=1.9,kn=.055,br=3.4,bob=1.25,bounce=.030),
+ rabbit=dict(om=24,ze=.55,ant=.24,lag=(.02,.04),sway=0.13,per=1.9,kn=.055,br=3.4,bob=1.25,bounce=.030),
  magpie=dict(om=34,ze=.62,ant=.20,lag=(.0,.03),sway=.12,per=1.7,kn=0.,br=3.0,bob=1.1,bounce=.020,snap=.30),
  tiger=dict(om=16,ze=.68,ant=.24,lag=(.04,.06),sway=0.16,per=3.0,kn=.065,br=1.9,bob=1.,bounce=0.),
  deer=dict(om=21,ze=.62,ant=.20,lag=(.05,.05),sway=0.12,per=2.6,kn=.045,br=2.5,bob=.9,bounce=0.),
@@ -71,7 +71,7 @@ def swing(T,per,seed=0):
     """왼발·오른발에 번갈아 무게(-1~1). 머무는 시간이 조금씩 다르고 옮길 때는 .45 안팎 걸린다"""
     v=0.;t=-per*.35;s_=1. if seed%2 else -1.;i=seed
     while t<T:
-        d=per*(.72+.56*((i*.618+.31)%1));w=.34*per if per<2.5 else .30*per;a=.55+.45*((i*.414+.2)%1);v+=(s_*a-v)*e(t,t+w,T) if T<t+w else (s_*a-v);t+=d;s_=-s_;i+=1
+        d=per*(.72+.56*((i*.618+.31)%1));w=.34*per if per<2.5 else .30*per;a=.55+.45*((i*.414+.2)%1);w*=1.35 if per>2.8 else 1.;v+=(s_*a-v)*e(t,t+w,T) if T<t+w else (s_*a-v);t+=d;s_=-s_;i+=1
     return v
 def variant(n,T,D):
     """(지금 변주, 이전 변주, 섞임). 첫 변주는 제 길이의 72% 가 지난 뒤"""
@@ -140,7 +140,8 @@ def live(n,f,T,D):
     # 숨·작은 흔들림(서로 나눠떨어지지 않는 느린 물결)
     r=lambda k,f1:S(T*f1+k*1.7+sd)*.6+S(T*f1*.618+k*2.9+sd*.7)*.4
     br=S(T*p['br']);q['breath']=q.get('breath',br)*(1. if 'breath' in q else 1.1);still=0 if mv else 1
-    d['yaw']+=.060*r(1,1.25*p['br']/2)*still;d['pitch']+=(.030*r(2,1.05*p['br']/2)-.014*br)*still;d['roll']+=(.036*r(3,.8*p['br']/2)-.28*px)*still;d['hz']+=.012*br*still;d['sq']+=.006*br*still
+    m_=1.4 if WHO in('bear','turtle') else 1.
+    d['yaw']+=m_*.060*r(1,1.25*p['br']/2)*still;d['pitch']+=(m_*.030*r(2,1.05*p['br']/2)-.014*br)*still;d['roll']+=(m_*.036*r(3,.8*p['br']/2)-.28*px)*still;d['hz']+=.012*br*still;d['sq']+=.006*br*still
     hr+=np.array([.02*r(4,1.1)-.10*px,.02*r(5,.9),.022*br])*still;hl+=np.array([.02*r(6,1.0)-.10*px,.02*r(7,.95),.022*S(T*p['br']-.35)])*still
     d['lean']+=(st['ln']*a-.34*px)*still;d['twist']+=(st['tw']*a+.10*sw/max(.03,p['sway'])*.5)*still;d['hx']+=-.10*px
     if bird and still:                                     # 새 고개: .8초쯤마다 톡 돌리고 갸웃
@@ -159,7 +160,7 @@ def live(n,f,T,D):
         d['x']+=px
     q.update({k:float(x) for k,x in d.items()});q['hands']=(tuple(hr),tuple(hl))
     if not mv:                                             # 무릎을 굽혀도 늘어뜨린 손이 바닥에 끌리지 않게
-        g_=1.1 if WHO=='turtle' else .45;lo=-2.62 if WHO=='turtle' else -9
+        g_=1.1 if WHO=='turtle' else .45;lo=-2.62 if WHO=='turtle' else -9;low=min(now[12],now[15])<-2.7;g_*=.25 if low else 1;lo=-9 if low else lo      # 무릎 짚기·절은 그대로
         q['hands']=tuple((h[0],h[1],max(lo,h[2]+g_*kn*e(-1.9,-2.4,h[2]) if h[2]<-1.9 else h[2])) for h in q['hands'])
     if mv: q['hands']=(tuple(v[10:13]),tuple(v[13:16]))
     q['hrot']=(tuple(v[16:19]),tuple(v[19:22]))

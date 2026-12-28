@@ -1,6 +1,6 @@
 # ---------- 2026-12-25 추가분 (act.py 가 읽어 들인다)
 def talk(T,D):
-    a=io(D,.1,.3)(T);m=a*talk_(T);return dict(bl=(.8,2.1),roll=.05*S(T*2.7)*a,yaw=.09*S(T*1.9)*a,pitch=.05*S(T*5.1)*a,jaw=.05+.48*m,smile=.75-.15*m,brow=(.25*a+.2*S(T*3)*a,)*2,ear=.05*S(T*5),tail=.6*S(T*2.5),hands=hands(a,(-.42,-1.15,-2.22+.05*S(T*5)*a),(.42,-1.15,-2.26-.05*S(T*5)*a)))
+    a=io(D,.1,.3)(T);m=a*talk_(T);o=e(.75,1.05,T)*(1-e(1.75,2.1,T))*a;w=e(1.85,2.15,T)*(1-e(2.75,3.1,T))*a;return dict(bl=(.8,2.1),roll=.05*S(T*2.7)*a,yaw=.09*S(T*1.9)*a,pitch=.05*S(T*5.1)*a,jaw=.05+.48*m,smile=.75-.15*m,brow=(.25*a+.2*S(T*3)*a,)*2,ear=.05*S(T*5),tail=.6*S(T*2.5),twist=.07*(w-o),curl=(.25-.2*o,.25-.2*w),hands=hands(a,L((-.46,-1.15,-2.22+.05*S(T*5)*a),(-1.02,-1.36,-1.84+.06*S(T*6.2)),o),L((.46,-1.15,-2.26-.05*S(T*5)*a),(1.02,-1.36,-1.84-.06*S(T*6.2)),w)))
 def happy(T,D):
     a=io(D)(T);m=a*talk_(T,7);b=S(T*8)*a;return dict(z=.05*abs(b),roll=.09*S(T*4)*a,yaw=.08*S(T*2.3)*a,pitch=-.05*a+.04*b,leg=((0,.12*max(0,S(T*4))*a),(0,.12*max(0,-S(T*4))*a)),jaw=.05+.12*a+.55*m,smile=.75+.45*a,brow=(.75*a,)*2,puff=.2*a,lu=-.30+.25*a,ll=(-.55+.6*a,)*2,cu=(.35*a,)*2,ear=.14*b,tail=1.2*S(T*6),hands=hands(a,(-1.12,-1.42,-1.45+.16*b),(1.12,-1.42,-1.45-.16*b)),curl=(.05,.05))
 def scold(T,D):
