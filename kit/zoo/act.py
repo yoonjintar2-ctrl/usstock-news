@@ -92,3 +92,6 @@ ACTS=dict(laugh=(2.4,'박장대소'),shock=(1.8,'충격'),whisper=(2.8,'귓속�
 
 import os
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'act2.py'),encoding='utf-8').read());ACTS.update(NEW)
+import life
+for _n in ACTS: globals()[_n]=life.wrap(_n,globals()[_n])      # 공통 몸짓 층
+who=life.who

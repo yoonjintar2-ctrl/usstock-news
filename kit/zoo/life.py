@@ -1,0 +1,175 @@
+"""몸짓 공통 층 — act.py 의 모든 동작 위에 얹는다. 동작 함수 f(T,D) 를 여러 시각에서 불러 섞기만 하므로 시간만으로 정해지고, 어느 컴퓨터가 어느 장을 맡아도 같다.
+ 1 준비·여운: 가려는 쪽 반대로 살짝 갔다가(ant) 감쇠 스프링으로 따라와 넘쳤다 돌아온다(om, ze)
+ 2 시간차: 눈 → 골반·몸통 → 머리 → 손
+ 3 무게: 골반이 한쪽 다리로 옮겨 가고(px) 무릎이 굽고 펴진다(kn). 발은 바닥에 붙어 있고(stand) 많이 돌 때만 한 발씩 떼어 옮긴다
+ 4 숨·작은 움직임, 말할 때 고개·어깨 박자, 시선이 크게 바뀔 때 깜빡임
+ 5 긴 샷: 되감지 않는다. 시간은 계속 흐르고 VAR 의 다른 손·자세로 1.6~2.6초마다 갈아탄다
+동물 성격은 SPC 표. film.py 는 who(이름) 을 부른다. 안 부른 점검 도구는 명령줄에서 이름을 찾는다.
+점검: python3 life.py graph [동물] [동작,…]  → 시간 그래프 점수(튐·정지·아랫몸)"""
+import math,sys,numpy as np
+S=math.sin
+def e(a,b,x): t=min(1,max(0,(x-a)/(b-a)));return t*t*(3-2*t)
+# om 빠르기(클수록 빨리 따라옴) ze 감쇠(작을수록 통통) ant 준비 세기 lag 머리·손 늦음(초) sway 무게 옮기는 폭 per 옮기는 간격 kn 무릎 br 숨 빠르기 bob 말할 때 박자 bounce 통통
+SPC=dict(
+ bear=dict(om=13,ze=.80,ant=.26,lag=(.05,.07),sway=.120,per=3.3,kn=.075,br=1.7,bob=.9,bounce=0.),
+ turtle=dict(om=11,ze=.95,ant=.16,lag=(.09,.09),sway=.070,per=4.0,kn=.050,br=1.4,bob=.8,bounce=0.),
+ rabbit=dict(om=27,ze=.48,ant=.24,lag=(.02,.04),sway=.070,per=1.9,kn=.055,br=3.4,bob=1.25,bounce=.030),
+ magpie=dict(om=34,ze=.62,ant=.20,lag=(.0,.03),sway=.050,per=1.7,kn=0.,br=3.0,bob=1.1,bounce=.020,snap=.30),
+ tiger=dict(om=16,ze=.68,ant=.24,lag=(.04,.06),sway=.100,per=3.0,kn=.065,br=1.9,bob=1.,bounce=0.),
+ deer=dict(om=21,ze=.62,ant=.20,lag=(.05,.05),sway=.070,per=2.6,kn=.045,br=2.5,bob=.9,bounce=0.),
+ fox=dict(om=22,ze=.60,ant=.22,lag=(.04,.05),sway=.095,per=2.5,kn=.055,br=2.3,bob=1.05,bounce=0.),
+ raccoon=dict(om=20,ze=.62,ant=.24,lag=(.03,.05),sway=.090,per=2.5,kn=.060,br=2.4,bob=1.05,bounce=.010),
+ dog=dict(om=21,ze=.58,ant=.24,lag=(.03,.05),sway=.085,per=2.4,kn=.060,br=2.7,bob=1.1,bounce=.012),
+ sheep=dict(om=17,ze=.70,ant=.20,lag=(.05,.06),sway=.085,per=2.9,kn=.055,br=2.1,bob=.9,bounce=.0))
+WHO=None
+def who(nm): 
+    global WHO
+    WHO=nm
+def spc():
+    global WHO
+    if WHO is None:
+        t=[x for a in sys.argv[1:] for x in a.replace('/',':').split(':')];WHO=next((x for x in t if x in SPC),'dog')
+    return SPC[WHO]
+RH,LH=(-1.22,-.42,-2.42),(1.22,-.42,-2.42);REST=np.array(RH+LH)
+CORE=('x','z','sq','lean','twist');HEAD=('yaw','pitch','roll','hx','hz')
+MOVE=('walk','run','sneak')                                # 발을 스스로 옮기는 동작: 발 붙이기 없음
+RAW=dict(shiver=1.,nervous=.6,laugh=.35,phonelaugh=.35,walk=1.,run=1.,sneak=.8,shock=.3,cheeks=.3,gasp=.3)   # 스프링으로 뭉개지 않고 그대로 두는 비율(떨림·발걸음)
+TALK=dict(talk=1.,happy=1.,explain=1.,scold=1.2,gossip=.9,phone=.8,whisper=.7,hello=.7,wavno=.9,beg=.7,shytalk=.7,point=.9)
+# 동작별 온몸 자세: px 골반(+ 화면 오른쪽) kn 무릎 tw 몸통 돌림 ln 상체 기울임 fr·fl 오른발·왼발 옮김(옆, 앞-) sw 무게 옮기기 배율
+P0=dict(px=0,kn=0,tw=0,ln=0,fr=(0,0),fl=(0,0),sw=1.)
+ST=dict(
+ idle=dict(px=.05,kn=.01,fl=(.04,-.05),sw=1.3),talk=dict(px=.07,tw=.06,fr=(-.03,-.10)),happy=dict(px=0,kn=.05,sw=1.2),explain=dict(px=-.10,kn=.03,tw=.10,ln=-.03,fr=(-.10,-.20)),
+ scold=dict(px=-.08,kn=.06,tw=.08,fr=(-.10,-.30),sw=.5),gossip=dict(px=-.13,kn=.06,ln=-.04,sw=.5),whisper=dict(px=.14,kn=.07,ln=.05,fl=(.12,-.08),sw=.4),phone=dict(px=.12,ln=-.04,tw=-.08,fr=(-.05,-.08),sw=1.2),
+ text=dict(px=-.09,kn=.03,ln=.03,fl=(.06,-.08),sw=1.),listen=dict(px=.16,kn=.06,ln=.05,fl=(.14,-.05),sw=.3),shrug=dict(px=.05,kn=.07,ln=-.03,sw=.4),bow=dict(kn=.05,sw=.2),beg=dict(kn=.20,fr=(.05,-.06),fl=(-.05,-.06),sw=.5),
+ dance=dict(kn=.08,sw=0),doze=dict(px=.05,kn=.05,sw=1.3),cough=dict(px=-.05,kn=.08,ln=-.03,sw=.4),backache=dict(px=.12,kn=.10,ln=-.03,fl=(.06,-.10),sw=.3),nervous=dict(kn=.05,fr=(.08,0),fl=(-.08,0),sw=1.5),
+ wink=dict(px=.14,kn=.03,ln=-.05,tw=-.08,sw=.4),money=dict(px=-.06,kn=.03,sw=1.1),eat=dict(px=.07,kn=.02,sw=1.2),drink=dict(px=-.07,kn=.02,sw=.8),look=dict(kn=.05,sw=.2),gasp=dict(px=0,kn=.05,fr=(.03,.12),sw=.4),
+ proud=dict(kn=-.02,fr=(-.14,0),fl=(.14,0),sw=.6),relief=dict(px=.08,kn=.05,sw=.8),glare=dict(px=.12,kn=.02,ln=-.04,fr=(-.08,-.10),sw=.4),phonelaugh=dict(px=.08,kn=.07,sw=.8),shytalk=dict(kn=.05,fr=(.10,-.02),fl=(-.10,0),sw=.6),
+ cheeks=dict(kn=.05,fr=(0,.14),sw=.3),shock=dict(kn=.05,fr=(-.05,.16),fl=(.05,0),sw=.3),laugh=dict(px=-.05,kn=.10,ln=.02,sw=.8),sigh=dict(px=.07,kn=.08,sw=.7),suspect=dict(px=.13,kn=.05,ln=.03,fl=(.10,-.16),sw=.4),
+ nod=dict(px=.05,kn=.03,sw=.6),no=dict(px=0,kn=.03,sw=.6),cry=dict(px=.05,kn=.10,fr=(.09,0),fl=(-.09,0),sw=.6),angry=dict(px=-.04,kn=.05,fr=(-.14,-.10),fl=(.14,0),sw=.3),sulk=dict(px=.13,kn=.02,ln=-.05,sw=.3),
+ shy=dict(kn=.05,fr=(.12,-.04),fl=(-.10,0),sw=.4),flutter=dict(kn=.05,fr=(.07,0),fl=(-.07,0),sw=1.),belly=dict(px=-.05,kn=.16,fr=(.08,0),fl=(-.08,0),sw=.4),chest=dict(px=-.10,kn=.10,ln=-.04,fr=(-.05,.12),sw=.3),
+ knee=dict(px=.12,kn=.10,fr=(-.04,-.10),sw=.2),dizzy=dict(kn=.08,fr=(-.12,0),fl=(.12,0),sw=.3),shiver=dict(kn=.12,fr=(.10,0),fl=(-.10,0),sw=.3),think=dict(px=.13,ln=-.04,fr=(-.05,-.10),sw=.7),oops=dict(px=-.05,kn=.06,sw=.4),
+ wavno=dict(px=0,kn=.05,fr=(0,.12),sw=.5),clap=dict(kn=.05,sw=.9),cheer=dict(kn=.06,fr=(-.10,0),fl=(.10,0),sw=.2),hello=dict(px=.11,kn=.03,ln=-.04,fl=(.06,-.06),sw=.6),yawn=dict(px=.06,kn=.04,ln=.03,sw=.5),point=dict(px=-.14,kn=.05,ln=.02,fr=(-.14,-.14),sw=.3))
+# 유지 구간 변주: 손 (오른, 왼 — None 은 원래대로) 과 머리·골반을 바꾼다. 물건을 쥔 동작은 손을 두고 자세만
+_h=lambda r=None,l=None,**k:dict(r=r,l=l,**k)
+VAR=dict(
+ talk=[_h(l=(1.02,-1.36,-1.86),px=-.13,roll=-.05),_h(r=(-1.02,-1.36,-1.86),l=(.62,-1.10,-2.36),px=.10,yaw=.06)],explain=[_h(r=(-.62,-1.18,-2.26),l=(1.18,-1.36,-1.70),px=.18,roll=-.08,twist=-.16),_h(r=(-1.05,-1.42,-1.86),l=(1.05,-1.42,-1.90),px=.05,pitch=.05)],
+ happy=[_h(r=(-.34,-1.40,-1.90),l=(.34,-1.40,-1.94),px=.08,roll=.06),_h(r=(-1.25,-1.25,-1.70),l=(.60,-1.25,-2.10),px=-.08)],scold=[_h(r=(-1.02,-.85,-2.22),l=(1.02,-.85,-2.22),pitch=.06,px=.10),_h(px=-.03,roll=.06)],
+ gossip=[_h(roll=.05,px=-.04,yaw=-.10),_h(l=(.62,-1.15,-2.20),pitch=.05)],whisper=[_h(r=(-.60,-1.20,-2.20),roll=.03,px=.04),_h(pitch=.05,yaw=.06)],phone=[_h(l=(.98,-1.20,-1.95),px=-.20,roll=.05),_h(l=(.40,-1.18,-2.40),px=.02,pitch=.07,yaw=.10)],
+ text=[_h(px=.16,roll=.07),_h(px=.03,roll=-.06,pitch=-.04)],listen=[_h(pitch=.07,px=.02),_h(r=(-.45,-1.18,-2.20),roll=.04)],shrug=[_h(r=(-1.10,-1.15,-2.10),l=(1.10,-1.15,-2.10),roll=-.30,px=-.10),_h(yaw=.16)],
+ suspect=[_h(r=(-.30,-1.45,-1.70),yaw=.34,roll=.20,px=-.22,twist=-.20),_h(pitch=.05,hz=-.04)],glare=[_h(pitch=.05,roll=-.10,px=-.14),_h(roll=.04,yaw=-.08)],sulk=[_h(yaw=-.18,pitch=.10),_h(roll=.08,px=-.12)],
+ nervous=[_h(r=(-.42,-1.38,-1.90),l=(.10,-1.30,-2.15),yaw=-.10,px=.10),_h(yaw=.12,px=-.10)],hello=[_h(l=(.70,-1.15,-2.20),roll=-.18,px=-.18),_h(pitch=.10)],think=[_h(roll=-.26,yaw=-.30,px=-.18,pitch=.06),_h(roll=.03)],
+ sigh=[_h(yaw=-.14,roll=.08,px=-.14),_h(yaw=.10,pitch=-.05)],relief=[_h(roll=-.10,px=-.14),_h(pitch=.05)],angry=[_h(yaw=.12,px=.10,roll=.06),_h(pitch=-.08,px=-.05)],cry=[_h(l=(.40,-1.30,-2.10),roll=.10,px=-.12),_h(pitch=.06)],
+ shock=[_h(yaw=.10,roll=.05,px=.06),_h(pitch=.05)],cheeks=[_h(yaw=.10,roll=.06,px=.07),_h(roll=-.06,pitch=.04)],gasp=[_h(yaw=-.10,roll=.06,px=-.07),_h(l=(.60,-1.25,-2.10),px=.07)],shy=[_h(yaw=.30,roll=-.18,px=.05),_h(pitch=.04)],
+ shytalk=[_h(yaw=.14,roll=-.12),_h(pitch=.05)],flutter=[_h(roll=.08,px=.08),_h(r=(-.70,-1.42,-1.55),l=(.70,-1.42,-1.55),px=-.08)],proud=[_h(yaw=-.16,roll=-.10,px=.10),_h(pitch=.10)],laugh=[_h(r=(-.62,-1.02,-2.78),pitch=.14,px=.12),_h(l=(.95,-1.20,-2.00),roll=.08,px=-.06)],
+ phonelaugh=[_h(pitch=.12,px=-.14),_h(l=(.95,-1.20,-2.00),px=.05)],belly=[_h(roll=.10,px=.12),_h(yaw=.12)],backache=[_h(yaw=.16,roll=-.10,px=-.08),_h(pitch=.06)],chest=[_h(roll=.16,px=.10),_h(yaw=.10)],knee=[_h(yaw=-.12,pitch=-.14),_h(roll=.12)],
+ no=[_h(roll=.08,px=.10),_h(roll=-.06,px=-.10)],nod=[_h(roll=.07,px=-.10),_h(roll=-.05)],wavno=[_h(px=.12,roll=.07),_h(px=-.10,pitch=.05)],clap=[_h(px=.12,roll=.06),_h(px=-.12,pitch=.07)],beg=[_h(roll=.10,yaw=.08),_h(pitch=.10,yaw=-.06)],
+ point=[_h(l=(.95,-1.30,-1.95),px=.06,yaw=.12),_h(roll=.09)],wink=[_h(roll=.24,px=-.20),_h()],money=[_h(px=.14,roll=.06),_h(px=-.04,roll=-.05)],eat=[_h(px=-.14,roll=-.05),_h(px=.04,yaw=.10)],drink=[_h(px=.14,yaw=.08),_h(px=0,roll=.05)],
+ look=[_h(px=0),_h(pitch=.05)],oops=[_h(yaw=-.10,pitch=.06,px=.10),_h(roll=.08)],dizzy=[_h(l=(.90,-1.30,-1.20)),_h()],shiver=[_h(yaw=.08),_h(roll=.05)],cough=[_h(yaw=.12,px=.10),_h(roll=.05)],yawn=[_h(roll=-.12,px=-.12),_h(roll=.05)],cheer=[_h(roll=.08),_h(roll=-.08)],
+ bow=[_h(px=.06),_h(px=-.06)],idle=[_h(px=-.12,yaw=.10,roll=-.04),_h(yaw=-.08,roll=.05,px=.03)],doze=[_h(),_h()])
+PROP=('phone','phonelaugh','text','money','eat','drink')
+def swing(T,per,seed=0):
+    """왼발·오른발에 번갈아 무게(-1~1). 머무는 시간이 조금씩 다르고 옮길 때는 .45 안팎 걸린다"""
+    v=0.;t=-per*.35;s_=1. if seed%2 else -1.;i=seed
+    while t<T:
+        d=per*(.72+.56*((i*.618+.31)%1));w=.34*per if per<2.5 else .30*per;a=.55+.45*((i*.414+.2)%1);v+=(s_*a-v)*e(t,t+w,T) if T<t+w else (s_*a-v);t+=d;s_=-s_;i+=1
+    return v
+def variant(n,T,D):
+    """(지금 변주, 이전 변주, 섞임). 첫 변주는 제 길이의 72% 가 지난 뒤"""
+    L=VAR.get(n)
+    if not L: return []
+    t0=max(1.15,D*.72);o=[];per=spc()['per'];g=.55+.30*per
+    if T<t0: return o
+    k=0
+    while t0<T:
+        d=g*(1.35+.5*((k*.618+.2)%1));w=.30+.06*per;up=e(t0,t0+w,T)*(1-e(t0+d,t0+d+w,T))
+        c=[L[0],L[1],{}][k%3]
+        if up>0 and c: o.append((c,up*(1. if k<3 else .8)))
+        t0+=d;k+=1
+    return o
+_C={}
+def kern(om,ze,h,n):
+    """감쇠 스프링의 충격 응답 무게(합 1): 지난 시각의 자세를 이 무게로 더하면 늦게 따라와 살짝 넘친다"""
+    k=(om,ze,h,n)
+    if k not in _C:
+        t=(np.arange(n)+.5)*h;wd=om*math.sqrt(max(1e-3,1-ze*ze));w=np.exp(-ze*om*t)*np.sin(wd*t);_C[k]=w/w.sum()
+    return _C[k]
+H_=1/40.;N_=20
+def vec(q):
+    h=q.get('hands',(None,None));r=q.get('hrot',((0,0,0),(0,0,0)));return np.array([q.get(k,0.) for k in CORE+HEAD]+list(h[0] if h[0] is not None else RH)+list(h[1] if h[1] is not None else LH)+list(r[0])+list(r[1])+[q.get('jaw',.05)],float)
+def feel(n,f,T,D):
+    """스프링 앞의 목표 자세(유지 변주 포함)"""
+    T=max(0.,T);v=vec(f(T,D))
+    out=1-e(D-.5,D-.1,T)
+    for c,k in variant(n,T,D):
+        k*=out
+        if n not in PROP or c.get('r') is None:
+            if c.get('r') is not None: v[10:13]+=(np.array(c['r'])-v[10:13])*k
+            if c.get('l') is not None and not n in('text','money','drink'): v[13:16]+=(np.array(c['l'])-v[13:16])*k
+        for i,x in enumerate(CORE+HEAD): v[i]+=c.get(x,0.)*k
+    return v
+def pxvar(n,T,D): o=1-e(D-.5,D-.1,T);return sum(c.get('px',0.)*k for c,k in variant(n,T,D))*o
+def live(n,f,T,D):
+    p=spc();q=dict(f(T,D));raw=RAW.get(n,0.);st={**P0,**ST.get(n,{})};mv=n in MOVE;bird=WHO=='magpie'
+    w=kern(p['om'],p['ze'],H_,N_);F={}
+    def at(t):
+        t=round(max(0.,t),4)
+        if t not in F: F[t]=feel(n,f,t,D)
+        return F[t]
+    h=.13;X=np.array([at(T-(j+.5)*H_) for j in range(N_)]);A=np.array([at(T-(j+.5)*H_+h) for j in range(N_)]);v=w@(X-p['ant']*(A-X)*(1-raw))                                   # 준비: 앞으로 갈 만큼의 반대로
+    l1,l2=p['lag'];Y=lambda d:w@np.array([(lambda a:a-p['ant']*(at(T-d-(j+.5)*H_+h)-a)*(1-raw))(at(T-d-(j+.5)*H_)) for j in range(N_)])
+    vh=Y(l1);va=Y(l2) if l2!=l1 else vh;now=at(T);v[5:10]=vh[5:10];v[10:22]=va[10:22]
+    if raw: v[:10]+=(now[:10]-v[:10])*raw;v[10:22]+=(now[10:22]-v[10:22])*raw*(1. if mv else .5)
+    if bird and not mv:                                    # 까치: 머리는 멈췄다 톡, 멈췄다 톡
+        s=p['snap'];k=math.floor(T/s);j=.10*((k*.618)%1);u=e(k*s+j,k*s+j+.085,T);a,b=at(k*s-.02),at((k+1)*s-.02);v[5:8]=v[5:8]*.35+.65*(a+(b-a)*u)[5:8]
+    for i in (12,15):                                      # 준비로 손이 처져 허리가 굽지 않게
+        if now[i]>-2.54: v[i]=max(v[i],-2.54)
+    d=dict(zip(CORE+HEAD,v[:10]));hr,hl=v[10:13].copy(),v[13:16].copy()
+    a=e(.05,.50,T)*(1-e(D-.5,D-.08,T)) if n not in('idle','doze') else 1.
+    # 무게 옮기기·무릎
+    sd=sum(map(ord,n));sw=swing(T,p['per'],sd)*p['sway']*st['sw']*(0 if mv else 1);big=1.15 if WHO in('bear','turtle') else 1.
+    g=e(0,.22,T-0.)                                        # 자세 옮기기는 손보다 먼저 시작
+    px=(st['px']*a*(p['sway']/.09)+sw+pxvar(n,T,D)*(p['sway']/.09))*(0 if mv else 1);px=float(np.clip(px,-.24,.24))
+    mot=lambda t:(lambda b_,c_:float(np.abs(b_[[12,15]]-c_[[12,15]]).sum()*.5+np.abs(b_[4]-c_[4])*.6+np.abs(b_[6]-c_[6])*.8))(at(t+.14),at(t))
+    push=np.array([mot(T-j*.03) for j in range(4)]).mean();rec=np.array([mot(T-.24-j*.03) for j in range(4)]).mean()          # 움직이기 직전 굽히고, 다 온 뒤 받아 준다
+    kn=p['kn']*(1+.25*S(T*p['br']))*(.6 if n=='proud' else 1)+st['kn']*a+min(.14,.16*push*(1-raw)+.07*rec*(1-raw))*(1 if not mv else 0);kn=max(.012,kn) if not mv else 0
+    # 말할 때 박자: 소리 덩어리마다 고개·어깨
+    tk=TALK.get(n,0)*p['bob']
+    if tk:
+        J=np.mean([at(T-j*.045)[22] for j in range(6)])-.05;bt=.62+.09*S(T*.9);acc=S(math.pi*((T/bt)%1))**6;d['pitch']+=tk*(.12*J+.045*acc*a);d['hz']+=-.05*tk*J;d['roll']+=tk*.030*S(T*2.3+1)*a;d['lean']+=tk*.018*S(T*1.7)*a;hr[2]-=.05*tk*acc*a*(n!='phone');hl[2]-=.05*tk*acc*a;kn+=.018*tk*acc*a
+    # 숨·작은 흔들림(서로 나눠떨어지지 않는 느린 물결)
+    r=lambda k,f1:S(T*f1+k*1.7+sd)*.6+S(T*f1*.618+k*2.9+sd*.7)*.4
+    br=S(T*p['br']);q['breath']=q.get('breath',br)*(1. if 'breath' in q else 1.1);still=0 if mv else 1
+    d['yaw']+=.045*r(1,1.25*p['br']/2)*still;d['pitch']+=(.022*r(2,1.05*p['br']/2)-.014*br)*still;d['roll']+=(.030*r(3,.8*p['br']/2)-.35*px)*still;d['hz']+=.012*br*still;d['sq']+=.006*br*still
+    hr+=np.array([.02*r(4,1.1)-.10*px,.02*r(5,.9),.022*br])*still;hl+=np.array([.02*r(6,1.0)-.10*px,.02*r(7,.95),.022*S(T*p['br']-.35)])*still
+    d['lean']+=(st['ln']*a-.42*px)*still;d['twist']+=(st['tw']*a+.10*sw/max(.03,p['sway'])*.5)*still;d['hx']+=-.10*px
+    if p['bounce'] and not mv: b=abs(S(T*(5.2 if WHO=='rabbit' else 4.1)))**2*a;kn+=p['bounce']*(1-b)*(1.4 if TALK.get(n) or n in('happy','clap','flutter','hello') else .7);d['hz']+=.4*p['bounce']*b
+    # 까치·호랑이·고라니는 뿌리째 기운다 → 발이 제자리에 있게 옮겨 준다
+    leg=q.get('leg',((0,0),(0,0)))
+    if not mv:
+        L=[];ft=[]
+        tws=lambda t:float(np.clip(abs(x_)-.22,0,None)*np.sign(x_)) if (x_:=at(t)[4]) or 1 else 0
+        for i,k_ in ((0,'fr'),(1,'fl')):                      # 발: 제때 한 발씩 떼어 옮긴다
+            dl=.02+.20*i if d['twist']<=0 else .22-.20*i;ph=lambda t:float(np.mean([tws(t-dl-j*.04) for j in range(6)]));y=ph(T);yv=abs(ph(T+.03)-ph(T-.03))/.06
+            u=(T-dl*1.2)/.30;s_=e(0,1,u)*(1-e(D-.45+dl*.5,D-.15+dl*.5,T)) if n not in('idle','doze') else 1.;lift=4*s_*(1-s_)*.13*float(any(st[k_]));lift=max(lift,min(.13,.05*yv))
+            ft.append((st[k_][0]*s_,st[k_][1]*s_,y));L.append((leg[i][0],leg[i][1]+kn+lift))
+        q['leg']=tuple(L);q['stand']=dict(x=0.,feet=tuple(ft),tw=d['twist'])
+        d['x']+=px
+    q.update({k:float(x) for k,x in d.items()});q['hands']=(tuple(hr),tuple(hl))
+    if mv: q['hands']=(tuple(v[10:13]),tuple(v[13:16]))
+    q['hrot']=(tuple(v[16:19]),tuple(v[19:22]))
+    if bird and not mv: q['x']+=5.2*S(q['lean'])*.9;q['leg']=tuple((x,max(0,z-kn)) for x,z in q['leg'])
+    if 'stand' in q: q['stand']['x']=-q['x']
+    # 고개가 크게 돌 때 눈을 깜빡인다(놀람·감은 눈은 빼고)
+    if n not in('shock','cheeks','gasp','laugh','phonelaugh','doze','dizzy','no','run','glare','angry'):
+        y=lambda t:at(t)[5]+.6*at(t)[4];c=float(np.clip((abs(y(T+.10)-y(T-.06))-.13)/.12,0,1));lu=q.get('lu',-.30);lu=lu if isinstance(lu,tuple) else (lu,lu);q['lu']=tuple(x+(max(x,.85)-x)*c for x in lu)
+    return q
+def wrap(n,f):
+    def g(T,D): return live(n,f,T,D)
+    g.raw=f;g.__name__=n;return g
+def foot(N,q,i,t,A0):
+    """nature.Natural.joints 가 부른다: 골반이 움직여도 발은 그 자리. 돌려주는 값 = (뿌리 좌표의 발목 자리, 발 방향 보정 행렬)"""
+    s=q.get('stand')
+    if not s: return t,np.eye(3)
+    M=np.array(N.g.root.matrix_basis);R=M[:3,:3];k=np.linalg.norm(R,axis=0);Q=R/k;tz=math.atan2(Q[1,0],Q[0,0]);fx,fy,fy_=s['feet'][i];tw=s['tw'];fac=tz/tw if abs(tw)>.02 else 1.;a=tz+(fy_-tw)*fac
+    c,n=math.cos(a),math.sin(a);Z=np.array([[c,-n,0],[n,c,0],[0,0,1.]]);p=(A0+np.array([fx,fy,0]))*np.r_[k[0],k[1],k[2]];w=Z@p;w[0]+=s['x'];lz=t[2]-A0[2]
+    o=np.linalg.solve(R,np.array([w[0],w[1],w[2]+lz*k[2]]));return o,Q.T@Z
