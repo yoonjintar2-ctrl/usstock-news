@@ -200,7 +200,7 @@ def seq(T, tracks, seed=1, idle=1., loop=True, extra=None, fps=FPS):
         s[IX['sq']] += idle * .013 * math.sin(6.283 * t / Tb) + 0; s[IX['hlz']] += idle * .010 * math.sin(6.283 * t / Tb - .6) - 0; s[IX['hrz']] += idle * .010 * math.sin(6.283 * t / Tb - .6); s[IX['lean']] += idle * e * (.7 * g(.21, ps[0]) + .4 * g(.47, ps[1])); s[IX['nod']] += idle * e * .5 * g(.33, ps[2]); s[IX['lx']] += idle * e * .10 * g(.6, ps[3]); s[IX['el']] += idle * e * .05 * g(.8, ps[4]); s[IX['er']] += idle * e * .05 * g(.7, ps[5])
         for bt in bl:
             u = t - bt
-            if 0 <= u < .24: v = ss(0, .07, u) * (1 - ss(.10, .24, u)); s[IX['bl']] = max(s[IX['bl']], v); s[IX['br']] = max(s[IX['br']], v); s[IX['brow']] -= .25 * v; s[IX['ea']] += .10 * v
+            if 0 <= u < .24 and not os.environ.get('PIG_NOBLINK'): v = ss(0, .07, u) * (1 - ss(.10, .24, u)); s[IX['bl']] = max(s[IX['bl']], v); s[IX['br']] = max(s[IX['br']], v); s[IX['brow']] -= .25 * v; s[IX['ea']] += .10 * v
         if loop: k = ss(T - .30, T - .03, t); s = s * (1 - k) + base * k; k = 1 - ss(0, .04, t); s = s * (1 - k) + base * k
         d = dict(zip(CH, map(float, s)))
         for k in ('bl', 'br', 'happy', 'sleepy', 'open'): d[k] = min(1., max(0., d[k]))

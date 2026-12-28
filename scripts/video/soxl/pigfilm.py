@@ -30,6 +30,7 @@ if __name__ == '__main__':
     m = sys.argv[1]
     if m == 'shard': [print(*x) for x in shards(*map(int, sys.argv[2].split('/')))]
     elif m == 'still':
+        os.environ['PIG_NOBLINK'] = '1'                       # 대표 그림은 눈을 깜빡이는 순간을 피한다
         o = os.path.abspath(sys.argv[4]); os.makedirs(o, exist_ok=True); g = lambda i, d: type(d)(sys.argv[i]) if len(sys.argv) > i else d; init(g(5, 360), g(6, 8), g(7, .4))
         for a in (list(A.ACT) if sys.argv[2] == 'all' else sys.argv[2].split(',')):
             for s in sys.argv[3].split(','):
