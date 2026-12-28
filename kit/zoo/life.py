@@ -33,12 +33,12 @@ def spc():
 RH,LH=(-1.22,-.42,-2.42),(1.22,-.42,-2.42);REST=np.array(RH+LH)
 CORE=('x','z','sq','lean','twist');HEAD=('yaw','pitch','roll','hx','hz')
 MOVE=('walk','run','sneak')                                # 발을 스스로 옮기는 동작: 발 붙이기 없음
-RAW=dict(shiver=1.,nervous=.6,laugh=.35,phonelaugh=.35,walk=1.,run=1.,sneak=.8,shock=.3,cheeks=.3,gasp=.3)   # 스프링으로 뭉개지 않고 그대로 두는 비율(떨림·발걸음)
+RAW=dict(shiver=1.,nervous=.6,laugh=.35,phonelaugh=.75,phone=.4,walk=1.,run=1.,sneak=.8,shock=.3,cheeks=.3,gasp=.3)   # 스프링으로 뭉개지 않고 그대로 두는 비율(떨림·발걸음)
 TALK=dict(talk=1.,happy=1.,explain=1.,scold=1.2,gossip=.9,phone=.8,whisper=.7,hello=.7,wavno=.9,beg=.7,shytalk=.7,point=.9)
 # 동작별 온몸 자세: px 골반(+ 화면 오른쪽) kn 무릎 tw 몸통 돌림 ln 상체 기울임 fr·fl 오른발·왼발 옮김(옆, 앞-) sw 무게 옮기기 배율
 P0=dict(px=0,kn=0,tw=0,ln=0,fr=(0,0),fl=(0,0),sw=1.)
 ST=dict(
- idle=dict(px=.05,kn=.01,fl=(.04,-.05),sw=1.3),talk=dict(px=.07,tw=.06,fr=(-.03,-.10)),happy=dict(px=0,kn=.05,sw=1.2),explain=dict(px=-.10,kn=.03,tw=.10,ln=-.03,fr=(-.10,-.20)),
+ idle=dict(px=.05,kn=.01,fl=(.04,-.05),sw=1.7),talk=dict(px=.07,tw=.06,fr=(-.03,-.10)),happy=dict(px=0,kn=.05,sw=1.2),explain=dict(px=-.10,kn=.03,tw=.10,ln=-.03,fr=(-.10,-.20)),
  scold=dict(px=-.08,kn=.06,tw=.08,fr=(-.10,-.30),sw=.5),gossip=dict(px=-.13,kn=.06,ln=-.04,sw=.5),whisper=dict(px=.14,kn=.07,ln=.05,fl=(.12,-.08),sw=.4),phone=dict(px=.12,ln=-.04,tw=-.08,fr=(-.05,-.08),sw=1.2),
  text=dict(px=-.09,kn=.03,ln=.03,fl=(.06,-.08),sw=1.),listen=dict(px=.16,kn=.06,ln=.05,fl=(.14,-.05),sw=.3),shrug=dict(px=.05,kn=.07,ln=-.03,sw=.4),bow=dict(kn=.05,sw=.2),beg=dict(kn=.20,fr=(.05,-.06),fl=(-.05,-.06),sw=.5),
  dance=dict(kn=.08,sw=0),doze=dict(px=.05,kn=.05,sw=1.3),cough=dict(px=-.05,kn=.08,ln=-.03,sw=.4),backache=dict(px=.12,kn=.10,ln=-.03,fl=(.06,-.10),sw=.3),nervous=dict(kn=.05,fr=(.08,0),fl=(-.08,0),sw=1.5),
@@ -143,7 +143,8 @@ def live(n,f,T,D):
     br=S(T*p['br']);q['breath']=q.get('breath',br)*(1. if 'breath' in q else 1.1);still=0 if mv else 1
     m_=1.4 if WHO in('bear','turtle') else 1.
     d['yaw']+=m_*.060*r(1,1.25*p['br']/2)*still;d['pitch']+=(m_*.030*r(2,1.05*p['br']/2)-.014*br)*still;d['roll']+=(m_*.036*r(3,.8*p['br']/2)-.28*px)*still;d['hz']+=.012*br*still;d['sq']+=.006*br*still
-    hr+=np.array([.02*r(4,1.1)-.10*px,.02*r(5,.9),.022*br])*still;hl+=np.array([.02*r(6,1.0)-.10*px,.02*r(7,.95),.022*S(T*p['br']-.35)])*still
+    if n not in PROP: hr+=np.array([.02*r(4,1.1)-.10*px,.02*r(5,.9),.022*br])*still
+    if n not in PROP: hl+=np.array([.02*r(6,1.0)-.10*px,.02*r(7,.95),.022*S(T*p['br']-.35)])*still
     d['lean']+=(st['ln']*a-.34*px)*still;d['twist']+=(st['tw']*a+.10*sw/max(.03,p['sway'])*.5)*still;d['hx']+=-.10*px
     if bird and still:                                     # 새 고개: .8초쯤마다 톡 돌리고 갸웃
         z=lambda k:((k*.618+sd*.13)%1-.5,(k*.414+sd*.29)%1-.5) if k>0 else (0.,0.);k=math.floor(T/.8);u=e(k*.8,k*.8+.10,T);a_,b_=z(k-1),z(k);g_=1. if n in('idle','talk','listen','think') else .45;d['yaw']+=.42*g_*(a_[0]+(b_[0]-a_[0])*u);d['roll']+=.26*g_*(a_[1]+(b_[1]-a_[1])*u)

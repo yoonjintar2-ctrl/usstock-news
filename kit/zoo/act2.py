@@ -10,7 +10,7 @@ def gossip(T,D):
 def phone(T,D):
     a=io(D,.12,.42)(T);m=a*talk_(T)*(0 if .9<T%3.3<1.5 else 1);u=T%3.3;n=S(u*9)*e(.9,1.0,u)*(1-e(1.4,1.5,u));return dict(bl=(1.1,2.3),roll=-.10*a+.03*S(T*2)*a,yaw=.12*S(T*1.7)*a,pitch=.02*a+.07*n,jaw=.05+.46*m,smile=.75+.05*a,brow=(.45*a,)*2,gx=.2*S(T*1.7)*a,ear=.1*a,tail=.6*S(T*2.4),hands=hands(a,(-.96,-1.18,-.92),(.55,-1.10,-2.30+.05*S(T*5)*a)),curl=(.7,.25),prop=('call',0,1),gk=min(1,a))
 def text(T,D):
-    a=io(D,.15,.5)(T);u=cyc(T,1.0,3.4);k=e(1.2,1.35,u)*(1-e(2.4,2.8,u))*(1-e(D-.5,D-.2,T));return dict(bl=(.7,),pitch=.26*a-.10*k,hz=-.03*a,roll=.04*S(T*2)*a,jaw=.05+.22*k,smile=.75-.35*a+.1*k,brow=(.15*a+.9*k,)*2,lu=-.30+.45*a*(1-k)-.25*k,gz=-.55*a,gx=-.10*a,tail=.4*S(T*2),hands=hands(a,(-.22,-1.62,-1.72),(.26,-1.55,-1.82+.03*S(T*16)*a*(1-k))),curl=(.6,.45),prop=('phone',0,1),gk=min(1,a))
+    a=io(D,.15,.5)(T);u=cyc(T,1.0,3.4);k=e(1.2,1.35,u)*(1-e(2.4,2.8,u))*(1-e(D-.5,D-.2,T));return dict(bl=(.7,),pitch=.26*a-.10*k,hz=-.03*a,roll=.04*S(T*2)*a,jaw=.05+.22*k,smile=.75-.35*a+.1*k,brow=(.15*a+.9*k,)*2,lu=-.30+.45*a*(1-k)-.25*k,gz=-.55*a,gx=-.10*a,tail=.4*S(T*2),hands=hands(a,(-.22-.9*max(0,a*(1-a)),-1.62,-1.72),(.26+.9*max(0,a*(1-a)),-1.55,-1.82+.03*S(T*16)*a*(1-k))),curl=(.6,.45),prop=('phone',0,1),gk=min(1,a))
 def listen(T,D):
     a=io(D,.2,.55)(T);b=S(T*2.6)*a;return dict(lean=.09*a,twist=-.18*a,roll=.16*a+.02*b,yaw=-.30*a,hz=-.03*a,jaw=.05,smile=.75-.5*a,brow=(.8*a,.45*a),lu=(-.30-.15*a,)*2,gx=.55*a,ear=-.3*a,tail=.25*S(T*2),hands=hands(a,None,(1.02,-1.12,-.86)),curl=(.25,.12))
 def shrug(T,D):
