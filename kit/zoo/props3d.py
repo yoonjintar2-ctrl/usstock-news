@@ -100,14 +100,17 @@ def magpose(g,q,T,dt):
     if not hasattr(g,'ex'): g.ex={}
     for e in g.ex.values(): [setattr(c,'hide_render',True) for c in e.children]
     Q=g.sz.matrix_world;fl=lambda x,y,h=0:Vector((Q.translation.x,Q.translation.y,-5.2))+Q.to_quaternion()@Vector((x,y,h))*Sc
+    cnt={}
     for u in q.get('ex') or ():
         k,a=u[0],u[1:]
         if k in('blanket','cuff','pill'): continue
-        if k not in g.ex: g.ex[k]=make(k)
-        e=g.ex[k];[setattr(c,'hide_render',False) for c in e.children];R=Q.to_quaternion().to_matrix().to_4x4()
+        cnt[k]=cnt.get(k,0)+1;kk=(k,cnt[k])
+        if kk not in g.ex: g.ex[kk]=make(k)
+        e=g.ex[kk];[setattr(c,'hide_render',False) for c in e.children];R=Q.to_quaternion().to_matrix().to_4x4()
         if k=='stool': e.matrix_world=Matrix.Translation(fl(0,.05))@R@Matrix.Diagonal((Sc,Sc,Sc*(dr or 1.2)+.06,1))
         elif k=='pillow':
             c=g.hd.matrix_world@Vector((0,0,.1));e.matrix_world=Matrix.Translation((c.x,c.y+.1,-5.2))@R@Matrix.Diagonal((Sc*1.05,Sc*1.05,max(.2,(c.z+5.2)-.80*Sc),1))
+        elif k=='step': Z=R@Matrix.Rotation(q.get('twist',0)-.46,4,'Z');e.matrix_world=Matrix.Translation(fl(0,0)+Z.to_3x3()@Vector((0,a[0]*1.3,0))*Sc+Vector((0,0,a[1]*1.3*Sc)))@Z@Matrix.Rotation(math.pi,4,'Z')@Matrix.Scale(Sc,4)
         elif k=='bubble': e.matrix_world=g.hd.matrix_world@Matrix.Translation((.10,-1.35,.05))@Matrix.Scale(max(.01,a[0]),4)
         else: x,y,rz,sc=a[:4];e.matrix_world=Matrix.Translation(fl(x,y,a[4] if len(a)>4 else 0))@R@Matrix.Rotation(rz,4,'Z')@Matrix.Scale(Sc*sc,4)
     bpy.context.view_layer.update()
