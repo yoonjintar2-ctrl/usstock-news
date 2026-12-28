@@ -194,7 +194,7 @@ def hike(N,q,A=(.42,.045,.035),B2=(.045,.050,.060)):
     F.cover(k,.05);hathead(N);return o
 def cardigan(N,q,A=(.36,.13,.17),T=(.80,.74,.62)):
     """카디건: 앞이 살짝 열린 뜨개옷, 골지 단"""
-    F=Fit(N);B=F.B;hem=F.cz+.13*F.TL;vz=F.sz-.55*F.TL;off=F.off(hem,.080,1.);m=cloth('뜨개',A,'knit',rough=.92,sheen=.5);t=cloth('골지',tuple(np.array(A)*.62),'knit',rough=.92,sheen=.5);cuff=B.aL*.97
+    F=Fit(N);B=F.B;hem=F.cz+.13*F.TL;vz=F.sz-.40*F.TL;off=F.off(hem,.080,1.);m=cloth('뜨개',A,'knit',rough=.92,sheen=.5);t=cloth('골지',tuple(np.array(A)*.62),'knit',rough=.92,sheen=.5);cuff=B.aL*.97
     gap=lambda P:np.where(P[:,1]<.1,np.abs(P[:,0])-(.05+.05*ss(vz,hem,P[:,2])),9.);k=lambda P:np.minimum.reduce([P[:,2]-hem,F.neck(P,vz,1.15),gap(P),np.where(F.arm(P),cuff-F.sa(P),9.)]);o=[Piece(N,'ncard',off,k,m,th=.075)]
     o.append(Piece(N,'ncband',lambda P:off(P)+.018,lambda P:np.minimum(np.minimum(k(P)+.004,.085-np.minimum(F.neck(P,vz,1.15),gap(P))),np.where(F.arm(P),-1.,9.)),t,th=.07,res=.025))
     o.append(Piece(N,'ncrib',lambda P:off(P)+.010,lambda P:np.maximum(np.minimum(k(P)+.003,np.where(F.arm(P),-1.,hem+.13-P[:,2])),np.where(F.arm(P),np.minimum(cuff+.003-F.sa(P),F.sa(P)-cuff+.13),-1.)),t,th=.06,res=.025));o.append(buttons(F,off,.115,np.linspace(vz-.06,hem+.16,4),mat('카디건단추',T,.25,coat=.6),.058));F.cover(k,.06);return o

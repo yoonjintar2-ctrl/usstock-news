@@ -115,7 +115,7 @@ class Char:
             v=s.vp(a2,zz,rr(a2,zz,o));i=np.arange((na-1)*nz).reshape(na-1,nz)[:,:-1].ravel();f=np.c_[i,i+nz,i+nz+1,i+1];ob=add_mesh(nm_,v,f if o==0 else f[:,::-1],mm,parent=s.root);at=ob.data.attributes.new('rp','FLOAT_VECTOR','POINT');at.data.foreach_set('vector',v.astype('f').ravel());e_=ob.data.attributes.new('ed','FLOAT','POINT');e_.data.foreach_set('value',np.minimum.reduce([w-np.abs(a2),zz-Z[0]]).astype('f')-.05);s.reg(ob,v)
         def pipe(a,z,rad,out=.012): p=s.vp(a,z,rr(a,z,out));v,f=tube(p,np.full(len(p),rad),10);ob=add_mesh('apipe',v,f,t,parent=s.root);at=ob.data.attributes.new('ed','FLOAT','POINT');at.data.foreach_set('value',np.full(len(v),9.,'f'));s.reg(ob,v)
         g=v.reshape(na,nz,3);G2=a2.reshape(na,nz);k=np.r_[[G2[0,j] for j in range(nz)][::-1],G2[1:-1,0],[G2[-1,j] for j in range(nz)]];kz=np.r_[Z[::-1],np.full(na-2,Z[0]),Z];pipe(k,kz,.030);a=np.linspace(-np.pi,np.pi,120);pipe(a,0*a+wz,.042,.02);a=np.linspace(-.44,.44,30);pipe(a,0*a+Z[-1],.030)
-        for sd in (-1,1): u=np.linspace(0,1,40);pipe(sd*(.40+1.5*u**1.3),Z[-1]+.62*np.sin(u*1.7),.034,-.01)
+        for sd in (-1,1): u=np.linspace(0,1,70);pipe(sd*(.40+(np.pi-.40)*u**1.25),Z[-1]+.92*np.sin(np.clip(u*1.9,0,np.pi/2)),.032,-.02)
         a=np.linspace(-.36,.36,40);x=np.r_[np.full(16,-.36),a,np.full(16,.36)];z=np.r_[np.linspace(-2.72,-3.20,16),np.full(40,-3.22)+.0*a,np.linspace(-3.20,-2.72,16)];pipe(x,z,.014,.010);pipe(a,0*a-2.72,.026,.012)
     def reg(s,o,v): s.def_.append((o,v,hw(v)*.42))
     def flowers(s,D):

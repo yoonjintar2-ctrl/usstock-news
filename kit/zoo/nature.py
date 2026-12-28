@@ -39,7 +39,7 @@ BP=dict(
  dog=dict(nz=-.36,fz=-5.1,tor=[((0,-.03,-1.26),(.84,.82,.80)),((0,.04,-2.10),(.76,.70,.72)),((0,.10,-2.74),(.76,.68,.56))],neck=(-.95,.56,-.2,.46),S=(.72,.02,-1.0),aL=1.80,ra=(.31,.25,.225),H=(.46,.12,-2.95),K=(.52,-.13,-3.72),A=(.51,.20,-4.48),rl=(.50,.33,.23),foot='digi',fl=(.28,.40),size=.90,fur=.075),
  sheep=dict(nz=-.36,fz=-4.75,tor=[((0,.04,-1.26),(.88,.82,.76)),((0,.0,-2.34),(1.32,1.20,1.07))],neck=(-1.0,.58,-.2,.47),S=(.74,.04,-1.04),aL=1.68,ra=(.27,.205,.165),H=(.50,.08,-3.0),K=(.54,-.10,-3.66),A=(.51,.16,-4.26),rl=(.52,.26,.165),foot='hoof',fl=(.235,.31),size=.86,fur=.15,gap=.60))
 for _p in BP.values(): _p['sz']=_p['S'][2];_p['cz']=_p['H'][2]-.25;_p['rb']=_p['tor'][-1][1][0];_p['hx']=_p['H'][0]
-NK_={}                                               # cute.py 머리를 쓰지 않는 동물의 목(필요하면)
+NK_=dict(tiger=(.12,-.98,-.60,.60,.64))                                               # cute.py 머리를 쓰지 않는 동물의 목(필요하면)
 def mix(a,b,k): return a+(b-a)*np.clip(k,0,1)[:,None]
 TRUE_COLOR=True
 TUFT=dict(tiger=.75,bear=.40,deer=.9,rabbit=1.1,fox=1.25,raccoon=.75,dog=1.25)      # 털 뭉치가 보통 털보다 얼마나 더 긴가
@@ -74,7 +74,7 @@ class Body:
         else:
             y=A[1]-L*(.42 if k=='long' else .34);f=smin(ell(Q,(A[0]+.02,y,fz+.19),(w,L,.24)),np.minimum.reduce([ell(Q,(A[0]+.02+x*w,y-L*.80+.30*abs(x*w),fz+.15),(w*.34,L*.32,.155)) for x in (-.70,-.24,.24,.70)]),.05);l=smin(l,f,.15)
         return t,a,l
-    def sdf(s,P): t,a,l=s.parts(P);d=smin(smin(t,l,.20),a,.13);d=d-s.mod.bodybump(s,P) if hasattr(s.mod,'bodybump') else d;return smax(smax(d,(P[:,2]-s.nk[2]-.16*np.clip(P[:,1],-.7,0)-.42*np.clip(P[:,1],0,.6)) if s.nk else P[:,2]-s.p['nz']-(.04 if s.nm in('tiger','bear','rabbit','raccoon') else .22),.14 if s.nk else .06),-(P[:,2]-s.p['fz']),.03)
+    def sdf(s,P): t,a,l=s.parts(P);d=smin(smin(t,l,.20),a,.13);d=d-s.mod.bodybump(s,P) if hasattr(s.mod,'bodybump') else d;return smax(smax(d,(P[:,2]-s.nk[2]-.16*np.clip(P[:,1],-.7,0)-.42*np.clip(P[:,1],0,.6)) if s.nk else P[:,2]-s.p['nz']-(.04 if s.nm in('tiger','bear','rabbit','raccoon') else .22),.14 if s.nk else .12),-(P[:,2]-s.p['fz']),.03)
     def weights(s,P):
         t,a,l=s.parts(P);Q=np.c_[np.abs(P[:,0]),P[:,1:]];sd=np.where(P[:,0]<0,-1,1);p=s.p
         ga=ss(.10,-.12,a-np.minimum(t,l));sa=(Q-s.S)@s.u;kj=float(np.clip(p['ra'][0]/.36,.55,1));wS=ga*ss(-.18*kj,.42*kj,sa);wE=ga*ss(s.L1-.30*kj,s.L1+.30*kj,sa)      # 가는 팔은 관절 구간도 짧게
@@ -181,7 +181,7 @@ class Natural:
     def _neck(s):
         """새 머리(cute.py)의 목 원통이 몸 좌표에서 어디 있나"""
         import cute;S=cute.SP.get(s.nm);M=np.linalg.inv(np.array(s.g.root.matrix_world))@np.array(s.hd.matrix_world);k=np.linalg.norm(M[:3,0])
-        if not S: return NK_.get(s.nm)
+        if not S: a,b,c0,c1,c2=NK_[s.nm];return (M[1,3]+a*k,M[2,3]+b*k,M[2,3]+c0*k,c1*k,c2*k)
         c=S['cs']*k;o=M[:3,3]+np.array(S['off'])*k;r0,r1,z1=S['neck'];return (o[1]+.12*c,o[2]+z1*c,o[2]-(.48 if s.nm=='rabbit' else .60)*c,r0*c,r1*c)
     def _wrist(s):
         v=grip.verts(s.hobj(0),s.root);z=(np.linalg.inv(np.array(s.root.matrix_world))@np.array(s.hobj(0).matrix_world));u=z[:3,2]/np.linalg.norm(z[:3,2]);h=(v-z[:3,3])@u;m=np.abs(h)<.07;x=v[m]-z[:3,3];x-=(x@u)[:,None]*u;return float(np.percentile(np.linalg.norm(x,axis=1),70))
