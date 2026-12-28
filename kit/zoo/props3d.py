@@ -92,6 +92,25 @@ def m_mat(e): ob(box(4.4,3.0,.06,.02),mat('방바닥깔개',(.40,.30,.16),.9,bum
 MORE={k[2:]:f for k,f in list(globals().items()) if k.startswith('m_')}
 #            손 기준 위치(손끝 -z, 손바닥 +y), 회전
 AT=dict(call=((0,.33,-.30),(0,0,0)),phone=((0,.33,-.30),(0,0,0)),money=((0,.10,-.42),(0,0,0)),cup=((0,.20,-.36),(0,0,0)),kimbap=((0,.06,-.62),(0,0,0)))
+def magpose(g,q,T,dt):
+    """까치: act3 동작의 mag 값(까치만의 자세)과 의자·문 같은 딸린 물건"""
+    m=dict(q.get('mag') or {});dr=m.pop('drop',None);dk=m.pop('dk',1.);g._p0({**q,**m} if m else q,T=T,dt=dt);bpy.context.view_layer.update();rt=g.root;Sc=g.sz.matrix_world.to_scale().x
+    if dr is not None and dk>0:
+        o=g.g.body_;a=np.empty(len(o.data.vertices)*3,'f');o.data.vertices.foreach_get('co',a);G=np.array(o.matrix_world);z=(a.reshape(-1,3)@G[2,:3]+G[2,3]).min();rt.location.z+=dk*(-5.2+dr*Sc-z)/Sc;bpy.context.view_layer.update()
+    if not hasattr(g,'ex'): g.ex={}
+    for e in g.ex.values(): [setattr(c,'hide_render',True) for c in e.children]
+    Q=g.sz.matrix_world;fl=lambda x,y,h=0:Vector((Q.translation.x,Q.translation.y,-5.2))+Q.to_quaternion()@Vector((x,y,h))*Sc
+    for u in q.get('ex') or ():
+        k,a=u[0],u[1:]
+        if k in('blanket','cuff','pill'): continue
+        if k not in g.ex: g.ex[k]=make(k)
+        e=g.ex[k];[setattr(c,'hide_render',False) for c in e.children];R=Q.to_quaternion().to_matrix().to_4x4()
+        if k=='stool': e.matrix_world=Matrix.Translation(fl(0,.05))@R@Matrix.Diagonal((Sc,Sc,Sc*(dr or 1.2)+.06,1))
+        elif k=='pillow':
+            c=g.hd.matrix_world@Vector((0,0,.1));e.matrix_world=Matrix.Translation((c.x,c.y+.1,-5.2))@R@Matrix.Diagonal((Sc*1.05,Sc*1.05,max(.2,(c.z+5.2)-.80*Sc),1))
+        elif k=='bubble': e.matrix_world=g.hd.matrix_world@Matrix.Translation((.10,-1.35,.05))@Matrix.Scale(max(.01,a[0]),4)
+        else: x,y,rz,sc=a[:4];e.matrix_world=Matrix.Translation(fl(x,y,a[4] if len(a)>4 else 0))@R@Matrix.Rotation(rz,4,'Z')@Matrix.Scale(Sc*sc,4)
+    bpy.context.view_layer.update()
 def wingprop(s,k,i,sc,S0):
     """까치: 날개 끝에 붙인다. 지팡이·청소기는 날개 끝에서 바닥까지, 상은 두 날개 사이"""
     G=s.g.root.matrix_world;Z=G.to_quaternion().to_matrix();h=[s.hand(j).matrix_world.translation.copy() for j in (0,1)];sd=(-1,1)[i];a=h[i]
@@ -100,7 +119,9 @@ def wingprop(s,k,i,sc,S0):
     E=dict(remote=(-1.35,0,0),envelope=(-1.25,0,0),mic=(-.75,.3*-sd,0),rag=(0,0,0)).get(k,(0,0,0));return Matrix.Translation(a+Vector((-sd*.04,-.16,.10))*S0)@Z.to_4x4()@Euler(E).to_matrix().to_4x4()@Matrix.Scale(S0*sc*1.4,4)
 CAST=[]                                                    # 한 장면에 나온 배우들(둘이 하는 동작이 상대 자리를 찾을 때)
 class Props:
-    def __init__(s,g): s.g=g;s.o={};CAST.append(g)
+    def __init__(s,g):
+        s.g=g;s.o={};CAST.append(g)
+        if hasattr(g,'wg') and not hasattr(g,'_p0'): g._p0=g.pose;g.pose=lambda q,T=0.,dt=1/24:magpose(g,q,T,dt)
     def hand(s,i):
         if hasattr(s.g,'hobj'): return s.g.hobj(i)
         if hasattr(s.g,'arms'): return s.g.arms[i][2]
