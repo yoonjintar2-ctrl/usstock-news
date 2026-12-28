@@ -14,7 +14,7 @@ SPC=dict(
  bear=dict(om=13,ze=.80,ant=.26,lag=(.05,.07),sway=0.2,per=3.3,kn=.075,br=1.7,bob=.9,bounce=0.),
  turtle=dict(om=11,ze=.95,ant=.16,lag=(.09,.09),sway=0.12,per=4.0,kn=.050,br=1.4,bob=.8,bounce=0.),
  rabbit=dict(om=27,ze=.48,ant=.24,lag=(.02,.04),sway=0.13,per=1.9,kn=.055,br=3.4,bob=1.25,bounce=.030),
- magpie=dict(om=34,ze=.62,ant=.20,lag=(.0,.03),sway=0.08,per=1.7,kn=0.,br=3.0,bob=1.1,bounce=.020,snap=.30),
+ magpie=dict(om=34,ze=.62,ant=.20,lag=(.0,.03),sway=.12,per=1.7,kn=0.,br=3.0,bob=1.1,bounce=.020,snap=.30),
  tiger=dict(om=16,ze=.68,ant=.24,lag=(.04,.06),sway=0.16,per=3.0,kn=.065,br=1.9,bob=1.,bounce=0.),
  deer=dict(om=21,ze=.62,ant=.20,lag=(.05,.05),sway=0.12,per=2.6,kn=.045,br=2.5,bob=.9,bounce=0.),
  fox=dict(om=22,ze=.60,ant=.22,lag=(.04,.05),sway=0.15,per=2.5,kn=.055,br=2.3,bob=1.05,bounce=0.),
@@ -143,6 +143,8 @@ def live(n,f,T,D):
     d['yaw']+=.060*r(1,1.25*p['br']/2)*still;d['pitch']+=(.030*r(2,1.05*p['br']/2)-.014*br)*still;d['roll']+=(.036*r(3,.8*p['br']/2)-.28*px)*still;d['hz']+=.012*br*still;d['sq']+=.006*br*still
     hr+=np.array([.02*r(4,1.1)-.10*px,.02*r(5,.9),.022*br])*still;hl+=np.array([.02*r(6,1.0)-.10*px,.02*r(7,.95),.022*S(T*p['br']-.35)])*still
     d['lean']+=(st['ln']*a-.34*px)*still;d['twist']+=(st['tw']*a+.10*sw/max(.03,p['sway'])*.5)*still;d['hx']+=-.10*px
+    if bird and still:                                     # 새 고개: .8초쯤마다 톡 돌리고 갸웃
+        z=lambda k:((k*.618+sd*.13)%1-.5,(k*.414+sd*.29)%1-.5) if k>0 else (0.,0.);k=math.floor(T/.8);u=e(k*.8,k*.8+.10,T);a_,b_=z(k-1),z(k);g_=1. if n in('idle','talk','listen','think') else .45;d['yaw']+=.42*g_*(a_[0]+(b_[0]-a_[0])*u);d['roll']+=.26*g_*(a_[1]+(b_[1]-a_[1])*u)
     if p['bounce'] and not mv: b=abs(S(T*(5.2 if WHO=='rabbit' else 4.1)))**2*a;kn+=p['bounce']*(1-b)*(1.4 if TALK.get(n) or n in('happy','clap','flutter','hello') else .7);d['hz']+=.4*p['bounce']*b
     # 까치·호랑이·고라니는 뿌리째 기운다 → 발이 제자리에 있게 옮겨 준다
     leg=q.get('leg',((0,0),(0,0)))
