@@ -158,6 +158,9 @@ def live(n,f,T,D):
             ft.append((st[k_][0]*s_,st[k_][1]*s_,y));L.append((leg[i][0],leg[i][1]+kn+lift))
         q['leg']=tuple(L);q['stand']=dict(x=0.,feet=tuple(ft),tw=d['twist'])
         d['x']+=px
+    if still and n not in PROP:                            # 얼굴 곁에 둔 손은 머리가 더 움직인 만큼 함께 돈다(파고들지 않게)
+        om=np.array([d['pitch']-now[6],d['roll']-now[7],d['yaw']-now[5]])
+        for h_ in (hr,hl): c_=np.cross(om,h_-np.array([0,0,-1.05]))+np.array([d['hx']-now[8],0,d['hz']-now[9]]);h_+=c_*e(-2.0,-1.55,h_[2])*.9
     q.update({k:float(x) for k,x in d.items()});q['hands']=(tuple(hr),tuple(hl))
     if not mv:                                             # 무릎을 굽혀도 늘어뜨린 손이 바닥에 끌리지 않게
         g_=1.1 if WHO=='turtle' else .45;lo=-2.62 if WHO=='turtle' else -9;low=min(now[12],now[15])<-2.7;g_*=.25 if low else 1;lo=-9 if low else lo      # 무릎 짚기·절은 그대로
