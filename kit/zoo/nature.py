@@ -42,20 +42,28 @@ for _p in BP.values(): _p['sz']=_p['S'][2];_p['cz']=_p['H'][2]-.25;_p['rb']=_p['
 NK_={}                                               # cute.py 머리를 쓰지 않는 동물의 목(필요하면)
 def mix(a,b,k): return a+(b-a)*np.clip(k,0,1)[:,None]
 TRUE_COLOR=True
-TUFT=dict(tiger=.75,bear=.55,deer=.9,rabbit=1.1,fox=1.25,raccoon=.75,dog=1.25)      # 털 뭉치가 보통 털보다 얼마나 더 긴가
+TUFT=dict(tiger=.75,bear=.40,deer=.9,rabbit=1.1,fox=1.25,raccoon=.75,dog=1.25)      # 털 뭉치가 보통 털보다 얼마나 더 긴가
 class Body:
     """몸 모양·무게·색. P 는 쉬는 자세 좌표(루트 공간)"""
     def __init__(s,nm,nk=None,wr=None):
         """nk 머리 쪽 목 원통(y, 밑 z, 위 z, 위 굵기, 밑 굵기): 몸의 목이 이것을 감싼다. wr 손목 굵기"""
+        import cute;c_=cute.SP.get(nm,{});s.nkm=.030+c_.get('fl',.05)*c_.get('cs',1.2)*(.75 if nm=='rabbit' else .45)      # 머리 목털이 비집고 나오지 않을 만큼
         s.nk=nk;s.wr=wr or .8*BP[nm]['ra'][2]
         s.nm=nm;p=s.p=BP[nm];s.mod=importlib.import_module(nm);s.S=np.array(p['S'],float);s.u=np.array(p.get('u',(.94,-.02,-.34)));s.u/=np.linalg.norm(s.u);s.aL=p['aL'];s.L1=s.aL*.5;s.E=s.S+s.u*s.L1;s.W=s.E+s.u*s.L1
         s.H,s.K,s.A=(np.array(p[k],float) for k in 'HKA');s.ld=(s.A-s.H)/np.linalg.norm(s.A-s.H);s.lL=np.linalg.norm(s.A-s.H);s.kt=float((s.K-s.H)@s.ld);s.TL=p['nz']-p['cz']
     def parts(s,P):
+        """같은 점 묶음을 잇달아 물으면 앞 답을 돌려준다(옷 조각은 한 점 묶음에 여러 번 묻는다)"""
+        if len(P)<20000: return s.parts_(P)
+        C=s.__dict__.setdefault('_pc',[])
+        for A,k,r in C:
+            if A is P and k==float(P[::997].sum()): return r
+        r=s.parts_(P);C.append((P,float(P[::997].sum()),r));del C[:-2];return r
+    def parts_(s,P):
         p=s.p;Q=np.c_[np.abs(P[:,0]),P[:,1:]];t=None
         for c,r in p['tor']: d=ell(Q,c,r);t=d if t is None else smin(t,d,.38)
         z0,r0,z1,r1=p['neck'];t=smin(t,cap(Q,(0,.10,z0),(0,.05,z1),r0,r1),.28);t=smin(t,ell(Q,(s.S[0]*.80,s.S[1],s.S[2]+.0),(p['ra'][0]*.95,)*3),.25);ra=p['ra'];rl=p['rl']
         if s.nk:                                               # 목덜미에서 어깨로 흐르는 비탈(승모근) + 머리 목 원통을 감싸는 목
-            y,zb,zt,r1,r2=s.nk;zs=min(zb+.10,p['nz']-.02);t=smin(t,cap(Q,(0,y+.02,zs-.42),(0,y,zb+.02),r2+.14,r2+.055),.34);t=smin(t,cap(Q,(0,y,zb),(0,y,zt+.1),r2+.055,r1+.045),.10);t=smin(t,cap(Q,(r2*.55,y+.03,zs-.12),(s.S[0]*.92,s.S[1]+.02,s.S[2]+ra[0]*.18),ra[0]*.62,ra[0]*.80),.36)
+            y,zb,zt,r1,r2=s.nk;zs=min(zb+.10,p['nz']-.02);mg=s.nkm;t=smin(t,cap(Q,(0,y+.02,zs-.42),(0,y,zb+.02),r2+.09+mg,r2+mg),.34);t=smin(t,cap(Q,(0,y,zb),(0,y,zt+.1),r2+mg,r1+mg-.01),.10);t=smin(t,cap(Q,(r2*.55,y+.03,zs-.12),(s.S[0]*.92,s.S[1]+.02,s.S[2]+ra[0]*.18),ra[0]*.62,ra[0]*.80),.36)
         t=smin(t,ell(Q,(s.H[0]*.80,s.H[1]+rl[0]*.42,s.H[2]+rl[0]*.30),(rl[0]*.74,rl[0]*.72,rl[0]*.80)),.24)      # 엉덩이 살
         th=float(np.clip((.34-ra[1])/.16,0,1));a=smin(limb(Q,s.S,s.E,ra[0],ra[1],ra[1]*(.03+.08*th),.45,.32),limb(Q,s.E,s.W,ra[1],ra[2],ra[1]*(.02+.12*th),.26,.26,s.wr),.05)
         lb=.12 if p['foot'] in('digi','hoof') else .03;l=smin(limb(Q,s.H,s.K,rl[0],rl[1],rl[1]*.08,.40,.40),limb(Q,s.K,s.A,rl[1],rl[2],rl[1]*lb,.34,.34),.12);fz=p['fz'];w,L=p['fl'];A=s.A;k=p['foot']
@@ -121,7 +129,7 @@ class Body:
     def wrist(s,P): t_,a,l=s.parts(P);Q=np.c_[np.abs(P[:,0]),P[:,1:]];return ss(s.aL*.76,s.aL*.90,(Q-s.S)@s.u)*(a<np.minimum(t_,l))
     def length(s,P): return s.length0(P)*(1-(1-min(1,.055/s.p['fur']))*s.wrist(P))       # 손목 털은 손처럼 짧게
     def flow(s,P):
-        t,a,l=s.parts(P);sd=np.sign(P[:,0]);F=np.tile([0,-.05,-1.],(len(P),1))+.22*P*np.array([1,1,0]);x=P[:,0];z=P[:,2];p=s.p;fr=ss(.05,-.3,P[:,1]);cz=p['sz']-.10*s.TL;F[:,0]+=fr*np.exp(-((z-cz)/(.22*s.TL))**2)*(-1.0*np.clip(x/.5,-1,1))+fr*np.exp(-((z-p['cz']-.40*s.TL)/(.30*s.TL))**2)*.7*np.clip(x/.8,-1,1);F[:,:2]+=.28*np.stack([noise(P,1.7,71,2),noise(P,1.7,72,2)],1);m=a<t;F[m]=np.c_[sd[m]*s.u[0],0*sd[m],np.full(m.sum(),s.u[2])]+np.array([0,.40,0]);return F
+        t,a,l=s.parts(P);sd=np.sign(P[:,0]);F=np.tile([0,-.05,-1.],(len(P),1))+.22*P*np.array([1,1,0]);x=P[:,0];z=P[:,2];p=s.p;fr=ss(.05,-.3,P[:,1]);cz=p['sz']-.10*s.TL;F[:,0]+=fr*np.exp(-((z-cz)/(.22*s.TL))**2)*(-(.35 if s.nm=='bear' else 1.)*np.clip(x/.5,-1,1))+fr*np.exp(-((z-p['cz']-.40*s.TL)/(.30*s.TL))**2)*.7*np.clip(x/.8,-1,1);F[:,:2]+=.28*np.stack([noise(P,1.7,71,2),noise(P,1.7,72,2)],1);m=a<t;F[m]=np.c_[sd[m]*s.u[0],0*sd[m],np.full(m.sum(),s.u[2])]+np.array([0,.40,0]);return F
 KEEP=('hand','tear','hrt','vein','tail','tfur')
 class Magpie:
     """까치: 몸은 원래 깃털 그대로. wear='vest' 꽃조끼, 'rollers' 헤어롤, 'sun' 선캡 (+로 겹침)"""

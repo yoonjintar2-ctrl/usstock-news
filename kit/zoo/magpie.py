@@ -7,13 +7,13 @@ from scipy.ndimage import gaussian_filter1d
 BKC=np.array([.0115,.0155,.028]);WHC=np.array([.90,.79,.62]);BLU=np.array([.0055,.0145,.029])
 WG=BKC*1.15;VEST=True                                # 어깨 깃 색(예전엔 흰색) · 조끼 입음
 FT=5.20;BASE=-.46                                   # 발바닥 깊이 · 기본 몸 방향(기준 그림처럼 비스듬히)
-EY=(.49,-.76,.315);ER=.250;EROT=.42;NK=np.array([0,.05,-1.0]);PV=np.array([0,-.82,-.10])
+EY=(.53,-.755,.235);ER=.250;EROT=.42;NK=np.array([0,.05,-1.0]);PV=np.array([0,-.82,-.10])
 def G(P,c,r): return np.exp(-(((P-np.array(c))/np.array(r))**2).sum(1))
 # ---------- 몸 전체 조각 (머리 원점 = 세계 0)
 def core(P):
     Q=np.c_[np.abs(P[:,0]),P[:,1:]]
-    d=smin(ell(Q,(0,.02,.18),(.99,.95,1.10)),ell(Q,(0,-.0,-.38),(1.05,.97,.80)),.30)
-    d=smin(d,ell(Q,(0,.05,-1.25),(1.04,.98,.95)),.35);d=smin(d,ell(Q,(0,.04,-2.72),(1.30,1.22,1.36)),.50);d=smin(d,ell(Q,(0,.02,-3.10),(1.10,1.08,1.12)),.25)
+    d=smin(ell(Q,(0,.04,.10),(1.15,.95,1.00)),ell(Q,(0,-.0,-.36),(1.15,.95,.72)),.30)
+    d=smin(d,ell(Q,(0,.05,-1.25),(1.10,1.00,.92)),.40);d=smin(d,ell(Q,(0,.04,-2.78),(1.36,1.24,1.30)),.45);d=smin(d,ell(Q,(0,.02,-3.10),(1.10,1.08,1.12)),.25)
     d=smin(d,ell(Q,(.40,.04,-4.02),(.17,.20,.20)),.16);d=smin(d,ell(Q,(0,.85,-3.05),(.55,.50,.55)),.35);return d
 def cav(P): return ell(P,(0,-.86,-.10),(.29,.34,.12))
 def skinsdf(P):
@@ -132,9 +132,9 @@ class Char:
         I=bpy.data.images.new('꽃',W,H,float_buffer=True);I.colorspace_settings.name='Non-Color';I.pixels.foreach_set(np.concatenate([np.clip(im,0,1),np.ones((H,W,1),'f')],-1).astype('f').ravel());I.pack();return I
     # ---------- 부리
     def beak(s):
-        ns,na=46,30;l=np.linspace(0,1,ns)**.9;ph=np.linspace(0,np.pi,na);y0=-.68
+        ns,na=46,30;l=np.linspace(0,1,ns)**.9;ph=np.linspace(0,np.pi,na);y0=-.72
         def half(up):
-            Le=1.16 if up else 1.02;y=y0-Le*l;w=(.52 if up else .497)*np.clip(1-l**1.15,0,1)**.95*(1-.10*np.sin(np.pi*l));h=(.42 if up else .30)*np.clip(1-l**1.12,0,1)**(.92 if up else .85)*(1-.10*np.sin(np.pi*l));ed=-.10+.035*np.sin(np.pi*l)-.19*l**2.2 if up else -.10+.035*np.sin(np.pi*l)-.155*l**2.2;sg=1 if up else -1
+            Le=.88 if up else .76;y=y0-Le*l;w=(.53 if up else .505)*np.clip(1-l**1.15,0,1)**.95*(1-.10*np.sin(np.pi*l));h=(.37 if up else .26)*np.clip(1-l**1.12,0,1)**(.92 if up else .85)*(1-.10*np.sin(np.pi*l));ed=-.10+.035*np.sin(np.pi*l)-.19*l**2.2 if up else -.10+.035*np.sin(np.pi*l)-.155*l**2.2;sg=1 if up else -1
             cph,sph=np.cos(ph),np.sin(ph);O=np.stack([w[:,None]*np.sign(cph)*np.abs(cph)**.88,y[:,None]*np.ones(na),ed[:,None]+sg*h[:,None]*sph**(1.12 if up else 1.)],-1)
             if up: O[...,2]-=.0
             I=np.stack([.90*w[:,None]*cph,(y0-Le*.975*l)[:,None]*np.ones(na),ed[:,None]+sg*(.006+.50*h[:,None]*sph)],-1);v=np.r_[O.reshape(-1,3),I.reshape(-1,3)];n=ns*na;f=[]
@@ -153,7 +153,7 @@ class Char:
     def eyes_(s,q):
         s.eyes=[];lidm=mat('눈꺼풀',rough=.5,attr='Col',sheen=.3,bump=[('noise',45,.3,.012)]);lc=eyekit.edge_color(40,14,(.030,.034,.062),(.006,.006,.009),(.09,.03,.035))
         for sd in (-1,1):
-            e=empty('eye',(sd*EY[0],EY[1],EY[2]),s.hd);e.rotation_euler=(0,0,sd*EROT);gz=empty('gaze',(0,0,0),e);ir=eyekit.Eye(gz,e,sd,ER,.56,.56,((.020,.009,.004),(.150,.066,.022),(.012,.007,.005)),(.84,.82,.79),(.13,.075,.080))
+            e=empty('eye',(sd*EY[0],EY[1],EY[2]),s.hd);e.rotation_euler=(0,0,sd*EROT);gz=empty('gaze',(0,0,0),e);ir=eyekit.Eye(gz,e,sd,ER,.74,.66,((.020,.009,.004),(.150,.066,.022),(.012,.007,.005)),(.84,.82,.79),(.13,.075,.080))
             up=s.lid(1);lo=s.lid(-1);lu=add_mesh('lidU',up[0],up[1],lidm,col=lc,parent=e);ll=add_mesh('lidL',lo[0],lo[1],lidm,col=lc,parent=e);s.eyes.append((e,gz,ir,lu,ll,sd,s.lidfur(e,sd,q)))
     def iris(s,m):
         n=m.node_tree;b=n.nodes['Principled BSDF'];b.inputs['Roughness'].default_value=.08;b.inputs['Coat Weight'].default_value=1;b.inputs['Coat Roughness'].default_value=.02
