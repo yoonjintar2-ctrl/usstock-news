@@ -163,7 +163,7 @@ class Char:
         s.jaw=empty('jaw',tuple(PV),s.hd);tv,tf=mesh_sdf(lambda P:smax(ell(P,(0,-1.02,-.150),(.17,.32,.045)),-ell(P,(0,-1.10,-.095),(.014,.34,.03)),.03),(-.25,-1.4,-.25),(.25,-.6,-.05),.014);add_mesh('tongue',tv-PV,tf,mat('혀',(.66,.15,.16),.33,sss=.3,coat=.4),parent=s.jaw)
     # ---------- 눈
     def eyes_(s,q):
-        s.eyes=[];lidm=mat('눈꺼풀',rough=.5,attr='Col',sheen=.3,bump=[('noise',45,.3,.012)]);lc=eyekit.edge_color(40,14,(.040,.048,.080),(.020,.024,.040),(.09,.03,.035))
+        s.eyes=[];lidm=mat('눈꺼풀',rough=.85,spec=.12,attr='Col',sheen=.3,bump=[('noise',45,.3,.012)]);lc=eyekit.edge_color(40,14,(.040,.048,.080),(.020,.024,.040),(.09,.03,.035))
         for sd in (-1,1):
             e=empty('eye',(sd*EY[0],EY[1],EY[2]),s.hd);e.rotation_euler=(0,0,sd*EROT);gz=empty('gaze',(0,0,0),e);ir=eyekit.Eye(gz,e,sd,ER,.74,.66,((.020,.009,.004),(.150,.066,.022),(.012,.007,.005)),(.84,.82,.79),(.13,.075,.080))
             up=s.lid(1);lo=s.lid(-1);lu=add_mesh('lidU',up[0],up[1],lidm,col=lc,parent=e);ll=add_mesh('lidL',lo[0],lo[1],lidm,col=lc,parent=e);s.eyes.append((e,gz,ir,lu,ll,sd,s.lidfur(e,sd,q)))
@@ -333,7 +333,7 @@ class Char:
         s.jaw.rotation_euler=(la,0,0)
         bpy.context.view_layer.update()
         for i,(e,gz,ir,lu,ll,sd,lf) in enumerate(s.eyes):
-            t=-sd*(q['tilt'][i]+.40);u_=max(q['lu'][i],-.85);l_=q['ll'][i];u_+=.12*(1-float(ss(.0,.7,u_)));l_+=.42*(1-float(ss(-.2,.5,l_)));hp=.42*float(ss(.4,.8,q['cu'][i])*ss(.0,.6,u_));u_+=hp;l_+=hp*.6
+            t=-sd*(q['tilt'][i]+.40);u_=max(q['lu'][i],-.85);l_=q['ll'][i];u_+=.12*(1-float(ss(.0,.7,u_)));l_+=.42*(1-float(ss(-.2,.5,l_)));hp=.42*float(ss(.4,.8,q['cu'][i])*ss(.0,.6,u_));u_+=hp;l_+=hp*.6;zz=float(ss(.70,1.,q['lu'][i])*ss(.45,.85,q['cu'][i]));u_+=(1.10-u_)*zz;l_+=(1.40-l_)*zz      # 눈웃음 선은 눈 가운데에
             th,ph_=eyekit.aim(e,s.hd,np.array([0,EY[1],EY[2]]),q['gx']+.17,q['gz'],q.get('look'),q.get('lookw',1.),(.70,.55));u_=eyekit.follow(u_,ph_);up=s.lidv(1,u_,q['cu'][i],t);lo=s.lidv(-1,l_,q['cu'][i]*.75,0);nu,nv=s._l;gp=(up.reshape(2,nu,nv,3)[0][:,-1,2]-lo.reshape(2,nu,nv,3)[0][:,-1,2])[6:-6].max()/ER;fl=float(ss(.45,.08,gp));setv(lu,eyekit.flat(up,fl,*FLT));setv(ll,eyekit.flat(lo,fl,*FLT));ir.pose(max(.70,q['pup']),th,ph_,up,lo,s._l);gz.scale.y=ir.sk.scale.y=ir.wet.scale.y=1-.68*fl;ir.iris.hide_render=ir.ball.hide_render=ir.sk.hide_render=ir.wet.hide_render=fl>.80;s.lidfurpose(lf[0],u_,q['cu'][i],t,fl);s.lidfurpose(lf[1],l_,q['cu'][i]*.75,0,fl)
         for e,yw,ph,lf in s.cr: e.rotation_euler=(.05+lf-q['ear']*.55+.05*math.sin(T*5+ph),0,-yw)
         bpy.context.view_layer.update();W=lambda o:np.array(o.matrix_world);M=W(s.root);A=dict(T=T,dt=dt,wind=q['wind'])

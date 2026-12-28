@@ -92,7 +92,7 @@ class Cute:
     def ja(s,j): o=float(ss(.16,.34,j));j=max(0.,j-.05);return -.026-.026*o+.50*(j+.7*j*max(0,1-j))      # 다문 입은 face() 가 붙여 주므로 턱을 더 올리지 않는다(옆에서 붉은 쐐기가 보이던 것)
     def nosef(s,P): (c,r)=s.S['nose'];Q=ab(P);d=smin(ell(Q,(r[0]*.36,c[1],c[2]+r[2]*.22),(r[0]*.72,r[1],r[2]*.62)),ell(P,(0,c[1]+.005,c[2]-r[2]*.42),(r[0]*.42,r[1]*.92,r[2]*.62)),.045);return smax(d,-ell(Q,(r[0]*.52,c[1]-r[1]*.98,c[2]-r[2]*.02),(r[0]*.20,r[1]*.42,r[2]*.17),(0,.5,0)),.010) if s.nm!='rabbit' else d
     def face(s,P,q,W=None):
-        o=P.copy();zl=s.lz(np.abs(P[:,0]),P[:,1]);nr=ss(.075,.030,np.abs(P[:,2]-zl))*ss(s.mw+.05,s.mw-.01,np.abs(P[:,0]))*ss(-.40,-.55,P[:,1]);cl=1-float(ss(.16,.34,q['jaw']));o[:,2]=zl+(P[:,2]-zl)*(1-.90*nr*cl);P0=P;w=s.jawW(P) if W is None else W;a=s.ja(q['jaw']);JP=s.JP;c,n=np.cos(a*w),np.sin(a*w);y,z=o[:,1]-JP[1],o[:,2]-JP[2];o[:,1]=JP[1]+c*y-n*z;o[:,2]=JP[2]+n*y+c*z;k=1.25 if s.nm=='turtle' else 1.;mxx=s.mw*1.05;my=s.S['parts'][2][0][1]-.12;bx,bz=s.S['brow'];sm=q['smile'];zk=min(1.,s.mw/.24)*(1. if sm>.35 else 1.9 if s.nm=='turtle' else 1.2)
+        o=P.copy();zl=s.lz(np.abs(P[:,0]),P[:,1]);nr=ss(.075,.030,np.abs(P[:,2]-zl))*ss(s.mw+.05,s.mw-.01,np.abs(P[:,0]))*ss(-.40,-.55,P[:,1]);cl=1-float(ss(.16,.34,q['jaw']));o[:,2]=zl+(P[:,2]-zl)*(1-.90*nr*cl);P0=P;w=s.jawW(P) if W is None else W;a=s.ja(q['jaw']);JP=s.JP;c,n=np.cos(a*w),np.sin(a*w);y,z=o[:,1]-JP[1],o[:,2]-JP[2];o[:,1]=JP[1]+c*y-n*z;o[:,2]=JP[2]+n*y+c*z;k=1.25 if s.nm=='turtle' else 1.;mxx=s.mw*1.05;my=s.S['parts'][2][0][1]-.12;bx,bz=s.S['brow'];sm=q['smile'];zk=min(1.,s.mw/.24)*(1. if sm>.35 else 1.45 if s.nm=='turtle' else 1.2)
         for sd,i in ((-1,0),(1,1)):
             g=G(P,(sd*mxx,my,-.40),(.150*k,.34,.13));o+=g[:,None]*np.array([sd*(.050 if sm>.35 else .030),.035,.080*zk])*((sm-.35)*(1.14 if sd>0 else .88))
             g=G(P,(sd*.50,-.46,-.20),(.26,.32,.18));o+=g[:,None]*np.array([sd*.045,-.055,.055])*max(0,sm)
@@ -105,7 +105,7 @@ class Cute:
         if nm=='rabbit':
             c=BUN*o*(1+.10*n1[:,None]);muz=np.maximum(ss(.10,-.12,z+.04*n2+.30*np.maximum(x-.34,0))*ss(-.30,-.62,y),ss(.115,.055,x+.03*n2)*ss(-.2,-.5,y)*ss(.62,.42,z));c=mx(c,CRM,muz);c=mx(c,CRM,.85*ss(-.46,-.62,z)*ss(.12,-.22,y+.05*n2));c=mx(c,CRM,.75*ss(s.ER*1.42,s.ER*1.14,e)*front);c=mx(c,BUN*.42,.85*bw)
         elif nm=='fox':
-            c=mx(np.array([.66,.150,.018])*o,(.80,.235,.040),.5+.5*n1);wz=.02-.10*ss(.2,.75,x)+.30*np.exp(-((x-.60)/.26)**2)*0;w=np.maximum(ss(wz+.05,wz-.07,z+.05*n2)*ss(.10,.22,x+.9*np.maximum(-.18-z,0)),ss(-.24,-.34,z))*ss(.30,.0,y)*(1-ss(-.56,-.72,z)*ss(.16,.32,x+.05*n2));c=mx(c,(.98,.86,.68),w);c=mx(c,(.98,.86,.68),.95*np.exp(-((x-bx)/.12)**4-((z-bz)/.055)**4)*front)
+            c=mx(np.array([.66,.150,.018])*o,(.80,.235,.040),.5+.5*n1);wz=.02-.10*ss(.2,.75,x)+.30*np.exp(-((x-.60)/.26)**2)*0;w=np.maximum(ss(wz+.05,wz-.07,z+.05*n2)*ss(.10,.22,x+.9*np.maximum(-.18-z,0)),ss(-.24,-.34,z))*ss(.30,.0,y)*(1-ss(-.70,-.86,z)*ss(.16,.32,x+.05*n2));c=mx(c,(.98,.86,.68),w);c=mx(c,(.98,.86,.68),.95*np.exp(-((x-bx)/.12)**4-((z-bz)/.055)**4)*front)
         elif nm=='dog':
             c=np.array([.90,.82,.71])*o*(1+.04*n1[:,None]);c=mx(c,(.78,.53,.31),.32*np.maximum(ss(.2,.7,z)*ss(-.5,.2,y),ss(.05,.60,y)));c=mx(c,(.62,.40,.22),.60*bw)
         elif nm=='bear':
@@ -139,6 +139,13 @@ class Cute:
     def edges(s,lu,ll,cu,tilt,sd):
         S=s.S;u=np.linspace(-1,1,s.NU);o=u*sd;U0,L0=S['U'],S['L'];k=min(1.05,max(0,lu+.30)/1.3)**1.25;U=U0-(U0-L0*.62)*k if lu>-.30 else U0+(-.30-lu)*S.get('wide',.55);Lw=L0+(ll+.55)*min(.40,S.get('wide',.40));Lw+=max(0,L0*.45-Lw)*float(ss(.35,1.,lu));g=np.clip(1-np.abs(u)**S['pw'],0,1)**.52;mid=S['sl']*o-.02;arc=(cu+S.get('arc',0))*(.46*(1-u*u)-.14);t=-tilt*o*.26
         el=mid+(Lw-mid)*g+arc*.9+t*.4;eu=mid+(U-mid)*g+arc+t*np.clip(g,.2,1);eu=np.minimum(eu,mid+1.0*g+.02);return np.maximum(eu,el+.012),el
+    def lidcol(s,cc,k):
+        """눈꺼풀 털색. 너구리는 가장자리가 가면색이고 감기는 선 쪽으로 갈수록 밝아, 원판처럼 도드라지지 않으면서 눈웃음 선이 보인다"""
+        def f(P):
+            c=cc*(1+.10*noise(P,9,5,2))[:,None]
+            if s.nm=='raccoon': la=np.arcsin(np.clip(P[:,2]/np.linalg.norm(P,axis=1),-1,1))*k;lo=np.abs(np.arctan2(P[:,0],-P[:,1]));m=np.clip(ss(.62,.05,la)*ss(1.0,.45,lo),0,1);import raccoon as M;c=mx(M.MASK*1.5+0*c,np.array([.235,.150,.095]),m)
+            return c
+        return f
     def lid(s):
         nu,nv=s.NU,s.NV;o=[]
         for k in (1,-1):
@@ -164,13 +171,13 @@ class Cute:
                 t=np.linspace(0,r_,10);v,f=lathe([(max(1e-4,ER*1.018*math.sin(k)),ER*1.018*math.cos(k)) for k in t],32);M=np.array((Matrix.Rotation(ax,3,'Z')@Matrix.Rotation(az,3,'X')).to_3x3());gls.append(add_mesh('glint',np.c_[v[:,0],-v[:,2],v[:,1]]@M.T,f,gl,parent=e))
             ed=s.edges(-.30,-.55,0,0,sd);F=s.lid();lids=[];c0=s.color(np.array([[sd*s.E[0],s.E[1]-ER*.9,s.E[2]+ER*1.22],[sd*s.E[0],s.E[1]-ER*.9,s.E[2]-ER*1.22]]))
             if s.nm=='turtle': c0=np.array([TG2*.95+TY*.05,TG2*.75+TY*.25])
-            if s.nm=='raccoon': c0=np.array([[.120,.074,.046]]*2)      # 감은 눈꺼풀은 가면보다 밝게(눈웃음 선이 보이게)
+            if s.nm=='raccoon': c0=np.array([[.075,.045,.028]]*2)      # 감은 눈꺼풀은 가면보다 밝게(눈웃음 선이 보이게)
             if s.nm in('fox','bear'): c0[1]=c0[1]*.5+c0[0]*.5 if s.nm=='bear' else c0[0]*.88
             for k in (1,-1):
                 v=s.lidv(k,ed[0 if k>0 else 1]);cc=c0[0 if k>0 else 1];o=add_mesh('lid',v,F[0 if k>0 else 1],mat('눈꺼풀',tuple(cc*(.85 if S['n'] else .97)),.6,sheen=.3 if S['n'] else 0,sss=0 if S['n'] else .2),parent=e);fr=None
                 if S['n']:
                     v1=s.lidv(k,s.edges(.75,-.55,0,0,sd)[0 if k>0 else 1]);f=np.array(F[0 if k>0 else 1][:-(s.NU-1)])[::2];tr=np.concatenate([f[:,[0,1,2]],f[:,[0,2,3]]]);a_=v1[tr];nr=np.cross(a_[:,1]-a_[:,0],a_[:,2]-a_[:,0]);tr=tr[:,::-1] if (nr*a_.mean(1)).sum()<0 else tr
-                    fr=Fur('clid',v1,tr,int(6500*s.q),lambda P:.042+0*P[:,0],lambda P,cc=cc:cc*(1+.10*noise(P,9,5,2))[:,None],lambda P,k=k:np.array([sd*.6,0,.7*k])+0*P,e,rad=.0031/s.q**.5,seed=60+k+sd,lie=.78,clump=.2);lon=np.arctan2(fr.P[:,0],-fr.P[:,1]);lat=np.arcsin(np.clip(fr.P[:,2]/np.linalg.norm(fr.P,axis=1),-1,1));fr.ul=np.linspace(-1,1,s.NU)*s.LO;eg=np.interp(lon,fr.ul,s.edges(.75,-.55,0,0,sd)[0 if k>0 else 1]);top=1.50*k;fr.w=np.clip((lat-top)/(eg-top+1e-9),0,.985);fr.lon=lon;fr.lat=lat;fr.k=k
+                    fr=Fur('clid',v1,tr,int(6500*s.q),lambda P:.042+0*P[:,0],s.lidcol(cc,k),lambda P,k=k:np.array([sd*.6,0,.7*k])+0*P,e,rad=.0031/s.q**.5,seed=60+k+sd,lie=.78,clump=.2);lon=np.arctan2(fr.P[:,0],-fr.P[:,1]);lat=np.arcsin(np.clip(fr.P[:,2]/np.linalg.norm(fr.P,axis=1),-1,1));fr.ul=np.linspace(-1,1,s.NU)*s.LO;eg=np.interp(lon,fr.ul,s.edges(.75,-.55,0,0,sd)[0 if k>0 else 1]);top=1.50*k;fr.w=np.clip((lat-top)/(eg-top+1e-9),0,.985);fr.lon=lon;fr.lat=lat;fr.k=k
                 lids.append((o,fr,k))
             rim=[add_mesh('rim',*tube(s.edge(ed[i]),np.full(s.NU,.01),8),ln,parent=e) for i in (0,1)];s.eyes.append((e,gz,ir,lids,rim,sd))
     def iris(s,m):
@@ -284,10 +291,10 @@ class Cute:
             for o in l:
                 if o.hide_render or o.parent!=s.N.hd: continue
                 x,z=(o.location.x-off[0])/cs,(o.location.z-off[2])/cs
-                if k=='vein' and s.nm in('turtle','sheep'): x,z=(.16,.64) if s.nm=='turtle' else (.66,.27)
+                if k=='vein' and s.nm in('turtle','sheep'): x,z=(.16,.64) if s.nm=='turtle' else (.40,.62)
                 if k in('tear','vein'):
                     if k=='tear' and abs(x)<.62: x=math.copysign(max(abs(x),s.E[0]+.06),x);z=min(z,s.E[2]-s.ER*.9)
-                    y=float(s.surf(np.array([x]),np.array([max(z,-.62)]))[0])-.05
+                    y=float(s.surf(np.array([x]),np.array([max(z,-.62)]))[0])-(.05 if s.nm!='sheep' or k=='tear' else .26)
                     o.location=(x*cs+off[0],y*cs+off[1],z*cs+off[2])
 BUN=np.array([.50,.285,.145]);CRM=np.array([.95,.86,.74]);TG=np.array([.30,.45,.13]);TG2=np.array([.43,.58,.20]);TY=np.array([.80,.74,.42])
 def attach(N,q=1.):
