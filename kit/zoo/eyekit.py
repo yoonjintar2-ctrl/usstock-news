@@ -47,6 +47,11 @@ def aim(e,hd,eyes_mid,gx,gz,look,w,lim=(.62,.50)):
     a=ang(p)
     if look is not None and w>0: b=ang(np.r_[look,1]);a=tuple(x+(y-x)*w for x,y in zip(a,b))
     return tuple(x/(1+abs(x/l)**6)**(1/6) for x,l in zip(a,lim))
+def flat(v,k,a=.47,b=.38,w=.13):
+    """감은 눈두덩 납작하게: 공 모양 점을 k 만큼 얼굴 쪽으로 눌러 얕은 언덕으로 만든다"""
+    if k<=0: return v
+    o=v.copy();r=np.linalg.norm(v,axis=1);o[:,1]=v[:,1]+(-a*r+b*v[:,1]-v[:,1])*k;o[:,0]*=1+w*k;return o
+def flatn(v,k,b=.38): n=v*np.array([1,1/(1-k*(1-b)),1]);return n/(np.linalg.norm(n,axis=1)[:,None]+1e-9)
 # ---------- 연기: 시선·머리 방향·깜빡임·뒤따름 (film.py 가 부른다)
 SC=4.225
 def eyesof(g): e=[x[0] for x in g.g.eyes];return sum((np.array(x.matrix_world.translation) for x in e),np.zeros(3))/len(e)
@@ -81,5 +86,5 @@ def smileline(g,q,skip=()):
     for i,x in enumerate(g.eyes):
         lu,cu=(q[k][i] if isinstance(q.get(k),(tuple,list)) else q.get(k,d) for k,d in (('lu',-.3),('cu',0)));z=float(ss(.70,1.,lu)*ss(.45,.85,cu));o=g.smln[i];o.hide_render=z<.02
         if z<.02: continue
-        v=np.empty(len(x[3].data.vertices)*3,'f');x[3].data.vertices.foreach_get('co',v);E=v.reshape(2,nu,nv,3)[0][:,-1];R=np.linalg.norm(E,axis=1).max();t=np.linspace(0,1,nu);k=np.clip(np.interp(np.linspace(.07,.93,nu),t,np.arange(nu)),0,nu-1);E=np.stack([np.interp(k,np.arange(nu),E[:,j]) for j in range(3)],1);E=E/np.linalg.norm(E,axis=1)[:,None]*R*1.045
+        v=np.empty(len(x[3].data.vertices)*3,'f');x[3].data.vertices.foreach_get('co',v);E=v.reshape(2,nu,nv,3)[0][:,-1];R=np.linalg.norm(E,axis=1).max();t=np.linspace(0,1,nu);k=np.clip(np.interp(np.linspace(.07,.93,nu),t,np.arange(nu)),0,nu-1);E=np.stack([np.interp(k,np.arange(nu),E[:,j]) for j in range(3)],1);E[:,1]-=.050*R
         setv(o,tube(E,.095*R*z*np.sin(np.linspace(.12,3.02,nu))**.5+.0005,8)[0])
