@@ -302,7 +302,7 @@ def ear(p,u):
     """귀 속: 귓바퀴 → 귓구멍 → 고막 → 작은 뼈 셋 → 달팽이관 → 신경. 문제=달팽이관이 지쳐 소리 신호가 신경까지 못 감"""
     cut=lambda P,d:smax(d,-(P[:,1]+.0),.03);ca=spl([(-1.75,0,.02),(-1.1,0,.10),(-.5,0,.0),(.02,0,-.06)],40)
     tis=lambda P:smax(smax(rbox(P,(-.42,.5,-.05),(1.12,.5,1.18),.49),-tub(P,ca,np.linspace(.34,.25,40)),.06),-ell(P,(.42,0,.12),(.44,.42,.56)),.05)
-    put(lambda P:cut(P,tis(P)),(-1.7,-.1,-1.7),(1.1,1.2,1.6),.030,lambda P:mixc((.95,.66,.50),(.90,.50,.40),ss(.0,.16,-tis(P))*(P[:,1]<.03)*.8),'soft',key='tis')
+    put(lambda P:cut(P,tis(P)),(-1.7,-.1,-1.7),(1.1,1.2,1.6),.030,lambda P:mixc(mixc((.95,.66,.50),(.92,.50,.38),ss(.0,.16,-tis(P))*(P[:,1]<.03)*.8),(.62,.14,.11),ss(.02,.12,P[:,1])*(np.minimum(tub(P,ca,np.linspace(.34,.25,40)),ell(P,(.42,0,.12),(.44,.42,.56)))<.06)),'soft',key='tis')
     rim=spl([(-1.62,-.20,.42),(-1.66,-.26,.98),(-2.10,-.30,1.24),(-2.56,-.26,.88),(-2.62,-.22,.20),(-2.40,-.20,-.42),(-2.12,-.20,-.80)],50)
     def pin(P): d=smin(ell(P,(-2.10,.02,.28),(.52,.17,.94),(0,-.10,0)),ell(P,(-1.98,.0,-.80),(.31,.17,.34)),.18);d=smin(d,tub(P,rim,np.linspace(.13,.10,50)),.05);d=smin(d,tub(P,spl([(-1.90,-.20,.78),(-2.24,-.22,.55),(-2.28,-.22,.05),(-1.98,-.20,-.38)],30),.10),.07);d=smax(d,-ell(P,(-1.86,-.24,.06),(.30,.22,.34)),.08);return smin(d,ell(P,(-1.56,-.12,.0),(.13,.14,.20)),.06)
     put(pin,(-2.9,-.8,-1.4),(-1.2,.5,1.6),.026,lambda P:mixc((.95,.66,.50),(.70,.30,.22),ss(.24,.05,np.linalg.norm((P-V(-1.80,-.05,.04))/V(1.5,1.,1.8),axis=1))),'soft',key='pin')
@@ -323,10 +323,10 @@ def airway(p,u):
     # 세운 얼굴(왼쪽을 봄)로 만들어 마지막에 눕힌다. x 앞(-)뒤(+), z 위아래, y 두께
     snd=.035*math.sin(6*pi*u)*ss(.3,.8,p)
     pf=spl([(-1.18,1.75),(-1.30,1.2),(-1.22,.90),(-1.50,.56),(-1.86,.20),(-1.44,.06),(-1.40,-.08),(-1.52,-.26),(-1.40,-.40),(-1.48,-.56),(-1.30,-.74),(-1.36,-1.0),(-1.06,-1.22),(-.55,-1.30),(-.42,-1.75),(-.40,-2.4)],160)
-    from matplotlib.path import Path
+    from skimage.measure import points_in_poly
     poly=np.r_[pf,[(1.25,-2.4),(1.22,-1.5),(1.62,-.4),(1.85,.9),(1.55,2.0),(.6,2.55),(-.5,2.45)]];
     c=spl(np.r_[poly[160:],poly[:1]],80);poly=np.r_[pf,c[1:-1]];T=cKDTree(spl(np.r_[poly,poly[:1]],900))
-    head=lambda P:T.query(P[:,[0,2]])[0]*np.where(Path(poly).contains_points(P[:,[0,2]]),-1,1)
+    head=lambda P:T.query(P[:,[0,2]])[0]*np.where(points_in_poly(P[:,[0,2]],poly),-1,1)
     X=lambda P,q,r:tub(P*V(1,0,1),np.array([(a,0,b) for a,b in q]),r)
     nas=lambda P:X(P,spl([(-1.38,.17),(-1.0,.32),(-.3,.42),(.25,.30),(.46,-.05)],30),np.r_[.07,np.linspace(.15,.17,29)]);thr=lambda P:X(P,[(.44,.10),(.50,-.5),(.46,-1.1),(.36,-1.5),(.30,-2.6)],[.18,.24,.25,.19,.18]);mou=lambda P:X(P,spl([(-1.55,-.33),(-1.1,-.30),(-.4,-.22),(.35,-.40)],30),np.r_[np.linspace(.035,.09,29),.12]);buc=lambda P:ell(P*V(1,0,1),(-.42,0,-.52),(.80,1,.46))
     cav=lambda P:smin(smin(smin(nas(P),thr(P),.08),mou(P),.05),buc(P),.05)
@@ -462,7 +462,7 @@ def face(p,u,sex='m',on='',mole='',tour=0,chg='',a=-1.,b=1.,**kw):
     def C(P):
         A=X(P);c=mixc(np.broadcast_to(skin,P.shape),skin*V(1.02,.72,.66),.55*np.exp(-((A[:,0]-.62)/.26)**2-((P[:,2]+.30)/.22)**2)*(P[:,1]<0)+.35*np.exp(-(A[:,0]/.2)**2-((P[:,2]+.32)/.14)**2)*(P[:,1]<-1.1));c=mixc(c,lipc,ss(.016,-.004,al(P))*(P[:,1]<-.7));c=mixc(c,lipc*.35,np.exp(-((P[:,2]-mc(np.clip(A[:,0],0,mw)))/.012)**2)*(A[:,0]<mw)*(P[:,1]<-.8)*.8)
         cl=V(.13,.22,.34) if not f else V(.46,.13,.20);c=mixc(c,cl,ss(-1.98,-2.02,P[:,2]+.42*np.exp(-(A[:,0]/.36)**2)*(P[:,1]<.2)));return mixc(c,(1.,.60,.10),G_(P)*.75)
-    put(F,(-1.8,-1.6,-2.75),(1.8,1.6,1.9),.026,C,'clay',lambda P:G_(P)[:,None]*V(1,.42,.04)*.55)
+    put(F,(-1.8,-1.6,-2.75),(1.8,1.6,1.9),.026,C,'clay',lambda P:G_(P)[:,None]*V(1,.34,.01)*.60)
     for s in (-1,1):
         c=E*V(s,1,1);ball(c,.238,(.90,.86,.80),'wet');d=V(-.17-s*.02,-1,.03);d/=np.linalg.norm(d);rr=Vector(d).to_track_quat('Z','Y').to_euler();ball(c+d*.150,(.118,.118,.094),(.045,.018,.008),'wet',rot=rr);ball(c+d*.240+V(-.035,0,.040),.016,(1,1,1),'matte',emit=2)
     hc=(.16,.15,.145) if not f else (.060,.040,.032);gb=reg.get('brow',0)
@@ -569,7 +569,7 @@ def coins(p,u,frm=3,to=26):
     for i in range(N):
         j=int(np.argmin([(h[k]+.5)/lim[k] for k in range(3)]));l=h[j];h[j]+=1;f=n-i
         if f<=0: continue
-        y=1.5*(1-f/1.6)**2 if f<1.6 and n<N-.01 else 0;coin((X[j][0]+o[i][0],X[j][1]+o[i][1],-1.84+l*.108+y),(.35*min(1,y),.25*min(1,y)*(-1)**i,o[i][2]*20))
+        y=1.5*(1-f/1.6)**2 if f<1.6 and n<N-.01 and i>=min(frm,to) else 0;coin((X[j][0]+o[i][0],X[j][1]+o[i][1],-1.84+l*.108+y),(.35*min(1,y),.25*min(1,y)*(-1)**i,o[i][2]*20))
     return dict(w=5.0,c=(0,-.75),az=0,el=17,floor=-1.9)
 @scene
 def bankbook(p,u,frm='.92-.78-.60-.42-.22',to='.30-.45-.60-.78-.95'):
@@ -587,7 +587,7 @@ def clear():
     for b in (bpy.data.meshes,bpy.data.curves):
         for x in list(b): b.remove(x) if x.users==0 else None
 def setup(w,h,spp):
-    reset();_M.clear();stage(w,h,spp);sc=bpy.context.scene;sc.view_settings.exposure=.30;sc.view_settings.look='AgX - Medium High Contrast';sc.cycles.adaptive_threshold=.04
+    reset();_M.clear();stage(w,h,spp);sc=bpy.context.scene;sc.view_settings.look='None';sc.view_settings.view_transform='Khronos PBR Neutral';sc.view_settings.exposure=-.55;sc.cycles.adaptive_threshold=.04
     l=bpy.data.lights.new('f','AREA');l.energy=300;l.size=6;l.color=(1,.92,.84);o=bpy.data.objects.new('f',l);bpy.context.collection.objects.link(o);o.location=(1,-11,-3.4);o.rotation_euler=(Vector((0,0,0))-o.location).to_track_quat('-Z','Y').to_euler()
     for o in bpy.data.objects: o['keep']=1
 def parse(s): s=s.replace('face_m','face').replace('face_f','face+sex=f');n,*k=s.split('+');return n,dict(x.split('=') for x in k)
