@@ -114,9 +114,9 @@ LOBE=dict(front=(-1.15,.55),top=(.25,1.10),back=(1.45,.10),side=(-.25,-.45),smal
 @scene
 def brain(p,u,glow=''):
     """뇌 옆모습(얼굴이 왼쪽). 문제=쪼그라들고 주름 고랑이 넓어짐. glow=front(이마엽) top back side small(소뇌) memory(기억 자리) 중 하나를 밝힘"""
-    k=1-.085*p;W=.085+.085*p;dp=.12+.10*p
+    k=1-.085*p;W=.085+.085*p;dp=.10+.07*p
     def fold(P):
-        Q=P*V(1,1,1)+np.stack([noise(P,1.3,31+i,2) for i in range(3)],1)*.55;n=np.sin(Q[:,0]*3.5+1.5*np.sin(Q[:,2]*2.6+Q[:,1]))+np.sin(Q[:,2]*4.2+1.4*np.sin(Q[:,0]*2.2+1)+Q[:,1]*2.4);return np.exp(-(n/(W*8))**2)
+        Q=P*V(1,1,1)+np.stack([noise(P,1.3,31+i,2) for i in range(3)],1)*.55;n=np.sin(Q[:,0]*6.2+1.9*np.sin(Q[:,2]*4.1+Q[:,1]*2))+np.sin(Q[:,2]*7.0+1.9*np.sin(Q[:,0]*3.6+1)+Q[:,1]*3.6);return np.exp(-(n/(W*8))**2)
     def cer(P):
         d=smin(ell(P,(-.15,0,.32),(1.78*k,1.22*k,1.22*k)),ell(P,(.72,0,.15),(1.08*k,1.10*k,.98*k)),.4);t=ell(P,(-.42,-.52,-.48),(1.02*k,.62*k,.46*k),(0,.20,0));d=smin(d,t,.05);return d
     sy=spl([(-1.05,-1,-.16),(-.4,-1.1,-.02),(.3,-1.1,.24),(.75,-1,.42)],30)
@@ -187,7 +187,7 @@ def kidney(p,u):
     def inn(P):
         q=(P-V(B[0],0,cz))/k;x=q[:,0]+.18;z=q[:,2];a=np.arctan2(z*.62,x);r=np.hypot(x/.66,z/1.12);c=np.broadcast_to(mixc((.80,.30,.20),(.46,.32,.27),p),P.shape).copy();w=np.abs(((a+pi/2)/(pi/6)+.5)%1-.5);py=(r<.88)&(r>.36)&(w<.40*(r-.28)/.6)&(np.abs(a)<1.75);c[py]=mixc((.60,.07,.06),(.36,.18,.16),p);pv=(r<.40)|((x<.05)&(np.abs(z)<.30));c[pv]=(.95,.74,.42);return np.where((P[:,1]<.03)[:,None],c,c0)
     put(lambda P:smax(F(P),-P[:,1],.03),(.2,-.1,-1.1),(2.4,.8,1.9),.022,inn,'wet')
-    tubo([(-.17,.25,2.0),(-.17,.25,-1.9)],.17,(.80,.10,.08),'wet');tubo([(-.02+.2,.28,2.0),(.18,.28,-1.9)],.19,O['blue'],'wet')
+    tubo([(.18,.25,2.0),(.18,.25,-1.9)],.17,(.80,.10,.08),'wet');tubo([(-.18,.28,2.0),(-.18,.28,-1.9)],.19,O['blue'],'wet')
     for (cx,z),s in ((A,-1),(B,1)):
         e=cx-s*.40*k;tubo(spl([(s*.1,.22,z+.18),(cx*.4,.12,z+.15),(e,.1,z+.10)],20),.085,(.80,.10,.08) if s>0 else O['blue'],'wet')
         U=spl([(e+s*.05,.02,z-.10),(cx-s*.68,.0,z-.45),(cx-s*.72,-.02,-.9),(s*.42,-.05,-1.72)],50);tubo(U,.075+.05*np.exp(-np.linspace(0,9,50)),(.95,.70,.36),'wet')
@@ -226,7 +226,7 @@ def stomach(p,u):
     fold=lambda P:.05*np.sin(14*(P[:,0]*.75+P[:,2]*.30)+2.2*np.sin(P[:,2]*2.5)+noise(P,2,3))
     def F(P):
         o=out(P);i=o+.17+fold(P);d=smax(smax(o,-i,.03),-win(P),.06)
-        if p>.02: g=gs(P,ul,(.30*p**.5,.6,.24*p**.5));d=d-.10*p*np.exp(-((np.sqrt(((P[:,0]-ul[0])/.33)**2+((P[:,2]-ul[2])/.26)**2)/p**.5-1)/.28)**2)*(i<.05)*(P[:,1]>0)+.10*p*g*(P[:,1]>0)
+        if p>.02: g=gs(P,ul,(.30*p**.5,.6,.24*p**.5));d=d-.10*p*np.exp(-((np.sqrt(((P[:,0]-ul[0])/.33)**2+((P[:,2]-ul[2])/.26)**2)/p**.5-1)/.28)**2)*(i<.05)*(P[:,1]>0)+.045*p*g*(P[:,1]>0)
         return d
     def C(P):
         o=out(P);inn=ss(-.05,-.12,o);c=mixc((.86,.30,.27),mixc((.98,.62,.52),(.86,.36,.32),.5+10*fold(P)),inn)
@@ -265,9 +265,9 @@ def prostate(p,u):
     pr=lambda P:np.minimum(ell(P,(-.42*k,0,-1.0),(.56*k,.6*k,.62*k)),0*P[:,0]+9);pz=-.92-.12*p;pr=lambda P:smin(ell(P,(-.36*k,0,pz),(.50*k,.55*k,.60*k)),ell(P,(.36*k,0,pz),(.50*k,.55*k,.60*k)),.12)
     cz=lambda z:w+0*z
     lum=lambda P:np.hypot(P[:,0],P[:,1])-(L(.17,w,np.exp(-((P[:,2]-pz)/(.55*k))**4)))
-    put(lambda P:cut(P,smax(smax(bo(P),-bi(P),.03),-lum(P)*1-(P[:,2]>.6)*9,.02)),(-1.8,-.1,-.8),(1.8,1.2,2.3),.028,lambda P:mixc((.90,.42,.34),(.98,.70,.58),ss(.0,.1,P[:,1]<.02)),'wet')
-    put(lambda P:cut(P,smax(pr(P),-lum(P),.03)),(-1.9,-.1,-2.2),(1.9,1.1,.3),.028,lambda P:mixc(mixc((.72,.36,.22),(.80,.12,.08),p*.8),(.95,.62,.40),.45*(np.hypot(P[:,0],0)>.55*k)),'wet')
-    put(lambda P:cut(P,smax(np.hypot(P[:,0],P[:,1])-.34,-lum(P),.03)+np.maximum(0,P[:,2]-pz)+np.maximum(0,-2.35-P[:,2])),(-.6,-.1,-2.6),(.6,.6,-1.0),.026,(.93,.52,.42),'wet')
+    put(lambda P:cut(P,smax(np.maximum(smax(bo(P),-bi(P),.03),-lum(P)-(P[:,2]>.6)*9),-pr(P)-.01,.02)),(-1.8,-.1,-.8),(1.8,1.2,2.3),.028,lambda P:mixc((.90,.42,.34),(.98,.70,.58),ss(.0,.1,P[:,1]<.02)),'wet')
+    put(lambda P:cut(P,smax(pr(P),-lum(P),.03)),(-1.9,-.1,-2.2),(1.9,1.1,.3),.028,lambda P:mixc(mixc((.72,.36,.22),(.80,.12,.08),p*.8),(.95,.62,.40),.55*ss(.45*k,.75*k,np.abs(P[:,0]))),'wet')
+    put(lambda P:cut(P,np.maximum(np.maximum(smax(np.hypot(P[:,0],P[:,1])-.34,-lum(P),.03),-pr(P)),np.maximum(P[:,2]-pz,-2.35-P[:,2]))),(-.6,-.1,-2.6),(.6,.6,-1.0),.026,(.93,.52,.42),'wet')
     lv=L(1.05,1.62,p)-.05*math.sin(2*pi*u)*(1-p);put(lambda P:smax(smax(np.minimum(bi(P)+.02,lum(P)+.03+(P[:,2]>.4)*9),P[:,2]-lv,.03),.06-P[:,1],.02),(-1.5,0,-2.5),(1.5,1.1,2.2),.028,(.98,.70,.07),'wet',emit=.12)
     n=6
     for i in range(n):
@@ -300,27 +300,28 @@ def eye(p,u):
 def ear(p,u):
     """귀 속: 귓바퀴 → 귓구멍 → 고막 → 작은 뼈 셋 → 달팽이관 → 신경. 문제=달팽이관이 지쳐 소리 신호가 신경까지 못 감"""
     cut=lambda P,d:smax(d,-(P[:,1]+.0),.03);ca=spl([(-1.75,0,.02),(-1.1,0,.10),(-.5,0,.0),(.02,0,-.06)],40)
-    tis=lambda P:smax(smax(rbox(P,(-.35,.5,-.05),(1.15,.5,1.45),.30),-tub(P,ca,np.linspace(.34,.25,40)),.06),-ell(P,(.42,0,.12),(.44,.42,.56)),.05)
+    tis=lambda P:smax(smax(rbox(P,(-.42,.5,-.05),(1.12,.5,1.18),.49),-tub(P,ca,np.linspace(.34,.25,40)),.06),-ell(P,(.42,0,.12),(.44,.42,.56)),.05)
     put(lambda P:cut(P,tis(P)),(-1.7,-.1,-1.7),(1.1,1.2,1.6),.030,lambda P:mixc((.95,.66,.50),(.90,.50,.40),ss(.0,.16,-tis(P))*(P[:,1]<.03)*.8),'soft',key='tis')
-    def pin(P): d=ell(P,(-1.92,.12,.18),(.24,.62,1.28),(0,-.10,0));d=smin(d,ell(P,(-1.86,.05,-1.05),(.20,.34,.38)),.2);d=smax(d,-ell(P,(-2.16,-.05,.30),(.20,.40,.86),(0,-.12,0)),.10);d=smin(d,tub(P,spl([(-2.02,-.25,.75),(-2.05,-.02,.35),(-1.98,-.12,-.35)],20),.10),.10);return smax(d,-tub(P,ca,.27),.05)
-    put(pin,(-2.6,-.8,-1.6),(-1.3,1,1.7),.028,(.95,.66,.50),'soft',key='pin')
+    rim=spl([(-1.62,-.20,.42),(-1.66,-.26,.98),(-2.10,-.30,1.24),(-2.56,-.26,.88),(-2.62,-.22,.20),(-2.40,-.20,-.42),(-2.12,-.20,-.80)],50)
+    def pin(P): d=smin(ell(P,(-2.10,.02,.28),(.52,.17,.94),(0,-.10,0)),ell(P,(-1.98,.0,-.80),(.31,.17,.34)),.18);d=smin(d,tub(P,rim,np.linspace(.13,.10,50)),.05);d=smin(d,tub(P,spl([(-1.90,-.20,.78),(-2.24,-.22,.55),(-2.28,-.22,.05),(-1.98,-.20,-.38)],30),.10),.07);d=smax(d,-ell(P,(-1.86,-.24,.06),(.30,.22,.34)),.08);return smin(d,ell(P,(-1.56,-.12,.0),(.13,.14,.20)),.06)
+    put(pin,(-2.9,-.8,-1.4),(-1.2,.5,1.6),.026,lambda P:mixc((.95,.66,.50),(.70,.30,.22),ss(.24,.05,np.linalg.norm((P-V(-1.80,-.05,.04))/V(1.5,1.,1.8),axis=1))),'soft',key='pin')
     vb=.03*math.sin(6*pi*u);ball((.06+vb,.02,-.06),(.045,.32,.34),(.97,.82,.66),'wet',rot=(0,.28,0))
     b=(.93,.86,.70);tubo([(.12+vb,-.05,-.18),(.18+vb,-.05,.10),(.24+vb,-.05,.34)],[.05,.06,.12],b);tubo([(.34+vb,-.05,.36),(.50+vb,-.05,.30),(.54+vb,-.05,.02)],[.13,.09,.05],b);tubo([(.58+vb,-.05,.0),(.80+vb,-.05,.08)],.035,b);tubo([(.58+vb,-.05,.0),(.80+vb,-.05,-.10)],.035,b);ball((.84+vb,-.05,-.01),(.04,.10,.15),b)
     t=np.linspace(0,1,150);a=t*2.6*2*pi;r=L(.60,.05,t**.85);H=np.c_[1.52-r*np.cos(a),-.02-.42*t,-.28+r*np.sin(a)];rad=L(.225,.10,t);cc=mixc((.62,.36,.78),(.40,.37,.42),p);tubo(np.r_[[(.92,.02,-.02)],H[2:]],np.r_[.18,rad[2:]],cc,'wet',seg=24)
     for i,(ax,ry) in enumerate(((.0,.0),(1.2,.4),(-.9,.5))): q=np.linspace(-.5,pi+.5,30);tubo(np.c_[1.12+.12*i+.36*np.cos(q)*math.cos(ax*.6),.12+.36*np.cos(q)*math.sin(ax*.6),.42+.42*np.sin(q)],.075,(.72,.52,.80),'wet')
     N=spl([(1.62,.1,-.15),(2.05,.12,.10),(2.7,.12,.28)],40);tubo(N,.17,mixc(O['nerve'],(.55,.50,.42),p*.8),'soft')
     for i in range(3):                              # 소리 물결이 귓구멍으로 들어가고, 신호 구슬이 신경을 지난다
-        f=(u+i/3)%1;x=L(-2.95,-.15,f);rr=L(.52,.20,f);lat([(rr+.03*math.cos(e),.03*math.sin(e)) for e in np.linspace(0,2*pi,13)],(.10,.62,1.),'matte',(x,-.05,np.interp(x,ca[:,0],ca[:,2])),(0,pi/2,0),emit=1.2)
+        f=(u+i/3)%1;x=L(-3.05,-.15,f);rr=L(.46,.18,f);lat([(rr+.03*math.cos(e),.03*math.sin(e)) for e in np.linspace(0,2*pi,13)],(.10,.62,1.),'matte',(x,L(-.42,-.05,float(ss(-1.9,-1.2,x))),np.interp(x,ca[:,0],ca[:,2])),(0,pi/2,0),emit=1.2)
         j=int(f*39)
         if p<.85: ball(N[j]+V(0,-.17,0),.085*(1-p)+.01,(1.,.80,.15),'matte',emit=2*(1-p)+.05)
     for i in range(12): e=H[8+i*10]+V(0,-.2*(1-i/16),0);ball(e,.042,tuple(mixc((1.,.80,.15),(.22,.20,.22),p*(1.2 if i%2 else .9))),'matte',emit=float(max(0,1.4*(1-1.15*p)*(.6+.4*math.sin(2*pi*(u-i/12))))))
-    return dict(w=5.9,c=(-.12,.0),az=0,el=5)
+    return dict(w=5.9,c=(-.15,.05),az=0,el=5)
 @scene
 def airway(p,u):
     """누워 자는 옆얼굴 단면: 코·입 → 목구멍 → 숨길. 문제=혀뿌리와 목젖이 뒤로 처져 숨길이 좁아짐(코골이)"""
     # 세운 얼굴(왼쪽을 봄)로 만들어 마지막에 눕힌다. x 앞(-)뒤(+), z 위아래, y 두께
     snd=.035*math.sin(6*pi*u)*ss(.3,.8,p)
-    pf=spl([(-1.18,1.75),(-1.30,1.2),(-1.24,.86),(-1.44,.55),(-1.72,.22),(-1.44,.06),(-1.40,-.08),(-1.52,-.26),(-1.40,-.40),(-1.48,-.56),(-1.30,-.74),(-1.36,-1.0),(-1.06,-1.22),(-.55,-1.30),(-.42,-1.75),(-.40,-2.4)],160)
+    pf=spl([(-1.18,1.75),(-1.30,1.2),(-1.22,.90),(-1.50,.56),(-1.86,.20),(-1.44,.06),(-1.40,-.08),(-1.52,-.26),(-1.40,-.40),(-1.48,-.56),(-1.30,-.74),(-1.36,-1.0),(-1.06,-1.22),(-.55,-1.30),(-.42,-1.75),(-.40,-2.4)],160)
     from matplotlib.path import Path
     poly=np.r_[pf,[(1.25,-2.4),(1.22,-1.5),(1.62,-.4),(1.85,.9),(1.55,2.0),(.6,2.55),(-.5,2.45)]];
     c=spl(np.r_[poly[160:],poly[:1]],80);poly=np.r_[pf,c[1:-1]];T=cKDTree(spl(np.r_[poly,poly[:1]],900))
@@ -335,7 +336,9 @@ def airway(p,u):
     ob.append(put(tg,(-1.6,-.2,-1.6),(1.1,1,.1),.028,lambda P:mixc((.86,.20,.20),(.70,.10,.12),ss(0,.6,P[:,0])*p),'wet'))
     sp=spl([(-1.05,.03),(-.4,.12),(.06,.06),(.22+.13*p+snd,-.18),(.24+.22*p+snd*2,-.46-.10*p)],40);ob.append(put(lambda P:tub(P*V(1,.35,1),np.c_[sp[:,0],np.full(40,.35*.42),sp[:,1]],np.r_[np.linspace(.07,.085,28),np.linspace(.09,.125,12)]),(-1.3,-.3,-.9),(.9,1.1,.4),.026,(.92,.34,.30),'wet'))
     ob.append(put(lambda P:X(P,spl([(.02+dx*.7,-1.22),(.16+dx*.45,-1.02),(.22+dx*.45,-.88)],10),.05)+0*P[:,0] if 0 else np.maximum(X(P,spl([(.02+dx*.5,-1.25),(.15+dx*.4,-1.05),(.22+dx*.4,-.90)],10),.055),y(P,.05,.8)),(-.4,-.1,-1.6),(.9,1,-.6),.026,(.95,.70,.45),'wet'))
-    br=spl([(-1.0,1.5)],1) if 0 else None;ob.append(put(lambda P:smax(smax(ell(P,(.25,.3,1.42),(1.12,.8,.80)),-P[:,1]-.05,.04)+.05*np.exp(-(np.sin(P[:,0]*7+2*np.sin(P[:,2]*6))/.35)**2)*(P[:,1]<.02),P[:,1]-.6,.1),(-1.1,-.15,.5),(1.5,.8,2.4),.032,(.95,.62,.58),'soft',key='br'))
+    ob.append(put(lambda P:smax(smax(head(P)-.05,y(P,-.06,1.04),.10),1.42-P[:,2]-.55*P[:,0]+.05*np.sin(P[:,0]*9),.06),(-1.6,-.2,.2),(2.2,1.2,2.8),.034,(.30,.29,.29),'clay',key='hair'))
+    bk=(.10,.05,.04);ob.append(tubo(spl([(-1.13,-.03,.86),(-.96,-.05,.74),(-.74,-.03,.84)],16),.035,bk,'matte'));ob.append(tubo(spl([(-1.10,-.02,1.16),(-.92,-.03,1.27),(-.66,-.02,1.16)],16),np.r_[.03,np.full(14,.055),.03],(.30,.29,.29),'matte'))
+    ob.append(put(lambda P:smin(smax(ell(P,(.98,.0,.52),(.27,.10,.40),(0,.2,0)),-ell(P,(.94,-.12,.54),(.15,.09,.25)),.05),ell(P,(.90,0,.16),(.14,.09,.14)),.06),(.5,-.3,-.2),(1.5,.3,1.1),.024,(.95,.62,.48),'soft',key='er2'))
     path=spl([(-2.05,.10),(-1.38,.17),(-1.0,.32),(-.3,.42),(.25,.30),(.50,-.10),(.56,-.55),(.54,-1.1),(.40,-1.5),(.32,-2.2)],100);n=11
     for i in range(n):
         f=(u+i/n)%1;pas=1-ss(.55,.62,f)*p*(.0 if i%3==0 else 1)
@@ -344,7 +347,7 @@ def airway(p,u):
         if s>.004: ob.append(ball((x+.08*p*ss(.45,.55,f)*ss(.85,.75,f),-.03,z),s,(.10,.60,1.),'matte',emit=1.0))
     if p>.4: ob.append(put(lambda P:np.abs(np.linalg.norm((P-V(.50,-.02,-.62))*V(1,1,.8),axis=1)-.50)*1.0-.030+np.maximum(0,np.abs(P[:,1]+.02)-.03),(-.4,-.2,-1.5),(1.4,.2,.3),.022,(1.,.12,.04),'matte',emit=.9*float(ss(.4,.9,p))*(.8+.2*math.cos(4*pi*u))))
     e=empty('lie');[setattr(o,'parent',e) for o in ob if o];e.rotation_euler=(0,pi/2,0);e.location=(0,0,0)      # 얼굴이 위, 정수리가 오른쪽
-    tubo(spl([(2.6,.55,-2.0),(1.6,.55,-2.10),(.6,.55,-2.02)],20),[.42]*20,(.45,.62,.80),'matte')
+    tubo(spl([(2.7,.45,-2.02),(1.4,.45,-2.16),(.2,.45,-2.02)],20),[.44]*20,(.45,.62,.80),'matte')
     return dict(w=5.6,c=(.10,-.12),az=0,el=4)
 @scene
 def vein(p,u):
@@ -403,7 +406,7 @@ def tooth(p,u):
     allt=lambda P:np.minimum.reduce([th(P,x,a) for x,a in TH])
     box=lambda P,z:np.maximum(np.maximum(np.abs(P[:,0])-2.25,P[:,1]-.95),z)
     put(lambda P:cut(P,smax(smax(box(P,-2.5-P[:,2]),P[:,2]-bn(P[:,0]),.12),-allt(P)+.07,.03)+.03*noise(P,7,2)*(P[:,1]<.03)),(-2.5,-.1,-2.7),(2.5,1.1,.1),.030,lambda P:mixc(O['bone'],(.80,.55,.36),.5+.5*noise(P,8,5)),'matte')
-    sw=1+.6*p;put(lambda P:smax(smax(smax(rbox(P,(0,.35,-1.2),(2.28,.95,1.75),.2),P[:,2]-g(P[:,0]),.18*sw),-(P[:,1]-.62)-0*P[:,0],.05),-allt(P)+.02,.05),(-2.5,-.7,-3),(2.5,1.4,.6),.034,mixc((.94,.40,.38),(.82,.08,.08),p),'wet')
+    sw=1+.6*p;put(lambda P:smax(smax(smax(rbox(P,(0,.35,-1.2),(2.28,.95,1.75),.2),np.maximum(P[:,2]-g(P[:,0]),-2.40-P[:,2]),.18*sw),-(P[:,1]-.62),.05),-allt(P)+.02,.05),(-2.5,-.7,-3),(2.5,1.4,.6),.034,mixc((.94,.40,.38),(.82,.08,.08),p),'wet')
     F2=lambda P:cut(P,smax(smax(np.abs(P[:,0])-2.25,P[:,2]-g(P[:,0]),.14*sw),bn(P[:,0])+.01-P[:,2],.05),0);put(lambda P:smax(smax(F2(P),P[:,1]-.62,.03),-allt(P)+.015,.03),(-2.5,-.1,-1.9),(2.5,.8,.6),.028,mixc((.94,.40,.38),(.82,.08,.08),p),'wet')
     if p>.05:
         r=np.random.default_rng(1)
@@ -418,20 +421,20 @@ MOLE=dict(forehead=(.30,.95),between=(.0,.44),eyetail=(.80,.02),undereye=(.42,-.
 def face(p,u,sex='m',on='',mole='',tour=0,chg='',a=-1.,b=1.,**kw):
     """점토 흉상. on=빛낼 곳(여럿은 -), mole=점 자리, tour=1 이면 p 0→1 동안 여덟 곳을 차례로, chg=바꿀 생김새를 p 0→1 에 a→b
     생김새(모두 -1~1, 0 보통): eyetail 눈꼬리 올라감 · eyesize · nose 콧방울 넓이 · nosebridge 콧대 높이 · lips 두께 · mouth 입꼬리 · jaw 네모남 · chin 길이 · forehead 넓이 · browtilt · browthick · philtrum 길이 · ear 크기 · lobe 귓불"""
-    q=dict(eyetail=0,eyesize=0,nose=0,nosebridge=0,lips=0,mouth=.25,jaw=.15 if sex=='m' else -.35,chin=0,forehead=0,browtilt=0,browthick=.2 if sex=='m' else -.35,philtrum=0,ear=0,lobe=0);q.update({k:float(v) for k,v in kw.items()})
+    q=dict(eyetail=0,eyesize=0,nose=0,nosebridge=0,lips=0,mouth=.55,jaw=.15 if sex=='m' else -.35,chin=0,forehead=0,browtilt=0,browthick=.2 if sex=='m' else -.35,philtrum=0,ear=0,lobe=0);q.update({k:float(v) for k,v in kw.items()})
     if chg: q[chg]=L(float(a),float(b),p)
     q=type('Q',(),q);f=sex=='f';X=lambda P:np.c_[np.abs(P[:,0]),P[:,1:]]
     zf=.05*q.forehead;jw=.60+.13*q.jaw;cz=-1.18-.11*q.chin;lz=-.745-.045*q.philtrum;ex,ez=.435,.13;tl=.17*q.eyetail
     def skull(P):
         A=X(P);d=smin(ell(P,(0,.18,.48+zf),(1.10,1.22,1.12+.06*q.forehead)),ell(P,(0,-.05,-.25),(1.0,.98,1.05)),.3);d=smin(d,ell(P,(0,-.12,-.80),(jw+.12,.80,.56)),.28);d=smin(d,ell(A,(.40+.16*q.jaw,.02,-.88),(.36+.05*q.jaw,.52,.30+.04*q.jaw)),.22)
         d=smin(d,ell(P,(0,-.76,cz),(.30+.05*q.jaw,.24,.21)),.24);d=smin(d,ell(A,(.55,-.66,-.27),(.33,.30,.30)),.22);d=smin(d,ell(A,(.42,-.90,.40),(.38,.13,.13)),.18);return smax(d,-ell(A,(ex,-1.16,ez),(.30,.26,.19)),.16)
-    nw=.165+.075*q.nose
+    nw=.170+(.105 if q.nose>0 else .055)*q.nose
     def nose(P):
-        A=X(P);b=.05*q.nosebridge;d=tub(P,[(0,-.93-b*.6,.36),(0,-1.05-b,.10),(0,-1.20-b,-.16),(0,-1.27-b*.6,-.31)],[.085,.095,.115+.012*q.nose,.155+.018*q.nose]);d=smin(d,ell(A,(nw,-1.08,-.355),(.105+.03*q.nose,.16,.10+.012*q.nose)),.075);return smax(d,-ell(A,(.085+.35*(nw-.165),-1.17,-.475),(.055,.085,.05)),.035)
+        A=X(P);b=.05*q.nosebridge;d=tub(P,[(0,-.93-b*.6,.36),(0,-1.05-b,.10),(0,-1.20-b,-.16),(0,-1.27-b*.6,-.31)],[.085,.095,.115+.012*q.nose,(.155+.035*q.nose)]);d=smin(d,ell(A,(nw,-1.08,-.355),(.105+.045*q.nose,.17,.10+.028*q.nose)),.075);return smax(d,-ell(A,(.085+.35*(nw-.165),-1.17,-.475),(.055,.085,.05)),.035)
     th=1+.42*q.lips;mw=.36;mc=lambda x:lz+.10*q.mouth*(x/mw)**2-.012*np.cos(np.clip(x/.12,-pi,pi))
     def lips(P):
-        A=X(P);x=np.clip(A[:,0],0,mw);t=np.sqrt(np.clip(1-(x/mw)**2.4,0,1));y0=-1.045+.36*x*x;zc=mc(x);w=np.maximum(0,A[:,0]-mw)
-        up=np.sqrt((P[:,2]-zc-.045*th)**2+(P[:,1]-y0)**2+w*w)-(.012+.062*th*t*(1-.14*np.exp(-(x/.05)**2)));lo=np.sqrt((P[:,2]-zc+.055*th)**2+(P[:,1]-y0-.012)**2+w*w)-(.010+.078*th*t);return up,lo
+        A=X(P);x=np.clip(A[:,0],0,mw);t=np.sqrt(np.clip(1-(x/mw)**1.7,0,1));y0=-.995+.42*x*x;zc=mc(x);w=np.maximum(0,A[:,0]-mw)
+        up=np.sqrt((P[:,2]-zc-.045*th)**2+(P[:,1]-y0)**2+w*w)-(.010+.052*th*t*(1-.14*np.exp(-(x/.05)**2)));lo=np.sqrt((P[:,2]-zc+.055*th)**2+(P[:,1]-y0-.012)**2+w*w)-(.010+.066*th*t);return up,lo
     def ear(P):
         A=X(P);s=1+.16*q.ear;c=V(1.10,.12,-.02);d=ell(A,c+V(.02,0,.06),(.15,.30*s,.40*s),(0,.22,.35));d=smin(d,ell(A,c+V(-.03,-.05,-.34*s-.05*q.lobe),(.10+.02*q.lobe,.15+.04*q.lobe,.13+.06*q.lobe)),.12);d=smax(d,-ell(A,c+V(.13,-.16,.08),(.10,.17*s,.25*s),(0,.2,.35)),.06);return smin(d,ell(A,c+V(.02,-.20,-.02),(.05,.07,.09)),.06)
     def neck(P): d=smin(tub(P,[(0,.22,-.7),(0,.24,-1.7)],[.54,.60] if not f else [.46,.48]),smin(ell(P,(0,.30,-2.55),(1.62 if not f else 1.40,.72,.68)),ell(P,(0,.10,-2.6),(1.05,.72,.62)),.3),.32);return smax(d,-2.62-P[:,2],.06)
@@ -441,7 +444,7 @@ def face(p,u,sex='m',on='',mole='',tour=0,chg='',a=-1.,b=1.,**kw):
     lid=lambda P:smax(np.linalg.norm(X(P)-E,axis=1)-.262,-np.maximum(op(P),P[:,1]+.80),.018)
     gro=lambda P:.020*np.exp(-(tub(X(P)*V(1,0,1),spl([(.27,0,-.38),(.42,0,-.58),(.47,0,-.80)],12),0)/.045)**2)*(P[:,1]<-.4)      # 팔자 주름(옅게)
     sk=lambda P:smin(smin(smin(skull(P),nose(P),.10),lid(P),.05),np.minimum(ear(P),neck(P)),.09)+gro(P)+.022*np.exp(-(P[:,0]/.05)**2-((P[:,2]-(lz+.20))/.10)**2)*(P[:,1]<-.7)
-    al=lambda P:np.minimum(*lips(P));F=lambda P:smin(sk(P),al(P),.030)
+    al=lambda P:np.minimum(*lips(P));F=lambda P:smin(sk(P),al(P),.045)
     skin=V(.80,.47,.31) if not f else V(.86,.54,.39);lipc=V(.66,.21,.16) if not f else V(.74,.17,.16);reg={}
     for n_ in [KO.get(x,x) for x in on.split('-') if x]: reg[n_]=.75+.25*math.cos(2*pi*u)
     if tour:
@@ -460,15 +463,15 @@ def face(p,u,sex='m',on='',mole='',tour=0,chg='',a=-1.,b=1.,**kw):
         cl=V(.13,.22,.34) if not f else V(.46,.13,.20);c=mixc(c,cl,ss(-1.98,-2.02,P[:,2]+.42*np.exp(-(A[:,0]/.36)**2)*(P[:,1]<.2)));return mixc(c,(1.,.60,.10),G_(P)*.75)
     put(F,(-1.8,-1.6,-2.75),(1.8,1.6,1.9),.026,C,'clay',lambda P:G_(P)[:,None]*V(1,.42,.04)*.55)
     for s in (-1,1):
-        c=E*V(s,1,1);ball(c,.238,(.90,.86,.80),'wet');d=V(-s*.02,-1,-.02);d/=np.linalg.norm(d);rr=Vector(d).to_track_quat('Z','Y').to_euler();ball(c+d*.150,(.118,.118,.094),(.045,.018,.008),'wet',rot=rr);ball(c+d*.240+V(-.035,0,.040),.016,(1,1,1),'matte',emit=2)
+        c=E*V(s,1,1);ball(c,.238,(.90,.86,.80),'wet');d=V(-.17-s*.02,-1,.03);d/=np.linalg.norm(d);rr=Vector(d).to_track_quat('Z','Y').to_euler();ball(c+d*.150,(.118,.118,.094),(.045,.018,.008),'wet',rot=rr);ball(c+d*.240+V(-.035,0,.040),.016,(1,1,1),'matte',emit=2)
     hc=(.16,.15,.145) if not f else (.060,.040,.032);gb=reg.get('brow',0)
     for s in (-1,1):                               # 눈썹
         n=26;x=np.linspace(.17,.72,n);z=.445+.085*np.sin(np.linspace(.15,2.6,n))+.16*q.browtilt*(x-.44)-.02;Q=front(F,s*x,z);w=(.040+.018*q.browthick)*np.interp(np.linspace(0,1,n),[0,.12,.5,1],[.55,1,1,.25]);tubo(Q+V(0,.012,0),w,mixc(hc,(1.,.55,.08),gb*.8),'clay',emit=.6*gb)
     hz=1.02+.13*q.forehead                          # 머리카락 덩어리
     def hair(P):
         A=X(P);w=.022*noise(P*V(1.8,1,.7),5 if not f else 4,9)
-        if not f: d=ell(P,(0,.24,.60+zf),(1.19,1.26,1.15+.06*q.forehead));line=hz+.10*np.cos(A[:,0]*2.6)-1.05*ss(.62,1.02,A[:,0]);line=L(line,-.55,ss(-.45,.35,P[:,1]));return smax(d+w,line-P[:,2],.09)
-        d=smin(ell(P,(0,.26,.66+zf),(1.30,1.30,1.16+.06*q.forehead)),ell(A,(1.02,.32,-.18),(.40,.72,.72)),.3);d=d+w+.045*np.sin(P[:,2]*9+3*A[:,0]+2*np.sin(P[:,1]*4));line=hz+.06+.10*np.cos((P[:,0]+.25)*2.2)-1.45*ss(.50,.98,A[:,0]);line=L(line,-1.0,ss(-.50,.10,P[:,1]));return smax(smax(d,line-P[:,2],.10),-ell(A,(1.24,-.22,-.02),(.22,.50,.48)),.08)
+        if not f: d=ell(P,(0,.24,.60+zf),(1.19,1.26,1.15+.06*q.forehead));line=hz+.10-.62*(A[:,0]/.9)**3-.45*ss(.80,1.02,A[:,0]);line=L(line,-.55,ss(-.45,.35,P[:,1]));return smax(d+w,line-P[:,2],.09)
+        d=smin(ell(P,(0,.26,.66+zf),(1.30,1.30,1.16+.06*q.forehead)),ell(A,(1.02,.32,-.18),(.40,.72,.72)),.3);d=d+w+.045*np.sin(P[:,2]*9+3*A[:,0]+2*np.sin(P[:,1]*4));line=hz+.06+.10*np.cos((P[:,0]+.25)*2.2)-.55*(A[:,0]/.8)**2.5-.75*ss(.72,1.0,A[:,0]);line=L(line,-1.0,ss(-.50,.10,P[:,1]));return smax(smax(d,line-P[:,2],.10),-ell(A,(1.24,-.22,-.02),(.22,.50,.48)),.08)
     put(hair,(-1.7,-1.5,-1.3),(1.7,1.8,2.1),.032,lambda P:mixc(hc,V(.42,.41,.40) if not f else V(.12,.07,.05),.5+.5*noise(P*V(2.4,1,.6),7,4)),'clay')
     if mole:
         x,z=MOLE[KO.get(mole,mole)];y=front(F,x,z)[0];ball(y,(.040,.022,.040),(.03,.015,.01),'clay');a_=np.linspace(0,2*pi,29);Q=front(F,x+.14*np.cos(a_),z+.14*np.sin(a_));tubo(Q+V(0,-.03,0),.014,(1.,.55,.08),'matte',emit=1.2*(.75+.25*math.sin(2*pi*u)))
@@ -521,7 +524,7 @@ def calendar(p,u,frm='12',to='1',sub=''):
     put(lambda P:rbox(P,(0,.10,-H/2-.03),(W/2+.10,.07,H/2+.12),.05),(-1.7,-.1,-3),(1.7,.3,.2),.03,(.45,.20,.09),'soft',key='calb').parent=e
     for i in range(3): sheet(.012-.008*i,-.02,-H-.02*(2-i),(.88,.84,.76) if i<2 else cr_)
     sheet(-.012,-.18,-.62,rd);txt(to,1.75,-1.62,-.014,ik);txt(sub,.36,-.40,-.022,(1,.95,.85)) if sub else 0
-    t=ss(.12,.88,p);n=40;zz=np.linspace(0,1,n);ang=pi*1.02*t*np.clip(1+zz*1.1*math.sin(pi*t),0,1.7);ds=H/(n-1);yy=np.r_[0,np.cumsum(-np.sin(ang[1:])*ds)]-.05;pz=np.r_[0,np.cumsum(-np.cos(ang[1:])*ds)]
+    t=ss(.12,.88,p);n=40;zz=np.linspace(0,1,n);ang=np.minimum(pi*1.93*t*(1+zz*1.2*math.sin(pi*t)),pi*1.93);ds=H/(n-1);yy=np.r_[0,np.cumsum(-np.sin(ang[1:])*ds)]-.05;pz=np.r_[0,np.cumsum(-np.cos(ang[1:])*ds)]
     v=np.concatenate([np.c_[np.full(n,x),yy,pz] for x in (-W/2,W/2)]);f=[(i,i+n,i+n+1,i+1) for i in range(n-1)];hd=((zz>.066)&(zz<.23))*1.;q=add_mesh('fp',v,f,M('paper'),True,col=mixc(np.tile(cr_,(2*n,1)),rd,np.r_[hd,hd]));q.data.color_attributes.new('Glow','FLOAT_COLOR','POINT').data.foreach_set('color',np.tile([0,0,0,1.],2*n).astype('f'));q.parent=e;m=q.modifiers.new('s','SOLIDIFY');m.thickness=.008;m.offset=0
     if t<.995:                                      # 숫자도 종이를 따라 휜다
         import bmesh
@@ -529,7 +532,7 @@ def calendar(p,u,frm='12',to='1',sub=''):
         for c in np.arange(-.9,.95,.08): bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=(0,float(c),0),plane_no=(0,1,0))
         bm.to_mesh(me);bm.free();w=np.array([x.co[:] for x in me.vertices]);d=(1.62-w[:,1])/H*(n-1);i=np.clip(d.astype(int),0,n-2);r=d-i;a=L(ang[i],ang[i+1],r);w=np.c_[w[:,0],L(yy[i],yy[i+1],r)-np.cos(a)*.016,L(pz[i],pz[i+1],r)+np.sin(a)*.016];me.vertices.foreach_set('co',w.astype('f').ravel());me.materials.clear();me.materials.append(M('matte',ik));o=bpy.data.objects.new('n',me);bpy.context.collection.objects.link(o);o.parent=e
     for x in np.linspace(-W/2+.18,W/2-.18,11): lat([(.10+.018*math.cos(a),.018*math.sin(a)) for a in np.linspace(0,2*pi,11)],(.80,.78,.74),'metal',(x,0,.02),(0,pi/2,0),seg=28).parent=e
-    return dict(w=5.4,c=(0,-1.0),az=-16,el=8,floor=-H*math.cos(tl)-.16)
+    return dict(w=6.0,c=(0,-.35),az=-16,el=8,floor=-H*math.cos(tl)-.16)
 PL=dict(생명선=[(-.76,.02),(-.40,-.02),(-.14,-.42),(-.10,-.92),(-.30,-1.42)],두뇌선=[(-.76,.06),(-.30,.0),(.20,-.22),(.58,-.52)],감정선=[(.84,.10),(.45,.12),(.05,.26),(-.24,.56)],운명선=[(.02,-1.45),(.06,-.9),(.03,-.3),(.02,.44)])
 PCOL=dict(생명선=(1.,.12,.06),두뇌선=(.10,.45,1.),감정선=(1.,.30,.62),운명선=(1.,.66,.08))
 @scene
@@ -588,7 +591,7 @@ def setup(w,h,spp):
     for o in bpy.data.objects: o['keep']=1
 def parse(s): s=s.replace('face_m','face').replace('face_f','face+sex=f');n,*k=s.split('+');return n,dict(x.split('=') for x in k)
 def frame(name,opt,p,u):
-    clear();o=dict(opt);w0=float(o.pop('w',0));d=S[name](float(p),float(u),**o);w=w0 or d['w'];x,z=d['c'];az,el=math.radians(d['az']),math.radians(d['el']);C=bpy.context.scene.camera;c=Vector((x,0,z));C.location=c+Vector((20*math.sin(az)*math.cos(el),-20*math.cos(az)*math.cos(el),20*math.sin(el)));C.rotation_euler=(c-C.location).to_track_quat('-Z','Y').to_euler();C.data.lens=36*20/w;bpy.context.scene['vw']=w
+    clear();o=dict(opt);w0=float(o.pop('w',0));p=1-p if o.pop('rev',0) else p;p=float(ss(0,.4,p)*ss(1,.6,p)) if o.pop('back',0) else p;d=S[name](float(p),float(u),**o);w=w0 or d['w'];x,z=d['c'];az,el=math.radians(d['az']),math.radians(d['el']);C=bpy.context.scene.camera;c=Vector((x,0,z));C.location=c+Vector((20*math.sin(az)*math.cos(el),-20*math.cos(az)*math.cos(el),20*math.sin(el)));C.rotation_euler=(c-C.location).to_track_quat('-Z','Y').to_euler();C.data.lens=36*20/w;bpy.context.scene['vw']=w
     if 'floor' in d: k=d['floor'];o=add_mesh('fl',np.array([(-9,-9,k),(9,-9,k),(9,9,k),(-9,9,k)],float),[(0,1,2,3)],M('matte',(.5,.45,.4)),False);o.is_shadow_catcher=True
 def quick(W=300):
     """점찍기 미리보기: 렌더러 없이 겉면 점을 뿌려 가까운 것만 남긴다(모양·색 확인용)"""
@@ -607,7 +610,7 @@ def quick(W=300):
     I,D_,K=map(np.concatenate,(I,D_,K));o=np.lexsort((-D_,I));im[I[o]]=np.clip(K[o],0,1)**(1/2.2)*255;return cv2.medianBlur(im.reshape(W,W,3)[...,::-1].astype('uint8').copy(),3)
 def main():
     import cv2
-    out=sys.argv[1];kind,*A=sys.argv[2].split(',');BG=np.array([72,52,40.]);flat=lambda i:(i[...,:3]*(i[...,3:]/255.)+BG*(1-i[...,3:]/255.)).astype('uint8')
+    out=sys.argv[1];kind,*A=','.join(sys.argv[2:]).split(',');BG=np.array([72,52,40.]);flat=lambda i:(i[...,:3]*(i[...,3:]/255.)+BG*(1-i[...,3:]/255.)).astype('uint8')
     if kind=='unpack':
         a=cv2.imread(A[0]).astype('f');nm=A[1];meta=dict(x.split('=') for x in A[2:]);W,N,cols=[int(meta.get(k,d)) for k,d in (('W',1080),('N',28),('cols',7))];rw=a.shape[0]//W//2;d=f'/tmp/up_{nm}';subprocess.run(['rm','-rf',d]);os.makedirs(d)
         for i in range(N):
