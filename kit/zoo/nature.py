@@ -134,7 +134,7 @@ KEEP=('hand','tear','hrt','vein','tail','tfur')
 class Magpie:
     """까치: 몸은 원래 깃털 그대로. wear='vest' 꽃조끼, 'rollers' 헤어롤, 'sun' 선캡 (+로 겹침)"""
     def __init__(s,q=1.,wear='',size=None):
-        import magpie as m,homewear;w=(wear or '').split('+');m.VEST='vest' in w;g=s.g=m.Char(q);s.root=g.root;s.hd=g.hd;s.wg=g.wg;s.sz=empty('size');z=size or .66;s.sz.scale=(z,)*3;s.sz.location=(0,0,-5.2*(1-z));g.root.parent=s.sz;s.nm='magpie'
+        import magpie as m,homewear;w=(wear or '').split('+');m.VEST='vest' in w;m.APRON='apron' in w;g=s.g=m.Char(q);s.root=g.root;s.hd=g.hd;s.wg=g.wg;s.sz=empty('size');z=size or .66;s.sz.scale=(z,)*3;s.sz.location=(0,0,-5.2*(1-z));g.root.parent=s.sz;s.nm='magpie'
         if not m.VEST:
             for o in bpy.data.objects:
                 if o.name.startswith('lining') and o.parent==g.root: o.hide_render=True
