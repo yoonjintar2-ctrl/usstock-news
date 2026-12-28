@@ -20,6 +20,7 @@ def clear_eyes(k):
         ou=u if u<-.30 else -.30+(u+.30)*.22;ol=l if l<-.55 else -.55+(l+.55)*.22
         u2,l2,c2=ou+(1.12-ou)*z,ol+(1.20-ol)*z,c*.5+(.95-c*.5)*z
         U.append(u+(u2-u)*w);L.append(l+(l2-l)*w);C.append(c+(c2-c)*w)
+    t=k.get('tilt',0);k['tilt']=tuple(x*(1-.72*w) if x>0 else x for x in two(t))      # 웃는데 눈꺼풀 바깥이 처지면 졸려 보인다
     k.update(lu=tuple(U),ll=tuple(L),cu=tuple(C));return k
 def base(T,**k):
     k=clear_eyes(k);b=blink(T,*k.pop('bl',(.9,)));lu=k.pop('lu',-.30);lu=lu if isinstance(lu,tuple) else (lu,lu);d=dict(hz=0,breath=S(T*2.4),sq=.006*S(T*2.4),ear=.06*S(T*1.7),tail=.5*S(T*2.0),yaw=.03*S(T*1.1),pitch=.02*S(T*1.6),lu=tuple(x+(1.0-x)*b for x in lu));d.update(k);return d

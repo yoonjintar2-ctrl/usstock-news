@@ -1,6 +1,6 @@
 """옷 없는 '동물 몸' — 한 덩어리로 이어진 몸통·팔·다리에 온몸 털, 관절은 부분 회전으로 부드럽게 휜다.
 머리·표정·손은 기존 캐릭터 파일 것을 그대로 쓰고, 옛 몸(옷)은 숨긴다. Natural(이름,q,wear) / pose(q,T,dt) 는 옛 Char 와 같다"""
-import grip
+import grip,eyekit
 import importlib,act
 from zoo import *
 def rot(v,ax,an):
@@ -143,7 +143,7 @@ class Magpie:
                 if any(c.name.startswith(k) for k in ('vest','pip','btn','pk','pocket','stitch','flower','but','st')) and c.parent==g.root and c.type!='EMPTY': o.hide_render=True
         if 'sun' not in w: homewear.hide(g)
         if 'rollers' in w: homewear.rollers(g)
-    def pose(s,q,T=0.,dt=1/24): s.g.pose(q,T=T,dt=dt)
+    def pose(s,q,T=0.,dt=1/24): s.g.pose(q,T=T,dt=dt);eyekit.smileline(s.g,q)
 def make(nm,q=1.,wear=None,size=None):
     if nm=='turtle': import turtle;import cute;return cute.attach(turtle.Natural(q,wear,size),q)      # 털 없는 종: 피부 + 딱지
     import cute;return Magpie(q,wear,size) if nm=='magpie' else cute.attach(Natural(nm,q,wear,size),q)
