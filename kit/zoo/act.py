@@ -17,7 +17,7 @@ def clear_eyes(k):
     lu,ll,cu=two(k.get('lu',-.30)),two(k.get('ll',-.55)),two(k.get('cu',0));U,L,C=[],[],[]
     for u,l,c in zip(lu,ll,cu):
         z=e(.74,.92,max(0,u+.30)/1.3+max(0,l+.55)/1.75)
-        ou=u if u<-.30 else -.30+(u+.30)*.22;ol=l if l<-.55 else -.55+(l+.55)*.22
+        ou=u if u<-.30 else -.30-.42*min(1,(u+.30)/.3);ol=l if l<-.55 else -.55+(l+.55)*.22
         u2,l2,c2=ou+(1.12-ou)*z,ol+(1.20-ol)*z,c*.5+(.95-c*.5)*z
         U.append(u+(u2-u)*w);L.append(l+(l2-l)*w);C.append(c+(c2-c)*w)
     t=k.get('tilt',0);k['tilt']=tuple(x*(1-.72*w) if x>0 else x for x in two(t))      # 웃는데 눈꺼풀 바깥이 처지면 졸려 보인다
