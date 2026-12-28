@@ -184,7 +184,7 @@ class Natural:
         if not S: a,b,c0,c1,c2=NK_[s.nm];return (M[1,3]+a*k,M[2,3]+b*k,M[2,3]+c0*k,c1*k,c2*k)
         c=S['cs']*k;o=M[:3,3]+np.array(S['off'])*k;r0,r1,z1=S['neck'];return (o[1]+.12*c,o[2]+z1*c,o[2]-(.48 if s.nm=='rabbit' else .60)*c,r0*c,r1*c)
     def _wrist(s):
-        v=grip.verts(s.hobj(0),s.root);z=(np.linalg.inv(np.array(s.root.matrix_world))@np.array(s.hobj(0).matrix_world));u=z[:3,2]/np.linalg.norm(z[:3,2]);h=(v-z[:3,3])@u;m=np.abs(h)<.07;x=v[m]-z[:3,3];x-=(x@u)[:,None]*u;return float(np.percentile(np.linalg.norm(x,axis=1),70))
+        v=grip.verts(s.hobj(0),s.root);z=(np.linalg.inv(np.array(s.root.matrix_world))@np.array(s.hobj(0).matrix_world));u=z[:3,2]/np.linalg.norm(z[:3,2]);h=(v-z[:3,3])@u;x=v-z[:3,3];x-=(x@u)[:,None]*u;r=np.linalg.norm(x,axis=1);g=lambda c:float(np.percentile(r[np.abs(h-c)<.07],70)) if (np.abs(h-c)<.07).sum()>5 else 0.;return max(g(0.),(.95 if s.nm in('tiger','bear') else .74)*g(-.20))      # 손등보다 가늘어져 소매처럼 끊겨 보이지 않게
     def _hide(s,o):
         st=[o]
         while st: x=st.pop();x.hide_render=True;st+=list(x.children)
