@@ -45,7 +45,8 @@ def put(F,lo,hi,res=.03,col=(.8,.8,.8),kind='soft',glow=None,key=None,alpha=1,em
     o=add_mesh('x',v if xf is None else xf(v),f,M(kind,None,alpha),col=np.clip(col(v),0,1));a=o.data.color_attributes.new('Glow','FLOAT_COLOR','POINT');g=glow(v) if glow else np.zeros_like(v);a.data.foreach_set('color',np.c_[g,np.ones(len(v))].astype('f').ravel());return o
 def tubo(pts,r,color,kind='soft',alpha=1,emit=0,seg=20):
     pts=np.asarray(pts,float);n=len(pts);r=np.broadcast_to(np.asarray(r,float),(n,));v,f=tube(pts,r,seg);o=add_mesh('t',v,f,M(kind,tuple(color),alpha,emit))
-    for e in (0,-1): ball(pts[e],r[e]*.995,color,kind,alpha,emit) if alpha==1 else None
+    for e in (0,-1):
+        if alpha==1: ball(pts[e],r[e]*.995,color,kind,alpha,emit).parent=o
     return o
 def ball(c,r,color,kind='soft',alpha=1,emit=0,rot=(0,0,0)):
     if 'ball' not in _C: a=np.linspace(0,pi,25);_C['ball']=lathe(np.c_[np.maximum(np.sin(a),1e-4),-np.cos(a)],40)
@@ -424,7 +425,7 @@ def face(p,u,sex='m',on='',mole='',tour=0,chg='',a=-1.,b=1.,**kw):
     q=dict(eyetail=0,eyesize=0,nose=0,nosebridge=0,lips=0,mouth=.55,jaw=.15 if sex=='m' else -.35,chin=0,forehead=0,browtilt=0,browthick=.2 if sex=='m' else -.35,philtrum=0,ear=0,lobe=0);q.update({k:float(v) for k,v in kw.items()})
     if chg: q[chg]=L(float(a),float(b),p)
     q=type('Q',(),q);f=sex=='f';X=lambda P:np.c_[np.abs(P[:,0]),P[:,1:]]
-    zf=.05*q.forehead;jw=.60+.13*q.jaw;cz=-1.18-.11*q.chin;lz=-.745-.045*q.philtrum;ex,ez=.435,.13;tl=.17*q.eyetail
+    zf=.05*q.forehead;jw=.60+.13*q.jaw;cz=-1.18-.11*q.chin;lz=-.745-.045*q.philtrum;ex,ez=.435,.13;tl=.38*q.eyetail
     def skull(P):
         A=X(P);d=smin(ell(P,(0,.18,.48+zf),(1.10,1.22,1.12+.06*q.forehead)),ell(P,(0,-.05,-.25),(1.0,.98,1.05)),.3);d=smin(d,ell(P,(0,-.12,-.80),(jw+.12,.80,.56)),.28);d=smin(d,ell(A,(.40+.16*q.jaw,.02,-.88),(.36+.05*q.jaw,.52,.30+.04*q.jaw)),.22)
         d=smin(d,ell(P,(0,-.76,cz),(.30+.05*q.jaw,.24,.21)),.24);d=smin(d,ell(A,(.55,-.66,-.27),(.33,.30,.30)),.22);d=smin(d,ell(A,(.42,-.90,.40),(.38,.13,.13)),.18);return smax(d,-ell(A,(ex,-1.16,ez),(.30,.26,.19)),.16)
@@ -532,7 +533,7 @@ def calendar(p,u,frm='12',to='1',sub=''):
         for c in np.arange(-.9,.95,.08): bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=(0,float(c),0),plane_no=(0,1,0))
         bm.to_mesh(me);bm.free();w=np.array([x.co[:] for x in me.vertices]);d=(1.62-w[:,1])/H*(n-1);i=np.clip(d.astype(int),0,n-2);r=d-i;a=L(ang[i],ang[i+1],r);w=np.c_[w[:,0],L(yy[i],yy[i+1],r)-np.cos(a)*.016,L(pz[i],pz[i+1],r)+np.sin(a)*.016];me.vertices.foreach_set('co',w.astype('f').ravel());me.materials.clear();me.materials.append(M('matte',ik));o=bpy.data.objects.new('n',me);bpy.context.collection.objects.link(o);o.parent=e
     for x in np.linspace(-W/2+.18,W/2-.18,11): lat([(.10+.018*math.cos(a),.018*math.sin(a)) for a in np.linspace(0,2*pi,11)],(.80,.78,.74),'metal',(x,0,.02),(0,pi/2,0),seg=28).parent=e
-    return dict(w=6.0,c=(0,-.35),az=-16,el=8,floor=-H*math.cos(tl)-.16)
+    return dict(w=5.6,c=(0,-.85),az=-16,el=8,floor=-H*math.cos(tl)-.16)
 PL=dict(생명선=[(-.76,.02),(-.40,-.02),(-.14,-.42),(-.10,-.92),(-.30,-1.42)],두뇌선=[(-.76,.06),(-.30,.0),(.20,-.22),(.58,-.52)],감정선=[(.84,.10),(.45,.12),(.05,.26),(-.24,.56)],운명선=[(.02,-1.45),(.06,-.9),(.03,-.3),(.02,.44)])
 PCOL=dict(생명선=(1.,.12,.06),두뇌선=(.10,.45,1.),감정선=(1.,.30,.62),운명선=(1.,.66,.08))
 @scene
