@@ -173,7 +173,8 @@ def mascot():
             continue
         g = s['raw'].get('gest', []); cue = os.path.join(OUT, f"cue{s['k']:02d}.json")
         json.dump([dict(t=max(m['t0'], l['t0']), kind=k_, force=True, side=1 if i % 2 == 0 else -1) for i, (l, k_) in enumerate(zip(s['lines'], g)) if k_], open(cue, 'w'))
-        subprocess.run(f"SOCK_DROP={s['raw'].get('sock', 0)} CUES={cue} LIGHT=v4_neutral MODE=host STEP=1 python3 talk_render2.py {wav} {d} {m['t0']} {dur:.3f} 510 10 --resume > {d}.log 2>&1", shell=True, cwd=m3, check=True)
+        r = subprocess.run(f"MASCOT3D={m3} CUES={cue} LIGHT=v4_neutral python3 {os.path.join(HERE, 'talk_pig.py')} {wav} {d} {m['t0']} {dur:.3f} 510 8 --resume > {d}.log 2>&1", shell=True)      # 2026-12-29 새 꿀꿀개미(벨벳 털·스프링 움직임)
+        if r.returncode or len(os.listdir(d)) < need - 1: print(open(d + '.log').read()[-1500:]); raise SystemExit('마스코트 렌더 실패')
         print('mascot', s['k'], m['mode'], len(os.listdir(d)), flush=True)
 
 # ------------------------------------------------------------ 크로미움 실행
