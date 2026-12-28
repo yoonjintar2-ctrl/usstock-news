@@ -125,7 +125,7 @@ import re
 RULES = [
  (r'오늘 밤|발표|실적|지켜보|확인', ['lookout', 'phone', 'point_you', 'explain2']),
  (r'댓글|여러분|어떠세요|보세요\?|생각하', ['point_you', 'beckon', 'ask', 'ask_ear', 'wave']),
- (r'구독|매일 아침|안녕|들고 올게', ['wave', 'wave_both', 'thumb', 'vee', 'bow_grand', 'heart']),
+ (r'구독|매일 아침|안녕|들고 올게', ['wave', 'wave_both', 'thumb', 'vee', 'bow_grand']),
  (r'왜|이유|무슨|어떻게|일까|을까|나요', ['ask', 'think', 'scratch', 'magnify', 'ask_ear', 'rest_shrug']),
  (r'사상 최고|신기록|폭등|급등|치솟|날아|대박', ['rocket', 'cheer', 'jump', 'fly', 'star_jump', 'fist_pump']),
  (r'올랐|올라|뛰었|상승|늘었|반등|플러스', ['rise', 'climb', 'idea', 'fist_pump', 'skip', 'thumb']),

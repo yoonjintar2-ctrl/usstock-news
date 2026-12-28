@@ -184,12 +184,13 @@ B._arm = _arm
 
 def _leg(nm, sx, M4, off, hop):
     """발은 바닥에, 골반 위치(M4)에서 발목까지 다리를 잇고 가까워지면 무릎이 앞으로 굽는다. off = (바깥, 앞(-), 위, 발끝 들기°)"""
-    ft = P[f'foot_{nm}']; A = Vector((sx * (HIP_X + .035 + off[0]), -.02 + off[1], -1.166 + off[2] + hop)); ft.location = A
+    ft = P[f'foot_{nm}']; A = Vector((sx * (HIP_X + .035 + off[0]), -.02 + off[1], -1.166 + off[2] + hop + (.235 * math.sin(math.radians(-off[3])) if off[3] < 0 else 0))); ft.location = A      # 까치발: 발끝은 바닥에 두고 뒤꿈치가 올라간다
     ft.rotation_euler = (math.radians(-off[3]), 0, math.radians(sx * 7 + (off[4] if len(off) > 4 else 0)))
     an = A + ft.rotation_euler.to_matrix() @ Vector((-sx * .012, -.012, .125)); hp = M4 @ Vector((sx * HIP_X, -.03, -.62))
     d = (hp - an).length; bend = max(0, .435 - d); kn = (hp + an) / 2 + Vector((sx * (.012 + .35 * bend), -.02 - 1.25 * bend, .0))
     for q, c in zip(P[f'leg_{nm}'].data.splines[0].points, (hp + (hp - an).normalized() * .06, hp * .72 + kn * .28, kn, an)): q.co = (*c, 1)
 
+P_LIGHT = {}
 PIV = Vector((0, 0, -.72))                                   # 몸은 골반(아래쪽)을 축으로 기울어진다
 def pose(hand_l=None, hand_r=None, sway=0.0, sink=0.0, twist=0.0, spin=0.0, foot_l=(0, 0, 0, 0), foot_r=(0, 0, 0, 0), round=0.0, wide=0.0, foothop=None, **k):
     """추가(12/29): sway 골반 좌우 · sink 무릎 굽혀 앉기 · twist 몸 비틀기° · spin 제자리 회전° · foot_* 발 · round 오므린 입(ㅗㅜ) · wide 옆으로 벌린 입(ㅣㅡ)"""
@@ -201,6 +202,10 @@ def pose(hand_l=None, hand_r=None, sway=0.0, sink=0.0, twist=0.0, spin=0.0, foot
     sq = k.get('squash', 0.0); sc = Vector((1 + sq * .5, 1 + sq * .5, 1 - sq)); body.rotation_euler = e2
     body.location = Vector((0, 0, max(-.03, min(.03, bob)))) + PIV - e2.to_matrix() @ Vector((PIV.x * sc.x, PIV.y * sc.y, PIV.z * sc.z))
     P['root'].rotation_euler = (0, 0, math.radians(spin))
+    side = min(1.0, abs(math.sin(math.radians(spin + (yaw + twist) * .8))) / .75) if abs(spin) % 360 > 1 or abs(yaw + twist) > 14 else 0.0      # 몸을 돌리면 옆 조명이 앞면에 그대로 비쳐 하얗게 번쩍임 → 그만큼 줄인다
+    for n in ('stripL', 'stripR'):
+        L = bpy.data.objects.get(n)
+        if L: L.data.energy = P_LIGHT.setdefault(n, L.data.energy) * (1 - .90 * side)
     M4 = Matrix.LocRotScale(hip.location, e1, None) @ Matrix.LocRotScale(body.location, e2, sc); fh = hop if foothop is None else foothop
     _leg('L', -1, M4, foot_l, fh); _leg('R', 1, M4, foot_r, fh)
     P['mouth'].scale = (1 - .42 * round + .16 * wide, 1, 1 + .10 * round - .22 * wide)
@@ -312,4 +317,4 @@ def setup_render(mode='pip', res=520, samples=40):
     if lt: os.environ['LIGHT'] = lt
     sc = bpy.context.scene; sc.view_settings.look = 'AgX - High Contrast'; sc.view_settings.exposure = .25; sc.cycles.max_bounces = 5; sc.cycles.use_adaptive_sampling = True; sc.cycles.denoising_prefilter = 'FAST'; sc.cycles.denoising_quality = 'FAST' if samples <= 12 else 'HIGH'
     if mode == 'host': sc.render.resolution_x = int(res * 4 / 3)          # 정사각 화면: 팔을 벌려도 잘리지 않게(몸 크기는 그대로)
-    if mode == 'host': bpy.data.objects['cam'].location = (.70, -7.6, 1.9); bpy.data.objects['cam_tgt'].location.z = float(os.environ.get('HOST_TZ', 1.395))
+    if mode == 'host': bpy.data.objects['cam'].location = (.70, -7.6, 1.9); bpy.data.objects['cam_tgt'].location.z = float(os.environ.get('HOST_TZ', 1.375))
