@@ -45,7 +45,7 @@ def m_remote(e):
 def m_envelope(e):
     w=mat('봉투',(.86,.83,.76),.75);ob(box(.46,.035,.92,.008,2),w,e,(0,0,.20));ob(box(.47,.040,.10,.008,2),mat('띠지',(.62,.045,.04),.5),e,(0,0,.12));o=ob(box(.30,.010,.30,.004,2),mat('뚜껑',(.76,.73,.66),.75),e,(0,.018,.56));o.rotation_euler=(0,math.pi/4,0);o.scale=(1,1,1)
 def m_towel(e):
-    m=mat('수건',(.80,.72,.55),.95,sheen=.6,bump=[('noise',120,.7,.02)]);x=np.linspace(-.22,.22,16);z=np.linspace(-.30,.26,20);X,Z=np.meshgrid(x,z,indexing='ij');Y=.035*np.sin(X*17+Z*3)+.03*np.sin(Z*11);v=np.concatenate([np.c_[X.ravel(),(Y+o).ravel(),Z.ravel()] for o in (.022,-.022)]);n=16*20;f=[]
+    m=mat('수건',(.42,.62,.60),.95,sheen=.6,bump=[('noise',120,.7,.02)]);x=np.linspace(-.22,.22,16);z=np.linspace(-.30,.26,20);X,Z=np.meshgrid(x,z,indexing='ij');Y=.035*np.sin(X*17+Z*3)+.03*np.sin(Z*11);v=np.concatenate([np.c_[X.ravel(),(Y+o).ravel(),Z.ravel()] for o in (.022,-.022)]);n=16*20;f=[]
     for i in range(15):
         for j in range(19): a=i*20+j;f+=[(a,a+1,a+21,a+20),(n+a,n+a+20,n+a+21,n+a+1)]
     B_=[i*20 for i in range(16)]+[15*20+j for j in range(1,20)]+[i*20+19 for i in range(14,-1,-1)]+[j for j in range(18,0,-1)];f+=[(B_[i],B_[(i+1)%len(B_)],n+B_[(i+1)%len(B_)],n+B_[i]) for i in range(len(B_))];add_mesh('p',v,f,m,parent=e)

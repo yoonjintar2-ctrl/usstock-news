@@ -221,7 +221,9 @@ def grab(N,q,kind,i,sc,k,h):
         def M_():
             a=palm(N,i);b,_=spot(N,q,i,'g',q.get('gp',(sd*.45,-.35,0)));d=a-b;L=d.length;d.normalize();a=a+d*.30*s;y=(Z@Vector((0,1,0)));x=y.cross(d).normalized();y=d.cross(x);W=.62*N.B.aL*N.sz.matrix_world.to_scale().x/1.1;return Matrix.Translation(b)@Matrix((x,y,d)).transposed().to_4x4()@Matrix.Diagonal((W,W,(L+.30*s),1))
         N.pm=(i,M_);return
-    E=q.get('pe',E);M=Z@Euler((E[0],-sd*E[1],-sd*E[2])).to_matrix();bpy.context.view_layer.update();N.pm=(i,N.hobj(i).matrix_world.inverted()@(Matrix.Translation(c)@M.to_4x4()@Matrix.Scale(s,4)) if k>.999 else None,c,M,s)
+    E=q.get('pe',E);M=Z@Euler((E[0],-sd*E[1],-sd*E[2])).to_matrix();bpy.context.view_layer.update()
+    if kind=='towel': c=c-n.normalized()*(.52*S)           # 수건은 손등을 덮는다(손바닥 쪽이면 얼굴에 묻힌다)
+    N.pm=(i,N.hobj(i).matrix_world.inverted()@(Matrix.Translation(c)@M.to_4x4()@Matrix.Scale(s,4)) if k>.999 else None,c,M,s)
 # 팔이 갈 길을 바로 정하는 자리(뒷짐·팔짱·허리): 보통 팔 계산은 손을 늘 몸 앞으로 밀어내서 이 셋은 따로 푼다. 값은 팔꿈치가 향하는 쪽
 LOCK=dict(bk=(.95,.55,-.35),arm=(.75,-.55,-.75),hip=(1.,.45,-.10))
 def lock(N,J):
