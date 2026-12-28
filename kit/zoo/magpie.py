@@ -110,7 +110,7 @@ class Char:
     def apron(s):
         """앞치마: 가슴받이+치마 한 장, 끈, 주머니"""
         import wardrobe;m=wardrobe.cloth('까치앞치마',(.74,.60,.40));t=wardrobe.cloth('까치앞치마끈',(.50,.10,.08));na,nz=170,130;A=np.linspace(-1.5,1.5,na);Z=np.linspace(-3.92,-1.72,nz);aa,zz=[k.ravel() for k in np.meshgrid(A,Z,indexing='ij')];wz=-2.42
-        w=np.where(zz<wz,1.42-.55*ss(-3.35,-3.92,zz)**2,.44+.98*ss(wz+.16,wz-.0,zz)**3);u=np.clip(aa/1.5,-1,1);a2=u*w;rr=lambda a,z,o=0.:s.vr(a,z,.125+o)+.030*np.sin(a*10+1)*ss(wz,-3.8,z)
+        w=np.where(zz<wz,1.42-.55*ss(-3.35,-3.92,zz)**2,.44+.98*ss(wz+.16,wz-.0,zz)**3);u=np.clip(aa/1.5,-1,1);a2=u*w;rr=lambda a,z,o=0.:s.vr(a,z,.125-.055*ss(1.5,1.9,np.abs(a))+o)+.030*np.sin(a*10+1)*ss(wz,-3.8,z)
         for nm_,o,mm in (('apron',0.,m),('apronin',-.022,m)):
             v=s.vp(a2,zz,rr(a2,zz,o));i=np.arange((na-1)*nz).reshape(na-1,nz)[:,:-1].ravel();f=np.c_[i,i+nz,i+nz+1,i+1];ob=add_mesh(nm_,v,f if o==0 else f[:,::-1],mm,parent=s.root);at=ob.data.attributes.new('rp','FLOAT_VECTOR','POINT');at.data.foreach_set('vector',v.astype('f').ravel());e_=ob.data.attributes.new('ed','FLOAT','POINT');e_.data.foreach_set('value',np.minimum.reduce([w-np.abs(a2),zz-Z[0]]).astype('f')-.05);s.reg(ob,v)
         def pipe(a,z,rad,out=.012): p=s.vp(a,z,rr(a,z,out));v,f=tube(p,np.full(len(p),rad),10);ob=add_mesh('apipe',v,f,t,parent=s.root);at=ob.data.attributes.new('ed','FLOAT','POINT');at.data.foreach_set('value',np.full(len(v),9.,'f'));s.reg(ob,v)
@@ -331,7 +331,7 @@ class Char:
         s.jaw.rotation_euler=(la,0,0)
         bpy.context.view_layer.update()
         for i,(e,gz,ir,lu,ll,sd,lf) in enumerate(s.eyes):
-            t=-sd*(q['tilt'][i]+.18);u_=max(q['lu'][i],-.85);l_=q['ll'][i];u_+=.12*(1-float(ss(.0,.7,u_)));l_+=.42*(1-float(ss(-.2,.5,l_)));hp=.42*float(ss(.4,.8,q['cu'][i])*ss(.0,.6,u_));u_+=hp;l_+=hp*.6
+            t=-sd*(q['tilt'][i]+.40);u_=max(q['lu'][i],-.85);l_=q['ll'][i];u_+=.12*(1-float(ss(.0,.7,u_)));l_+=.42*(1-float(ss(-.2,.5,l_)));hp=.42*float(ss(.4,.8,q['cu'][i])*ss(.0,.6,u_));u_+=hp;l_+=hp*.6
             th,ph_=eyekit.aim(e,s.hd,np.array([0,EY[1],EY[2]]),q['gx']+.17,q['gz'],q.get('look'),q.get('lookw',1.),(.70,.55));u_=eyekit.follow(u_,ph_);up=s.lidv(1,u_,q['cu'][i],t);lo=s.lidv(-1,l_,q['cu'][i]*.75,0);setv(lu,up);setv(ll,lo);ir.pose(max(.70,q['pup']),th,ph_,up,lo,s._l);s.lidfurpose(lf[0],u_,q['cu'][i],t);s.lidfurpose(lf[1],l_,q['cu'][i]*.75,0)
         for e,yw,ph,lf in s.cr: e.rotation_euler=(.05+lf-q['ear']*.55+.05*math.sin(T*5+ph),0,-yw)
         bpy.context.view_layer.update();W=lambda o:np.array(o.matrix_world);M=W(s.root);A=dict(T=T,dt=dt,wind=q['wind'])

@@ -106,7 +106,7 @@ def bangle(N,q):
 # ====================================================================== 2026-12-29 새 옷: 윗옷·바지·치마 틀 하나로 여러 벌
 def cloth(name,col,kind='weave',col2=None,rough=.82,sheen=.3):
     """천 재질. 무늬는 쉬는 자세 좌표(rp)에 붙어 몸이 움직여도 미끄러지지 않는다. kind weave 평직 | knit 뜨개 골 | nylon 등산복 | silk 명주 | flower 꽃무늬 | check 체크"""
-    m=mat(name,col,dict(nylon=.50,silk=.42).get(kind,rough),sheen=.5 if kind=='silk' else sheen,spec=.35);n=m.node_tree;N=n.nodes.new;L=n.links.new;I=n.nodes['Principled BSDF'].inputs;rp=N('ShaderNodeAttribute');rp.attribute_name='rp';V=rp.outputs['Vector'];last=None
+    m=mat(name,col,dict(nylon=.55,silk=.66).get(kind,rough),sheen=.5 if kind=='silk' else sheen,spec=.35);n=m.node_tree;N=n.nodes.new;L=n.links.new;I=n.nodes['Principled BSDF'].inputs;rp=N('ShaderNodeAttribute');rp.attribute_name='rp';V=rp.outputs['Vector'];last=None
     def fac(t): return t.outputs['Fac'] if 'Fac' in t.outputs else t.outputs[0]
     def bump(h,st,di):
         nonlocal last
@@ -142,9 +142,9 @@ class Fit:
     def arm(s,P): t,a,l=s.B.parts(P);return a<np.minimum(t,l)
     def th(s,P): return np.arctan2(P[:,0],-P[:,1]+.05)
     def fold(s,ph,k): return k*(np.abs(np.cos(ph*.5))**3-.42)
-    def neck(s,P,vz,w=1.,wide=1.03,pw=.85):
+    def neck(s,P,vz,w=1.,wide=1.03,pw=.85,dz=.16):
         """목 구멍 + 앞 V(vz 까지). w 는 V 의 넓이"""
-        vw=.44*s.nr*w*np.clip((P[:,2]-vz)/(s.nz-.1-vz),0,1)**pw;return np.minimum(np.maximum(np.hypot(P[:,0],P[:,1]-s.ny)-s.nr*wide,s.sz+.16-P[:,2]),np.maximum(np.abs(P[:,0])-vw,P[:,1]+.15))
+        vw=.44*s.nr*w*np.clip((P[:,2]-vz)/(s.nz-.1-vz),0,1)**pw;return np.minimum(np.maximum(np.hypot(P[:,0],P[:,1]-s.ny)-s.nr*wide,s.sz+dz-P[:,2]),np.maximum(np.abs(P[:,0])-vw,P[:,1]+.15))
     def off(s,hem,base=.065,loose=1.,slv=0.):
         """몸에서 뜨는 두께: 털 길이만큼 띄우고 팔꿈치·겨드랑이·허리에 주름"""
         B=s.B
@@ -189,7 +189,8 @@ def hike(N,q,A=(.42,.045,.035),B2=(.045,.050,.060)):
     ah=lambda P:(lambda t,a,l:np.maximum((a-np.minimum(t,l))-.05,.03-F.sa(P)))(*B.parts(P));st=still(.35);k=lambda P:np.minimum(np.minimum(P[:,2]-hem,F.neck(P,vz,.9)),ah(P));o=[Piece(N,'nvest',off,k,m,th=.06,seam=.06,wf=st)]
     o.append(Piece(N,'nyoke',lambda P:off(P)+.014,lambda P:np.minimum(k(P)+.002,P[:,2]-F.sz+.02+.10*np.abs(P[:,0])),d,th=.045,res=.025,wf=st));o.append(Piece(N,'nhem',lambda P:off(P)+.012,lambda P:np.minimum(k(P)+.004,hem+.07-P[:,2]),d,th=.05,res=.025,wf=st))
     o.append(bstrip(F,off,0.,F.sz-.06,hem+.02,0,zp,'nzip',r=.016))
-    for zt,h,x0,w in ((F.sz-.26*F.TL,.15*F.TL,.40*F.rb,.17*F.rb),(hem+.29*F.TL,.21*F.TL,.47*F.rb,.22*F.rb)):
+    pt,pb=F.sz-.20*F.TL,hem+.12;ps=pt-pb                 # 위아래 주머니가 겹치지 않게 남은 길이를 나눈다
+    for zt,h,x0,w in ((pt,.32*ps,.40*F.rb,.17*F.rb),(pb+.46*ps,.46*ps,.46*F.rb,.22*F.rb)):
         kp=lambda P,zt=zt,h=h,x0=x0,w=w:np.minimum(np.minimum(w-np.abs(np.abs(P[:,0])-x0),P[:,2]-zt+h),zt-P[:,2])-9.*(P[:,1]>0)-9.*F.arm(P);o.append(Piece(N,'npk',lambda P:off(P)+.040,kp,m,th=.05,res=.024,seam=.022));o.append(Piece(N,'nflap',lambda P:off(P)+.054,lambda P,zt=zt,x0=x0,w=w:np.minimum(np.minimum(w+.012-np.abs(np.abs(P[:,0])-x0),P[:,2]-zt+.075),zt+.012-P[:,2])-9.*(P[:,1]>0)-9.*F.arm(P),d,th=.045,res=.024))
     F.cover(k,.05);hathead(N);return o
 def cardigan(N,q,A=(.36,.13,.17),T=(.80,.74,.62)):
@@ -201,16 +202,16 @@ def cardigan(N,q,A=(.36,.13,.17),T=(.80,.74,.62)):
 def shirt(N,q,A=(.80,.82,.84),TI=(.33,.035,.055),P_=(.045,.055,.085)):
     """셔츠+넥타이+바지"""
     F=Fit(N);B=F.B;hem=F.cz+.20*F.TL;vz=F.nz-.16;off=F.off(hem,.058,.8);m=cloth('셔츠',A);cuff=B.aL*.97;nk=lambda P:F.neck(P,vz-.16,.55);k=lambda P:np.minimum.reduce([P[:,2]-hem,nk(P),np.where(F.arm(P),cuff-F.sa(P),9.)]);o=[Piece(N,'nshirt',off,k,m,th=.055,seam=.05)]
-    o.append(Piece(N,'nscol',lambda P:off(P)+.045+.03*ss(.02,.16,nk(P)),lambda P:np.minimum(np.minimum(nk(P)+.015,.15+.10*ss(.05,.28,np.abs(P[:,0]))*ss(0,-.2,P[:,1])-nk(P)),P[:,2]-np.maximum(vz-.30,F.sz-.10)+.9*np.clip(.16-np.abs(P[:,0]),0,1)*(P[:,1]>0)),m,th=.04,res=.024,seam=.03))
+    o.append(Piece(N,'nscol',lambda P:off(P)+.045+.03*ss(.02,.16,nk(P)),lambda P:np.minimum(np.minimum(nk(P)+.015,.15+.10*ss(.05,.28,np.abs(P[:,0]))*ss(0,-.2,P[:,1])-nk(P)),np.where(P[:,1]<0,np.minimum(P[:,2]-vz+.42-.35*np.clip(np.abs(P[:,0])-.18,0,1),np.abs(P[:,0])-.02-.62*(vz+.06-P[:,2])),P[:,2]-F.sz+.10)),m,th=.04,res=.024,seam=.03))
     tw=lambda z:np.interp(z,[hem+.05,hem+.16,vz-.38,vz-.25],[.0,.125,.062,.050]);ti=cloth('넥타이',TI,'silk',rough=.45);zt=vz-.16;kt=lambda P:np.minimum(np.minimum(tw(P[:,2])-np.abs(P[:,0]),zt-P[:,2]),P[:,2]-hem-.05)-9.*(P[:,1]>0);o.append(Piece(N,'ntie',lambda P:off(P)+.030,kt,ti,th=.03,res=.02))
     o.append(Piece(N,'nknot',lambda P:off(P)+.062,lambda P:np.minimum(.060+.35*(P[:,2]-zt)-np.abs(P[:,0]),np.minimum(zt+.085-P[:,2],P[:,2]-zt+.04))-9.*(P[:,1]>0),ti,th=.06,res=.02));o+=trousers(N,q,cloth('양복바지',P_),waist=hem+.07);o.append(Piece(N,'nbelt',lambda P:off(P)+.020,lambda P:np.minimum(P[:,2]-hem+.045,hem+.055-P[:,2])-9.*F.arm(P),mat('허리띠',(.035,.018,.010),.35,coat=.4),th=.05,res=.024));F.cover(k,.05);return o
 def patient(N,q): return pajama(N,q,A=(.74,.82,.83),S=(.27,.50,.58),T=(.42,.62,.68))
 def tee(N,q,A,kind='weave',slv=.45):
-    F=Fit(N);B=F.B;hem=F.cz+.18*F.TL;off=F.off(hem,.060,1.);nk=lambda P:F.neck(P,F.nz-.1,.5);k=lambda P:np.minimum.reduce([P[:,2]-hem,nk(P),np.where(F.arm(P),B.aL*slv-F.sa(P),9.)]);m=cloth('윗도리',A,kind);F.cover(k,.05);return F,off,nk,[Piece(N,'ntee',off,k,m,th=.055,seam=.055)]
+    F=Fit(N);B=F.B;hem=F.cz+.18*F.TL;off=F.off(hem,.060,1.);zr=max(B.nk[1]+.10 if B.nk else -99,F.sz+.32);nk=lambda P:zr+.38*np.clip(P[:,1]-F.ny,-.7,.35)-P[:,2]+.10*np.minimum(np.abs(P[:,0]),.6);k=lambda P:np.minimum.reduce([P[:,2]-hem,nk(P),np.where(F.arm(P),B.aL*slv-F.sa(P),9.)]);m=cloth('윗도리',A,kind);F.cover(lambda P:np.minimum(k(P),nk(P)-.04),.05);return F,off,nk,[Piece(N,'ntee',off,k,m,th=.055,seam=.055)]
 def farm(N,q):
     """밭일: 꽃무늬 몸뻬 + 헐렁한 윗도리 + 목에 두른 수건"""
     F,off,nk,o=tee(N,q,(.52,.45,.60));B=F.B;o+=trousers(N,q,cloth('몸뻬',(.10,.07,.20),'flower'),loose=2.0,cuffin=.9,waist=F.cz+.30*F.TL);tw=mat('수건',(.86,.84,.78),.95,sheen=.6,bump=[('noise',120,.7,.010)]);bl=mat('수건줄',(.20,.42,.66),.95,sheen=.5,bump=[('noise',120,.7,.010)]);zb=F.sz-.42*F.TL
-    ring=lambda P:np.minimum(.17-np.abs(nk(P)+.02),P[:,2]-F.sz+.10);x0=.40*F.nr;hang=lambda P:np.minimum(np.minimum(.13*F.nr/.6-np.abs(np.abs(P[:,0])-x0-.02),P[:,2]-zb),F.sz+.24-P[:,2])-9.*(P[:,1]>0);kt=lambda P:np.maximum(ring(P),hang(P))-9.*F.arm(P);tf=lambda P:off(P)+.085+.012*np.sin(P[:,2]*14+3*P[:,0]);o.append(Piece(N,'ntowel',tf,kt,tw,th=.08,res=.026))
+    ring=lambda P:.135-np.abs(nk(P)-.02);x0=.48*F.nr;hang=lambda P:np.minimum(np.minimum(.13*F.nr/.6-np.abs(np.abs(P[:,0])-x0-.02),P[:,2]-zb),nk(P)+.02)-9.*(P[:,1]>0);kt=lambda P:np.maximum(ring(P),hang(P))-9.*F.arm(P);tf=lambda P:off(P)+.085+.012*np.sin(P[:,2]*14+3*P[:,0]);o.append(Piece(N,'ntowel',tf,kt,tw,th=.08,res=.026))
     for dz in (.06,.11): o.append(Piece(N,'ntline',lambda P:tf(P)+.006,lambda P,dz=dz:np.minimum(hang(P)-.004,.014-np.abs(P[:,2]-zb-dz)),bl,th=.03,res=.018))
     return o
 # ---------- 두 다리를 함께 덮는 자락(앞치마·두루마기)
