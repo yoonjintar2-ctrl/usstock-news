@@ -1,12 +1,9 @@
 name: palja-stats
-# 소곤수첩 성적 기록(읽기만, 영상은 건드리지 않는다). 07:00·19:00 공개 뒤 3·12·24·48시간에 맞춘 한국 시각 06:52, 10:07, 18:52, 22:07 → data/palja_stats.json
+# 소곤수첩 성적 기록(읽기만, 영상은 건드리지 않는다). 세 시간마다(깃허브 예약은 몇 시간 늦기도 해서 자주 돌리고 어림한다) → data/palja_stats.json
 on:
   workflow_dispatch:
   schedule:
-    - cron: '52 21 * * *'
-    - cron: '7 1 * * *'
-    - cron: '52 9 * * *'
-    - cron: '7 13 * * *'
+    - cron: '23 */3 * * *'
 permissions: {contents: write}
 concurrency: {group: palja-stats}
 jobs:

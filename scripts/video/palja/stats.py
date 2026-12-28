@@ -1,4 +1,4 @@
-"""소곤수첩 매일 분석 재료. palja-stats.yml 이 하루 네 번 돌린다(공개 뒤 3·12·24·48시간 조회수를 맞춰 비교하려고).
+"""소곤수첩 매일 분석 재료. palja-stats.yml 이 세 시간마다 돌린다(공개 뒤 3·12·24·48시간 조회수를 맞춰 비교하려고).
 조회수·좋아요는 실시간(Data API), 끝까지 본 비율·유입은 이틀쯤 늦다(Analytics API). 결과 data/palja_stats.json
 python3 stats.py          → 모으기(Actions 에서만)
 python3 stats.py show     → 표로 보기(어디서나)"""
@@ -30,9 +30,13 @@ def collect():
             if t: e['curve'] = [round(x[1], 2) for x in t][::5]
     json.dump(D, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
-def at(e, h):                                               # 공개 h시간 뒤에 가장 가까운 기록(오차 25% 또는 1.5시간 안)
-    p = iso(e['published']); L = [(abs((iso(x[0]) - p).total_seconds() / 3600 - h), x[1]) for x in e['log']]
-    d, v = min(L) if L else (99, None); return v if d <= max(1.5, h * .25) else None
+def at(e, h):                                               # 공개 h시간 때 조회수. 앞뒤 기록을 이어 어림하고, 기록이 멀면 없음(깃허브 예약이 몇 시간씩 늦는다)
+    p = iso(e['published']); L = [(0., 0)] + [((iso(x[0]) - p).total_seconds() / 3600, x[1]) for x in e['log']]
+    a = [x for x in L if x[0] <= h]; b = [x for x in L if x[0] >= h]; m = max(1.5, h * .15)
+    if b and b[0][0] - h <= m / 3: return b[0][1]
+    if not b: return a[-1][1] if h - a[-1][0] <= m / 3 else None
+    if h - a[-1][0] > m and b[0][0] - h > m: return a[-1][1] if a[-1][0] and a[-1][1] == b[0][1] else None
+    return round(a[-1][1] + (b[0][1] - a[-1][1]) * (h - a[-1][0]) / (b[0][0] - a[-1][0]))
 
 def show():
     D = json.load(open(OUT, encoding='utf-8')); print('기록', D['made'], '구독', D['channel'][-1][1]); print('공개(한국) | 3h | 12h | 24h | 48h | 지금 | 좋아요 | 본 비율% | 쇼츠 피드 | 제목')
