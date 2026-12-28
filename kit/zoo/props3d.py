@@ -94,7 +94,7 @@ MORE={k[2:]:f for k,f in list(globals().items()) if k.startswith('m_')}
 AT=dict(call=((0,.33,-.30),(0,0,0)),phone=((0,.33,-.30),(0,0,0)),money=((0,.10,-.42),(0,0,0)),cup=((0,.20,-.36),(0,0,0)),kimbap=((0,.06,-.62),(0,0,0)))
 def magpose(g,q,T,dt):
     """까치: act3 동작의 mag 값(까치만의 자세)과 의자·문 같은 딸린 물건"""
-    m=dict(q.get('mag') or {});dr=m.pop('drop',None);dk=m.pop('dk',1.);g._p0({**q,**m} if m else q,T=T,dt=dt);bpy.context.view_layer.update();rt=g.root;Sc=g.sz.matrix_world.to_scale().x
+    m=dict(q.get('mag') or {});dr=m.pop('drop',None);dk=m.pop('dk',1.);tip=m.pop('tip',0.);g._p0({**q,**m} if m else q,T=T,dt=dt);bpy.context.view_layer.update();rt=g.root;Sc=g.sz.matrix_world.to_scale().x;rt.rotation_euler.x=tip;bpy.context.view_layer.update()
     if dr is not None and dk>0:
         o=g.g.body_;a=np.empty(len(o.data.vertices)*3,'f');o.data.vertices.foreach_get('co',a);G=np.array(o.matrix_world);z=(a.reshape(-1,3)@G[2,:3]+G[2,3]).min();rt.location.z+=dk*(-5.2+dr*Sc-z)/Sc;bpy.context.view_layer.update()
     if not hasattr(g,'ex'): g.ex={}
@@ -103,7 +103,7 @@ def magpose(g,q,T,dt):
     cnt={}
     for u in q.get('ex') or ():
         k,a=u[0],u[1:]
-        if k in('blanket','cuff','pill'): continue
+        if k in('cuff','pill'): continue
         cnt[k]=cnt.get(k,0)+1;kk=(k,cnt[k])
         if kk not in g.ex: g.ex[kk]=make(k)
         e=g.ex[kk];[setattr(c,'hide_render',False) for c in e.children];R=Q.to_quaternion().to_matrix().to_4x4()
@@ -111,6 +111,7 @@ def magpose(g,q,T,dt):
         elif k=='pillow':
             c=g.hd.matrix_world@Vector((0,0,.1));e.matrix_world=Matrix.Translation((c.x,c.y+.1,-5.2))@R@Matrix.Diagonal((Sc*1.05,Sc*1.05,max(.2,(c.z+5.2)-.80*Sc),1))
         elif k=='step': Z=R@Matrix.Rotation(q.get('twist',0)-.46,4,'Z');e.matrix_world=Matrix.Translation(fl(0,0)+Z.to_3x3()@Vector((0,a[0]*1.3,0))*Sc+Vector((0,0,a[1]*1.3*Sc)))@Z@Matrix.Rotation(math.pi,4,'Z')@Matrix.Scale(Sc,4)
+        elif k=='blanket': o=g.g.body_;b=np.empty(len(o.data.vertices)*3,'f');o.data.vertices.foreach_get('co',b);b=b.reshape(-1,3);G=np.array(o.matrix_world);drape(e,b[b[:,2]<-1.9]@G[:3,:3].T+G[:3,3],Sc)
         elif k=='bubble': e.matrix_world=g.hd.matrix_world@Matrix.Translation((.10,-1.35,.05))@Matrix.Scale(max(.01,a[0]),4)
         else: x,y,rz,sc=a[:4];e.matrix_world=Matrix.Translation(fl(x,y,a[4] if len(a)>4 else 0))@R@Matrix.Rotation(rz,4,'Z')@Matrix.Scale(Sc*sc,4)
     bpy.context.view_layer.update()

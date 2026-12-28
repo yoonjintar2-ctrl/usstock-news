@@ -173,7 +173,7 @@ def meet(N):
     """둘 사이 가운데, 가슴 앞. 두 사람이 같은 식으로 구하니 같은 자리가 나온다"""
     o=partner(N);c=(shoulder(N,0)+shoulder(N,1))/2;S=N.g.root.matrix_world.to_scale().x
     if o is None: return c+Vector((.95 if N.q.get('side',1)>0 else -.95,-1.0,-.55))*S
-    d=(shoulder(o,0)+shoulder(o,1))/2;S2=o.g.root.matrix_world.to_scale().x;return Vector(((c.x+d.x)/2,min(c.y,d.y)-.85*(S+S2)/2,min(c.z,d.z)-.50*(S+S2)/2))
+    d=(shoulder(o,0)+shoulder(o,1))/2;S2=o.g.root.matrix_world.to_scale().x;A=S*(N.B.aL if hasattr(N,'B') else 1.5);A2=S2*(o.B.aL if hasattr(o,'B') else 1.5);return Vector(((c.x*A2+d.x*A)/(A+A2),min(c.y,d.y)-1.20*(S+S2)/2,min(c.z,d.z)-.70*(S+S2)/2))      # 팔이 짧은 쪽으로 조금 가깝게, 얼굴보다 앞·아래
 def spot(N,q,i,ref,p):
     """기준 ref 의 자리 p → (세계 좌표, 방향 틀)"""
     G=N.g.root.matrix_world;Sc=N.sz.matrix_world.to_scale().x;Z=N.sz.matrix_world.to_quaternion().to_matrix()@Matrix(yawm(N,q).tolist());B=N.B;hip=G@Vector((0,B.H[1],B.H[2]));sd=(-1,1)[i];V=lambda a:Vector([float(x) for x in a])
@@ -256,7 +256,7 @@ def extras(N,v):
         elif k=='blanket': props3d.drape(e,(v@G[:3,:3].T+G[:3,3])[(N.wv['S']<.05)&(N.v[:,2]<B.p['sz']-a[0]*B.TL)],Sc)
         elif k=='bubble': e.matrix_world=N.hd.matrix_world@Matrix.Translation(headpt(N,*mark(N,'nose',a[1] if len(a)>1 else 1),.02+a[0]*.16))@Matrix.Scale(max(.01,a[0]),4)
         elif k=='cuff':
-            i=a[0];J=N.J['arm'][i];M=np.array(N.hobj(i).matrix_world);R=G[:3,:3]/np.linalg.norm(G[:3,0]);ax,an=N.J['bend']['r'];fd=Vector(R@(np.array(Matrix.Rotation(an,3,Vector(ax)))@J['fd'])).normalized();E_=Vector(M[:3,3])-fd*B.L1*Sc;ud=shoulder(N,i)-E_;P=E_+ud*.52;fd=ud.normalized();x=fd.orthogonal().normalized();r=(B.p['ra'][1]*1.02+B.p['fur']*.35)*Sc;e.matrix_world=Matrix.Translation(P)@Matrix((x,fd.cross(x),fd)).transposed().to_4x4()@Matrix.Diagonal((r*a[1],r*a[1],r*1.2,1))
+            i=a[0];J=N.J['arm'][i];M=np.array(N.hobj(i).matrix_world);R=G[:3,:3]/np.linalg.norm(G[:3,0]);ax,an=N.J['bend']['r'];fd=Vector(R@(np.array(Matrix.Rotation(an,3,Vector(ax)))@J['fd'])).normalized();E_=Vector(M[:3,3])-fd*B.L1*Sc;ud=shoulder(N,i)-E_;P=E_+ud*.52;fd=ud.normalized();x=fd.orthogonal().normalized();r=((B.p['ra'][0]+B.p['ra'][1])*.56+B.p['fur']*.5)*Sc;e.matrix_world=Matrix.Translation(P)@Matrix((x,fd.cross(x),fd)).transposed().to_4x4()@Matrix.Diagonal((r*a[1],r*a[1],r*1.2,1))
         elif k=='step': y,h,w_=a;c=fl(hip)+Z@Vector((0,y*B.lL,0))*Sc;c.z+=h*B.lL*Sc;e.matrix_world=Matrix.Translation(c)@Z.to_4x4()@Matrix.Rotation(math.pi,4,'Z')@Matrix.Diagonal((Sc*w_*B.p['hx']/.6,Sc,Sc,1))
         elif k=='pill': H=N.hobj(a[0]);e.matrix_world=Matrix.Translation(palm(N,a[0]))@H.matrix_world.to_quaternion().to_matrix().to_4x4()@Matrix.Scale(Sc*.9,4)
         else:                                               # 문·밥상·발판처럼 바닥에 선 것: (이름, 옆, 앞뒤, 돌림, 크기[, 높이])  캐릭터 자리 기준
