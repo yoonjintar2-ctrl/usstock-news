@@ -30,7 +30,7 @@ def headcol(P):
         ss(.34,.24,np.hypot((x-.42)*.9,(z-.47)*1.35))*ss(-.35,-.55,y), ss(.74,.92,x+.08*n2+.22*np.clip(-z-.1,0,1)-.25*np.clip(z,0,1))*ss(.35,-.05,z), ss(.36,.30,np.hypot(x-.38,z-.12))*ss(-.3,-.5,y)*.75])
     c=c+(WH-c)*wh[:,None]
     # 줄무늬: 이마(가운데서 옆으로 휘는 띠) · 뺨(바깥쪽 호) · 뒤통수
-    f=z*9.5-1.9*x**1.5*4+.8*n1;fore=(np.sin(f*1.9)-.30-1.0*np.abs(x-.24)*1.2+.25*n2)*ss(.42,.55,z)*ss(.80,.45,x);mid=ss(.050,.028,np.abs(x-.075-.05*np.sin(z*9)))*ss(.50,.64,z)*ss(1.02,.86,z)
+    f=z*9.5+1.9*x**1.5*1.7+.8*n1;fore=(np.sin(f*1.9)-.30-1.0*np.abs(x-.24)*1.2+.25*n2)*ss(.42,.55,z)*ss(.80,.45,x);mid=ss(.050,.028,np.abs(x-.075-.05*np.sin(z*9)))*ss(.50,.64,z)*ss(1.02,.86,z)
     rr=np.hypot(x-.18,(z+.02)*.92);ch=(np.sin(rr*36+1.2*n1+z*3.4)-.42+.30*n2)*ss(.50,.62,rr)*ss(.62,.40,z)*ss(-.95,-.70,z)
     bk=(np.sin(z*13+2*n1)-.05)*ss(-.05,.3,y);br=ss(.050,.022,np.abs(z-.60-.10*np.cos((x-.40)*5)+.03*n2))*ss(.14,.2,x)*ss(.64,.56,x)*ss(-.3,-.5,y)
     k=np.clip(np.maximum.reduce([ss(0,.22,fore),mid*.9,ss(0,.25,ch),ss(0,.3,bk),br]),0,1);ln=ss(.055,.02,np.abs(np.hypot(x-EY[0],z-EY[2])-.285))*ss(-.35,-.55,y)*.9;k=np.maximum(k,ln)
@@ -74,7 +74,7 @@ class Tiger:
         for sd in (-1,1): cone(sd*.175,-1.00,-.425,.032,.074,s.hd,False);cone(sd*.135,-.93-JP[1],-.575-JP[2],.024,.055,s.jaw,True);None
         # 눈
         s.eyes=[]
-        lidm=mat('눈꺼풀',rough=.7,attr='Col',sheen=.5,bump=[('noise',38,.22,.012)]);lc=eyekit.edge_color(40,14,(.66,.40,.21),(.035,.014,.010),(.34,.10,.08))
+        lidm=mat('눈꺼풀',rough=.7,attr='Col',sheen=.5,bump=[('noise',38,.22,.012)]);lc=eyekit.edge_color(40,14,(.70,.27,.08),(.035,.014,.010),(.34,.10,.08))
         for sd in (-1,1):
             e=empty('eye',(sd*EY[0],EY[1],EY[2]),s.hd);gz=empty('gaze',(0,0,0),e);ir=eyekit.Eye(gz,e,sd,ER,.60,.50,((.055,.018,.004),(.40,.150,.022),(.030,.012,.006)),(.86,.82,.76),(.50,.21,.17))
             up=s.lid(1);lo=s.lid(-1);lu=add_mesh('lidU',up[0],up[1],lidm,col=lc,parent=e);ll=add_mesh('lidL',lo[0],lo[1],lidm,col=lc,parent=e);s.eyes.append((e,gz,ir,lu,ll,sd,s.lidfur(e,sd,q)))
@@ -104,7 +104,7 @@ class Tiger:
         for k in (1,-1):
             v=s.lidv(k,.9,0,0);f=np.array(s.lid(k)[1]);f=f[:39*13*2:2];tr=np.concatenate([f[:,[0,1,2]],f[:,[0,2,3]]]);a=v[tr];nr=np.cross(a[:,1]-a[:,0],a[:,2]-a[:,0])
             if (nr*a.mean(1)).sum()<0: tr=tr[:,::-1]
-            col=lambda P,k=k:(OL*.55+WH*.45)+0*P if k>0 else WH*.95+0*P
+            col=lambda P,k=k:(OL*.86+WH*.14)+0*P if k>0 else WH*.95+0*P
             fr=Fur('lid',v,tr,int(8500*q),lambda P:.055+0*P[:,0],col,lambda P,k=k:np.array([sd*.55,0,.75*k])+0*P,e,rad=.0036/q**.5,seed=60+k+sd,lie=.72,clump=.25);n=len(fr.P);nu,nv=s._l
             lon=np.arctan2(fr.P[:,0],-fr.P[:,1]);lat=np.arcsin(np.clip(fr.P[:,2]/np.linalg.norm(fr.P,axis=1),-1,1));ed=s.lidv(k,.9,0,0).reshape(2,nu,nv,3)[0];le=np.arcsin(np.clip(ed[:,-1,2]/np.linalg.norm(ed[:,-1],axis=1),-1,1));ul=np.linspace(-1,1,nu)*1.42;eg=np.interp(lon,ul,le);top=1.45*k;fr.w=np.clip((lat-top)/(eg-top+1e-9),0,1);fr.lon=lon;fr.lat=lat;fr.k=k;fr.ul=ul;out.append(fr)
         return out

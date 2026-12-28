@@ -157,7 +157,13 @@ def mascot():
         d = os.path.join(md, f"m{s['k']:02d}"); dur = m['t1'] - m['t0']
         need = int(dur * 30)
         if os.path.isdir(d) and len(os.listdir(d)) >= need: continue
-        subprocess.run(f"LIGHT=v4_neutral MODE=host STEP=1 python3 talk_render2.py {wav} {d} {m['t0']} {dur:.3f} 450 8 --resume > {d}.log 2>&1", shell=True, cwd=m3, check=True)
+        if os.path.exists(os.path.join(m3, 'talk_render3.py')):      # 12/29~ 새 연기 엔진: 말 뜻으로 동작을 고르고 입 모양을 맞춘다
+            lf = os.path.join(md, 'lines.json'); json.dump([dict(t0=l['t0'], t1=l['t1'], text=l['narr']) for q in tl['scenes'] for l in q['lines']], open(lf, 'w'), ensure_ascii=False)
+            env = {**os.environ, 'LINES': lf, 'DATE': tl['date'], 'ROLE': m['mode'], 'USED': os.path.join(md, 'used.json')}
+            subprocess.run(f"python3 talk_render3.py {wav} {d} {m['t0']} {dur:.3f} 450 8 --resume > {d}.log 2>&1", shell=True, cwd=m3, check=True, env=env)
+            print('  ', next((x.strip() for x in open(d + '.log') if x.startswith('동작')), ''), flush=True)
+        else:
+            subprocess.run(f"LIGHT=v4_neutral MODE=host STEP=1 python3 talk_render2.py {wav} {d} {m['t0']} {dur:.3f} 450 8 --resume > {d}.log 2>&1", shell=True, cwd=m3, check=True)
         print('mascot', s['k'], m['mode'], len(os.listdir(d)), flush=True)
 
 # ------------------------------------------------------------ 크로미움 실행

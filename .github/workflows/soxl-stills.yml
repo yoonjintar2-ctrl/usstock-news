@@ -1,0 +1,37 @@
+name: 꿀꿀개미 대표 그림만 다시
+# 동작 모음(soxl-actions2 가지)의 stills 중 이름을 적은 것만 새로 뽑아 바꾼다
+on:
+  workflow_dispatch:
+    inputs: {names: {description: '쉼표로 구분한 동작 이름', required: true}}
+concurrency: {group: soxl-actions, cancel-in-progress: false}
+env: {MASCOT3D: /tmp/k/m, NAMES: '${{ inputs.names }}'}
+jobs:
+  still:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: {fail-fast: false, matrix: {n: [0, 1, 2, 3, 4]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1, sparse-checkout: "scripts/video/soxl\nkit\nassets/fonts\n"}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 fonts-dejavu-core >/dev/null
+          pip install -q bpy==5.2.3 numpy
+          mkdir -p /tmp/k /tmp/out && tar xzf kit/daily_kit.tgz -C /tmp/k mascot3d && mv /tmp/k/mascot3d /tmp/k/m && mv /tmp/k/m/usb_mascot.py /tmp/k/m/usb_base.py
+          export WALLST_FONT=$PWD/assets/fonts/Pretendard-ExtraBold.otf
+          K=$(python3 -c "import os;print(','.join(os.environ['NAMES'].split(',')[${{ matrix.n }}::5]))"); [ -z "$K" ] || python scripts/video/soxl/pigfilm.py still $K -0.42 /tmp/out 1080 48 1 2>&1 | grep -v cycles | tail -2
+          cd /tmp/out; for f in *_-0.42.png; do [ -e "$f" ] && mv -- "$f" "${f%_-0.42.png}.png"; done; ls
+      - uses: actions/upload-artifact@v4
+        with: {name: 'still-${{ matrix.n }}', path: /tmp/out, retention-days: 2, compression-level: 0, if-no-files-found: ignore}
+  push:
+    needs: still
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: soxl-actions2, path: lib}
+      - uses: actions/download-artifact@v4
+        with: {pattern: still-*, path: lib/stills, merge-multiple: true}
+      - run: |
+          cd lib && git config user.name bot && git config user.email bot@users.noreply.github.com && git add -A && git commit -q --amend -m "꿀꿀개미 v2 동작 모음(대표 그림 갱신)" && git push -q -f origin HEAD:soxl-actions2

@@ -242,7 +242,7 @@ function mascotDraw(s,T,img){const m=s.mascot;if(!m)return;const u=T-m.t0,v=m.t1
  fg.save();const fx=x+w/2,fy=y+h;fg.translate(fx,fy);fg.rotate(rot);fg.scale(sc,sc*sy);
  // 바닥 그림자
  if(full){fg.fillStyle='rgba(16,42,67,.16)';fg.beginPath();fg.ellipse(0,-6,w*.3,22,0,0,7);fg.fill()}
- fg.globalAlpha=al;if(img)fg.drawImage(img,-w/2,-h,w,h);fg.restore();
+ fg.globalAlpha=al;if(img){const iw=h*img.width/img.height;fg.drawImage(img,-iw/2,-h,iw,h)}fg.restore();
  const bx=[fx-w/2+MB[0]*w,fy-h+MB[1]*h,fx-w/2+MB[2]*w,fy-h+MB[3]*h].map(v=>v);
  const bb=[fx+(bx[0]-fx)*sc,fy+(bx[1]-fy)*sc*sy,fx+(bx[2]-fx)*sc,fy+(bx[3]-fy)*sc*sy];
  if(a>=1&&b>=1)ITEMS.push({id:'mascot',kind:'mascot',mode:m.mode,box:bb});}
