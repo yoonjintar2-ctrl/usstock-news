@@ -105,8 +105,8 @@ def bangle(N,q):
 
 # ====================================================================== 2026-12-29 새 옷: 윗옷·바지·치마 틀 하나로 여러 벌
 def cloth(name,col,kind='weave',col2=None,rough=.82,sheen=.3):
-    """천 재질. 무늬는 쉬는 자세 좌표(rp)에 붙어 몸이 움직여도 미끄러지지 않는다. kind weave 평직 | knit 뜨개 골 | nylon 등산복 | silk 명주 | flower 꽃무늬 | check 체크"""
-    m=mat(name,col,dict(nylon=.55,silk=.66).get(kind,rough),sheen=.5 if kind=='silk' else sheen,spec=.35);n=m.node_tree;N=n.nodes.new;L=n.links.new;I=n.nodes['Principled BSDF'].inputs;rp=N('ShaderNodeAttribute');rp.attribute_name='rp';V=rp.outputs['Vector'];last=None
+    """천 재질. 무늬는 쉬는 자세 좌표(rp)에 붙어 몸이 움직여도 미끄러지지 않는다. kind weave 평직 | knit 뜨개 골 | nylon 등산복 | silk 한복감(광택 없는 무명·명주, 발행인 12/29: 한복은 매트하게) | flower 꽃무늬 | check 체크"""
+    m=mat(name,col,dict(nylon=.55,silk=.96).get(kind,rough),sheen=.15 if kind=='silk' else sheen,spec=.06 if kind=='silk' else .35);n=m.node_tree;N=n.nodes.new;L=n.links.new;I=n.nodes['Principled BSDF'].inputs;rp=N('ShaderNodeAttribute');rp.attribute_name='rp';V=rp.outputs['Vector'];last=None
     def fac(t): return t.outputs['Fac'] if 'Fac' in t.outputs else t.outputs[0]
     def bump(h,st,di):
         nonlocal last
@@ -120,7 +120,7 @@ def cloth(name,col,kind='weave',col2=None,rough=.82,sheen=.3):
     big=no(2.4,2);bump(no(7),.25,.03);sx=N('ShaderNodeSeparateXYZ');L(V,sx.inputs[0]);X,Y,Z=sx.outputs
     if kind=='knit':
         r=mt('SINE',mt('MULTIPLY',X,95.));c=mt('SINE',mt('ADD',mt('MULTIPLY',Z,120.),mt('MULTIPLY',mt('ABSOLUTE',r),1.6)));bump(mt('ADD',mt('ABSOLUTE',r),mt('MULTIPLY',c,.35)),.55,.010)
-    else: bump(no(210 if kind!='nylon' else 60),.30 if kind!='silk' else .12,.003)
+    else: bump(no(210 if kind!='nylon' else 60),.30,.003)
     def mix(f,a,b):
         x=N('ShaderNodeMix');x.data_type='RGBA';L(f,x.inputs[0])
         for i,v in ((6,a),(7,b)): L(v,x.inputs[i]) if hasattr(v,'node') else setattr(x.inputs[i],'default_value',(*v,1))
@@ -228,7 +228,10 @@ def apron(N,q,A=(.70,.58,.40),B2=(.50,.10,.08)):
     F=Fit(N);hem=F.B.K[2]-.05;wz=F.cz+.46*F.TL;tp=F.sz-.12*F.TL;off=F.off(hem,.075,.6);m=cloth('앞치마',A);t=cloth('앞치마끈',B2);base,wf=skirt(F,hem);o=[]
     bw=lambda z:F.rb*np.interp(z,[wz,tp],[.62,.36]);kb=lambda P:np.minimum(np.minimum(bw(P[:,2])-np.abs(P[:,0]),tp-P[:,2]),P[:,2]-wz+.05)-9.*(P[:,1]>.05)-9.*F.arm(P);o.append(Piece(N,'nbib',off,kb,m,th=.04,seam=.045,wf=still(0)))
     o2=lambda P:.075+F.f+.030*np.sin(F.th(P)*9+2*noise(P,1.5,3))*ss(wz,hem,P[:,2]);r=.16;kd=lambda P:np.minimum(np.minimum(P[:,2]-hem-r*ss(.55,1.35,np.abs(F.th(P)))**2,wz-P[:,2]),1.62-np.abs(F.th(P)));o.append(Piece(N,'nskirt',o2,kd,m,th=.04,base=base,wf=wf,seam=.05));o.append(Piece(N,'nshem',lambda P:o2(P)+.010,lambda P:np.minimum(kd(P)+.004,.045-kd(P))-9.*(P[:,2]>wz-.06),t,th=.045,base=base,wf=wf,res=.025))
-    o.append(Piece(N,'nwaist',lambda P:off(P)+.018,lambda P:.050-np.abs(P[:,2]-wz)-9.*F.arm(P),t,th=.045,res=.024,wf=still(0)));x0=.30*F.rb;o.append(Piece(N,'nstrap',lambda P:off(P)+.006,lambda P:np.minimum(.045-np.abs(np.abs(P[:,0])-np.interp(P[:,2],[tp,F.nz-.12],[x0,F.nr*.92])),np.minimum(P[:,2]-tp+.06,F.nz+.05-P[:,2])),t,th=.05,res=.022,wf=still(0)))
+    o.append(Piece(N,'nwaist',lambda P:off(P)+.018,lambda P:.050-np.abs(P[:,2]-wz)-9.*F.arm(P),t,th=.045,res=.024,wf=still(0)));x0=.27*F.rb;sl=.13*F.TL                       # 끈은 가슴받이 위로 내려와 단추로 물린다(윗단에서 뚝 끊기지 않게)
+    o.append(Piece(N,'nbtop',lambda P:off(P)+.012,lambda P:np.minimum(kb(P)+.004,.042-(tp-P[:,2])),t,th=.045,res=.022,wf=still(0)))
+    o.append(Piece(N,'nstrap',lambda P:off(P)+.034,lambda P:np.minimum(.050-np.abs(np.abs(P[:,0])-np.interp(P[:,2],[tp,F.nz-.12],[x0,F.nr*.92])),np.minimum(P[:,2]-tp+sl-.020*(1-(np.abs(np.abs(P[:,0])-x0)/.05)**2),F.nz+.05-P[:,2])),t,th=.05,res=.020,wf=still(0)))
+    bm=mat('앞치마단추',(.80,.74,.62),.45,coat=.3);[o.append(buttons(F,lambda c:off(c)+.045,sx*x0,[tp-sl+.075],bm,r=.040,name='nabtn')) for sx in (-1,1)]
     pw=.34*F.rb;pz=wz-.12*F.TL;o.append(Piece(N,'napk',lambda P:o2(P)+.022,lambda P:np.minimum(np.minimum(pw-np.abs(P[:,0]),P[:,2]-pz+.20*F.TL),pz-P[:,2])-9.*(P[:,1]>0),m,th=.04,base=base,wf=wf,seam=.028,res=.024));return o
 def hanbok_(N,q,A,G,long=False,lining=None):
     F=Fit(N);B=F.B;hem=F.B.K[2]-.30 if long else F.cz+.34*F.TL;vz=F.sz-.24*F.TL;off=F.off(max(hem,F.cz+.2),.080,.6,slv=.055);m=cloth('명주',A,'silk');w=cloth('동정',(.88,.87,.83));g=cloth('고름',G,'silk');cuff=B.aL*.96;o=[]
@@ -239,7 +242,7 @@ def hanbok_(N,q,A,G,long=False,lining=None):
     if long:
         base,wf=skirt(F,hem,1.16);o2=lambda P:.012+.080+F.f+.028*np.sin(F.th(P)*8+2*noise(P,1.5,3))*ss(wz,hem,P[:,2])+.03*ss(-.03,.03,P[:,0]-.25)*(P[:,1]<0);kd=lambda P:np.minimum(P[:,2]-hem,wz+.03-P[:,2]);o.append(Piece(N,'ndura',o2,kd,m,th=.05,base=base,wf=wf));F.cover(lambda P:np.minimum(kd(P)-.05,np.where(F.arm(P),-1.,9.)),.10)
     # 앞섶 선과 고름(매듭 + 두 가닥)
-    x0=.10*F.rb;zk=vz-.05;kg=lambda P:np.maximum(np.minimum(np.minimum(.066-np.abs(P[:,0]-x0-.03*np.sin((zk-P[:,2])*4)),zk-P[:,2]),P[:,2]-zk+.62*F.TL*(1. if long else .9)),np.minimum(np.minimum(.060-np.abs(P[:,0]-x0-.15-.12*(zk-P[:,2])),zk-P[:,2]),P[:,2]-zk+.46*F.TL))-9.*(P[:,1]>0)-9.*F.arm(P);lo=lambda P:B.sdf(P);o.append(Piece(N,'ngor',lambda P:off(P)+.035,kg,g,th=.03,res=.022,base=(lambda P:np.minimum(B.sdf(P),base(P))) if long else None))
+    x0=.10*F.rb;zk=vz-.05;kg=lambda P:np.maximum(np.minimum(np.minimum(.066-np.abs(P[:,0]-x0-.03*np.sin((zk-P[:,2])*4)),zk-P[:,2]),P[:,2]-zk+F.TL*(.34 if long else .27)),np.minimum(np.minimum(.060-np.abs(P[:,0]-x0-.15-.12*(zk-P[:,2])),zk-P[:,2]),P[:,2]-zk+F.TL*(.25 if long else .19)))-9.*(P[:,1]>0)-9.*F.arm(P);lo=lambda P:B.sdf(P);o.append(Piece(N,'ngor',lambda P:off(P)+.035,kg,g,th=.03,res=.022,base=(lambda P:np.minimum(B.sdf(P),base(P))) if long else None))
     kn=front(B,x0+.02,zk,0.)[0];kn[1]-=float(off(kn[None])[0])+.045;v,f=mesh_sdf(lambda P:smin(ell(P,(0,0,0),(.058,.040,.050)),smin(ell(P,(-.10,0,.018),(.095,.026,.042),(0,.25,0)),ell(P,(.06,0,-.03),(.05,.03,.045)),.02),.015),(-.24,-.08,-.12),(.16,.08,.12),.011);o.append(Bits(N,'nknot2',[(v+kn,f)],g,rigid=True));F.cover(k,.05);return o
 def jeogori(N,q):
     """설빔 저고리(+바지)"""
