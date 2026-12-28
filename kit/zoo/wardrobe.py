@@ -58,8 +58,9 @@ def pajama(N,q,A=(.50,.60,.74),S=(.095,.17,.36),T=(.80,.76,.66),short=False):
         s_=sa(P);A_=arm(P);n=noise(P,2.1,31);w=.075+.020*n+.014*np.sin(s_*19+3*noise(P,1.7,8))*np.exp(-((s_-B.L1)/.42)**2)*A_+fold(s_*17+4.5*noise(P,1.5,8)+2.0*np.sin(np.arctan2(P[:,1],P[:,2]-B.S[2])),.050)*np.exp(-((s_-B.L1*1.02)/.50)**2)*A_+fold(s_*15+5*noise(P,1.6,9),.034)*ss(B.L1*1.35,B.aL*.9,s_)*A_-.030*A_*ss(B.aL*.72,B.aL,s_);z=P[:,2];th=np.arctan2(P[:,0],-P[:,1])
         return w+(~A_)*(.030*ss(sz-.3,hem,z)*np.sin(th*7+2*n)*ss(hem+1.2,hem,z)*.7+.045*ss(sz,hem,z)+fold(np.hypot(np.abs(P[:,0])-B.S[0]*1.05,(z-sz+.35)*1.0)*15+3.5*noise(P,1.4,12),.040)*ss(1.05,.25,np.hypot(np.abs(P[:,0])-B.S[0],z-sz+.35))*ss(.12,.4,np.abs(P[:,0]))+fold(z*9+3.2*np.abs(P[:,0])+5*noise(P,1.2,14),.030)*ss(hem+.95,hem+.35,z)*ss(hem+.02,hem+.18,z))
     kt=lambda P:np.minimum(np.minimum(P[:,2]-hem,kn(P)),np.where(arm(P),cuff-sa(P),9.))
-    pu=lambda P:np.where(arm(P),np.arctan2((P@np.array([0,1.,0]))-B.S[1],(Q(P)-B.S)@np.array([.60,0,.80]))*p['ra'][1]*1.15,np.arctan2(P[:,0],-P[:,1]+.05)*p['rb']*.95)+10
-    ct=cotton('잠옷',A,S);tr=mat('바이어스',T,.75,sheen=.3,bump=[('noise',200,.3,.002)]);out=[Piece(N,'pjtop',off,kt,ct,pu=pu,seam=.095)]
+    e1=np.array([0,1.,0])-B.u*B.u[1];e1/=np.linalg.norm(e1);e2=np.cross(B.u,e1)      # 소매 줄은 팔 방향을 축으로(어긋나면 팔꿈치에 부챗살 무늬가 생긴다)
+    pu=lambda P:np.where(arm(P),np.arctan2((Q(P)-B.S)@e1,(Q(P)-B.S)@e2)*p['ra'][1]*1.15,np.arctan2(P[:,0],-P[:,1]+.05)*p['rb']*.95)+10
+    ct=cotton('잠옷',A,S);tr=mat('바이어스',T,.75,sheen=.3,bump=[('noise',200,.3,.002)]);out=[Piece(N,'pjtop',off,kt,ct,th=.065,pu=pu,seam=.095)]
     # 깃: 목둘레 따라 덧댄 넓은 칼라
     kc=lambda P:np.minimum(np.minimum(kn(P)+.02,.16+.14*ss(vz,vz+.7,P[:,2])-kn(P)),P[:,2]-vz+.02);out.append(Piece(N,'collar',lambda P:off(P)+.045,kc,ct,th=.040,pu=lambda P:P[:,2]+10,seam=.032))
     # 밑단·소매단·앞여밈 바이어스
@@ -72,9 +73,9 @@ def pajama(N,q,A=(.50,.60,.74),S=(.095,.17,.36),T=(.80,.76,.66),short=False):
     # 가슴 주머니
     px,pz,pw,ph=.42*p['rb'],sz-.30*TL,.20*p['rb'],.17*TL;kp=lambda P:np.minimum(np.minimum(pw-np.abs(P[:,0]-px),P[:,2]-pz+ph),pz-P[:,2])-9.*(P[:,1]>0);out.append(Piece(N,'pocket',lambda P:off(P)+.018,kp,ct,th=.03,res=.022,pu=pu,seam=.026));out.append(Piece(N,'pkt',lambda P:off(P)+.026,lambda P:np.minimum(np.minimum(pw+.004-np.abs(P[:,0]-px),P[:,2]-pz+.045),pz+.006-P[:,2])-9.*(P[:,1]>0),tr,th=.035,res=.022))
     # 바지
-    an=B.A[2]-.20;wz=cz+.34*TL
+    an=B.A[2]+(.22 if p['foot']=='long' else .08);wz=cz+.34*TL
     def op(P): z=P[:,2];n=noise(P,2.3,77);return .055+.018*n+.035*ss(cz,an,z)+.016*np.sin(z*17+4*noise(P,1.5,5))*np.exp(-((z-B.K[2])/.40)**2)+fold(z*15+5*noise(P,1.4,6)+1.5*P[:,0],.046)*np.exp(-((z-B.K[2]-.05)/.42)**2)+fold(z*17+5*noise(P,1.5,16),.044)*ss(an+.75,an+.2,z)*ss(an+.03,an+.12,z)+fold(np.abs(P[:,0])*10-z*7+3*noise(P,1.4,18),.034)*ss(.75,.15,np.abs(z-cz-.12))
-    kb=lambda P:np.minimum(np.minimum(P[:,2]-an,wz-P[:,2]),np.where(arm(P),-1.,9.));out.append(Piece(N,'pjpants',op,kb,ct,seam=.095,pu=lambda P:np.arctan2(np.abs(P[:,0])-B.H[0],-P[:,1]+.05)*p['rl'][0]*1.1+10));out.append(Piece(N,'ptrim',lambda P:op(P)+.012,lambda P:np.minimum(P[:,2]-an+.004,an+.06-P[:,2]),tr,th=.045,res=.024))
+    kb=lambda P:np.minimum(np.minimum(P[:,2]-an,wz-P[:,2]),np.where(arm(P),-1.,9.));out.append(Piece(N,'pjpants',op,kb,ct,th=.055,seam=.095,pu=lambda P:np.arctan2(np.abs(P[:,0])-B.H[0],-P[:,1]+.05)*p['rl'][0]*1.1+10));out.append(Piece(N,'ptrim',lambda P:op(P)+.012,lambda P:np.minimum(P[:,2]-an+.004,an+.06-P[:,2]),tr,th=.045,res=.024))
     Ac,Sc=np.array(A),np.array(S);fc=lambda pf:lambda P:np.where((np.abs(np.mod(pf(P)/.105+.02,1)-.5)<.18)[:,None],Sc,Ac);pp=[x for x in out if x.o.name.startswith('pjpants')][0]      # 보풀 색=그 자리 줄 색
     ppu=lambda P:np.arctan2(np.abs(P[:,0])-B.H[0],-P[:,1]+.05)*p['rl'][0]*1.1+10;fz=[Fuzz(N,out[0].o,q,fc(pu),17000),Fuzz(N,pp.o,q,fc(ppu),11000)] if FUZZ else [];out+=fz
     N.cov.append(lambda P:np.maximum.reduce([ss(-.13,-.05,np.where(arm(P),kt(P)-.34,kt(P))),ss(-.05,.03,kb(P)),ss(-.34,-.24,kn(P))*(P[:,2]>sz-.10)*(1-ss(.12,-.10,P[:,1])*ss(vw(P[:,2])*.95,vw(P[:,2])*.55,np.abs(P[:,0])))]));return out
@@ -82,3 +83,11 @@ def dress(N,wear,q):
     o=[]
     for w in wear.split('+'): o+=globals()[w](N,q)
     return o
+def bangle(N,q):
+    """화면 왼쪽 손목(손을 드는 쪽)에 두꺼운 금팔찌. 손목 뼈와 함께 돈다"""
+    B=N.B;p=B.p;u=np.array(B.u,float);e1=np.array([0,1.,0])-u*u[1];e1/=np.linalg.norm(e1);e2=np.cross(u,e1);gd=mat('금팔찌',(.95,.55,.11),.16,metal=1.,coat=.5);V=[]
+    for sx in (-1,):
+        c=B.S+u*B.aL*.90;r=p['ra'][2]+p['fur']*.30;a=np.linspace(0,2*np.pi,65)
+        for k,(dr,ds,w) in enumerate(((0,0,.052),(.012,.062,.030),(.012,-.062,.030))):
+            P=c+u*ds+(np.cos(a)[:,None]*e1+np.sin(a)[:,None]*e2)*(r+dr);P[:,0]*=sx;v,f=tube(P,np.full(65,w),12);V.append((v,f))
+    return [Bits(N,'bangle',V,gd)]
