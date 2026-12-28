@@ -1,5 +1,5 @@
 # lab/setin 실내 무대 — 이어받기 메모
-- 한 것: film.py 가 sets_in·sets_out 을 찾고 그 파일의 LOOK·front 를 읽게 함. kit/zoo/sets_in.py 에 소품 함수와 무대 clinic ward kitchen saju norae bank (아직 한 번도 그려 보지 않음)
-- 두 차례 그려 고침: 무대 아홉(clinic ward kitchen saju norae bank cafe sangyeon jjim). 점검: lab.sh 일감 py:sets_in.py:무대,480,0+1
-- 다음: 마지막 확인 뒤 docs/palja/sets_in.jpg, kit/zoo/SETS_IN.md
-- 안 함: bath entry elev (여유 있으면)
+- 한 것: 실내 무대 아홉(clinic ward kitchen saju norae bank cafe sangyeon jjim). kit/zoo/sets_in.py, film.py 가 sets_in·sets_out 을 찾음
+- 두 차례 고치고 full·두 마리·mid 확인. 모음판 docs/palja/sets_in.jpg, 설명 kit/zoo/SETS_IN.md
+- 안 함: bath entry elev, close 화면 확인, 1080 폭 본 렌더
+- 주의: 이 가지에 main 을 합쳐 올리면 data/fetch_request.txt 때문에 시세 수집 로봇이 가지에 커밋을 얹는다

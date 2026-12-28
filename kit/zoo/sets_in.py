@@ -1,7 +1,7 @@
 """실내 무대 추가분 — clinic 진료실 · ward 병원 대기 복도 · kitchen 부엌 · saju 철학관 · norae 노래방 · bank 은행 창구 · cafe 커피숍 · sangyeon 상견례 방 · jjim 찜질방
 단위 m. 배우는 y 0 근처, 카메라는 y -3 쯤. full 에서 보이는 반폭 ≈ .241×(3.04+y)(뒷벽 y 2.3 이면 ±1.29). 배우가 |x|<.5 를 가리니 이야기 소품은 양옆과 머리 위 z 1.7~2.3 에 둔다.
 재질·창문·가구 함수는 sets.py 것을 쓴다(그 파일은 고치지 않는다). 조명표 LOOK 과 앞자락 front 는 film.py 가 읽는다.
-점검판: python3 sets_in.py 출력.jpg 무대[,폭[,번호+번호]] → shots() 의 샷을 film.py --test 로 그려 나란히 붙인다"""
+점검판: python3 sets_in.py 출력.jpg 무대[+무대][,폭[,번호+번호[,동물]]] → shots() 의 샷을 film.py --test 로 그려 나란히 붙인다"""
 import sys,os
 from zoo import *
 import sets
@@ -647,6 +647,10 @@ def shots(n):
     a,b=PAIR[n];return [dict(set=n,dur=2.4,frame='full',cast=[dict(c=a,a='idle',x=0,y=0)]),dict(set=n,dur=2.4,frame='full',cast=[dict(c=a,a='explain',x=-.33,y=0,turn=14),dict(c=b,a='nod',x=.33,y=0,turn=-14)]),dict(set=n,dur=2.4,frame='mid',cast=[dict(c=b,a='idle',x=0,y=0)])]
 if __name__=='__main__':
     import json,subprocess,cv2
-    A=sys.argv;out,n=A[1],A[2];w=A[3] if len(A)>3 else '480';J='/tmp/setin.json';json.dump(shots(n),open(J,'w'));R=[]
-    for k in ([int(k) for k in A[4].split('+')] if len(A)>4 else range(3)): subprocess.run([sys.executable,'film.py',J,str(k),'/tmp/si','--test','14',w],check=True);R.append(cv2.imread(f'/tmp/si/t{k}_14.png')[...,:3])
+    A=sys.argv;out=A[1];w=A[3] if len(A)>3 else '480';J='/tmp/setin.json';S=[]                       # 무대는 +로 여럿, 다섯째 인자는 동물 통일(렌더 시간 견주기)
+    for n in A[2].split('+'):
+        if len(A)>5: PAIR[n]=(A[5],A[5])
+        S+=[shots(n)[int(k)] for k in (A[4].split('+') if len(A)>4 else '012')]
+    json.dump(S,open(J,'w'));R=[]
+    for k,q in enumerate(S): print(q['set'],flush=True);subprocess.run([sys.executable,'film.py',J,str(k),'/tmp/si','--test','14',w],check=True);R.append(cv2.imread(f'/tmp/si/t{k}_14.png')[...,:3])
     cv2.imwrite(out,np.hstack(R),[1,92])
