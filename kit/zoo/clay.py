@@ -4,8 +4,8 @@ from zoo import *
 import cv2,act,props3d,nature
 Fur.update=lambda s,*a,**k:None
 out,nmw,acts=sys.argv[1:4];ang=[float(x) for x in (sys.argv[4] if len(sys.argv)>4 else '0').split(',')];q=float(sys.argv[5]) if len(sys.argv)>5 else .06
-zoom=float(os.environ.get('ZOOM','1'));cz=float(os.environ.get('CZ','-2.0'));cx=float(os.environ.get('CX','0'));ROW=[]
-W,H=int(400),int(620);S=88*zoom
+zoom=float(os.environ.get('ZOOM','1'));cz=float(os.environ.get('CZ','-1.7'));cx=float(os.environ.get('CX','0'));ROW=[]
+W,H=int(400),int(620);S=80*zoom
 def draw(objs):
     zb=np.full(W*H,1e9);im=np.tile(np.array([178,200,214.]),(W*H,1));L=np.array([-.45,-.7,.55]);L/=np.linalg.norm(L)
     for o in objs:

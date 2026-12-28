@@ -199,12 +199,12 @@ class Char:
         nk=lambda P:smin(ell(P,(0,.02,-.55),(.60,.62,.62)),ell(P,(0,-.02,-.05),(.55,.56,.45)),.2);v,f=mesh_sdf(nk,(-.9,-.9,-1.3),(.9,.9,.5),.04);add_mesh('neckm',v,f,mat('목피부',(.06,.02,.007),.8),parent=s.b);ncol=lambda P:DK+(MD-DK)*ss(-.5,.5,noise(P*np.array([1,1,.4]),9,4))[:,None]
         s.nf=Fur('nfur',v,f,int(26000*q),lambda P:.19+0*P[:,0],ncol,lambda P:np.array([0,-.25,-1.])+0*P,s.b,mask=lambda P:ss(.1,-.15,P[:,1])*ss(-1.0,-.9,P[:,2]),rad=.0045/q**.5,seed=51,lie=.72,clump=.6)
         # 팔·손
-        s.arms=[];cufm=cloth('소매끝',BL,BL,.6);PS=1.12
+        s.arms=[];cufm=cloth('소매끝',BL,BL,.6);PS=1.34
         def pw0(P,sd):
             fg=[(-.152,-.035,-.42,.070),(-.053,-.055,-.48,.074),(.051,-.055,-.475,.074),(.150,-.035,-.41,.068)];d=ell(P,(0,0,-.15),(.225,.165,.24));fd=np.minimum.reduce([smin(ell(P,(x,y,z),(r,.085,.165)),ell(P,(x*.96,y-.055,z-.065),(r*.93,.080,.075)),.05) for x,y,z,r in fg]);d=smin(d,fd,.035);return smin(d,smin(ell(P,(-sd*.215,-.07,-.17),(.080,.085,.14),(0,sd*.50,0)),ell(P,(-sd*.262,-.105,-.285),(.066,.070,.085)),.05),.05)
         for sd in (-1,1):
             v,f=s.armv(sd,np.array([sd*1.38,-.15,-2.42]));a=add_mesh('arm',v,f,s.jm,parent=s.b);uu,ang=s._ua;ku=.40+.035*np.sin(ang)-uu;fattr(a,k=ku*1.95,k2=np.minimum(np.abs(uu-.925)*1.95,9),l=ang*.4);cv,cf=s.cuffv(sd,s._w);cu=add_mesh('cuff',cv,cf,cufm,parent=s.b);fattr(cu,k=np.full(len(cv),-9.),k2=np.full(len(cv),9.),l=np.zeros(len(cv)));h=empty('hand',(0,0,0),s.b)
-            pw=lambda P,sd=sd:PS*pw0(P/PS,sd);v2,f2=mesh_sdf(pw,(-.5,-.4,-.80),(.5,.38,.2),.020);pad=lambda P:pad0(P/PS);pad0=lambda P:np.maximum(ss(.10,.075,np.hypot(P[:,0]/1.2,P[:,2]+.17))*(P[:,1]>.09),np.maximum.reduce([ss(.048,.034,np.hypot(P[:,0]-x,P[:,2]+.37-abs(x)*.22))*(P[:,1]>.03) for x in (-.15,-.052,.05,.148)]))
+            pw=lambda P,sd=sd:PS*pw0(P/PS,sd);v2,f2=mesh_sdf(pw,(-.56,-.42,-.92),(.56,.40,.24),.022);pad=lambda P:pad0(P/PS);pad0=lambda P:np.maximum(ss(.10,.075,np.hypot(P[:,0]/1.2,P[:,2]+.17))*(P[:,1]>.09),np.maximum.reduce([ss(.048,.034,np.hypot(P[:,0]-x,P[:,2]+.37-abs(x)*.22))*(P[:,1]>.03) for x in (-.15,-.052,.05,.148)]))
             pc=lambda P:(lambda n:DK*1.5+(MD*1.35-DK)*ss(-.6,.35,n)[:,None])(noise(P,9,12));add_mesh('paw',v2,f2,mat('발바닥',rough=.55,attr='Col',spec=.3,sss=.1),col=pc(v2)*(1-pad(v2))[:,None]*.6+np.array([.045,.020,.013])*pad(v2)[:,None],parent=h)
             fr=Fur('pfur',v2,f2,int(26000*q),lambda P:.040+.060*ss(-.36,-.12,P[:,2]),pc,lambda P:np.array([0,0,-1.])+0*P,h,mask=lambda P:1-pad(P),rad=.0040/q**.5,seed=20+sd,lie=.72,clump=.5);s.arms.append((a,cu,h,fr,sd))
     def legsmake(s,q):
