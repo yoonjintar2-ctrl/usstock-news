@@ -21,7 +21,7 @@ SPC=dict(
  raccoon=dict(om=20,ze=.62,ant=.24,lag=(.03,.05),sway=.090,per=2.5,kn=.060,br=2.4,bob=1.05,bounce=.010),
  dog=dict(om=21,ze=.58,ant=.24,lag=(.03,.05),sway=.085,per=2.4,kn=.060,br=2.7,bob=1.1,bounce=.012),
  sheep=dict(om=17,ze=.70,ant=.20,lag=(.05,.06),sway=.085,per=2.9,kn=.055,br=2.1,bob=.9,bounce=.0))
-WHO=None
+WHO=None;LEN={}                                            # LEN: 동작의 제 길이(act.py 가 채운다)
 def who(nm): 
     global WHO
     WHO=nm
@@ -77,7 +77,7 @@ def variant(n,T,D):
     """(지금 변주, 이전 변주, 섞임). 첫 변주는 제 길이의 72% 가 지난 뒤"""
     L=VAR.get(n)
     if not L: return []
-    t0=max(1.15,D*.72);o=[];per=spc()['per'];g=.55+.30*per
+    t0=max(1.4,LEN.get(n,D)*.80);o=[];per=spc()['per'];g=.55+.30*per
     if T<t0: return o
     k=0
     while t0<T:
