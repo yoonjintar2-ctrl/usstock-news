@@ -99,6 +99,7 @@ def vec(q):
 def feel(n,f,T,D):
     """스프링 앞의 목표 자세(유지 변주 포함)"""
     T=max(0.,T);v=vec(f(T,D))
+    if n=='oops' and WHO in('rabbit','turtle','raccoon','sheep') and v[12]>-1.5: v[10:13]=(min(v[10],-1.02),v[11],-1.5)      # 팔이 짧아 이마에 못 닿고 눈을 가리던 것: 볼을 친다
     out=1-e(D-.5,D-.1,T)
     for c,k in variant(n,T,D):
         k*=out
