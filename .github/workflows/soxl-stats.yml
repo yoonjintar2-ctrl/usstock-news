@@ -1,0 +1,23 @@
+name: soxl-stats
+# 꿀꿀개미 성적 기록(읽기만, 영상은 건드리지 않는다). 세 시간마다(깃허브 예약은 몇 시간 늦기도 해서 자주 돌리고 어림한다) → data/soxl_stats.json
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */3 * * *'
+permissions: {contents: write}
+concurrency: {group: soxl-stats}
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN_SOXL: ${{ secrets.YT_REFRESH_TOKEN_SOXL }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: |
+          pip install -q requests; python3 scripts/video/soxl/stats.py
+          git config user.name "stats-bot"; git config user.email "stats-bot@users.noreply.github.com"
+          git add data/soxl_stats.json; git diff --cached --quiet || (git commit -qm "꿀꿀개미 성적 기록" && for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 5; done)
