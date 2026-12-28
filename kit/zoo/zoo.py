@@ -83,14 +83,14 @@ def turnN(D0,D1,N):
 class Fur:
     """K 점짜리 털 N 올. rest=뿌리+빗은 모양. update(뿌리 변형, 스프링)으로 매 프레임 갱신"""
     K=6
-    def __init__(s,name,v,f,n,length,color,flow,parent=None,rad=.0042,mask=None,clump=.35,curl=.10,seed=1,lie=.62,under=0.,fly=0.):
+    def __init__(s,name,v,f,n,length,color,flow,parent=None,rad=.0042,mask=None,clump=.35,curl=.10,seed=1,lie=.62,under=0.,fly=0.,lock=0.):
         r=np.random.default_rng(seed);T=v[f];nr=np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0]);A=np.linalg.norm(nr,axis=1);c0=T.mean(1);w=A.copy()
         if mask is not None: w*=np.clip(mask(c0),0,1)
         i=r.choice(len(f),n,p=w/w.sum());a,b=r.random(n),r.random(n);q=a+b>1;a[q],b[q]=1-a[q],1-b[q];P=T[i,0]+(T[i,1]-T[i,0])*a[:,None]+(T[i,2]-T[i,0])*b[:,None]
         vn=np.zeros_like(v);[np.add.at(vn,f[:,k],nr) for k in range(3)];vn/=np.linalg.norm(vn,axis=1)[:,None]+1e-9
         N=vn[f[i,0]]*(1-a-b)[:,None]+vn[f[i,1]]*a[:,None]+vn[f[i,2]]*b[:,None];N/=np.linalg.norm(N,axis=1)[:,None]+1e-9
         kd=r.random(n);un=(kd<under)*1.;fl=(kd>1-fly)*1.                # 속털(짧고 가늘고 곧추섬) · 잔머리(길고 뭉치지 않음)
-        L=length(P)*r.uniform(.72,1.12,n)*(1-.42*un+.28*fl);F=flow(P);F=F-(F*N).sum(1)[:,None]*N;F/=np.linalg.norm(F,axis=1)[:,None]+1e-9
+        L=length(P)*r.uniform(.72,1.12,n)*(1-.42*un+.40*fl);F=flow(P);F=F-(F*N).sum(1)[:,None]*N;F/=np.linalg.norm(F,axis=1)[:,None]+1e-9
         F=F+np.stack([noise(P,5,11+k) for k in range(3)],1)*.35+r.normal(size=(n,3))*.13
         # 뭉침: 가까운 대표 털 쪽으로 끝이 모임
         from scipy.spatial import cKDTree
@@ -100,6 +100,8 @@ class Fur:
         for k,u in enumerate(t): D[:,k]=(d0*(u-u*u/2)+d1*(u*u/2))*L[:,None]
         ph=r.uniform(0,6.28,n);sx=np.cross(N,F);D+=(np.sin(t[None]*5+ph[:,None])*t[None]*curl*(1+2*fl+.5*un)[:,None]*L[:,None])[...,None]*sx[:,None]*.5
         tip=P[gi]+D[gi,-1];cl=clump*r.uniform(.5,1,n)*(1-fl)*(1-.7*un)*(1+.12*(under>0));D+=(t[None]**1.6)[...,None]*((tip-P-D[:,-1])*np.clip(cl*np.minimum(1,.8*L/(np.linalg.norm(tip-P-D[:,-1],axis=1)+1e-6)),0,1)[:,None])[:,None]
+        if lock:                                          # 큰 갈래: 뭉치끼리 다시 느슨하게 모여 결이 층져 보인다
+            g2=r.choice(n,max(6,n//260),replace=False);_,j=cKDTree(P[g2]).query(P);j=g2[j];tip=P[j]+D[j,-1];dv=tip-P-D[:,-1];k=lock*(1-fl)*(1-.6*un)*np.minimum(1,.55*L/(np.linalg.norm(dv,axis=1)+1e-6));D+=(t[None]**1.4)[...,None]*(dv*k[:,None])[:,None]
         s.P,s.D,s.N,s.L,s.t=P,D,N,L,t;s.sp=np.zeros((n,3));s.sv=np.zeros((n,3));s.last=None;s.parent=parent
         # 최대 .82: 끝 밝힘(×1.14)까지 해도 1 아래라 흰 털이 날아가지 않고 색조는 유지
         c=np.clip(color(P)*(r.uniform(.84,1.14,n)*(1-.12*un))[:,None],.004,.93);c*=np.minimum(1,.82/c.max(1))[:,None];h=bpy.data.hair_curves.new(name);h.add_curves([s.K]*n);s.h=h
