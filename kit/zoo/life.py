@@ -11,16 +11,16 @@ S=math.sin
 def e(a,b,x): t=min(1,max(0,(x-a)/(b-a)));return t*t*(3-2*t)
 # om 빠르기(클수록 빨리 따라옴) ze 감쇠(작을수록 통통) ant 준비 세기 lag 머리·손 늦음(초) sway 무게 옮기는 폭 per 옮기는 간격 kn 무릎 br 숨 빠르기 bob 말할 때 박자 bounce 통통
 SPC=dict(
- bear=dict(om=13,ze=.80,ant=.26,lag=(.05,.07),sway=.120,per=3.3,kn=.075,br=1.7,bob=.9,bounce=0.),
- turtle=dict(om=11,ze=.95,ant=.16,lag=(.09,.09),sway=.070,per=4.0,kn=.050,br=1.4,bob=.8,bounce=0.),
- rabbit=dict(om=27,ze=.48,ant=.24,lag=(.02,.04),sway=.070,per=1.9,kn=.055,br=3.4,bob=1.25,bounce=.030),
- magpie=dict(om=34,ze=.62,ant=.20,lag=(.0,.03),sway=.050,per=1.7,kn=0.,br=3.0,bob=1.1,bounce=.020,snap=.30),
- tiger=dict(om=16,ze=.68,ant=.24,lag=(.04,.06),sway=.100,per=3.0,kn=.065,br=1.9,bob=1.,bounce=0.),
- deer=dict(om=21,ze=.62,ant=.20,lag=(.05,.05),sway=.070,per=2.6,kn=.045,br=2.5,bob=.9,bounce=0.),
- fox=dict(om=22,ze=.60,ant=.22,lag=(.04,.05),sway=.095,per=2.5,kn=.055,br=2.3,bob=1.05,bounce=0.),
- raccoon=dict(om=20,ze=.62,ant=.24,lag=(.03,.05),sway=.090,per=2.5,kn=.060,br=2.4,bob=1.05,bounce=.010),
- dog=dict(om=21,ze=.58,ant=.24,lag=(.03,.05),sway=.085,per=2.4,kn=.060,br=2.7,bob=1.1,bounce=.012),
- sheep=dict(om=17,ze=.70,ant=.20,lag=(.05,.06),sway=.085,per=2.9,kn=.055,br=2.1,bob=.9,bounce=.0))
+ bear=dict(om=13,ze=.80,ant=.26,lag=(.05,.07),sway=0.2,per=3.3,kn=.075,br=1.7,bob=.9,bounce=0.),
+ turtle=dict(om=11,ze=.95,ant=.16,lag=(.09,.09),sway=0.12,per=4.0,kn=.050,br=1.4,bob=.8,bounce=0.),
+ rabbit=dict(om=27,ze=.48,ant=.24,lag=(.02,.04),sway=0.13,per=1.9,kn=.055,br=3.4,bob=1.25,bounce=.030),
+ magpie=dict(om=34,ze=.62,ant=.20,lag=(.0,.03),sway=0.08,per=1.7,kn=0.,br=3.0,bob=1.1,bounce=.020,snap=.30),
+ tiger=dict(om=16,ze=.68,ant=.24,lag=(.04,.06),sway=0.16,per=3.0,kn=.065,br=1.9,bob=1.,bounce=0.),
+ deer=dict(om=21,ze=.62,ant=.20,lag=(.05,.05),sway=0.12,per=2.6,kn=.045,br=2.5,bob=.9,bounce=0.),
+ fox=dict(om=22,ze=.60,ant=.22,lag=(.04,.05),sway=0.15,per=2.5,kn=.055,br=2.3,bob=1.05,bounce=0.),
+ raccoon=dict(om=20,ze=.62,ant=.24,lag=(.03,.05),sway=0.15,per=2.5,kn=.060,br=2.4,bob=1.05,bounce=.010),
+ dog=dict(om=21,ze=.58,ant=.24,lag=(.03,.05),sway=0.14,per=2.4,kn=.060,br=2.7,bob=1.1,bounce=.012),
+ sheep=dict(om=17,ze=.70,ant=.20,lag=(.05,.06),sway=0.14,per=2.9,kn=.055,br=2.1,bob=.9,bounce=.0))
 WHO=None;LEN={}                                            # LEN: 동작의 제 길이(act.py 가 채운다)
 def who(nm): 
     global WHO
@@ -128,10 +128,10 @@ def live(n,f,T,D):
     # 무게 옮기기·무릎
     sd=sum(map(ord,n));sw=swing(T,p['per'],sd)*p['sway']*st['sw']*(0 if mv else 1);big=1.15 if WHO in('bear','turtle') else 1.
     g=e(0,.22,T-0.)                                        # 자세 옮기기는 손보다 먼저 시작
-    px=(st['px']*a*(p['sway']/.09)+sw+pxvar(n,T,D)*(p['sway']/.09))*(0 if mv else 1);px=float(np.clip(px,-.24,.24))
+    px=(st['px']*a*(p['sway']/.10)+sw+pxvar(n,T,D)*(p['sway']/.10))*(0 if mv else 1);px=float(np.clip(px,-.34,.34))
     mot=lambda t:(lambda b_,c_:float(np.abs(b_[[12,15]]-c_[[12,15]]).sum()*.5+np.abs(b_[4]-c_[4])*.6+np.abs(b_[6]-c_[6])*.8))(at(t+.14),at(t))
     push=np.array([mot(T-j*.03) for j in range(4)]).mean();rec=np.array([mot(T-.24-j*.03) for j in range(4)]).mean()          # 움직이기 직전 굽히고, 다 온 뒤 받아 준다
-    kn=p['kn']*(1+.25*S(T*p['br']))*(.6 if n=='proud' else 1)+st['kn']*a+min(.14,.16*push*(1-raw)+.07*rec*(1-raw))*(1 if not mv else 0);kn=max(.012,kn) if not mv else 0
+    kn=p['kn']*(1+.25*S(T*p['br']))*(.6 if n=='proud' else 1)+st['kn']*a+min(.22,.26*push*(1-raw)+.13*rec*(1-raw))*(1 if not mv else 0);kn=max(.012,kn) if not mv else 0
     # 말할 때 박자: 소리 덩어리마다 고개·어깨
     tk=TALK.get(n,0)*p['bob']
     if tk:
@@ -139,9 +139,9 @@ def live(n,f,T,D):
     # 숨·작은 흔들림(서로 나눠떨어지지 않는 느린 물결)
     r=lambda k,f1:S(T*f1+k*1.7+sd)*.6+S(T*f1*.618+k*2.9+sd*.7)*.4
     br=S(T*p['br']);q['breath']=q.get('breath',br)*(1. if 'breath' in q else 1.1);still=0 if mv else 1
-    d['yaw']+=.045*r(1,1.25*p['br']/2)*still;d['pitch']+=(.022*r(2,1.05*p['br']/2)-.014*br)*still;d['roll']+=(.030*r(3,.8*p['br']/2)-.35*px)*still;d['hz']+=.012*br*still;d['sq']+=.006*br*still
+    d['yaw']+=.060*r(1,1.25*p['br']/2)*still;d['pitch']+=(.030*r(2,1.05*p['br']/2)-.014*br)*still;d['roll']+=(.036*r(3,.8*p['br']/2)-.28*px)*still;d['hz']+=.012*br*still;d['sq']+=.006*br*still
     hr+=np.array([.02*r(4,1.1)-.10*px,.02*r(5,.9),.022*br])*still;hl+=np.array([.02*r(6,1.0)-.10*px,.02*r(7,.95),.022*S(T*p['br']-.35)])*still
-    d['lean']+=(st['ln']*a-.42*px)*still;d['twist']+=(st['tw']*a+.10*sw/max(.03,p['sway'])*.5)*still;d['hx']+=-.10*px
+    d['lean']+=(st['ln']*a-.34*px)*still;d['twist']+=(st['tw']*a+.10*sw/max(.03,p['sway'])*.5)*still;d['hx']+=-.10*px
     if p['bounce'] and not mv: b=abs(S(T*(5.2 if WHO=='rabbit' else 4.1)))**2*a;kn+=p['bounce']*(1-b)*(1.4 if TALK.get(n) or n in('happy','clap','flutter','hello') else .7);d['hz']+=.4*p['bounce']*b
     # 까치·호랑이·고라니는 뿌리째 기운다 → 발이 제자리에 있게 옮겨 준다
     leg=q.get('leg',((0,0),(0,0)))
@@ -173,3 +173,26 @@ def foot(N,q,i,t,A0):
     M=np.array(N.g.root.matrix_basis);R=M[:3,:3];k=np.linalg.norm(R,axis=0);Q=R/k;tz=math.atan2(Q[1,0],Q[0,0]);fx,fy,fy_=s['feet'][i];tw=s['tw'];fac=tz/tw if abs(tw)>.02 else 1.;a=tz+(fy_-tw)*fac
     c,n=math.cos(a),math.sin(a);Z=np.array([[c,-n,0],[n,c,0],[0,0,1.]]);p=(A0+np.array([fx,fy,0]))*np.r_[k[0],k[1],k[2]];w=Z@p;w[0]+=s['x'];lz=t[2]-A0[2]
     o=np.linalg.solve(R,np.array([w[0],w[1],w[2]+lz*k[2]]));return o,Q.T@Z
+
+def score(nms,acts=None,D2=None):
+    """동작마다 (튐: 한 프레임 최대 이동, 정지: 거의 멈춘 가장 긴 시간, 아랫몸: 골반·무릎·발이 움직인 폭, 머리·손 움직임) — 고치기 전 / 뒤"""
+    import act;R={}
+    for nm in nms:
+        who(nm)
+        for n in acts or list(act.ACTS):
+            D=act.ACTS[n][0];E=D2 or D;o=[]
+            for g in (globals_raw(act,n),getattr(act,n)):
+                V=[];B=[]
+                for i in range(int(E*15)+1):
+                    t=i/15
+                    if D2 and g is not getattr(act,n): m=(t-D*.76)%(D*.8);t=t if t<D*.76 else (D*.76-m if m<=D*.4 else D*.36+m-D*.4)
+                    q=act.base(t,**g(t,99 if D2 and g is getattr(act,n) else D));v=vec(q);l=np.array(q.get('leg',((0,0),(0,0))),float);f=q.get('stand',dict(feet=((0,0,0),(0,0,0))))['feet'];V.append(v[:16]);B.append(np.r_[v[0],l[0]*[1.5,1],l[1]*[1.5,1],np.array(f).ravel()*[1,1,.4]*1. if 0 else np.array(f).ravel(),v[2]*4])
+                V,B=np.array(V),np.array(B);d=np.abs(np.diff(V,axis=0));sp=d[:,:5].sum(1)*2+d[:,5:10].sum(1)+.5*d[:,10:16].sum(1);r=best=0
+                for x in sp: r=r+1 if x<.012 else 0;best=max(best,r)
+                hd=max(np.linalg.norm(np.diff(V[:,10:13],axis=0),axis=1).max(),np.linalg.norm(np.diff(V[:,13:16],axis=0),axis=1).max());o.append((round(float(hd),2),round(best/15,2),round(float(np.ptp(B,axis=0).sum()),2),round(float(sp.mean()),3)))
+            R[nm,n]=o
+    return R
+def globals_raw(act,n): return getattr(getattr(act,n),'raw',getattr(act,n))
+if __name__=='__main__':
+    A=sys.argv
+    for k,(a,b) in score(A[2].split(','),A[3].split(',') if len(A)>3 and A[3]!='all' else None,float(A[4]) if len(A)>4 else None).items(): print(k[0],k[1],'전',*a,'뒤',*b)
