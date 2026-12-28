@@ -89,7 +89,8 @@
    {
     "c": "raccoon",
     "a": "happy",
-    "x": 0
+    "x": 0,
+    "wear": "bangle"
    }
   ],
   "dur": 4.63
@@ -101,9 +102,11 @@
    {
     "c": "raccoon",
     "a": "wink",
-    "x": 0
+    "x": 0,
+    "wear": "bangle"
    }
   ],
+  "zoom": 0.85,
   "dur": 3.1
  },
  {
