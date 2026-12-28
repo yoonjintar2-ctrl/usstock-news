@@ -1,0 +1,109 @@
+[
+ {
+  "set": "living",
+  "dur": 2.6,
+  "frame": "full",
+  "cast": [
+   {
+    "c": "dog",
+    "a": "massage_a",
+    "x": -0.09,
+    "y": 0.34
+   },
+   {
+    "c": "sheep",
+    "a": "massage_b",
+    "x": 0.03,
+    "y": 0
+   }
+  ]
+ },
+ {
+  "set": "living",
+  "dur": 2.6,
+  "frame": "full",
+  "cast": [
+   {
+    "c": "fox",
+    "a": "hug_a",
+    "x": -0.27,
+    "y": 0
+   },
+   {
+    "c": "raccoon",
+    "a": "hug_b",
+    "x": 0.27,
+    "y": 0
+   }
+  ]
+ },
+ {
+  "set": "living",
+  "dur": 2.6,
+  "frame": "full",
+  "cast": [
+   {
+    "c": "sheep",
+    "a": "comfort_a",
+    "x": -0.27,
+    "y": 0
+   },
+   {
+    "c": "rabbit",
+    "a": "comfort_b",
+    "x": 0.27,
+    "y": 0
+   }
+  ]
+ },
+ {
+  "set": "living",
+  "dur": 2.6,
+  "frame": "full",
+  "cast": [
+   {
+    "c": "dog",
+    "a": "tug_a",
+    "x": -0.3,
+    "y": 0
+   },
+   {
+    "c": "fox",
+    "a": "tug_b",
+    "x": 0.3,
+    "y": 0
+   }
+  ]
+ },
+ {
+  "set": "living",
+  "dur": 2.6,
+  "frame": "full",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "give_a",
+    "x": -0.27,
+    "y": 0
+   },
+   {
+    "c": "turtle",
+    "a": "give_b",
+    "x": 0.27,
+    "y": 0
+   }
+  ]
+ },
+ {
+  "set": "living",
+  "dur": 4,
+  "frame": "full",
+  "cast": [
+   {
+    "c": "bear",
+    "a": "sleep",
+    "x": 0
+   }
+  ]
+ }
+]

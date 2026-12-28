@@ -54,6 +54,10 @@ def wrist(N,J,lim):
         f=Vector(G@(np.array(Matrix.Rotation(an,3,Vector(ax)))@J['arm'][i]['fd'])).normalized();o=N.hobj(i);l,r,s=o.matrix_world.decompose();t=(r@Vector((0,0,-1)));a=t.angle(f);m=math.radians(lim)
         if a>m: r=Matrix.Rotation(a-m,3,t.cross(f)).to_quaternion()@r;o.matrix_world=Matrix.LocRotScale(l,r,s);a=m
         N.wr[i]=math.degrees(a)
+    q=getattr(N,'q',None) or {};n=getattr(N,'_fw',0)            # 새 동작: 손목까지 정한 뒤 얼굴에 묻힌 손을 빼고 팔을 다시 푼다
+    if q.get('at') and n<4 and hasattr(N,'hsv'):
+        if face(N): N._fw=n+1;J2=N.joints(q);J.clear();J.update(J2);bpy.context.view_layer.update();wrist(N,J,lim)
+        N._fw=0
 def limit(N,T,dt,vmax=14.):
     """손은 순간이동하지 않는다: 한 순간에 갈 수 있는 거리 제한"""
     Gi=N.g.root.matrix_world.inverted();st=getattr(N,'_lm',None);ok=st and 0<T-st[0]<.25;now=[]
@@ -152,7 +156,7 @@ def mark(N,name,sd=1):
     return np.array([sd*x*s+o[0],z*s+o[2]])
 def headpt(N,x,z,out=0.):
     hv=getattr(N.g,'hvc',N.g.hv);b=[]
-    for r in (.10,.18,.30):
+    for r in (.10,.18,.30) if out<.3 else (.55,):          # 멀리 드는 물건은 튀어나온 주둥이까지 피한다
         b=hv[(np.abs(hv[:,0]-x)<r)&(np.abs(hv[:,2]-z)<r)]
         if len(b): break
     if not len(b): x*=.85;b=hv[(np.abs(hv[:,0]-x)<.3)&(np.abs(hv[:,2]-z)<.4)]
@@ -199,11 +203,12 @@ def place(N,q):
     for a in q.get('at') or ():
         i,ref,p,n,f,k=a[:6]
         if k<=1e-3: continue
+        if ref=='bk' and getattr(N.B,'shell',False): ref='hip';p=(.30,-.10,.16);n=(1 if i==0 else -1,.1,0);f=(0,-.9,-.3)      # 거북이는 등딱지 때문에 허리춤
         c,R=spot(N,q,i,ref,p);S=N.hobj(i).matrix_world.to_scale().x
         if n is None: o=N.hobj(i);m=o.matrix_world.copy();m.translation=m.translation.lerp(c,min(1,k));o.matrix_world=m
         else:
             n=(R@Vector(n)).normalized();f=(R@Vector(f)).normalized();tip=len(a)>6 and a[6];c=c-f*(N.hz[i]*S*.92) if tip else c;put(N,i,c,n,f,(.10 if tip else .04)*S,k)
-        if ref in LOCK: N.lk[i]=(ref,k,N.hobj(i).matrix_world.copy())
+        if ref in LOCK and k>0: N.lk[i]=(ref,k,N.hobj(i).matrix_world.copy())
     if q.get('at'): bpy.context.view_layer.update()
 # 한 손에 쥐는 물건: 반지름, 손바닥 방향(오른손 기준, 왼손은 좌우 뒤집음), 손끝 방향, 물건 기울기, 틀(y 몸 방향, h 머리)
 GRIP=dict(lens=(.055,(1,.1,0),(.1,-1,.15),(0,.10,0),'y'),mirror=(.06,(1,.1,0),(.1,-1,.15),(-.10,0,.35),'y'),mic=(.075,(.8,.5,0),(.5,-.8,.1),(-.75,.35,0),'y'),remote=(.07,(.35,.2,1),(.35,-1,.1),(-1.35,0,0),'y'),envelope=(.05,(.25,.2,1),(.35,-1,.05),(-1.25,0,.1),'y'),towel=(.07,(.3,1,0),(.3,0,1),(0,0,0),'h'),water=(.16,(1,.1,0),(.15,-1,.05),(0,0,0),'y'),rag=(.10,(0,0,-1),(.12,-1,0),(0,0,0),'y'),stick=(.05,(1,0,0),(.1,-1,.1),None,'y'),vacuum=(.05,(.8,0,-.4),(.2,-1,-.2),None,'y'),table=(.0,None,None,None,'y'))
@@ -222,7 +227,7 @@ def grab(N,q,kind,i,sc,k,h):
             a=palm(N,i);b,_=spot(N,q,i,'g',q.get('gp',(sd*.45,-.35,0)));d=a-b;L=d.length;d.normalize();a=a+d*.30*s;y=(Z@Vector((0,1,0)));x=y.cross(d).normalized();y=d.cross(x);W=.62*N.B.aL*N.sz.matrix_world.to_scale().x/1.1;return Matrix.Translation(b)@Matrix((x,y,d)).transposed().to_4x4()@Matrix.Diagonal((W,W,(L+.30*s),1))
         N.pm=(i,M_);return
     E=q.get('pe',E);M=Z@Euler((E[0],-sd*E[1],-sd*E[2])).to_matrix();bpy.context.view_layer.update()
-    if kind=='towel': c=c-n.normalized()*(.52*S)           # 수건은 손등을 덮는다(손바닥 쪽이면 얼굴에 묻힌다)
+    if kind=='towel': c=c-n.normalized()*(.68*S)           # 수건은 손등을 덮는다(손바닥 쪽이면 얼굴에 묻힌다)
     N.pm=(i,N.hobj(i).matrix_world.inverted()@(Matrix.Translation(c)@M.to_4x4()@Matrix.Scale(s,4)) if k>.999 else None,c,M,s)
 # 팔이 갈 길을 바로 정하는 자리(뒷짐·팔짱·허리): 보통 팔 계산은 손을 늘 몸 앞으로 밀어내서 이 셋은 따로 푼다. 값은 팔꿈치가 향하는 쪽
 LOCK=dict(bk=(.95,.55,-.35),arm=(.75,-.55,-.75),hip=(1.,.45,-.10))
