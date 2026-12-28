@@ -8,7 +8,7 @@ case $cmd in
 setup)
   bash $R/scripts/video/daily.sh setup $R/kit/daily_kit.tgz
   M=/home/claude/mascot3d_cute; rm -rf $M; cp -r /home/claude/mascot3d $M; mv $M/usb_mascot.py $M/usb_base.py; cp $X/cute_mascot.py $M/usb_mascot.py
-  A=/home/claude/pig_actions; [ -d $A/clips ] || { git -C $R fetch -q --depth 1 origin soxl-actions 2>/dev/null && mkdir -p $A && git -C $R archive FETCH_HEAD | tar x -C $A || echo '동작 모음 없음(그냥 진행)'; }
+  A=/home/claude/pig_actions; if git -C $R fetch -q --depth 1 origin soxl-actions2 2>/dev/null; then N=$(git -C $R rev-parse FETCH_HEAD); [ "$(cat $A/.sha 2>/dev/null)" = "$N" ] || { rm -rf $A; mkdir -p $A; git -C $R archive FETCH_HEAD | tar x -C $A && echo $N > $A/.sha; }; else echo '동작 모음 없음(그냥 진행)'; fi
   (cd $X/w3d && npm i --silent --no-save three@0.160.0 >/dev/null 2>&1); ls $X/w3d/node_modules/three/build/three.min.js ;;
 job)
   python3 $R/scripts/video/top_job.py $S $J $R/tts/typecast/$J.json
