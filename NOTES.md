@@ -1,6 +1,6 @@
-# lab/explain 이어받기 (2026-12-29)
-1. 한 것: 의학 근거 웹 확인 끝(서울아산병원 인체정보, 질병관리청, MSD, NIDDK, CDC, NHLBI, Hopkins 등). kit/zoo/explain3d.py 에 몸속 장면 18개(heart vessel brain knee spine kidney liver stomach colon polyp prostate eye ear airway vein leg pancreas tooth) 초안. 아직 한 번도 그려 보지 않음.
-2. 다음: 같은 파일에 face(관상 흉상)·zodiac·calendar·palm·coins·bankbook 과 찍기 부분(main: sheet/clip/unpack/quick) 추가.
-3. 그다음: `/home/claude/lab.sh lab/explain ex1 "py:explain3d.py:sheet,heart,vessel,…"` 로 점검표를 보고 고친다. clip 은 색+투명도 아틀라스 jpg 한 장 → 여기서 unpack 으로 webm(투명)+webp.
-4. 결과는 video/palja/props/ex3d/ (전체 12MB 이하), 설명서 kit/zoo/EXPLAIN3D.md.
-5. 규칙: 방사형 줄무늬 금지, 징그럽지 않게, 로컬 렌더 금지.
+# lab/explain 이어받기 (2026-12-29 오전)
+1. 한 것: kit/zoo/explain3d.py 장면 24개(몸속 18 + face zodiac calendar palm coins bankbook) 모두 그려 보고 고침. 점검표 /home/claude/labout/exB·exC.
+2. 하는 중: Actions 로 clip(1080, 28장)을 꼬리표 exd1·exd2 로 그림 → `lab.sh lab/explain exd1 wait` 로 받는다.
+3. 다음: 받은 jpg 를 `python3 explain3d.py video/palja/props/ex3d unpack,받은.jpg,이름` 으로 webm(투명)+webp. 전체 12MB 이하(crf 로 조절).
+4. 그다음: 눈으로 확인, kit/zoo/EXPLAIN3D.md 쓰기, 보고.
+5. 규칙: 방사형 줄무늬 금지(눈 장면의 흩어진 빛도 안개로 바꿈), 로컬 렌더 금지, 시세 봇이 이 가지에 커밋하니 push 전에 fetch·merge.

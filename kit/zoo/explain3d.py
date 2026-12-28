@@ -46,7 +46,7 @@ def put(F,lo,hi,res=.03,col=(.8,.8,.8),kind='soft',glow=None,key=None,alpha=1,em
 def tubo(pts,r,color,kind='soft',alpha=1,emit=0,seg=20):
     pts=np.asarray(pts,float);n=len(pts);r=np.broadcast_to(np.asarray(r,float),(n,));v,f=tube(pts,r,seg);o=add_mesh('t',v,f,M(kind,tuple(color),alpha,emit))
     for e in (0,-1):
-        if alpha==1: ball(pts[e],r[e]*.995,color,kind,alpha,emit).parent=o
+        if alpha==1: ball(pts[e],r[e]*.97,color,kind,alpha,emit).parent=o
     return o
 def ball(c,r,color,kind='soft',alpha=1,emit=0,rot=(0,0,0)):
     if 'ball' not in _C: a=np.linspace(0,pi,25);_C['ball']=lathe(np.c_[np.maximum(np.sin(a),1e-4),-np.cos(a)],40)
@@ -293,8 +293,8 @@ def eye(p,u):
     for z in (-.30,0,.30):                          # 빛줄기: 흐려지면 흩어진다
         tubo([(-3.05,-.02,z),(-.95,-.02,z)],.040,(1.,.75,.18),'matte',emit=1.6*fl)
         if p<.97: tubo([(-.55,-.02,z*.92),(L(1.44,.3,p),-.02,L(z*.02,z*.7+.05*np.sign(z),p))],[.036,.026],(1.,.75,.18),'matte',emit=1.5*fl*(1-p)+.02,alpha=float(1-.8*p))
-    if p>.15:
-        for a in np.linspace(-.85,.85,7): tubo([(-.48,-.02,.55*a),(-.48+(.5+.35*p)*math.cos(a),-.02,.55*a+(.5+.35*p)*math.sin(a))],[.030,.012],(1.,.86,.55),'matte',emit=.5*p,alpha=.65*p)
+    if p>.1:                                       # 흩어진 빛은 뿌연 안개로(부챗살 줄무늬 금지)
+        for x,rr,al in ((.02,.34,.30),(.26,.56,.20),(.52,.76,.12)): ball((x,-.05,0),(rr*.9,.05,rr*(.6+.4*p)),(1.,.88,.62),'matte',emit=.35*p,alpha=float(al*p))
     ball(tgt,.15*(1-p)+.001,(1.,.80,.30),'matte',emit=3*fl)
     return dict(w=5.6,c=(-.25,0),az=-3,el=4)
 @scene
@@ -425,7 +425,7 @@ def face(p,u,sex='m',on='',mole='',tour=0,chg='',a=-1.,b=1.,**kw):
     q=dict(eyetail=0,eyesize=0,nose=0,nosebridge=0,lips=0,mouth=.55,jaw=.15 if sex=='m' else -.35,chin=0,forehead=0,browtilt=0,browthick=.2 if sex=='m' else -.35,philtrum=0,ear=0,lobe=0);q.update({k:float(v) for k,v in kw.items()})
     if chg: q[chg]=L(float(a),float(b),p)
     q=type('Q',(),q);f=sex=='f';X=lambda P:np.c_[np.abs(P[:,0]),P[:,1:]]
-    zf=.05*q.forehead;jw=.60+.13*q.jaw;cz=-1.18-.11*q.chin;lz=-.745-.045*q.philtrum;ex,ez=.435,.13;tl=.38*q.eyetail
+    zf=.05*q.forehead;jw=.60+.13*q.jaw;cz=-1.18-.11*q.chin;lz=-.745-.045*q.philtrum;ex,ez=.435,.13;tl=.36*q.eyetail
     def skull(P):
         A=X(P);d=smin(ell(P,(0,.18,.48+zf),(1.10,1.22,1.12+.06*q.forehead)),ell(P,(0,-.05,-.25),(1.0,.98,1.05)),.3);d=smin(d,ell(P,(0,-.12,-.80),(jw+.12,.80,.56)),.28);d=smin(d,ell(A,(.40+.16*q.jaw,.02,-.88),(.36+.05*q.jaw,.52,.30+.04*q.jaw)),.22)
         d=smin(d,ell(P,(0,-.76,cz),(.30+.05*q.jaw,.24,.21)),.24);d=smin(d,ell(A,(.55,-.66,-.27),(.33,.30,.30)),.22);d=smin(d,ell(A,(.42,-.90,.40),(.38,.13,.13)),.18);return smax(d,-ell(A,(ex,-1.16,ez),(.30,.26,.19)),.16)
@@ -441,7 +441,7 @@ def face(p,u,sex='m',on='',mole='',tour=0,chg='',a=-1.,b=1.,**kw):
     def neck(P): d=smin(tub(P,[(0,.22,-.7),(0,.24,-1.7)],[.54,.60] if not f else [.46,.48]),smin(ell(P,(0,.30,-2.55),(1.62 if not f else 1.40,.72,.68)),ell(P,(0,.10,-2.6),(1.05,.72,.62)),.3),.32);return smax(d,-2.62-P[:,2],.06)
     # 눈: 눈알 + 눈꺼풀(아몬드 모양으로 연 껍질)
     E=V(ex,-.80,ez);h=.092*(1+.32*q.eyesize);h*=1-.94*math.exp(-((u-.5)/.055)**2)
-    def op(P): A=X(P);x=(A[:,0]-ex)/.235;c=ez-.005+tl*x*.55;return np.maximum(P[:,2]-(c+h*(1-np.abs(x)**2.2)),(c-.72*h*(1-np.abs(x)**2.4))-P[:,2])
+    def op(P): A=X(P);x=(A[:,0]-ex)/.235;c=ez-.005+tl*np.where(x>0,x,.2*x)*.5;return np.maximum(P[:,2]-(c+h*(1-np.abs(x)**2.2)),(c-.72*h*(1-np.abs(x)**2.4))-P[:,2])
     lid=lambda P:smax(np.linalg.norm(X(P)-E,axis=1)-.262,-np.maximum(op(P),P[:,1]+.80),.018)
     gro=lambda P:.020*np.exp(-(tub(X(P)*V(1,0,1),spl([(.27,0,-.38),(.42,0,-.58),(.47,0,-.80)],12),0)/.045)**2)*(P[:,1]<-.4)      # 팔자 주름(옅게)
     sk=lambda P:smin(smin(smin(skull(P),nose(P),.10),lid(P),.05),np.minimum(ear(P),neck(P)),.09)+gro(P)+.022*np.exp(-(P[:,0]/.05)**2-((P[:,2]-(lz+.20))/.10)**2)*(P[:,1]<-.7)
