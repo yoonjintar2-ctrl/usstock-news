@@ -44,7 +44,7 @@ ST=dict(
  dance=dict(kn=.08,sw=0),doze=dict(px=.05,kn=.05,sw=1.3),cough=dict(px=-.05,kn=.08,ln=-.03,sw=.4),backache=dict(px=.12,kn=.10,ln=-.03,fl=(.06,-.10),sw=.3),nervous=dict(kn=.05,fr=(.08,0),fl=(-.08,0),sw=1.5),
  wink=dict(px=.14,kn=.03,ln=-.05,tw=-.08,sw=.4),money=dict(px=-.06,kn=.03,sw=1.1),eat=dict(px=.07,kn=.02,sw=1.2),drink=dict(px=-.07,kn=.02,sw=.8),look=dict(kn=.05,sw=.2),gasp=dict(px=0,kn=.05,fr=(.03,.12),sw=.4),
  proud=dict(kn=-.02,fr=(-.14,0),fl=(.14,0),sw=.6),relief=dict(px=.08,kn=.05,sw=.8),glare=dict(px=.12,kn=.02,ln=-.04,fr=(-.08,-.10),sw=.4),phonelaugh=dict(px=.08,kn=.07,sw=.8),shytalk=dict(kn=.05,fr=(.10,-.02),fl=(-.10,0),sw=.6),
- cheeks=dict(kn=.05,fr=(0,.14),sw=.3),shock=dict(kn=.05,fr=(-.05,.16),fl=(.05,0),sw=.3),laugh=dict(px=-.05,kn=.10,ln=.02,sw=.8),sigh=dict(px=.07,kn=.08,sw=.7),suspect=dict(px=.13,kn=.05,ln=.03,fl=(.10,-.16),sw=.4),
+ cheeks=dict(kn=.05,fr=(0,.14),sw=.7),shock=dict(kn=.05,fr=(-.05,.16),fl=(.05,0),sw=.7),laugh=dict(px=-.05,kn=.10,ln=.02,sw=.8),sigh=dict(px=.07,kn=.08,sw=.7),suspect=dict(px=.13,kn=.05,ln=.03,fl=(.10,-.16),sw=.4),
  nod=dict(px=.05,kn=.03,sw=.6),no=dict(px=0,kn=.03,sw=.6),cry=dict(px=.05,kn=.10,fr=(.09,0),fl=(-.09,0),sw=.6),angry=dict(px=-.04,kn=.05,fr=(-.14,-.10),fl=(.14,0),sw=.3),sulk=dict(px=.13,kn=.02,ln=-.05,sw=.3),
  shy=dict(kn=.05,fr=(.12,-.04),fl=(-.10,0),sw=.4),flutter=dict(kn=.05,fr=(.07,0),fl=(-.07,0),sw=1.),belly=dict(px=-.05,kn=.16,fr=(.08,0),fl=(-.08,0),sw=.4),chest=dict(px=-.10,kn=.10,ln=-.04,fr=(-.05,.12),sw=.3),
  knee=dict(px=.12,kn=.10,fr=(-.04,-.10),sw=.2),dizzy=dict(kn=.08,fr=(-.12,0),fl=(.12,0),sw=.3),shiver=dict(kn=.12,fr=(.10,0),fl=(-.10,0),sw=.3),think=dict(px=.13,ln=-.04,fr=(-.05,-.10),sw=.7),oops=dict(px=-.05,kn=.06,sw=.4),
@@ -54,7 +54,7 @@ _h=lambda r=None,l=None,**k:dict(r=r,l=l,**k)
 VAR=dict(
  talk=[_h(l=(1.02,-1.36,-1.86),px=-.13,roll=-.05),_h(r=(-1.02,-1.36,-1.86),l=(.62,-1.10,-2.36),px=.10,yaw=.06)],explain=[_h(r=(-.62,-1.18,-2.26),l=(1.18,-1.36,-1.70),px=.18,roll=-.08,twist=-.16),_h(r=(-1.05,-1.42,-1.86),l=(1.05,-1.42,-1.90),px=.05,pitch=.05)],
  happy=[_h(r=(-.34,-1.40,-1.90),l=(.34,-1.40,-1.94),px=.08,roll=.06),_h(r=(-1.25,-1.25,-1.70),l=(.60,-1.25,-2.10),px=-.08)],scold=[_h(r=(-1.02,-.85,-2.22),l=(1.02,-.85,-2.22),pitch=.06,px=.10),_h(px=-.03,roll=.06)],
- gossip=[_h(roll=.05,px=-.04,yaw=-.10),_h(l=(.62,-1.15,-2.20),pitch=.05)],whisper=[_h(r=(-.60,-1.20,-2.20),roll=.03,px=.04),_h(pitch=.05,yaw=.06)],phone=[_h(l=(.98,-1.20,-1.95),px=-.20,roll=.05),_h(l=(.40,-1.18,-2.40),px=.02,pitch=.07,yaw=.10)],
+ gossip=[_h(roll=.05,px=-.04,yaw=-.10),_h(l=(.62,-1.15,-2.20),pitch=.05)],whisper=[_h(r=(-.60,-1.20,-2.20),roll=.03,px=.04),_h(pitch=.05,yaw=.06)],phone=[_h(l=(.98,-1.20,-1.95),px=-.20,roll=.04),_h(l=(.40,-1.18,-2.40),px=.02,pitch=.03,yaw=.05)],
  text=[_h(px=.16,roll=.07),_h(px=.03,roll=-.06,pitch=-.04)],listen=[_h(pitch=.07,px=.02),_h(r=(-.45,-1.18,-2.20),roll=.04)],shrug=[_h(r=(-1.10,-1.15,-2.10),l=(1.10,-1.15,-2.10),roll=-.30,px=-.10),_h(yaw=.16)],
  suspect=[_h(r=(-.30,-1.45,-1.70),yaw=.34,roll=.20,px=-.22,twist=-.20),_h(pitch=.05,hz=-.04)],glare=[_h(pitch=.05,roll=-.10,px=-.14),_h(roll=.04,yaw=-.08)],sulk=[_h(yaw=-.18,pitch=.10),_h(roll=.08,px=-.12)],
  nervous=[_h(r=(-.42,-1.38,-1.90),l=(.10,-1.30,-2.15),yaw=-.10,px=.10),_h(yaw=.12,px=-.10)],hello=[_h(l=(.70,-1.15,-2.20),roll=-.18,px=-.18),_h(pitch=.10)],think=[_h(roll=-.26,yaw=-.30,px=-.18,pitch=.06),_h(roll=.03)],
@@ -119,6 +119,7 @@ def live(n,f,T,D):
     l1,l2=p['lag'];Y=lambda d:w@np.array([(lambda a:a-p['ant']*(at(T-d-(j+.5)*H_+h)-a)*(1-raw))(at(T-d-(j+.5)*H_)) for j in range(N_)])
     vh=Y(l1);va=Y(l2) if l2!=l1 else vh;now=at(T);v[5:10]=vh[5:10];v[10:22]=va[10:22]
     if raw: v[:10]+=(now[:10]-v[:10])*raw;v[10:22]+=(now[10:22]-v[10:22])*raw*(1. if mv else .5)
+    if n in PROP: v[10:22]=now[10:22]                       # 물건 쥔 손은 쥠(gk)과 같은 때에 움직여야 한다
     if bird and not mv:                                    # 까치: 머리는 멈췄다 톡, 멈췄다 톡
         s=p['snap'];k=math.floor(T/s);j=.10*((k*.618)%1);u=e(k*s+j,k*s+j+.085,T);a,b=at(k*s-.02),at((k+1)*s-.02);v[5:8]=v[5:8]*.35+.65*(a+(b-a)*u)[5:8]
     for i in (12,15):                                      # 준비로 손이 처져 허리가 굽지 않게
@@ -155,6 +156,9 @@ def live(n,f,T,D):
         q['leg']=tuple(L);q['stand']=dict(x=0.,feet=tuple(ft),tw=d['twist'])
         d['x']+=px
     q.update({k:float(x) for k,x in d.items()});q['hands']=(tuple(hr),tuple(hl))
+    if not mv:                                             # 무릎을 굽혀도 늘어뜨린 손이 바닥에 끌리지 않게
+        g_=1.1 if WHO=='turtle' else .45;lo=-2.62 if WHO=='turtle' else -9
+        q['hands']=tuple((h[0],h[1],max(lo,h[2]+g_*kn*e(-1.9,-2.4,h[2]) if h[2]<-1.9 else h[2])) for h in q['hands'])
     if mv: q['hands']=(tuple(v[10:13]),tuple(v[13:16]))
     q['hrot']=(tuple(v[16:19]),tuple(v[19:22]))
     if bird and not mv: q['x']+=5.2*S(q['lean'])*.9;q['leg']=tuple((x,max(0,z-kn)) for x,z in q['leg'])
