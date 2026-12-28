@@ -6,8 +6,12 @@ from zoo import *
 import act,nature,props3d,sets,eyekit
 _fu=Fur.update;Fur.update=lambda s,*a,**k:None if s.o.hide_render else _fu(s,*a,**k)      # 안 그리는 털은 계산도 안 한다
 SC=4.225;FPS=15;W,H=1080,1920;LOOP=('walk','run','sneak','idle','dance','doze')
+SM=[sets]                                                  # 무대 파일: sets + (있으면) sets_in 실내 추가분 · sets_out 바깥
+for _n in ('sets_in','sets_out'):
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),_n+'.py')): SM.append(__import__(_n))
+def smod(n): return next(m for m in SM if hasattr(m,n))
 def build_set(n):
-    getattr(sets,n)();E=empty('set',(0,0,-5.2));E.scale=(SC,)*3;ob=[]
+    getattr(smod(n),n)();E=empty('set',(0,0,-5.2));E.scale=(SC,)*3;ob=[]
     for o in list(bpy.data.objects):
         if o is E or o.parent: 
             if o is not E: ob.append(o)
@@ -22,6 +26,7 @@ LOOK=dict(
  hall=dict(set=(1.5,1.4,.8,.7,.4),emit=1.3,L=[('c',(1.3,-1.5,1.9),.9,15.5,.8,CW,'C'),('c',(.5,-1.8,.55),.35,3,.9,CW,'C'),('c',(-1.3,-1.5,1.9),.9,9,.8,(1,.74,.48),'C'),('c',(0,-.75,.04),.8,1.6,1.,OR,'C'),('s',(-.95,1.05,.95),.8,55,.5,OR,'C'),('s',(1.2,1.2,2.),1.,48,.6,BL,'C'),('s',(-.62,1.45,.8),.3,12,.35,OR,'A'),('c',(-.15,-.25,2.5),0,8,.7,CW,'A')]),
  room=dict(set=(1.3,1.2,.50,.78,.30),emit=1.25,L=[('c',(1.3,-1.5,1.9),.9,22.5,.8,(1,.77,.54),'C'),('c',(.5,-1.8,.55),.35,6,.9,(1,.80,.60),'C'),('c',(-1.3,-1.5,1.9),.9,4,.8,BL,'C'),('c',(0,-.75,.04),.8,2.4,1.,(1,.70,.42),'C'),('s',(-.05,1.2,1.25),1.,30,.45,(1,.62,.32),'C'),('s',(-1.45,1.0,2.),1.,32,.6,BL,'C'),('c',(-.15,-.25,2.5),0,15,.7,WW,'A'),('c',(-.6,-1.3,2.5),.4,7,.55,WW,'A')]),
  living=dict(set=(1.4,.6,.5,1),emit=1.15,L=[('c',(-1.3,-1.5,1.9),.9,22.5,.8,CW,'C'),('c',(-.5,-1.8,.55),.35,5,.9,WW,'C'),('c',(1.3,-1.5,1.9),.9,4,.8,WW,'C'),('c',(0,-.75,.04),.8,2.4,1.,WW,'C'),('s',(-1.5,1.1,1.8),1.,35,.9,CW,'C'),('s',(1.4,1.1,2.),1.,23,.6,WW,'C'),('s',(-1.7,-.2,2.2),.2,24,.35,(1,.88,.70),'A'),('c',(-.15,-.25,2.5),0,13,.7,WW,'A')]))
+for _m in SM[1:]: LOOK.update(getattr(_m,'LOOK',{}))      # 추가 무대의 조명은 그 무대 파일 안 LOOK 에 있다
 # 감정별: 배율(set, 앞빛 key, 뒤빛 rim, 방 전체 pool) 과 앞빛 색 곱
 MOOD=dict(tense=(.72,.75,1.35,.8,(.86,.95,1.12)),warm=(1.05,1.05,1.,1.15,(1.06,1.,.88)))
 def char_lights(n,cs,cam,mood=None):
@@ -73,7 +78,7 @@ def main():
         hv=getattr(g.g,'hvc',g.g.hv);M=np.array((g.hd if c['c']!='magpie' else g.root).matrix_world);z=(np.c_[hv,np.ones(len(hv))]@M.T)[:,2].max();g.top=(z+5.2)/SC;cs.append(g)
     c=sc.cycles;c.device='CPU';c.use_adaptive_sampling=True;c.adaptive_threshold=.035;c.adaptive_min_samples=16;c.caustics_reflective=False;c.caustics_refractive=False;c.use_denoising=True;c.max_bounces=5;c.diffuse_bounces=2;c.glossy_bounces=3;c.transmission_bounces=4;c.transparent_max_bounces=8;c.sample_clamp_indirect=3;c.seed=0;c.use_animated_seed=False;sc.cycles_curves.shape='RIBBONS';sc.cycles_curves.subdivisions=2
     sc.render.use_persistent_data=True;sc.render.image_settings.file_format='PNG';sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';wd=bpy.data.worlds.new('w');sc.world=wd;wd.use_nodes=True;wd.node_tree.nodes['Background'].inputs[1].default_value=0.
-    d=camera(sh,cs);sets.front(sh['set'],sc.camera,SC,bpy.data.objects['set'],sh.get('frame','full'));char_lights(sh['set'],cs,None,sh.get('mood'));N=round(sh['dur']*FPS)+1;st=lambda v:[setattr(o,'hide_render',v or getattr(o,'hr0',False)) for o in []]
+    d=camera(sh,cs);getattr(smod(sh['set']),'front',sets.front)(sh['set'],sc.camera,SC,bpy.data.objects['set'],sh.get('frame','full'));char_lights(sh['set'],cs,None,sh.get('mood'));N=round(sh['dur']*FPS)+1;st=lambda v:[setattr(o,'hide_render',v or getattr(o,'hr0',False)) for o in []]
     act_ob=[(o,o.hide_render) for g in cs for o in bpy.data.objects if (lambda r:r==g.sz)(top_(o)) and o.type in('MESH','CURVES')]
     print('준비',round(time.time()-t0,1),'초 거리',round(d,2),'키',[round(g.top,2) for g in cs],flush=True)
     def go(i):
