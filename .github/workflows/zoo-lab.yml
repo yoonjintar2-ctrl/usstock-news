@@ -1,5 +1,5 @@
 name: zoo-lab
-# 3D 점검용 그림판. 가지(ref)마다 자기 코드로 그린다. jobs: 빈칸으로 나눈 lab.py 일감. 결과는 릴리스 zoo-lab 의 TAG__일감.jpg
+# 3D 점검용 그림판. 가지(ref)마다 자기 코드로 그린다. jobs: 빈칸으로 나눈 lab.py 일감. 결과는 이미 있는 릴리스 zoo-film 에 lab-TAG__일감.jpg 로 올린다
 run-name: "zoo-lab ${{ inputs.tag }}"
 on:
   workflow_dispatch:
@@ -28,6 +28,6 @@ jobs:
       - run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null
           pip install -q bpy==5.2.3 numpy scipy scikit-image opencv-python-headless OpenEXR pillow
-          N=$(printf %s "$J" | tr -c 'A-Za-z0-9_\n-' '_' | cut -c1-90); cd kit/zoo; python3 lab.py /tmp/${TAG}__$N.jpg "$J" > /tmp/log 2>&1 || true; grep -vE "CUEW|Saved" /tmp/log | tail -25
-          [ -f /tmp/${TAG}__$N.jpg ] || exit 1
-          for i in 1 2 3 4; do gh release upload zoo-lab /tmp/${TAG}__$N.jpg --clobber && break; sleep $((RANDOM%9+4)); done
+          N=$(printf %s "$J" | tr -c 'A-Za-z0-9_\n-' '_' | cut -c1-90); cd kit/zoo; python3 lab.py /tmp/lab-${TAG}__$N.jpg "$J" > /tmp/log 2>&1 || true; grep -vE "CUEW|Saved" /tmp/log | tail -25
+          [ -f /tmp/lab-${TAG}__$N.jpg ] || exit 1
+          for i in 1 2 3 4; do gh release upload zoo-film /tmp/lab-${TAG}__$N.jpg --clobber && break; sleep $((RANDOM%9+4)); done
