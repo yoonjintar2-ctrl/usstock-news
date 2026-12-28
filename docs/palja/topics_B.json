@@ -1,0 +1,480 @@
+{
+ "만든날": "2026-12-29",
+ "분야": "건강·돈·생활·병원(B)",
+ "편수": 0,
+ "주제": [],
+ "남은출처": [
+  {
+   "기관": "질병관리청 국가건강정보포털 일과성 허혈 발작",
+   "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=2607"
+  },
+  {
+   "기관": "서울아산병원 일과성 뇌허혈증",
+   "url": "https://www.amc.seoul.kr/asan/healthinfo/disease/diseaseDetail.do?contentId=31995"
+  },
+  {
+   "기관": "서울대병원 방광암",
+   "url": "https://www.snuh.org/health/nMedInfo/nView.do?category=DIS&medid=AA000061"
+  },
+  {
+   "기관": "MSD 매뉴얼 방광암",
+   "url": "https://www.msdmanuals.com/ko/home/암/신장과-비뇨생식관의-암/방광암"
+  },
+  {
+   "기관": "질병관리청 혈변 및 흑변",
+   "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5434"
+  },
+  {
+   "기관": "서울아산병원 위장관 출혈",
+   "url": "https://www.amc.seoul.kr/asan/mobile/healthinfo/disease/diseaseDetail.do?contentId=32061"
+  },
+  {
+   "기관": "MSD 매뉴얼 돌발성 청력 상실",
+   "url": "https://www.msdmanuals.com/ko/home/이비인후과-장애/청력-상실-및-난청/돌발성-청력-상실"
+  },
+  {
+   "기관": "국민건강보험공단 웹진 돌발성 난청",
+   "url": "https://www.nhis.or.kr/static/alim/paper/oldpaper/202408/sub/section2_2.html"
+  },
+  {
+   "기관": "질병관리청 망막박리",
+   "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6883"
+  },
+  {
+   "기관": "MSD 매뉴얼 망막 박리",
+   "url": "https://www.msdmanuals.com/ko/home/눈-장애/망막-장애/망막-박리"
+  },
+  {
+   "기관": "MSD 매뉴얼 대상포진",
+   "url": "https://www.msdmanuals.com/ko/home/감염/포진-바이러스-감염/대상포진"
+  },
+  {
+   "기관": "서울아산병원 대상포진",
+   "url": "https://www.amc.seoul.kr/asan/depts/fm/K/bbsDetail.do?menuId=378&contentId=215970"
+  },
+  {
+   "기관": "질병관리청 심부정맥 혈전증",
+   "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5854"
+  },
+  {
+   "기관": "서울아산병원 정맥혈전증",
+   "url": "https://news.amc.seoul.kr/news/con/detail.do?cntId=11392"
+  },
+  {
+   "기관": "질병관리청 대동맥 박리",
+   "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5856"
+  },
+  {
+   "기관": "서울아산병원 대동맥 박리",
+   "url": "https://news.amc.seoul.kr/news/con/detail.do?cntId=4622"
+  },
+  {
+   "기관": "서울대병원 만성 경막하 출혈",
+   "url": "https://www.snuh.org/health/nMedInfo/nView.do?category=DIS&medid=AA000145"
+  },
+  {
+   "기관": "MSD 매뉴얼 두개내 혈종",
+   "url": "https://www.msdmanuals.com/ko/home/부상-및-중독/두부-손상/두개내-혈종"
+  },
+  {
+   "기관": "질병관리청 어지럼",
+   "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6550"
+  },
+  {
+   "기관": "서울아산병원 이석증",
+   "url": "https://cancer.amc.seoul.kr/asan/mobile/healthinfo/disease/diseaseDetail.do?contentId=32429"
+  },
+  {
+   "기관": "서울아산병원 당뇨병센터 저혈당 관리",
+   "url": "https://dm.amc.seoul.kr/asan/depts/dm/K/content.do?menuId=5103"
+  },
+  {
+   "기관": "서울아산병원 저혈당증",
+   "url": "https://www.amc.seoul.kr/asan/mobile/healthinfo/disease/diseaseDetail.do?contentId=31602"
+  },
+  {
+   "기관": "질병관리청 체중 감소",
+   "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6546"
+  },
+  {
+   "기관": "MSD 매뉴얼 비자발적 체중감소",
+   "url": "https://msdmanuals.com/ko/홈/특별-주제/비특이적-증상들/비자발적-체중감소"
+  },
+  {
+   "기관": "MSD 매뉴얼 골다공증",
+   "url": "https://www.msdmanuals.com/ko/home/뼈-관절-근육-장애/골다공증/골다공증"
+  },
+  {
+   "기관": "서울아산병원 골다공증",
+   "url": "https://news.amc.seoul.kr/news/con/detail.do?cntId=11262"
+  },
+  {
+   "기관": "서울아산병원 렘수면 행동장애",
+   "url": "https://www.amc.seoul.kr/asan/depts/psy/K/bbsDetail.do?menuId=862&contentId=247736"
+  },
+  {
+   "기관": "MSD 매뉴얼 사건수면",
+   "url": "https://msdmanuals.com/ko/%ED%99%88/%EB%87%8C,-%EC%B2%99%EC%88%98,-%EC%8B%A0%EA%B2%BD-%EC%9E%A5%EC%95%A0/%EC%88%98%EB%A9%B4-%EC%9E%A5%EC%95%A0/%EC%82%AC%EA%B1%B4%EC%88%98%EB%A9%B4"
+  },
+  {
+   "기관": "서울아산병원 연하장애",
+   "url": "https://news.amc.seoul.kr/news/con/detail.do?cntId=10348"
+  },
+  {
+   "기관": "국민건강보험공단 웹진 흡인성 폐렴",
+   "url": "https://www.nhis.or.kr/magazin/141/html/c08.html"
+  },
+  {
+   "기관": "MSD 매뉴얼 정상 뇌압 수두증",
+   "url": "https://www.msdmanuals.com/ko/home/뇌-척수-신경-장애/섬망-및-치매/정상-뇌압-수두증"
+  },
+  {
+   "기관": "서울아산병원 정상압수두증",
+   "url": "https://www.amc.seoul.kr/asan/healthinfo/easymediterm/easyMediTermDetail.do?dictId=3579"
+  },
+  {
+   "기관": "서울아산병원 건강TV 기억력 장애와 치매",
+   "url": "https://www.amc.seoul.kr/asan/healthtv/video/videoDetail.do?videoId=3602"
+  },
+  {
+   "기관": "MSD 매뉴얼 기억 상실",
+   "url": "https://www.msdmanuals.com/ko/home/뇌-척수-신경-장애/뇌-척수-및-신경-장애-증상/기억-상실"
+  },
+  {
+   "기관": "MSD 매뉴얼 섬망",
+   "url": "https://www.msdmanuals.com/ko/home/뇌-척수-신경-장애/섬망-및-치매/섬망"
+  },
+  {
+   "기관": "서울아산병원 섬망",
+   "url": "https://www.amc.seoul.kr/asan/mobile/healthinfo/disease/diseaseDetail.do?contentId=31576"
+  },
+  {
+   "기관": "질병관리청 전립선비대증",
+   "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6889"
+  },
+  {
+   "기관": "MSD 매뉴얼 양성 전립선 비대증",
+   "url": "https://www.msdmanuals.com/ko/home/남성-건강-문제/양성-전립선-질환/양성-전립선-비대증"
+  },
+  {
+   "기관": "약학정보원 졸피뎀 이상반응",
+   "url": "https://common.health.kr/shared/healthkr/pharmreview/88_졸피뎀_기억상실_몽유병_상당히확실함.pdf"
+  },
+  {
+   "기관": "약학정보원 졸피뎀 제품정보",
+   "url": "https://www.health.kr/drug/A11APPPPP0857"
+  },
+  {
+   "기관": "MSD 매뉴얼 아세트아미노펜 중독",
+   "url": "https://www.msdmanuals.com/ko/home/부상-및-중독/중독/아세트아미노펜-중독"
+  },
+  {
+   "기관": "식약처(정책브리핑 2010)",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148696210"
+  },
+  {
+   "기관": "서울아산병원 식사요법",
+   "url": "https://www.amc.seoul.kr/asan/mobile/healthinfo/mealtherapy/mealTherapyDetail.do?mtId=95"
+  },
+  {
+   "기관": "코메디닷컴(WHO 2025 지침 인용)",
+   "url": "https://kormedi.com/2899172/"
+  },
+  {
+   "기관": "식약처(정책브리핑)",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148934964"
+  },
+  {
+   "기관": "SBS Biz(식약처 인용)",
+   "url": "https://biz.sbs.co.kr/amp/article/20000109427"
+  },
+  {
+   "기관": "서울시(한국소비자원 자료)",
+   "url": "https://mediahub.seoul.go.kr/archives/1161037"
+  },
+  {
+   "기관": "데일리팜(한국소비자원 2018~2020)",
+   "url": "https://dailypharm.com/user/news/48323"
+  },
+  {
+   "기관": "식약처(정책브리핑) 의치 사용법",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148892717"
+  },
+  {
+   "기관": "코메디닷컴(대한치과보철학회 인용)",
+   "url": "https://kormedi.com/1296206/"
+  },
+  {
+   "기관": "소방청(정책브리핑 2026)",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148959253"
+  },
+  {
+   "기관": "레이디경향 2026-12-14(통계 인용)",
+   "url": "https://lady.khan.co.kr/health/article/202612141655001"
+  },
+  {
+   "기관": "질병관리청 실신",
+   "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5853"
+  },
+  {
+   "기관": "MSD 매뉴얼 기립시 어지러움",
+   "url": "https://www.msdmanuals.com/ko/home/심장-및-혈관-장애/심장-및-혈관-장애의-증상/기립시의-어지러움-또는-현기증"
+  },
+  {
+   "기관": "소방청(정책브리핑 2021)",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148896730"
+  },
+  {
+   "기관": "정책브리핑 저온화상",
+   "url": "https://www.korea.kr/news/healthView.do?newsId=148881289"
+  },
+  {
+   "기관": "국가암정보센터 자궁내막암",
+   "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4901&menu_seq=4912"
+  },
+  {
+   "기관": "MSD 매뉴얼 질 출혈",
+   "url": "https://www.msdmanuals.com/ko/home/여성-건강-문제/부인과-질환의-증상들/질-출혈"
+  },
+  {
+   "기관": "MSD 매뉴얼 골반 기관 탈출",
+   "url": "https://www.msdmanuals.com/ko/home/여성-건강-문제/골반-기관-탈출-pop/골반-기관-탈출-pop"
+  },
+  {
+   "기관": "서울아산병원 자궁 탈출증",
+   "url": "https://www.amc.seoul.kr/asan/healthinfo/disease/diseaseDetail.do?contentId=31830"
+  },
+  {
+   "기관": "질병관리청 요실금",
+   "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5822"
+  },
+  {
+   "기관": "서울아산병원 요실금",
+   "url": "https://news.amc.seoul.kr/news/con/detail.do?cntId=6441"
+  },
+  {
+   "기관": "국가암정보센터 직장암",
+   "url": "https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4997&menu_seq=5008"
+  },
+  {
+   "기관": "서울아산병원 직장암",
+   "url": "https://www.amc.seoul.kr/asan/healthinfo/disease/diseaseDetail.do?contentId=30466"
+  },
+  {
+   "기관": "질병관리청 발기부전",
+   "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5824"
+  },
+  {
+   "기관": "서울대병원 발기부전",
+   "url": "https://www.snuh.org/health/nMedInfo/nView.do?category=DIS&medid=AA000060"
+  },
+  {
+   "기관": "MSD 매뉴얼 폐경",
+   "url": "https://www.msdmanuals.com/ko/home/여성-건강-문제/폐경/폐경"
+  },
+  {
+   "기관": "서울아산병원 폐경",
+   "url": "https://www.amc.seoul.kr/asan/healthinfo/disease/diseaseDetail.do?contentId=31316"
+  },
+  {
+   "기관": "금융위원회 2026-09-07",
+   "url": "https://www.fsc.go.kr/no010101/87657"
+  },
+  {
+   "기관": "국세청 안심상속 원스톱",
+   "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7725"
+  },
+  {
+   "기관": "찾기쉬운 생활법령 상속 승인·포기",
+   "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/255/4-4-1-3/parsed/content.view.html"
+  },
+  {
+   "기관": "찾기쉬운 생활법령 상속 기한",
+   "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/255/4-4-1-1/parsed/content.view.html"
+  },
+  {
+   "기관": "국가법령정보센터 헌재 2007헌바135",
+   "url": "https://www.law.go.kr/LSW/detcInfoP.do?mode=1&detcSeq=139524"
+  },
+  {
+   "기관": "법률신문 효도각서 대법원 판결 해설",
+   "url": "http://www.lawtimes.co.kr/news/articleView.html?idxno=98182"
+  },
+  {
+   "기관": "법무부(정책브리핑) 2026-01-01 시행",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148959480"
+  },
+  {
+   "기관": "정책브리핑 상속권 상실 절차",
+   "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148933208"
+  },
+  {
+   "기관": "찾기쉬운 생활법령 자필증서유언",
+   "url": "https://www.easylaw.go.kr/CSP/CnpClsMainBtr.laf?popMenu=ov&csmSeq=234&ccfNo=2&cciNo=1&cnpClsNo=1"
+  },
+  {
+   "기관": "대법원 유언장 주소 판결",
+   "url": "https://www.scourt.go.kr/portal/gongbo/PeoplePopupView.work?gubun=23&seqNum=2083"
+  },
+  {
+   "기관": "국민연금공단 분할연금",
+   "url": "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0061M0.do"
+  },
+  {
+   "기관": "국민연금공단 이혼 신청자 안내문",
+   "url": "https://www.nps.or.kr/fileDown.do?atchFileId=ET22026938&atchFileSn=136052"
+  },
+  {
+   "기관": "국민연금공단 유족연금",
+   "url": "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0072M0.do"
+  },
+  {
+   "기관": "SBS Biz 2026-08-22 연금 선택",
+   "url": "https://biz.sbs.co.kr/amp/article/20000330161"
+  },
+  {
+   "기관": "보건복지부(정책브리핑 2026-06)",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148966620"
+  },
+  {
+   "기관": "쿠키뉴스 2026-06-16",
+   "url": "https://www.kukinews.com/article/view/kuk202606160068"
+  },
+  {
+   "기관": "국세청 상속·증여 세금상식Ⅱ",
+   "url": "https://files-scs.pstatic.net/2024/06/14/d1MYXUqKXu/국세청 상속·증여 세금상식Ⅱ.pdf"
+  },
+  {
+   "기관": "금융위원회 2026-07-07 숨은보험금",
+   "url": "https://www.fsc.go.kr/po010102/87270"
+  },
+  {
+   "기관": "KDI 경제교육(금융위 자료)",
+   "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=283914"
+  },
+  {
+   "기관": "SBS Biz 2026-11-11 병원비 환급금",
+   "url": "https://biz.sbs.co.kr/amp/article/20000345722"
+  },
+  {
+   "기관": "브라보마이라이프(건보공단 안내)",
+   "url": "https://bravo.etoday.co.kr/view/atc_view/17730"
+  },
+  {
+   "기관": "보건복지부 치매안심재산관리",
+   "url": "https://mohw.go.kr/menu.es?mid=a10712010600"
+  },
+  {
+   "기관": "SBS Biz 2026 치매 재산관리 신청",
+   "url": "https://biz.sbs.co.kr/amp/article/20000333296"
+  },
+  {
+   "기관": "금융감독원 2026-01-30(KDI 게시)",
+   "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=276505&topic=C"
+  },
+  {
+   "기관": "금융위원회 2026-02-10",
+   "url": "https://www.fsc.go.kr/no010101/86250"
+  },
+  {
+   "기관": "세계일보 2026-05 호텔 감금 사건",
+   "url": "https://segye.com/newsView/20260520516734"
+  },
+  {
+   "기관": "경찰청(정책브리핑) 60대 여성 피해",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148935404"
+  },
+  {
+   "기관": "금융감독원(정책브리핑) 메신저피싱",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148901587"
+  },
+  {
+   "기관": "정책브리핑 집배원·택배 사칭",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148931740"
+  },
+  {
+   "기관": "정책브리핑 정책기자 로맨스스캠",
+   "url": "https://www.korea.kr/news/reporterView.do?newsId=148856777"
+  },
+  {
+   "기관": "뉴시스 2026-05(식약처 떴다방)",
+   "url": "https://www.newsis.com/view/NISX20260521_0003639467"
+  },
+  {
+   "기관": "찾기쉬운 생활법령 방문판매 철회",
+   "url": "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=1006&ccfNo=4&cciNo=2&cnpClsNo=2"
+  },
+  {
+   "기관": "행정안전부(정책브리핑 2026-11-18)",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148975999"
+  },
+  {
+   "기관": "세계일보(한국소비자원 자료)",
+   "url": "https://www.segye.com/newsView/20251127518563"
+  },
+  {
+   "기관": "국가기술표준원·소비자원 2023-02",
+   "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/166842/view"
+  },
+  {
+   "기관": "한국경제 2025-01",
+   "url": "https://www.hankyung.com/article/202501237161i"
+  },
+  {
+   "기관": "MSD 매뉴얼 일산화탄소 중독",
+   "url": "https://www.msdmanuals.com/ko/home/부상-및-중독/중독/일산화탄소-중독"
+  },
+  {
+   "기관": "정책브리핑 보일러 사고",
+   "url": "https://www.korea.kr/news/healthView.do?newsId=148907367"
+  },
+  {
+   "기관": "질병관리청 치아 외상",
+   "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6704"
+  },
+  {
+   "기관": "MSD 매뉴얼 치아 외상",
+   "url": "https://www.msdmanuals.com/ko/home/구강-및-치아-장애/응급-치과질환/골절-흔들림-치아-외상"
+  },
+  {
+   "기관": "MSD 매뉴얼 심장 정지",
+   "url": "https://www.msdmanuals.com/ko/home/심장-및-혈관-장애/심장-정지-및-심폐-소생술-cpr/심장-정지-및-심폐-소생술-cpr"
+  },
+  {
+   "기관": "국민건강보험공단 웹진 심폐소생술",
+   "url": "https://www.nhis.or.kr/magazin/mobile/201606/c06.html"
+  },
+  {
+   "기관": "식약처 웹진 수면마취",
+   "url": "https://mfds.go.kr/webzine/202408/sub01.html"
+  },
+  {
+   "기관": "SBS Biz(식약처·학회 권고)",
+   "url": "https://biz.sbs.co.kr/amp/article/20000184937"
+  },
+  {
+   "기관": "보건복지부(정책브리핑) 응급실 5단계",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148933597"
+  },
+  {
+   "기관": "정책브리핑 경증 환자 이송",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148932950"
+  },
+  {
+   "기관": "보건복지부 연명의료결정",
+   "url": "https://mohw.go.kr/menu.es?mid=a10703040200"
+  },
+  {
+   "기관": "찾기쉬운 생활법령 사전연명의료의향서",
+   "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1663/2-1-1-6/parsed/content.view.html"
+  },
+  {
+   "기관": "찾기쉬운 생활법령 치매 실종 예방",
+   "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/854/3-1-1-22/parsed/content.view.html"
+  },
+  {
+   "기관": "국민건강보험공단 배회감지기",
+   "url": "https://www.nhis.or.kr/static/alim/paper/oldpaper/202201/sub/15.html"
+  }
+ ]
+}
