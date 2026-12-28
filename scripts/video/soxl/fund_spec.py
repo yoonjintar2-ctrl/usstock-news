@@ -1,7 +1,7 @@
 """하루치 영상 대본 뼈대: 장부(ledger.json)의 숫자로 화면·내레이션·제목 숫자를 채운다. 결과가 나온 뒤에만 만든다(settle 다음).
 python3 fund_spec.py D  → video/soxl/D-a.json   (D = 한국 공개일)
-흐름: 얼마가 됐나(수익 인증) → 지금 보유 → 간밤에 바꾼 것과 이유(이미 체결된 것만) → 가만히와 비교 → 오늘 밤 바꿀 것은 말하지 않고 내일 공개
-say/D.json: {hook(선택), why, why_key, why_big, why_cards[[제목,내용]…3], why_result(선택), why_result_key, why_result_cards, outro(선택), outro_big(선택: 다음 장이 며칠 뒤일 때), title_q(제목 뒤 궁금증 한 구절), thumb_small, sources[]}
+흐름: 얼마가 됐나(수익 인증) → 지금 보유 → 간밤에 바꾼 것과 이유(이미 체결된 것만) → 가만히의 승부 한마디에서 뚝 끊기(인사·'내일 공개' 없음)
+say/D.json: {hook(선택), why, why_key, why_big, why_cards[[제목,내용]…3], why_result(선택), why_result_key, why_result_cards, last(마지막 한마디, 날마다 새로), last_key, last_big, last_act·first_act(pigact 동작 이름, 선택), title_q(제목 뒤 궁금증 한 구절), thumb_small, sources[]}
 **say 에 오늘 밤 바꿀 종목을 쓰지 않는다.**"""
 import json, sys, os, re
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '..')]
@@ -21,7 +21,7 @@ old = {t: h['weight'] for t, h in (P['hold'] if P else {}).items()}; new = {t: r
 day = f'{n}일차'; diff = val - F.START; dw = ('+' if diff > 0 else '-' if diff < 0 else '') + won(abs(diff)); sc = []
 eul = lambda w: '을' if (ord(w[-1]) - 0xAC00) % 28 else '를'
 head = dict(value=val, **{'from': F.START}, label=f'{day} 수익 인증 · 가상 계좌', retText=pct(ret), up=ret >= 0)
-sc.append(dict(type='stage', big='100만 원, 지금 얼마?', small='꿀꿀개미가 100만 원을 굴렸더니', score=head, gest=['cheer' if ret > 0 else 'wave' if ret == 0 else 'sad'],
+sc.append(dict(type='stage', big='100만 원, 지금 얼마?', small='꿀꿀개미가 100만 원을 굴렸더니', score=head, gest=[say.get('first_act') or (['cheer', 'coinrain', 'jump', 'moneyfan', 'pump', 'party', 'spinjump'] if dret > 0 else ['sad', 'sweat', 'phoneshock', 'rain', 'panic', 'deflate', 'empty'])[n * 3 % 7]],
     lines=[[f'100만 원 {day}\n{{지금 {won(val)}}}', say.get('hook') or f'꿀꿀개미가 백만 원을 굴리면 얼마가 될까요? {K.sino(n)}일차, 지금 {swon(val)}. {spct(ret)}예요.']]))
 rows = [[h['name'], f"{h['weight']:.0f}%", f"{won(h['krw'])} · 간밤 {pct(h['day'])}"] for t, h in sorted(L['hold'].items(), key=lambda x: -x[1]['krw'])] + ([['현금', f"{L['cash'] / val * 100:.0f}%", won(L['cash']), 'cash']] if L['cash'] > val * .005 else [])
 H = sorted(L['hold'].values(), key=lambda h: -h['day']); g = lambda w: '이' if (ord(w[-1]) - 0xAC00) % 28 else '가'
@@ -41,11 +41,15 @@ if c:
         ORD = sorted(say_mv[:3], key=lambda m: m[4] != '전부 매도'); txt = ', '.join(do(m) for m in ORD); txt = re.sub('팔고$', '팔았어요', re.sub('사고$', '샀어요', re.sub('줄이고$', '줄였어요', re.sub('늘리고$', '늘렸어요', txt))))
         sc.append(dict(type='react', mode='move', small='간밤 미국장 시작 때', big='꿀꿀개미가 바꾼 것', cards=mv[:4], lines=[[say.get('move_key', '간밤에\n{이렇게 바꿨다}'), say.get('move') or f'간밤에 꿀꿀개미는 {txt}.']]))
 sc.append(dict(type='react', small='꿀꿀개미의 생각', big=say.get('why_big', '왜 이렇게 골랐나'), cards=say['why_cards'][:3], lines=[[say.get('why_key', '{이유}'), say['why']]]))
-if n >= 2 and n % 2 == 0: sc.append(dict(type='compare', stack=[6, 5] if b > ret else [5, 6], small='가만히 있었다면?', big='꿀꿀개미 vs 가만히', a=['S&P500에 가만히', pct(b)], b=['꿀꿀개미가 매일 매매', pct(ret)], lines=[[f'가만히 {pct(b)}\n꿀꿀개미 {{{pct(ret)}}}', f'에스앤피 오백에 넣고 가만히 뒀다면 {spct(b)}, 꿀꿀개미는 {spct(ret)}예요.']]))
-sc.append(dict(type='stage', big=say.get('outro_big', '내일은 얼마일까?'), small=say.get('outro_small', '오늘 밤 꿀꿀개미는 또 바꾼다'), gest=['ask'], note='AI가 굴리는 가상 계좌 · 투자 권유 아님', lines=[[say.get('outro_key', '뭘로 바꿨는지\n{내일 공개}'), say.get('outro') or '오늘 밤 또 바꿔요. 뭘 골랐고 얼마가 됐는지는, 내일 이 시간에 공개할게요.']]))
+# 끝: 인사·예고 없이 제일 센 한마디에서 뚝 끊는다(12/26 편에서 '내일 공개' 말이 나오자 남은 사람이 55%→29%로 빠졌다). 기본은 가만히 둔 100만 원과의 승부, say.last 로 날마다 새로 쓴다
+gap = val - L['bench']; win = gap > 0; sg = re.sub('^일만', '만', swon(abs(gap))); near = abs(gap) < 1000
+pick = lambda pool, k=0: pool[(n * 3 + k) % len(pool)]                       # 날마다 다른 동작(3칸씩 건너뛰어 전날과 겹치지 않게)
+G_WIN, G_LOSE = ['proud', 'pump2', 'flex', 'wink', 'trophy', 'dance3', 'laugh'], ['facepalm', 'headbang', 'sulk', 'shrug', 'empty', 'kneel', 'sweat']
+sc.append(dict(type='stage', big=say.get('last_big', '비겼다' if near else '꿀꿀개미 승' if win else '가만히가 이겼다'), small=say.get('last_small', f"가만히 둔 100만 원 {won(L['bench'])}"), gest=[say.get('last_act') or pick(G_WIN if win else G_LOSE)], note='AI가 굴리는 가상 계좌 · 투자 권유 아님',
+    lines=[[say.get('last_key', '가만히 둔 것과\n{거의 똑같다}' if near else f"가만히 둔 것보다\n{{{won(abs(gap))} {'더 벌었다' if win else '적다'}}}"), say.get('last') or ('에스앤피 오백에 넣고 가만히 둔 것과, 거의 똑같아요.' if near else f"에스앤피 오백에 넣고 가만히 뒀다면, {sg} {'덜 벌었어요' if win else '더 많았어요'}.")]]))
 HIDE = n % 2 == 1                                                          # 홀수 날은 제목·썸네일에서 금액을 숨기고(지금 얼마?), 짝수 날은 보여 준다 → 어느 쪽이 잘 되는지 비교
 tn = say.get('title') or (f"꿀꿀개미가 100만 원 굴렸더니 {day}, 지금 얼마? {say['title_q']}" if HIDE else f"꿀꿀개미가 100만 원 굴렸더니 {day} {won(val)}, {say['title_q']}")
-ACT = (['peek', 'ask', 'shh', 'think'] if HIDE else ['cheer', 'coin_in', 'dance', 'jump', 'proud'] if ret > 0 else ['cry', 'panic', 'facepalm', 'coin_out', 'sad'])[n // 2 % (4 if HIDE else 5)]      # 썸네일 동작(actions.py 이름). 손익·날마다 바뀜
+ACT = pick(['peek', 'shh', 'think', 'magnify', 'hide', 'whisper', 'phone', 'doubt', 'calc'] if HIDE else ['cheer', 'coinrain', 'dance', 'moneyfan', 'jump', 'party', 'proud', 'hugcoin'] if ret > 0 else ['cry', 'panic', 'rain', 'facepalm', 'empty', 'phoneshock', 'sulk', 'deflate'], 1)      # 썸네일 동작(pigact.py 이름)
 desc = ['꿀꿀개미가 100만 원을 매일 굴리면 얼마가 되는지 기록합니다. 꿀꿀개미는 AI가 종목을 고르는 캐릭터이고, 가상 계좌라서 실제 돈이나 실제 주문은 없습니다.', '', f'■ {day} 수익 인증(가상 계좌, 미국장 {L["date"]} 마감)', f'· 잔고 {won(val)} ({dw}, {pct(ret, 2)}), 하루 {pct(dret, 2)}',
     f'· 비교: 같은 날 S&P500 ETF(SPY)를 사서 가만히 둔 100만 원 = {won(L["bench"])} ({pct(b, 2)})'] + [f"· 보유 {h['name']}({t}) {h['weight']}% · {won(h['krw'])}" for t, h in L['hold'].items()] + [f'· 현금 {won(L["cash"])}']
 if c: desc += ['', '■ 간밤에 바꾼 것(미국장 시초가 기준)'] + [f'· {nm[t]}({t}) {w}%' for t, w in new.items()] + [f'· 현금 {cn}%', '', '■ 결정할 때 적어 둔 이유'] + ['· ' + x for x in c['reason']]
