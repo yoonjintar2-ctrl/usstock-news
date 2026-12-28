@@ -4,6 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       width: {description: 가로 픽셀, default: '810'}
+      shards: {description: '다시 만들 묶음만(예 [60]), 비우면 전부', default: ''}
+      from_run: {description: 나머지를 가져올 이전 실행 번호, default: ''}
       samples: {description: 샘플 수, default: '18'}
 concurrency: {group: soxl-actions, cancel-in-progress: false}
 env: {MASCOT3D: /tmp/k/m, WALLST_FONT: '${{ github.workspace }}/assets/fonts/Pretendard-ExtraBold.otf'}
@@ -11,8 +13,9 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     outputs: {m: '${{ steps.p.outputs.m }}'}
-    steps: [{id: p, run: 'echo "m=$(python3 -c "import json;print(json.dumps(list(range(1,65))))")" >> $GITHUB_OUTPUT'}]
+    steps: [{id: p, env: {S: '${{ inputs.shards }}'}, run: 'echo "m=${S:-$(seq -s, 1 64 | sed "s/.*/[&]/")}" >> $GITHUB_OUTPUT'}]
   stills:
+    if: inputs.shards == ''
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy: {fail-fast: false, matrix: {n: [0, 1, 2]}}
@@ -33,6 +36,7 @@ jobs:
         with: {name: 'still-${{ matrix.n }}', path: /tmp/out, retention-days: 3, compression-level: 0}
   push-stills:
     needs: stills
+    if: inputs.shards == ''
     runs-on: ubuntu-latest
     permissions: {contents: write}
     steps:
@@ -57,18 +61,26 @@ jobs:
           mkdir -p /tmp/k && tar xzf kit/daily_kit.tgz -C /tmp/k mascot3d && mv /tmp/k/mascot3d /tmp/k/m && mv /tmp/k/m/usb_mascot.py /tmp/k/m/usb_base.py
       - run: |
           python scripts/video/soxl/pigfilm.py shard ${{ matrix.n }}/64 > /tmp/list; cat /tmp/list
-          while read k a b; do python scripts/video/soxl/pigfilm.py render $k /tmp/out/$k ${{ inputs.width }} ${{ inputs.samples }} $a $b 2>&1 | grep -v cycles | grep -E "초|rror|line"; done < /tmp/list
+          while read k a b; do python scripts/video/soxl/pigfilm.py render $k /tmp/out/$k ${{ inputs.width }} ${{ inputs.samples }} $a $b 2>&1 | grep -v cycles | grep -E "초|rror|line" || true; done < /tmp/list
           test "$(find /tmp/out -name '*.png' | wc -l)" = "$(awk '{s+=$3-$2} END{print s}' /tmp/list)"
       - uses: actions/upload-artifact@v4
         with: {name: 'act-${{ matrix.n }}', path: /tmp/out, retention-days: 3, compression-level: 0}
   pack:
     needs: [render, push-stills]
+    if: ${{ !cancelled() && needs.render.result == 'success' && needs.push-stills.result != 'failure' }}
     runs-on: ubuntu-latest
-    permissions: {contents: write}
+    permissions: {contents: write, actions: read}
     steps:
+      - if: inputs.from_run != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: act-*, path: /tmp/f, merge-multiple: true, run-id: '${{ inputs.from_run }}', github-token: '${{ github.token }}'}
+      - if: inputs.from_run != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: still-*, path: /tmp/lib/stills, merge-multiple: true, run-id: '${{ inputs.from_run }}', github-token: '${{ github.token }}'}
       - uses: actions/download-artifact@v4
         with: {pattern: act-*, path: /tmp/f, merge-multiple: true}
-      - uses: actions/download-artifact@v4
+      - if: inputs.from_run == ''
+        uses: actions/download-artifact@v4
         with: {pattern: still-*, path: /tmp/lib/stills, merge-multiple: true}
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; mkdir -p /tmp/lib/clips

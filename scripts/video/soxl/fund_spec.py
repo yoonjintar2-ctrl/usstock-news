@@ -44,12 +44,12 @@ sc.append(dict(type='react', small='꿀꿀개미의 생각', big=say.get('why_bi
 # 끝: 인사·예고 없이 제일 센 한마디에서 뚝 끊는다(12/26 편에서 '내일 공개' 말이 나오자 남은 사람이 55%→29%로 빠졌다). 기본은 가만히 둔 100만 원과의 승부, say.last 로 날마다 새로 쓴다
 gap = val - L['bench']; win = gap > 0; sg = re.sub('^일만', '만', swon(abs(gap))); near = abs(gap) < 1000
 pick = lambda pool, k=0: pool[(n * 3 + k) % len(pool)]                       # 날마다 다른 동작(3칸씩 건너뛰어 전날과 겹치지 않게)
-G_WIN, G_LOSE = ['proud', 'pump2', 'flex', 'wink', 'trophy', 'dance3', 'laugh'], ['facepalm', 'headbang', 'sulk', 'shrug', 'empty', 'kneel', 'sweat']
+G_WIN, G_LOSE = ['proud', 'pump2', 'flex', 'wink', 'trophy', 'dance3', 'laugh'], ['facepalm', 'headbang', 'wail', 'shrug', 'empty', 'kneel', 'sweat']
 sc.append(dict(type='stage', big=say.get('last_big', '비겼다' if near else '꿀꿀개미 승' if win else '가만히가 이겼다'), small=say.get('last_small', f"가만히 둔 100만 원 {won(L['bench'])}"), gest=[say.get('last_act') or pick(G_WIN if win else G_LOSE)], note='AI가 굴리는 가상 계좌 · 투자 권유 아님',
     lines=[[say.get('last_key', '가만히 둔 것과\n{거의 똑같다}' if near else f"가만히 둔 것보다\n{{{won(abs(gap))} {'더 벌었다' if win else '적다'}}}"), say.get('last') or ('에스앤피 오백에 넣고 가만히 둔 것과, 거의 똑같아요.' if near else f"에스앤피 오백에 넣고 가만히 뒀다면, {sg} {'덜 벌었어요' if win else '더 많았어요'}.")]]))
 HIDE = n % 2 == 1                                                          # 홀수 날은 제목·썸네일에서 금액을 숨기고(지금 얼마?), 짝수 날은 보여 준다 → 어느 쪽이 잘 되는지 비교
 tn = say.get('title') or (f"꿀꿀개미가 100만 원 굴렸더니 {day}, 지금 얼마? {say['title_q']}" if HIDE else f"꿀꿀개미가 100만 원 굴렸더니 {day} {won(val)}, {say['title_q']}")
-ACT = pick(['peek', 'shh', 'think', 'magnify', 'hide', 'whisper', 'phone', 'doubt', 'calc'] if HIDE else ['cheer', 'coinrain', 'dance', 'moneyfan', 'jump', 'party', 'proud', 'hugcoin'] if ret > 0 else ['cry', 'panic', 'rain', 'facepalm', 'empty', 'phoneshock', 'sulk', 'deflate'], 1)      # 썸네일 동작(pigact.py 이름)
+ACT = (lambda q: q[n // 2 * 3 % 8])(['peek', 'shh', 'think', 'hide', 'whisper', 'doubt', 'ask', 'wow'] if HIDE else ['cheer', 'coinrain', 'dance', 'moneyfan', 'jump', 'party', 'proud', 'hugcoin'] if ret > 0 else ['cry', 'panic', 'rain', 'facepalm', 'empty', 'wail', 'sweat', 'deflate'])      # 썸네일 동작(pigact.py 이름)
 desc = ['꿀꿀개미가 100만 원을 매일 굴리면 얼마가 되는지 기록합니다. 꿀꿀개미는 AI가 종목을 고르는 캐릭터이고, 가상 계좌라서 실제 돈이나 실제 주문은 없습니다.', '', f'■ {day} 수익 인증(가상 계좌, 미국장 {L["date"]} 마감)', f'· 잔고 {won(val)} ({dw}, {pct(ret, 2)}), 하루 {pct(dret, 2)}',
     f'· 비교: 같은 날 S&P500 ETF(SPY)를 사서 가만히 둔 100만 원 = {won(L["bench"])} ({pct(b, 2)})'] + [f"· 보유 {h['name']}({t}) {h['weight']}% · {won(h['krw'])}" for t, h in L['hold'].items()] + [f'· 현금 {won(L["cash"])}']
 if c: desc += ['', '■ 간밤에 바꾼 것(미국장 시초가 기준)'] + [f'· {nm[t]}({t}) {w}%' for t, w in new.items()] + [f'· 현금 {cn}%', '', '■ 결정할 때 적어 둔 이유'] + ['· ' + x for x in c['reason']]
