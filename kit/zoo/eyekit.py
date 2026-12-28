@@ -80,7 +80,7 @@ def smileline(g,q,skip=()):
     """새 얼굴(cute)을 안 쓰는 종(호랑이·까치): 감고 웃을 때 굵은 ∩ 선을 얹는다"""
     from zoo import tube,add_mesh,setv,mat,ss
     if not hasattr(g,'smln'):
-        m=mat('웃는선',(.012,.008,.006),.6,spec=.2);g.smln=[]
+        import sys;m=mat('웃는선',getattr(sys.modules.get(type(g).__module__),'SMILE',(.012,.008,.006)),.6,spec=.2);g.smln=[]
         for x in g.eyes: o=add_mesh('smline',*tube(np.stack([np.linspace(-.1,.1,g._l[0]),0*np.linspace(0,1,g._l[0]),0*np.linspace(0,1,g._l[0])],1),np.full(g._l[0],.001),8),m,parent=x[0]);g.smln.append(o)
     nu,nv=g._l
     for i,x in enumerate(g.eyes):
