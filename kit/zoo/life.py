@@ -33,7 +33,7 @@ def spc():
 RH,LH=(-1.22,-.42,-2.42),(1.22,-.42,-2.42);REST=np.array(RH+LH)
 CORE=('x','z','sq','lean','twist');HEAD=('yaw','pitch','roll','hx','hz')
 MOVE=('walk','run','sneak')                                # 발을 스스로 옮기는 동작: 발 붙이기 없음
-RAW=dict(shiver=1.,nervous=.6,laugh=.35,phonelaugh=.75,phone=.4,walk=1.,run=1.,sneak=.8,shock=.3,cheeks=.3,gasp=.3)   # 스프링으로 뭉개지 않고 그대로 두는 비율(떨림·발걸음)
+RAW=dict(shiver=1.,nervous=.6,laugh=.35,phonelaugh=.35,walk=1.,run=1.,sneak=.8,shock=.3,cheeks=.3,gasp=.3)   # 스프링으로 뭉개지 않고 그대로 두는 비율(떨림·발걸음)
 TALK=dict(talk=1.,happy=1.,explain=1.,scold=1.2,gossip=.9,phone=.8,whisper=.7,hello=.7,wavno=.9,beg=.7,shytalk=.7,point=.9)
 # 동작별 온몸 자세: px 골반(+ 화면 오른쪽) kn 무릎 tw 몸통 돌림 ln 상체 기울임 fr·fl 오른발·왼발 옮김(옆, 앞-) sw 무게 옮기기 배율
 P0=dict(px=0,kn=0,tw=0,ln=0,fr=(0,0),fl=(0,0),sw=1.)
@@ -120,6 +120,7 @@ def live(n,f,T,D):
     l1,l2=p['lag'];Y=lambda d:w@np.array([(lambda a:a-p['ant']*(at(T-d-(j+.5)*H_+h)-a)*(1-raw))(at(T-d-(j+.5)*H_)) for j in range(N_)])
     vh=Y(l1);va=Y(l2) if l2!=l1 else vh;now=at(T);v[5:10]=vh[5:10];v[10:22]=va[10:22]
     if raw: v[:10]+=(now[:10]-v[:10])*raw;v[10:22]+=(now[10:22]-v[10:22])*raw*(1. if mv else .5)
+    if n in('phone','phonelaugh'): v[5:10]=now[5:10]        # 전화기를 볼에 대는 동안 머리와 손이 어긋나지 않게
     if n in PROP: v[10:22]=now[10:22]                       # 물건 쥔 손은 쥠(gk)과 같은 때에 움직여야 한다
     if bird and not mv:                                    # 까치: 머리는 멈췄다 톡, 멈췄다 톡
         s=p['snap'];k=math.floor(T/s);j=.10*((k*.618)%1);u=e(k*s+j,k*s+j+.085,T);a,b=at(k*s-.02),at((k+1)*s-.02);v[5:8]=v[5:8]*.35+.65*(a+(b-a)*u)[5:8]
