@@ -340,6 +340,7 @@ def encode(out):
     blanks = []
     for i in range(0, int(dur * 30), 15):
         f = f'{px}/{i:05d}.jpg'
+        if any(abs(i / 30 - s['t0']) < .5 for s in tl['scenes'][1:]): continue            # 장면이 바뀌는 순간의 색 면은 빈 화면이 아니다
         if os.path.exists(f) and max(ImageStat.Stat(Image.open(f).convert('L').resize((108, 192))).stddev) < 6: blanks.append(round(i / 30, 1))
     # 시트(시작·중간·끝 포함 12컷) — 사람이/Claude 가 눈으로 본다
     ts = [0.3, 1.5] + [round(s['t0'] + (s['t1'] - s['t0']) * 0.6, 1) for s in tl['scenes']] + [round(dur - 0.5, 1)]
