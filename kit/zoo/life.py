@@ -64,7 +64,7 @@ VAR=dict(
  phonelaugh=[_h(pitch=.12,px=-.14),_h(l=(.95,-1.20,-2.00),px=.05)],belly=[_h(roll=.10,px=.12),_h(yaw=.12)],backache=[_h(yaw=.16,roll=-.10,px=-.08),_h(pitch=.06)],chest=[_h(roll=.16,px=.10),_h(yaw=.10)],knee=[_h(yaw=-.12,pitch=-.14),_h(roll=.12)],
  no=[_h(roll=.08,px=.10),_h(roll=-.06,px=-.10)],nod=[_h(roll=.07,px=-.10),_h(roll=-.05)],wavno=[_h(px=.12,roll=.07),_h(px=-.10,pitch=.05)],clap=[_h(px=.12,roll=.06),_h(px=-.12,pitch=.07)],beg=[_h(roll=.10,yaw=.08),_h(pitch=.10,yaw=-.06)],
  point=[_h(l=(.95,-1.30,-1.95),px=.06,yaw=.12),_h(roll=.09)],wink=[_h(roll=.24,px=-.20),_h()],money=[_h(px=.14,roll=.06),_h(px=-.04,roll=-.05)],eat=[_h(px=-.14,roll=-.05),_h(px=.04,yaw=.10)],drink=[_h(px=.14,yaw=.08),_h(px=0,roll=.05)],
- look=[_h(px=0),_h(pitch=.05)],oops=[_h(yaw=-.10,pitch=.06,px=.10),_h(roll=.08)],dizzy=[_h(l=(.90,-1.30,-1.20)),_h()],shiver=[_h(yaw=.08),_h(roll=.05)],cough=[_h(yaw=.12,px=.10),_h(roll=.05)],yawn=[_h(roll=-.12,px=-.12),_h(roll=.05)],cheer=[_h(roll=.08),_h(roll=-.08)],
+ look=[_h(px=0),_h(pitch=.05)],oops=[_h(yaw=-.10,pitch=.06,px=.10),_h(roll=.08)],dizzy=[_h(l=(.98,-1.25,-1.80)),_h()],shiver=[_h(yaw=.08),_h(roll=.05)],cough=[_h(yaw=.12,px=.10),_h(roll=.05)],yawn=[_h(roll=-.12,px=-.12),_h(roll=.05)],cheer=[_h(roll=.08),_h(roll=-.08)],
  bow=[_h(px=.06),_h(px=-.06)],idle=[_h(px=-.12,yaw=.10,roll=-.04),_h(yaw=-.08,roll=.05,px=.03)],doze=[_h(),_h()])
 PROP=('phone','phonelaugh','text','money','eat','drink')
 def swing(T,per,seed=0):

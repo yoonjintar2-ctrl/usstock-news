@@ -49,7 +49,7 @@ def nod(T,D):
 def no(T,D):
     a=io(D)(T);b=S(T*10)*a;return dict(yaw=.36*b,roll=-.06*b,twist=-.10*b+.06*S(T*2.3)*a,lean=.03*S(T*5)*a,jaw=.05-.05*a,smile=.75-1.15*a,brow=(-.2*a,)*2,tilt=(.55*a,)*2,lu=-.30+.95*a,ll=(-.55+.6*a,)*2,ear=.3*a,tail=.25*S(T*3))
 def cry(T,D):
-    a=io(D)(T);h=a*(.5+.5*S(T*13));return dict(sq=-.03*a+.022*h,hz=-.05*a+.03*h,pitch=.10*a-.10*h,roll=.07*S(T*3)*a,jaw=.05+.55*a*(.6+.4*h),smile=.75-1.75*a,brow=(.3*a,)*2,tilt=(1.35*a,)*2,puff=.25*a,lu=-.30+1.25*a,ll=(-.55+1.4*a,)*2,cu=(-.25*a,)*2,ear=.9*a,tail=.1*S(T*8),fx=tears(T) if a>.4 else (),hands=hands(a,(-.80,-1.42,-1.52+.05*h),(.80,-1.42,-1.52-.05*h)))
+    a=io(D)(T);h=a*(.5+.5*S(T*13));return dict(sq=-.03*a+.022*h,hz=-.05*a+.03*h,pitch=.10*a-.10*h,roll=.07*S(T*3)*a,jaw=.05+.55*a*(.6+.4*h),smile=.75-1.75*a,brow=(.3*a,)*2,tilt=(1.35*a,)*2,puff=.25*a,lu=-.30+1.25*a,ll=(-.55+1.4*a,)*2,cu=(-.25*a,)*2,ear=.9*a,tail=.1*S(T*8),fx=tears(T) if a>.4 else (),hands=hands(a,(-.84,-1.50,-1.58+.05*h),(.84,-1.50,-1.58-.05*h)))
 def angry(T,D):
     a=back(.15,.4,T,2)*(1-e(D-.45,D-.1,T));s=S(T*42)*.012*a;b=max(0,S(T*9))*a;return dict(x=s,sq=.05*a-.03*b,pitch=.12*a,hz=.03*a,yaw=.06*S(T*4)*a,jaw=.05+.42*a*(.5+.5*S(T*14)),smile=.75-1.65*a,brow=(-.95*a,)*2,tilt=(-1.35*a,)*2,lu=-.30+.20*a,ll=(-.55+.45*a,)*2,pup=1-.18*a,ear=.85*a,tail=1.3*S(T*7)*a,puff=.45*a,leg=((0,.20*b),(0,0)),fx=(('vein','h',.72,-.86,.66,a*(1+.15*S(T*12)),.2),),hands=hands(a,(-1.12,-1.20,-1.95+.08*b),(1.12,-1.20,-1.95-.08*b)))
 def sulk(T,D):
@@ -65,7 +65,7 @@ def chest(T,D):
 def knee(T,D):
     a=io(D,.15,.5)(T);p=max(0,S(T*4.5))*a;return dict(sq=-.07*a-.02*p,lean=-.12*a,hz=-.10*a,hx=-.12*a,pitch=.34*a,roll=-.10*a,yaw=.10*a,jaw=.05+.12*a+.12*p,smile=.75-1.45*a,brow=(0,0),tilt=(1.15*a,)*2,lu=-.30+(.75+.35*p)*a,ll=(-.55+(.8+.4*p)*a,)*2,gz=-.35*a,ear=.65*a,tail=.2*S(T*3),leg=((.0,0),(0,0)),hands=hands(a,(-.42,-1.05,-3.02+.03*p),(-.02,-1.10,-2.95-.03*p)))
 def dizzy(T,D):
-    a=io(D)(T);c,n=Cc(T*4.4)*a,S(T*4.4)*a;return dict(lean=.10*c,x=.05*c,twist=.10*n,roll=.22*c,pitch=.16*n,yaw=.12*n,jaw=.05+.18*a,smile=.75-1.0*a,brow=(.4*a+.3*n,.4*a-.3*n),tilt=(.7*a,)*2,lu=(-.30+.45*a+.25*c,-.30+.45*a-.25*c),gx=.5*Cc(T*9)*a,gz=.4*S(T*9)*a,pup=1-.2*a,ear=.5*a+.2*c,tail=.8*n,hands=hands(a,(-.80,-1.30,-.90),None))
+    a=io(D)(T);c,n=Cc(T*4.4)*a,S(T*4.4)*a;return dict(lean=.10*c,x=.05*c,twist=.10*n,roll=.22*c,pitch=.16*n,yaw=.12*n,jaw=.05+.18*a,smile=.75-1.0*a,brow=(.4*a+.3*n,.4*a-.3*n),tilt=(.7*a,)*2,lu=(-.30+.45*a+.25*c,-.30+.45*a-.25*c),gx=.5*Cc(T*9)*a,gz=.4*S(T*9)*a,pup=1-.2*a,ear=.5*a+.2*c,tail=.8*n,hands=hands(a,(-.94,-1.40,-.96),None))
 def shiver(T,D):
     a=io(D)(T);j=S(T*58)*a;return dict(x=.014*j,yaw=.018*S(T*51)*a,roll=.012*j,sq=-.05*a,hz=-.13*a,pitch=.10*a,jaw=.05+.07*a*(.5+.5*S(T*70)),smile=.75-1.15*a,brow=(.2*a,)*2,tilt=(1.1*a,)*2,lu=-.30+.25*a,ll=(-.55+.3*a,)*2,pup=1-.22*a,ear=.8*a+.06*j,tail=.2*j,wind=.012+.05*a,hands=hands(a,(.24,-1.16,-1.78),(-.22,-1.20,-1.92)))
 def think(T,D):
