@@ -1,0 +1,383 @@
+{
+ "channel": [
+  [
+   "2026-12-28T15:05:24+00:00",
+   2
+  ]
+ ],
+ "videos": {
+  "j3O0Hazbj4I": {
+   "key": "2026-12-28-a",
+   "log": [
+    [
+     "2026-12-28T15:05:24+00:00",
+     70,
+     0,
+     0
+    ]
+   ],
+   "title": "100만 원이 10% 오르고 10% 내리면 본전일까? 꿀꿀개미가 계산해 봤다 #꿀꿀개미 #샌디스크 #미국주식 #shorts",
+   "published": "2026-12-27T22:40:21Z",
+   "privacy": "public",
+   "duration": "PT40S",
+   "limits": {
+    "rating": {},
+    "region": null,
+    "license": false
+   },
+   "source": []
+  },
+  "cvuJ6obVm7s": {
+   "key": "2026-12-27-a",
+   "log": [
+    [
+     "2026-12-28T15:05:24+00:00",
+     400,
+     1,
+     0
+    ]
+   ],
+   "title": "100만 원이 반토막 나면 몇 % 올라야 본전? 꿀꿀개미가 엔비디아로 계산해 봤다 #꿀꿀개미 #엔비디아 #미국주식 #shorts",
+   "published": "2026-12-26T22:40:39Z",
+   "privacy": "public",
+   "duration": "PT42S",
+   "limits": {
+    "rating": {},
+    "region": null,
+    "license": false
+   },
+   "source": []
+  },
+  "RgynERBDDyQ": {
+   "key": "2026-12-26-a",
+   "log": [
+    [
+     "2026-12-28T15:05:24+00:00",
+     619,
+     0,
+     0
+    ]
+   ],
+   "title": "100만 원이 매일 1%씩 오르면 1년 뒤 얼마? 꿀꿀개미가 계산해 봤다 #꿀꿀개미 #복리 #미국주식 #shorts",
+   "published": "2026-12-25T22:40:25Z",
+   "privacy": "public",
+   "duration": "PT42S",
+   "limits": {
+    "rating": {},
+    "region": null,
+    "license": false
+   },
+   "late": {
+    "views": 243,
+    "engaged": 56,
+    "avg_sec": 28,
+    "avg_pct": 68.79,
+    "subs": 0
+   },
+   "source": [
+    [
+     "SHORTS",
+     236
+    ],
+    [
+     "YT_OTHER_PAGE",
+     4
+    ],
+    [
+     "YT_SEARCH",
+     3
+    ]
+   ],
+   "curve": [
+    1.23,
+    1.2,
+    1.11,
+    1.02,
+    0.91,
+    0.84,
+    0.82,
+    0.77,
+    0.71,
+    0.71,
+    0.61,
+    0.62,
+    0.59,
+    0.54,
+    0.54,
+    0.54,
+    0.54,
+    0.55,
+    0.43,
+    0.29
+   ]
+  },
+  "0-bjKuqf3sE": {
+   "key": "2026-12-25-a",
+   "log": [
+    [
+     "2026-12-28T15:05:24+00:00",
+     27,
+     0,
+     0
+    ]
+   ],
+   "title": "12/25 꿀꿀개미가 100만 원 굴렸더니 2일차 998,475원, 스마트안경 판매 금지에도 메타는 올랐다 #꿀꿀개미 #미국주식 #AI투자 #shorts",
+   "published": "2026-12-24T22:40:27Z",
+   "privacy": "public",
+   "duration": "PT45S",
+   "limits": {
+    "rating": {},
+    "region": null,
+    "license": false
+   },
+   "late": {
+    "views": 17,
+    "engaged": 8,
+    "avg_sec": 14,
+    "avg_pct": 31.36,
+    "subs": 0
+   },
+   "source": [
+    [
+     "SHORTS",
+     16
+    ],
+    [
+     "EXT_URL",
+     1
+    ]
+   ]
+  },
+  "kWiiTp8ns08": {
+   "key": "2026-12-24-a",
+   "log": [
+    [
+     "2026-12-28T15:05:24+00:00",
+     41,
+     0,
+     0
+    ]
+   ],
+   "title": "12/24 꿀꿀개미가 100만 원 굴렸더니 1일차, 지금 얼마? 엔비디아를 피했더니 #꿀꿀개미 #미국주식 #AI투자 #shorts",
+   "published": "2026-12-23T22:40:01Z",
+   "privacy": "public",
+   "duration": "PT45S",
+   "limits": {
+    "rating": {},
+    "region": null,
+    "license": false
+   },
+   "late": {
+    "views": 45,
+    "engaged": 8,
+    "avg_sec": 34,
+    "avg_pct": 76.14,
+    "subs": 0
+   },
+   "source": [
+    [
+     "SHORTS",
+     40
+    ],
+    [
+     "YT_OTHER_PAGE",
+     1
+    ]
+   ]
+  },
+  "zAIKtR7JlAI": {
+   "key": "2026-12-23-b",
+   "log": [
+    [
+     "2026-12-28T15:05:24+00:00",
+     32,
+     0,
+     0
+    ]
+   ],
+   "title": "반도체는 제자리인데 속슬 1억은 3,894만 원? 3배가 녹는 이유 #SOXL #속슬 #레버리지ETF #shorts",
+   "published": "2026-12-23T11:30:05Z",
+   "privacy": "public",
+   "duration": "PT38S",
+   "limits": {
+    "rating": {},
+    "region": null,
+    "license": false
+   },
+   "late": {
+    "views": 29,
+    "engaged": 10,
+    "avg_sec": 20,
+    "avg_pct": 54.59,
+    "subs": 0
+   },
+   "source": [
+    [
+     "SHORTS",
+     25
+    ],
+    [
+     "YT_SEARCH",
+     4
+    ],
+    [
+     "NO_LINK_OTHER",
+     0
+    ]
+   ],
+   "curve": [
+    1.1,
+    1.1,
+    1,
+    1,
+    1,
+    0.9,
+    0.6,
+    0.6,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ]
+  },
+  "sOyEWreedC4": {
+   "key": "2026-12-23-a",
+   "log": [
+    [
+     "2026-12-28T15:05:24+00:00",
+     56,
+     0,
+     0
+    ]
+   ],
+   "title": "속슬 1억이 하룻밤에 8,632만 원, 반도체는 왜 빠졌나? #SOXL #속슬 #레버리지ETF #shorts",
+   "published": "2026-12-22T22:40:26Z",
+   "privacy": "public",
+   "duration": "PT35S",
+   "limits": {
+    "rating": {},
+    "region": null,
+    "license": false
+   },
+   "late": {
+    "views": 53,
+    "engaged": 19,
+    "avg_sec": 24,
+    "avg_pct": 70.17,
+    "subs": 1
+   },
+   "source": [
+    [
+     "SHORTS",
+     37
+    ],
+    [
+     "YT_SEARCH",
+     16
+    ],
+    [
+     "NO_LINK_OTHER",
+     0
+    ]
+   ],
+   "curve": [
+    1.42,
+    1.26,
+    1.21,
+    1.11,
+    0.95,
+    0.79,
+    0.79,
+    0.79,
+    0.63,
+    0.53,
+    0.53,
+    0.53,
+    0.53,
+    0.53,
+    0.58,
+    0.53,
+    0.47,
+    0.47,
+    0.47,
+    0.47
+   ]
+  },
+  "_lncbe7P00g": {
+   "key": "2026-12-22-s01",
+   "log": [
+    [
+     "2026-12-28T15:05:24+00:00",
+     51,
+     0,
+     0
+    ]
+   ],
+   "title": "속슬 고점에 1억 샀다면 지금 1,471만 원, 본전까지 몇 배? #SOXL #속슬 #레버리지ETF #shorts",
+   "published": "2026-12-22T14:43:17Z",
+   "privacy": "public",
+   "duration": "PT34S",
+   "limits": {
+    "rating": {},
+    "region": null,
+    "license": false
+   },
+   "late": {
+    "views": 49,
+    "engaged": 18,
+    "avg_sec": 22,
+    "avg_pct": 65.75,
+    "subs": 0
+   },
+   "source": [
+    [
+     "SHORTS",
+     42
+    ],
+    [
+     "YT_SEARCH",
+     4
+    ],
+    [
+     "YT_CHANNEL",
+     2
+    ],
+    [
+     "YT_OTHER_PAGE",
+     1
+    ]
+   ],
+   "curve": [
+    1.11,
+    1,
+    0.94,
+    0.89,
+    0.89,
+    0.78,
+    0.78,
+    0.67,
+    0.72,
+    0.67,
+    0.61,
+    0.61,
+    0.61,
+    0.61,
+    0.56,
+    0.56,
+    0.61,
+    0.56,
+    0.33,
+    0.28
+   ]
+  }
+ },
+ "made": "2026-12-28T15:05:24+00:00"
+}
