@@ -1,6 +1,6 @@
-# lab/body 작업 메모
-- 한 것(04시): nature.py 목·어깨·팔다리·엉덩이 살, 털 뭉치·결·큰 갈래(zoo.py Fur lock), 곰 손 키움, 백구 꼬리, 까치 머리 비율, wardrobe.py 새 옷 hike cardigan shirt patient farm apron jeogori durumagi, 옷 만들기 약 10배 빠르게, bench.py(전후 속도), clay.py(모양 미리보기).
-- 본 문제: 머리(cute.py) 목 원통이 몸 목보다 굵거나 길어 이음새가 보임(토끼 흰 깃, 고라니 관 목, 백구), 곰·호랑이 손목에서 팔이 소매처럼 뚝 끊김, 백구 꼬리가 몸에서 떠 보임, 몸통이 곧은 관.
-- 다음 1: body2 그림 보고 옷·까치 다듬기, 까치 앞치마, 앉은 동작 옷 확인.
-- 다음 2: 호랑이·까치(얼굴 포함), 거북이 등딱지·피부. 다음 3: wardrobe.py 새 옷(등산 조끼+모자, 앞치마, 카디건, 저고리·두루마기, 셔츠+넥타이, 환자복, 몸뻬+수건), kit/zoo/README.md 에 이름 적기.
-- 다음 4: base0 나머지 그림 보기, 전후 장당 시간 비교(+15% 안), physcheck.py, 고치고 그림 보기 세 번 이상.
+# lab/body 작업 메모 (2026-12-29 새벽)
+- 한 것: 목·어깨 비탈, 팔다리·엉덩이 살, 손목 이음, 털 뭉치·결·큰 갈래, 곰 손, 백구 꼬리, 까치 머리 비율·눈, 호랑이 이마 줄·눈꺼풀·목, 새 옷 hike cardigan shirt patient farm apron jeogori durumagi(까치 apron), 옷 만들기 약 10배 빠르게, clay.py(모양 미리보기) bench.py(전후 속도), README 옷 표.
+- 확인: physcheck 토끼·곰·백구·호랑이 문제 없음(고른 동작만), 고라니 shock 손 튐 1.51(한계 1.5).
+- 다음 1: 꼬리표 body4 그림 받아 보기(`/home/claude/lab.sh lab/body body4 wait`) + bench 로그의 BENCH 줄로 속도 +15% 안인지 확인. 넘으면 zoo.py fly/TUFT 를 줄인다.
+- 다음 2: 양처럼 몸이 넓은 동물은 farm 소매 옷으로 팔을 들거나 굽히면 겨드랑이가 벌어진다(wardrobe tee/skin 무게). 앉은 자세로 옷 확인 안 함.
+- 다음 3: 거북이 등딱지·피부 질감, 까치 날개 깃 층·다리, 손가락 모양(토끼·여우), 발가락. physcheck 전체 동작.
