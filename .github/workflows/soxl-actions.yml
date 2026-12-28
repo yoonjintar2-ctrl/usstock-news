@@ -1,18 +1,24 @@
 name: 꿀꿀개미 동작 렌더
+# 꿀꿀개미 v2 동작 모음(pigact.py)을 잘게 나눠 렌더 → soxl-actions2 가지(clips/*.webm 투명 배경, stills/*.png). 대표 그림은 먼저 올라간다. 다른 예약 작업이 쓸 자리를 남기려고 12대까지만 쓴다
 on:
   workflow_dispatch:
     inputs:
-      width: {description: 가로 픽셀, default: '1080'}
-      samples: {description: 샘플 수, default: '32'}
+      width: {description: 가로 픽셀, default: '810'}
+      shards: {description: '다시 만들 묶음만(예 [60,"calc 0 45"]), 비우면 전부', default: ''}
+      from_run: {description: 나머지를 가져올 이전 실행 번호, default: ''}
+      samples: {description: 샘플 수, default: '18'}
 concurrency: {group: soxl-actions, cancel-in-progress: false}
+env: {MASCOT3D: /tmp/k/m, WALLST_FONT: '${{ github.workspace }}/assets/fonts/Pretendard-ExtraBold.otf'}
 jobs:
-  render:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
-    strategy:
-      fail-fast: false
-      max-parallel: 16
-      matrix: {n: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]}
+    outputs: {m: '${{ steps.p.outputs.m }}'}
+    steps: [{id: p, env: {S: '${{ inputs.shards }}'}, run: 'echo "m=${S:-$(seq -s, 1 64 | sed "s/.*/[&]/")}" >> $GITHUB_OUTPUT'}]
+  stills:
+    if: inputs.shards == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: {fail-fast: false, matrix: {n: [0, 1, 2]}}
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 1, sparse-checkout: "scripts/video/soxl\nkit\nassets/fonts\n"}
@@ -21,29 +27,72 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 fonts-dejavu-core >/dev/null
           pip install -q bpy==5.2.3 numpy
-          mkdir -p /tmp/k && tar xzf kit/daily_kit.tgz -C /tmp/k mascot3d
-          mv /tmp/k/mascot3d /tmp/k/m && mv /tmp/k/m/usb_mascot.py /tmp/k/m/usb_base.py && cp scripts/video/soxl/cute_mascot.py /tmp/k/m/usb_mascot.py
-      - env: {MASCOT3D: /tmp/k/m, WALLST_FONT: '${{ github.workspace }}/assets/fonts/Pretendard-ExtraBold.otf'}
-        run: |
-          python scripts/video/soxl/actions.py shard ${{ matrix.n }}/16 > /tmp/list; cat /tmp/list
-          while read k a b; do python scripts/video/soxl/actions.py render $k /tmp/out/$k ${{ inputs.width }} ${{ inputs.samples }} $a $b 2>&1 | grep -v cycles; done < /tmp/list
-          test "$(find /tmp/out -name '*.png' | wc -l)" = "$(awk '{s+=$3-$2} END{print s}' /tmp/list)"
+          mkdir -p /tmp/k && tar xzf kit/daily_kit.tgz -C /tmp/k mascot3d && mv /tmp/k/mascot3d /tmp/k/m && mv /tmp/k/m/usb_mascot.py /tmp/k/m/usb_base.py
+      - run: |
+          K=$(python3 -c "import sys;sys.path.insert(0,'scripts/video/soxl');import pigact as A;print(','.join(list(A.ACT)[${{ matrix.n }}::3]))")
+          python scripts/video/soxl/pigfilm.py still $K -0.42 /tmp/out 1080 48 1 2>&1 | grep -v cycles | tail -3; ls /tmp/out | wc -l
+          cd /tmp/out && for f in *_-0.42.png; do mv -- "$f" "${f%_-0.42.png}.png"; done
       - uses: actions/upload-artifact@v4
-        with: {name: 'act-${{ matrix.n }}', path: /tmp/out, retention-days: 3, compression-level: 0}
-  pack:
-    needs: render
+        with: {name: 'still-${{ matrix.n }}', path: /tmp/out, retention-days: 3, compression-level: 0}
+  push-stills:
+    needs: stills
+    if: inputs.shards == ''
     runs-on: ubuntu-latest
     permissions: {contents: write}
     steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: still-*, path: /tmp/lib/stills, merge-multiple: true}
+      - run: |
+          cd /tmp/lib && git init -q -b soxl-actions2 && git config user.name bot && git config user.email bot@users.noreply.github.com && git add -A && git commit -qm "꿀꿀개미 v2 대표 그림" && ls stills | wc -l
+          git push -q -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git soxl-actions2
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: {fail-fast: false, max-parallel: 12, matrix: {n: '${{ fromJson(needs.plan.outputs.m) }}'}}
+    steps:
       - uses: actions/checkout@v4
-        with: {fetch-depth: 1, sparse-checkout: "scripts/video/soxl\n"}
+        with: {fetch-depth: 1, sparse-checkout: "scripts/video/soxl\nkit\nassets/fonts\n"}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 fonts-dejavu-core >/dev/null
+          pip install -q bpy==5.2.3 numpy
+          mkdir -p /tmp/k && tar xzf kit/daily_kit.tgz -C /tmp/k mascot3d && mv /tmp/k/mascot3d /tmp/k/m && mv /tmp/k/m/usb_mascot.py /tmp/k/m/usb_base.py
+      - run: |
+          N='${{ matrix.n }}'; case "$N" in *" "*) echo "$N" ;; *) python scripts/video/soxl/pigfilm.py shard $N/64 ;; esac > /tmp/list; cat /tmp/list
+          while read k a b; do python scripts/video/soxl/pigfilm.py render $k /tmp/out/$k ${{ inputs.width }} ${{ inputs.samples }} $a $b 2>&1 | grep -v cycles | grep -E "초|rror|line" || true; done < /tmp/list
+          test "$(find /tmp/out -name '*.png' | wc -l)" = "$(awk '{s+=$3-$2} END{print s}' /tmp/list)"
+      - uses: actions/upload-artifact@v4
+        with: {name: 'act-${{ matrix.n }}', path: /tmp/out, retention-days: 3, compression-level: 0}
+      - if: contains(matrix.n, ' 0 ')
+        run: |
+          k=$(cut -d' ' -f1 /tmp/list); python scripts/video/soxl/pigfilm.py still $k -0.42 /tmp/one 1080 48 1 >/dev/null 2>&1; mkdir -p /tmp/one2; mv /tmp/one/*.png /tmp/one2/$k.png
+      - if: contains(matrix.n, ' 0 ')
+        uses: actions/upload-artifact@v4
+        with: {name: 'fix-${{ matrix.n }}', path: /tmp/one2, retention-days: 3, compression-level: 0}
+  pack:
+    needs: [render, push-stills]
+    if: ${{ !cancelled() && needs.render.result == 'success' && needs.push-stills.result != 'failure' }}
+    runs-on: ubuntu-latest
+    permissions: {contents: write, actions: read}
+    steps:
+      - if: inputs.from_run != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: act-*, path: /tmp/f, merge-multiple: true, run-id: '${{ inputs.from_run }}', github-token: '${{ github.token }}'}
+      - if: inputs.from_run != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: still-*, path: /tmp/lib/stills, merge-multiple: true, run-id: '${{ inputs.from_run }}', github-token: '${{ github.token }}'}
       - uses: actions/download-artifact@v4
         with: {pattern: act-*, path: /tmp/f, merge-multiple: true}
+      - if: inputs.from_run == ''
+        uses: actions/download-artifact@v4
+        with: {pattern: still-*, path: /tmp/lib/stills, merge-multiple: true}
+      - if: inputs.from_run != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: fix-*, path: /tmp/lib/stills, merge-multiple: true}
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          mkdir -p /tmp/lib/clips /tmp/lib/stills
-          for d in /tmp/f/*/; do k=$(basename $d); n=$(ls $d | wc -l)
-            ffmpeg -v error -y -framerate 30 -i $d/%05d.png -c:v libvpx-vp9 -pix_fmt yuva420p -crf 16 -b:v 0 -row-mt 1 -cpu-used 2 -auto-alt-ref 0 /tmp/lib/clips/$k.webm </dev/null
-            cp $d/$(printf %05d $((n*42/100))).png /tmp/lib/stills/$k.png; echo $k $n; done | tee /tmp/lib/frames.txt
-          cd /tmp/lib && git init -q -b soxl-actions && git config user.name bot && git config user.email bot@users.noreply.github.com && git add -A && git commit -qm "꿀꿀개미 동작 클립" && du -sh clips stills
-          git push -q -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git soxl-actions
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; mkdir -p /tmp/lib/clips
+          for d in /tmp/f/*/; do k=$(basename $d); n=$(ls $d | wc -l); ffmpeg -v error -y -framerate 30 -i $d/%05d.png -c:v libvpx-vp9 -pix_fmt yuva420p -crf 17 -b:v 0 -row-mt 1 -cpu-used 3 -auto-alt-ref 0 /tmp/lib/clips/$k.webm </dev/null; echo $k $n; done | tee /tmp/lib/frames.txt
+          cd /tmp/lib && git init -q -b soxl-actions2 && git config user.name bot && git config user.email bot@users.noreply.github.com && git add -A && git commit -qm "꿀꿀개미 v2 동작 모음" && du -sh clips stills
+          git push -q -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git soxl-actions2
