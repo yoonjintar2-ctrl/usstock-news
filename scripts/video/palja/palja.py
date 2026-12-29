@@ -73,7 +73,7 @@ if SP.get('film'):
         o = []
         for s in S:
             tb = [s['t0'] if i == 0 else s['ls'][p['line']][0][0] - .10 for i, p in enumerate(s.get('shots', []))] + [min(s['t1'], TOT)]
-            for i, p in enumerate(s.get('shots', [])): o.append(dict({k: v for k, v in p.items() if k in ('set', 'frame', 'focus', 'zoom', 'cx', 'head', 'cast')}, dur=round(tb[i + 1] - tb[i] + .4, 2)))
+            for i, p in enumerate(s.get('shots', [])): o.append(dict({k: v for k, v in p.items() if k in ('set', 'frame', 'focus', 'zoom', 'cx', 'head', 'cast', 'objs', 'mood')}, dur=round(tb[i + 1] - tb[i] + .4, 2)))
         os.makedirs(R + '/video/palja/film', exist_ok=True); json.dump(o, open(f"{R}/video/palja/film/{os.path.basename(SPEC)}", 'w'), ensure_ascii=False, indent=1); print('샷', len(o), '프레임', sum(round(x['dur'] * 15) + 1 for x in o)); sys.exit()
 print('길이', round(TOT, 1), '초 · 장면', len(S)); 
 if TOT > 59.5: sys.exit('!! 59초 초과')

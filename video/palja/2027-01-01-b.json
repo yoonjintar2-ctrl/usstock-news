@@ -308,7 +308,18 @@
        "turn": -18
       }
      ],
-     "snd": "spark"
+     "snd": "spark",
+     "objs": [
+      {
+       "n": "jeonbok_sang",
+       "at": [
+        -0.02,
+        -0.62,
+        0
+       ],
+       "h": 0.5
+      }
+     ]
     },
     {
      "line": 1,
@@ -323,6 +334,17 @@
        "c": "tiger",
        "a": "chairtalk",
        "x": 0
+      }
+     ],
+     "objs": [
+      {
+       "n": "jeonbok_sang",
+       "at": [
+        0,
+        -0.6,
+        0
+       ],
+       "h": 0.62
       }
      ]
     }

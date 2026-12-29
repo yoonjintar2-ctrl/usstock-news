@@ -20,6 +20,12 @@ def build_set(n):
         if o.type=='LIGHT': l=o.data;o.location=Vector(o.location)*SC+Vector((0,0,-5.2));l.energy*=SC*SC;(setattr(l,'size',l.size*SC) if l.type=='AREA' else setattr(l,'shadow_soft_size',l.shadow_soft_size*SC))
         else: o.parent=E
     return ob
+def put_objs(sh):
+    """샷에 소품 놓기: "objs":[{"n":"jeonbok_sang","at":[x,y,z],"rz":도,"s":크기,…만드는 값}] 단위 m, 배우 앞은 y 음수"""
+    if not sh.get('objs'): return
+    import objects
+    for q in sh['objs']:
+        k={a:b for a,b in q.items() if a not in('n','at','rz','s')};o=objects.put(q['n'],q.get('at',(0,0,0)),(0,0,math.radians(q.get('rz',0))),q.get('s',1.),**k);o.parent=bpy.data.objects['set']
 OR,WW,CW,BL=(1,.55,.24),(1,.84,.66),(.86,.93,1),(.45,.62,1)     # 문틈·스탠드 주황 / 따뜻한 흰 / 창가 흰 / 달빛
 # set: 무대 조명 배율(만든 순서), emit: 창·갓·문틈 발광 배율. 나머지 (위치 m, 볼 곳, 세기, 크기 m, 색, 'C' 배우만|'A' 방 전체). 위치의 x·y 는 'c' 표시가 있으면 배우 기준, 없으면 무대 기준
 LOOK=dict(
@@ -70,7 +76,7 @@ def actT(a,T,D):
     return T,D if a in FIX else 99.
 def main():
     A=sys.argv;S=json.load(open(A[1]));k=int(A[2]);out=A[3];sh=S[k];test='--test' in A;q=.55 if test else 1.;os.makedirs(out,exist_ok=True);t0=time.time()
-    reset();sc=bpy.context.scene;sc.render.engine='CYCLES';sets.CTX['cast']=[(c.get('x',0)+sx,c.get('y',0)-.05,.11) for c in sh['cast'] for sx in ((-.13,.13) if c['c']!='magpie' else (-.09,.09))];build_set(sh['set']);cs=[]
+    reset();sc=bpy.context.scene;sc.render.engine='CYCLES';sets.CTX['cast']=[(c.get('x',0)+sx,c.get('y',0)-.05,.11) for c in sh['cast'] for sx in ((-.13,.13) if c['c']!='magpie' else (-.09,.09))];build_set(sh['set']);put_objs(sh);cs=[]
     for c in sorted(sh['cast'],key=lambda c:c['c']!='magpie'):
         g=nature.make(c['c'],q*c.get('q',1.),c.get('wear'),c.get('size'));g.px,g.py=c.get('x',0),c.get('y',0);g.spec=c;g.PR=props3d.Props(g);bz=g.sz.location.z;g.bz=bz;g.sz.location=(g.px*SC,g.py*SC,bz);g.sz.rotation_euler=(0,0,math.radians(c.get('turn',0)));g.pose(act.base(0,**act.idle(0,3)),T=0,dt=.1);bpy.context.view_layer.update()
         hv=getattr(g.g,'hvc',g.g.hv);M=np.array((g.hd if c['c']!='magpie' else g.root).matrix_world);z=(np.c_[hv,np.ones(len(hv))]@M.T)[:,2].max();g.top=(z+5.2)/SC;cs.append(g)
