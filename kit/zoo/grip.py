@@ -112,7 +112,7 @@ def face(N,tol=.05):
 #   fold 앞으로 숙임 · phi 제 몸 축 돌리기 · lay 옆으로 눕히기(라디안) · piv 도는 점(0 골반~1 목) · mv 골반 옮김(옆,뒤) · leg 발목 자리(바깥,앞뒤,위아래|None=바닥) · pole 무릎이 향하는 쪽 · foot (발끝 내림, 발끝 바깥)
 # at=((손, 기준, 자리, 손바닥 방향, 손끝 방향, 세기),…)  손을 얼굴·무릎·바닥·상대에게 정확히 댄다
 # ex=((물건, …),…)  의자·베개·이불·문처럼 손에 안 든 물건
-_P0=dict(fold=0.,phi=0.,lay=0.,piv=0.,mv=(0.,0.),leg=None,pole=(.12,-1.,0.),foot=(0.,0.),body=False,legR=None,legL=None,poleR=None,poleL=None,footR=None,footL=None,lift=0.)
+_P0=dict(fold=0.,phi=0.,lay=0.,piv=0.,mv=(0.,0.),leg=None,pole=(.12,-1.,0.),foot=(0.,0.),body=False,legR=None,legL=None,poleR=None,poleL=None,footR=None,footL=None,lift=0.,sway=0.,dip=0.)      # sway 골반만 옆으로, dip 무릎 굽힘(발은 제자리, 루트 길이)
 POST=dict(
  stand=dict(),
  chair=dict(mv=(0,.40),leg=(.10,-.50,-.50),pole=(.35,-1,.9),foot=(0,.25),fold=-.05),
@@ -129,12 +129,12 @@ def posture(N,q):
     N.pl=None;N.q=q;p=q.get('post')
     if not p or p[1]<1e-3: return
     import nature;k=float(p[1]);P={**_P0,**POST[p[0]],**(p[2] if len(p)>2 else {})};B=N.B;L=B.lL;g=N.g;rt=g.root;Z=yawm(N,q);E=np.array(rt.rotation_euler.to_matrix());Sc=np.array(rt.scale);Rp=_r('Y',P['lay']*k)@_r('X',P['fold']*k)@_r('Z',P['phi']*k);R=Z@Rp@Z.T@E
-    c=np.array([0,B.H[1],B.H[2]+P['piv']*B.TL])*Sc;l0=np.array(rt.location);w=l0+E@c+Z@np.array([P['mv'][0],P['mv'][1],0])*L*k;w[0]-=q.get('x',0)*k;rt.rotation_euler=Matrix(R.tolist()).to_euler();rt.location=w-R@c;legs=[];KK=[];AA=[]
+    c=np.array([0,B.H[1],B.H[2]+P['piv']*B.TL])*Sc;l0=np.array(rt.location);w=l0+E@c+Z@np.array([P['mv'][0]*L+P['sway']*Sc[0],P['mv'][1]*L,0])*k;w[0]-=q.get('x',0)*k;rt.rotation_euler=Matrix(R.tolist()).to_euler();rt.location=w-R@c;legs=[];KK=[];AA=[]
     for i,sd in ((0,-1),(1,1)):
         f=np.array([sd,1,1.]);s_='RL'[i];lg,po,ft=(P[n+s_] if P[n+s_] is not None else P[n] for n in ('leg','pole','foot'));off=(B.A-B.H)*f;H0=B.H*f
         if lg is None: v1=off
         else: v1=np.array([lg[0],lg[1],0 if lg[2] is None else lg[2]])*L*f;v1[2]=-B.p['rl'][0]+.95*B.p['rl'][2]+(lg[3]*L if len(lg)>3 else 0) if lg[2] is None else v1[2]
-        T=np.eye(3) if P['body'] else Rp.T;kp=np.array([.12,-1,0])*(1-k)+np.array(po,float)*k;kp=T@(kp*f);v=T@(off*(1-k)+v1*k);n=np.linalg.norm(v);a_,b_=np.linalg.norm(B.K-B.H),np.linalg.norm(B.A-B.K);n_=float(np.clip(n,abs(a_-b_)+.25*min(a_,b_),(a_+b_)*.998));d=v/n;x=(a_*a_-b_*b_+n_*n_)/(2*n_);h=math.sqrt(max(0,a_*a_-x*x));kp=kp-d*(kp@d);kp/=np.linalg.norm(kp)+1e-9;K1=H0+d*x+kp*h;A1=H0+d*n_
+        v1=v1+np.array([-P['sway'],0,P['dip'] if lg is None or lg[2] is not None else 0]);T=np.eye(3) if P['body'] else Rp.T;kp=np.array([.12,-1,0])*(1-k)+np.array(po,float)*k;kp=T@(kp*f);v=T@(off*(1-k)+v1*k);n=np.linalg.norm(v);a_,b_=np.linalg.norm(B.K-B.H),np.linalg.norm(B.A-B.K);n_=float(np.clip(n,abs(a_-b_)+.25*min(a_,b_),(a_+b_)*.998));d=v/n;x=(a_*a_-b_*b_+n_*n_)/(2*n_);h=math.sqrt(max(0,a_*a_-x*x));kp=kp-d*(kp@d);kp/=np.linalg.norm(kp)+1e-9;K1=H0+d*x+kp*h;A1=H0+d*n_
         a1,n1=nature.between((B.K-B.H)*f,K1-H0);Rh=nature.rm(a1,n1);a2,n2=nature.between((B.A-B.K)*f,Rh.T@(A1-K1));RK=Rh@nature.rm(a2,n2);fo=T@_r('Z',ft[1]*sd*k)@_r('X',ft[0]*k);a3,n3=nature.aa(RK.T@fo);legs.append(dict(h=(a1,n1),k=(a2,n2),a=(a3,n3)));KK.append(K1);AA.append(A1)
     N.pl=dict(lift=P['lift']*L*k,leg=legs,K=KK,A=AA,k=k,head=abs(P['fold'])*k>.5 or P['lay']!=0,Rp=Rp);bpy.context.view_layer.update()
     if not hasattr(N,'_sv'): j=np.flatnonzero(N.wv['S']<.02)[::23];N._sv=(N.v[j],{a:b[j] for a,b in N.wv.items()})
@@ -188,7 +188,11 @@ def spot(N,q,i,ref,p):
         j,u,d=p;f=np.array([(-1,1)[j],1,1]);H0=B.H*f;K=N.pl['K'][j] if N.pl else B.K*f;return G@V(H0+(K-H0)*u)+Z@V(d)*B.p['rl'][1]*Sc,Z
     if ref=='g': x,y,h=p;c=hip+Z@V((x*B.aL,y*B.aL,0))*Sc;c.z=-5.2+h*Sc;return c,Z
     if ref=='hip':                                        # 허리 옆: (높이 0~1, 앞뒤, 띄움)
-        zf,y,o=p;pp=B.p;z=pp['cz']+zf*(pp['sz']-pp['cz']);xs=np.linspace(0,2,90);dd=B.parts(np.c_[xs,0*xs+y,0*xs+z])[0];x=xs[np.flatnonzero(dd<=0)[-1]] if (dd<=0).any() else pp['rb'];return G@Vector((sd*(x+o),y,z)),G.to_quaternion().to_matrix()
+        zf,y,o=p;pp=B.p
+        for up in range(9):                                # 팔이 짧거나 몸이 넓으면(양) 닿는 높이까지 올려 짚는다. 억지로 당기면 손이 몸에 묻힌다
+            z=pp['cz']+(zf+.05*up)*(pp['sz']-pp['cz']);xs=np.linspace(0,2,90);dd=B.parts(np.c_[xs,0*xs+y,0*xs+z])[0];x=xs[np.flatnonzero(dd<=0)[-1]] if (dd<=0).any() else pp['rb']
+            if math.dist((x+o,y,z),B.S)<B.aL*1.0: break
+        return G@Vector((sd*(x+o),y,z)),G.to_quaternion().to_matrix()
     if ref in('b','bk','arm'): return G@V(bodypt(N,p[0],p[1],p[2],1 if ref=='bk' else -1)),G.to_quaternion().to_matrix()
     if ref=='z': return N.sz.matrix_world.to_quaternion().to_matrix()@V(p)*unit(N)+Vector((N.sz.matrix_world.translation.x,N.sz.matrix_world.translation.y,-5.2)),N.sz.matrix_world.to_quaternion().to_matrix()
     if ref=='m': return meet(N)+V(p)*Sc,Matrix.Identity(3)
