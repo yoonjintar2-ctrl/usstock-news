@@ -63,12 +63,18 @@ def front(B,x,z,off):
     for a,b in zip(np.atleast_1d(x),np.atleast_1d(z)): P=np.c_[np.full(900,a),y,np.full(900,b)];d=B.sdf(P);i=int(np.argmax(d<=off));o.append(P[i])
     return np.array(o)
 def neckr(B): p=B.p;return max(p['neck'][1]*.98,(B.nk[4]+.06) if B.nk else 0)
+CHIN=dict(rabbit=(-.99,-.90),sheep=(-.18,-.19),fox=(.13,.16),dog=(-.26,-.19),bear=(-.22,-.15),raccoon=(-.61,-.57),deer=(.26,.52))      # chintab.py 로 잰 값(앞 턱·옆 볼 아랫면)
+def chinline(N):
+    """옷이 올라갈 수 있는 천장 z(P). 깃은 언제나 턱·볼보다 아래다(2026-12-30 사용자 지적: 곰 잠옷 깃이 볼을 덮었다)"""
+    if N.nm not in CHIN: return lambda P:np.full(len(P),9.)
+    f,sd=CHIN[N.nm];g=.55 if N.nm=='rabbit' else 1.;zf=min(f,sd)-.28*g;zs=sd-.19*g
+    return lambda P:zf+(zs-zf)*ss(.55,1.35,np.abs(np.arctan2(P[:,0],-(P[:,1]-.08))))
 def pajama(N,q,A=(.50,.60,.74),S=(.095,.17,.36),T=(.80,.76,.66),short=False):
     B=N.B;p=B.p;nz,sz,cz,fz=p['nz'],p['sz'],p['cz'],p['fz'];TL=B.TL;hem=cz+.16*TL;vz=sz-.08*TL                       # 밑단 · V 깃 끝
     Q=lambda P:np.c_[np.abs(P[:,0]),P[:,1:]];sa=lambda P:(Q(P)-B.S)@B.u
     arm=lambda P:(lambda t,a,l:a<np.minimum(t,l))(*B.parts(P));cuff=B.aL*(.42 if short else .985)
     nr=neckr(B);vw=lambda z:.24*min(nr,p['neck'][1]*1.1)*np.clip((z-vz)/(nz-.1-vz),0,1)**.8
-    hole=lambda P:np.maximum(np.hypot(P[:,0],P[:,1]-.08)-nr*.97,sz+.16-P[:,2]);vv=lambda P:np.maximum(np.abs(P[:,0])-vw(P[:,2]),P[:,1]+.15);kn=lambda P:np.minimum(hole(P),vv(P))      # 목 구멍 + 앞 V
+    hole=lambda P:np.maximum(np.hypot(P[:,0],P[:,1]-.08)-nr*.97,sz+.16-P[:,2]);vv=lambda P:np.maximum(np.abs(P[:,0])-vw(P[:,2]),P[:,1]+.15);ct_=chinline(N);kn=lambda P:np.minimum(np.minimum(hole(P),vv(P)),ct_(P)-P[:,2])      # 목 구멍 + 앞 V + 턱 아래 천장
     # 주름: 뾰족한 산·넓은 골(천이 접힌 느낌). fold(위상,세기)
     fold=lambda ph,k:k*(np.abs(np.cos(ph*.5))**3-.42)
     def off(P):
@@ -80,9 +86,9 @@ def pajama(N,q,A=(.50,.60,.74),S=(.095,.17,.36),T=(.80,.76,.66),short=False):
     ct=cotton('잠옷',A,S);tr=mat('바이어스',T,.75,sheen=.3,bump=[('noise',200,.3,.002)]);out=[Piece(N,'pjtop',off,kt,ct,th=.065,pu=pu,seam=.095)]
     # 깃: 목둘레 따라 덧댄 넓은 칼라
     # 둥근 깃(2026-12-29): 넓은 판자 깃이 턱을 떠받친 것처럼 보였다 → 목둘레를 따라 도는 좁은 띠 + 앞에서 둥글게 모이는 끝, 줄무늬는 깃 가장자리와 나란히
-    cw=.25;hs=lambda P:smax(np.hypot(P[:,0],P[:,1]-.08)-nr*.97,(sz+.16-P[:,2])*.8,.25)
+    cw=.25;hs=lambda P:-smax(-smax(np.hypot(P[:,0],P[:,1]-.08)-nr*.97,(sz+.16-P[:,2])*.8,.25),-(ct_(P)-P[:,2])*(1.1+.5*ss(.35,1.0,np.abs(P[:,0]))),.06)
     cd=lambda P:smax(hs(P)-cw,.10-(np.abs(P[:,0])-vw(P[:,2])*.9)-.085-9.*np.clip(P[:,1]+.1,0,1),.16)          # >0 이면 깃 밖(앞 가운데는 둥글게 갈라짐)
-    kc=lambda P:np.minimum(kn(P)+.02,-cd(P));out.append(Piece(N,'collar',lambda P:.185+.045*ss(sz,hem,P[:,2]),kc,cloth('깃천',tuple(.45*a+.55*b for a,b in zip(A,(.86,.84,.78))),'cotton'),th=.12,res=.022,seam=.035,rnd=.085,it=50))
+    kc=lambda P:np.minimum(kn(P)+.02,-cd(P));out.append(Piece(N,'collar',lambda P:.165+.045*ss(sz,hem,P[:,2]),kc,cloth('깃천',tuple(.45*a+.55*b for a,b in zip(A,(.86,.84,.78))),'cotton'),th=.10,res=.022,seam=.035,rnd=.085,it=50))
     # 밑단·소매단·앞여밈 바이어스
     out.append(Piece(N,'trim',lambda P:off(P)+.012,lambda P:np.minimum(np.maximum(np.where(arm(P),-1.,np.minimum(P[:,2]-hem+.004,hem+.055-P[:,2])),np.where(arm(P),np.minimum(cuff+.004-sa(P),sa(P)-cuff+.075),-1.)),kn(P)),tr,th=.05,res=.024))
     zz=np.linspace(vz-.02,hem+.02,60);c=front(B,0*zz+.05,zz,0.);c[:,1]-=off(c)+.004;out.append(Bits(N,'placket',[tube(c,np.full(60,.011),8)],tr))
@@ -98,7 +104,7 @@ def pajama(N,q,A=(.50,.60,.74),S=(.095,.17,.36),T=(.80,.76,.66),short=False):
     kb=lambda P:np.minimum(np.minimum(P[:,2]-an,wz-P[:,2]),np.where(arm(P),-1.,9.));out.append(Piece(N,'pjpants',op,kb,ct,th=.055,seam=.095,pu=lambda P:np.arctan2(np.abs(P[:,0])-B.H[0],-P[:,1]+.05)*p['rl'][0]*1.1+10));out.append(Piece(N,'ptrim',lambda P:op(P)+.012,lambda P:np.minimum(P[:,2]-an+.004,an+.06-P[:,2]),tr,th=.045,res=.024))
     Ac,Sc=np.array(A),np.array(S);fc=lambda pf:lambda P:np.where((np.abs(np.mod(pf(P)/.105+.02,1)-.5)<.18)[:,None],Sc,Ac);pp=[x for x in out if x.o.name.startswith('pjpants')][0]      # 보풀 색=그 자리 줄 색
     ppu=lambda P:np.arctan2(np.abs(P[:,0])-B.H[0],-P[:,1]+.05)*p['rl'][0]*1.1+10;fz=[Fuzz(N,out[0].o,q,fc(pu),17000),Fuzz(N,pp.o,q,fc(ppu),11000)] if FUZZ else [];out+=fz
-    N.cov.append(lambda P:np.maximum.reduce([ss(-.13,-.05,np.where(arm(P),kt(P)-.34,kt(P))),ss(-.05,.03,kb(P)),ss(-.34,-.24,kn(P))*(P[:,2]>sz-.10)*(1-ss(.12,-.10,P[:,1])*ss(vw(P[:,2])*.95,vw(P[:,2])*.55,np.abs(P[:,0])))]));return out
+    N.cov.append(lambda P:np.maximum.reduce([ss(-.07,-.01,np.where(arm(P),kt(P)-.34,kt(P))),ss(-.05,.03,kb(P)),ss(-.34,-.24,kn(P))*(P[:,2]>sz-.10)*ss(.05,-.02,P[:,2]-ct_(P))*(1-ss(.12,-.10,P[:,1])*ss(vw(P[:,2])*.95,vw(P[:,2])*.55,np.abs(P[:,0])))]));return out
 def dress(N,wear,q):
     o=[]
     for w in wear.split('+'): o+=globals()[w](N,q)
@@ -145,7 +151,7 @@ def cloth(name,col,kind='weave',col2=None,rough=.82,sheen=.3):
 class Fit:
     """몸마다 다른 자리값: 목 구멍·팔·밑단·주름"""
     def __init__(s,N):
-        B=s.B=N.B;p=s.p=B.p;s.N=N;s.nz,s.sz,s.cz,s.fz=p['nz'],p['sz'],p['cz'],p['fz'];s.TL=B.TL;s.nr=neckr(B);s.ny=B.nk[0] if B.nk else .08;s.rb=p['rb'];s.an=B.A[2]+(.22 if p['foot']=='long' else .08);s.f=p['fur']*.32
+        B=s.B=N.B;p=s.p=B.p;s.N=N;s.nz,s.sz,s.cz,s.fz=p['nz'],p['sz'],p['cz'],p['fz'];s.TL=B.TL;s.nr=neckr(B);s.ny=B.nk[0] if B.nk else .08;s.rb=p['rb'];s.an=B.A[2]+(.22 if p['foot']=='long' else .08);s.f=p['fur']*.32;s.ceil=chinline(N)
     def Q(s,P): return np.c_[np.abs(P[:,0]),P[:,1:]]
     def sa(s,P): return (s.Q(P)-s.B.S)@s.B.u
     def arm(s,P): t,a,l=s.B.parts(P);return a<np.minimum(t,l)
@@ -153,7 +159,7 @@ class Fit:
     def fold(s,ph,k): return k*(np.abs(np.cos(ph*.5))**3-.42)
     def neck(s,P,vz,w=1.,wide=1.03,pw=.85,dz=.16):
         """목 구멍 + 앞 V(vz 까지). w 는 V 의 넓이"""
-        vw=.44*s.nr*w*np.clip((P[:,2]-vz)/(s.nz-.1-vz),0,1)**pw;return np.minimum(np.maximum(np.hypot(P[:,0],P[:,1]-s.ny)-s.nr*wide,s.sz+dz-P[:,2]),np.maximum(np.abs(P[:,0])-vw,P[:,1]+.15))
+        vw=.44*s.nr*w*np.clip((P[:,2]-vz)/(s.nz-.1-vz),0,1)**pw;return np.minimum.reduce([np.maximum(np.hypot(P[:,0],P[:,1]-s.ny)-s.nr*wide,s.sz+dz-P[:,2]),np.maximum(np.abs(P[:,0])-vw,P[:,1]+.15),s.ceil(P)-P[:,2]])
     def off(s,hem,base=.065,loose=1.,slv=0.):
         """몸에서 뜨는 두께: 털 길이만큼 띄우고 팔꿈치·겨드랑이·허리에 주름"""
         B=s.B
@@ -211,7 +217,7 @@ def cardigan(N,q,A=(.36,.13,.17),T=(.80,.74,.62)):
 def shirt(N,q,A=(.80,.82,.84),TI=(.33,.035,.055),P_=(.045,.055,.085)):
     """셔츠+넥타이+바지"""
     F=Fit(N);B=F.B;hem=F.cz+.20*F.TL;vz=F.nz-.16;off=F.off(hem,.058,.8);m=cloth('셔츠',A);cuff=B.aL*.97;nk=lambda P:F.neck(P,vz-.16,.55);k=lambda P:np.minimum.reduce([P[:,2]-hem,nk(P),np.where(F.arm(P),cuff-F.sa(P),9.)]);o=[Piece(N,'nshirt',off,k,m,th=.055,seam=.05)]
-    o.append(Piece(N,'nscol',lambda P:off(P)+.045+.03*ss(.02,.16,nk(P)),lambda P:np.minimum(np.minimum(nk(P)+.015,.15+.10*ss(.05,.28,np.abs(P[:,0]))*ss(0,-.2,P[:,1])-nk(P)),np.where(P[:,1]<0,np.minimum(P[:,2]-vz+.42-.35*np.clip(np.abs(P[:,0])-.18,0,1),np.abs(P[:,0])-.02-.62*(vz+.06-P[:,2])),P[:,2]-F.sz+.10)),m,th=.04,res=.024,seam=.03))
+    o.append(Piece(N,'nscol',lambda P:off(P)+.045+.03*ss(.02,.16,nk(P)),lambda P:np.minimum(np.minimum(nk(P)+.015,.15+.10*ss(.05,.28,np.abs(P[:,0]))*ss(0,-.2,P[:,1])-nk(P)),np.where(P[:,1]<0,np.minimum(P[:,2]-vz+.42-.35*np.clip(np.abs(P[:,0])-.18,0,1),np.abs(P[:,0])-.02-.62*(vz+.06-P[:,2])),P[:,2]-F.sz+.10)),m,th=.05,res=.022,seam=.03,rnd=.03,it=18))
     tw=lambda z:np.interp(z,[hem+.05,hem+.16,vz-.38,vz-.25],[.0,.125,.062,.050]);ti=cloth('넥타이',TI,'silk',rough=.45);zt=vz-.16;kt=lambda P:np.minimum(np.minimum(tw(P[:,2])-np.abs(P[:,0]),zt-P[:,2]),P[:,2]-hem-.05)-9.*(P[:,1]>0);o.append(Piece(N,'ntie',lambda P:off(P)+.030,kt,ti,th=.03,res=.02))
     o.append(Piece(N,'nknot',lambda P:off(P)+.062,lambda P:np.minimum(.060+.35*(P[:,2]-zt)-np.abs(P[:,0]),np.minimum(zt+.085-P[:,2],P[:,2]-zt+.04))-9.*(P[:,1]>0),ti,th=.06,res=.02));o+=trousers(N,q,cloth('양복바지',P_),waist=hem+.07);o.append(Piece(N,'nbelt',lambda P:off(P)+.020,lambda P:np.minimum(P[:,2]-hem+.045,hem+.055-P[:,2])-9.*F.arm(P),mat('허리띠',(.035,.018,.010),.35,coat=.4),th=.05,res=.024));F.cover(k,.05);return o
 def patient(N,q): return pajama(N,q,A=(.74,.82,.83),S=(.27,.50,.58),T=(.42,.62,.68))
