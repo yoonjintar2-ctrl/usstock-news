@@ -37,7 +37,8 @@ def headcol(P):
     k*=1-ss(.30,.2,np.linalg.norm(P-np.c_[np.sign(P[:,0])*.18,np.full(n,-1.0),np.full(n,-.32)],axis=1));k*=1-ss(.62,.46,np.linalg.norm((P-np.c_[np.sign(P[:,0])*.12,np.full(n,-.86),np.full(n,-.56)])*np.array([.95,.8,1.15]),axis=1));c=c+(BK-c)*k[:,None]
     dots=ss(.45,.6,np.sin(z*46)*np.sin(x*44+1))*ss(.24,.1,np.hypot(x-.24,(z+.27)*1.4))*ss(-.85,-1.,y)*.0;return c*(1-dots[:,None])
 def headlen(P):
-    x=np.abs(P[:,0]);y,z=P[:,1],P[:,2];L=np.full(len(P),.17);L+=.33*ss(.60,.98,x)*ss(.35,-.1,z)*ss(-.7,-.2,y);L+=.20*ss(-.62,-.95,z);L*=1-.62*ss(-.45,-.95,y)*ss(-.75,-.35,z);e=np.hypot(x-EY[0],z-EY[2]);L*=1-.62*ss(.40,.27,e)*ss(-.3,-.5,y)
+    x=np.abs(P[:,0]);y,z=P[:,1],P[:,2];L=np.full(len(P),.17);L+=.27*ss(.60,.98,x)*ss(.35,-.1,z)*ss(-.7,-.2,y);L+=.20*ss(-.62,-.95,z);L*=1-.62*ss(-.45,-.95,y)*ss(-.75,-.35,z);e=np.hypot(x-EY[0],z-EY[2]);L*=1-.62*ss(.40,.27,e)*ss(-.3,-.5,y)
+    L*=1-.60*ss(-.30,-.62,z)*ss(.34,.56,x)      # 턱 옆 흰 털이 옷깃·어깨에 얹히지 않게 짧게
     L*=1-.35*ss(.36,.2,x)*ss(-.5,-.8,y);return np.maximum(L,.032)
 def headflow(P): s=np.sign(P[:,0]);x=np.abs(P[:,0]);c=np.array([0,-1.15,-.02]);F=P-c;F[:,0]*=1.25;F[:,2]+=-.35*ss(.5,.9,x);lo=ss(-.45,-.7,P[:,2]);F[:,2]-=.8*lo;return F
 HS=.97;FT=6.45;SC=.865;DL=1.25

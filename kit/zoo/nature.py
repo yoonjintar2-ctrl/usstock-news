@@ -172,12 +172,12 @@ class Natural:
         p=BP[nm];s.B=Body(nm,s._neck(),s._wrist());B=s.B;s.rest=h
         res=.040 if q>.5 else .055;v,f=mesh_sdf(B.sdf,(-3.4,-1.6,p['fz']-.1),(3.4,1.5,max(p['nz']+.62,B.nk[2]+.2 if B.nk else -9)),res);s.v=v;s.wv=B.weights(v);col=B.color(v)*((.55+.37*ss(.30,.60,B.color(v).min(1)))+(.35 if nm in('tiger','fox','bear','raccoon') else .12)*B.wrist(v)).clip(0,1)[:,None];col=col*m.bodyskin(B,v)[:,None] if hasattr(m,'bodyskin') else col;s.o=add_mesh('nbody',v,f,mat('몸피부',rough=.7,attr='Col',spec=.2),col=col,parent=g.root)
         if nm=='rabbit': v2,f2=mesh_sdf(lambda P:ell(P,(0,1.0,-2.95),(.27,.25,.25)),(-.4,.6,-3.3),(.4,1.4,-2.6),.03);add_mesh('cot',v2,f2,mat('꼬리',(.5,.44,.38),.8),parent=g.root);Fur('cotf',v2,f2,int(30000*q),lambda P:.20+0*P[:,0],lambda P:np.array([.93,.84,.72])+0*P,lambda P:P-np.array([0,.6,-2.9]),g.root,rad=.0042/q**.5,seed=9,lie=.35)
-        s.cov=[]                                       # 옷이 덮는 곳(털 심지 않음)
+        s.sht=[];s.cov=[]                                       # 옷이 덮는 곳(털 심지 않음)
         if wear:
             import wardrobe;s.cl=wardrobe.dress(s,wear,q)
         else: s.cl=[]
         dens=lambda P:np.prod([1-c(P) for c in s.cov],0)*(P[:,2]>p['fz']+.02) if s.cov else 1.*(P[:,2]>p['fz']+.02)
-        s.fur=Fur('nfur',v,f,int(420000*q),B.length,B.color,B.flow,g.root,mask=dens,rad=.0046/q**.5,clump=.60,curl=.16,lie=lambda P:.70-.16*B.tuft(P,*B.parts(P)),seed=91,under=.42,fly=.035,lock=.42);[m.bodyfur(B,s.fur) for _ in (0,) if hasattr(m,'bodyfur')];s.wf=B.weights(s.fur.P);s.wd={k:x for k,x in s.wf.items()}
+        s.fur=Fur('nfur',v,f,int(420000*q),lambda P:B.length(P)*np.prod([1-.76*c(P) for c in s.sht],0) if s.sht else B.length(P),B.color,B.flow,g.root,mask=dens,rad=.0046/q**.5,clump=.60,curl=.16,lie=lambda P:.70-.16*B.tuft(P,*B.parts(P)),seed=91,under=.42,fly=.035,lock=.42);[m.bodyfur(B,s.fur) for _ in (0,) if hasattr(m,'bodyfur')];s.wf=B.weights(s.fur.P);s.wd={k:x for k,x in s.wf.items()}
     def _neck(s):
         """새 머리(cute.py)의 목 원통이 몸 좌표에서 어디 있나"""
         import cute;S=cute.SP.get(s.nm);M=np.linalg.inv(np.array(s.g.root.matrix_world))@np.array(s.hd.matrix_world);k=np.linalg.norm(M[:3,0])
