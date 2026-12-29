@@ -1,0 +1,132 @@
+[
+ {
+  "set": "living",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "magpie",
+    "a": "beg",
+    "x": 0,
+    "wear": "vest"
+   }
+  ],
+  "dur": 4.04
+ },
+ {
+  "set": "living",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "tiger",
+    "a": "shock",
+    "x": 0
+   }
+  ],
+  "dur": 2.61
+ },
+ {
+  "set": "living",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "tiger",
+    "a": "suspect",
+    "x": -0.33,
+    "turn": 22
+   },
+   {
+    "c": "magpie",
+    "a": "shrug",
+    "x": 0.34,
+    "wear": "vest",
+    "y": -0.05,
+    "turn": -18
+   }
+  ],
+  "dur": 2.13
+ },
+ {
+  "set": "living",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "magpie",
+    "a": "happy",
+    "x": 0,
+    "wear": "vest"
+   }
+  ],
+  "dur": 4.26
+ },
+ {
+  "set": "living",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "magpie",
+    "a": "busdance",
+    "x": 0,
+    "wear": "vest"
+   }
+  ],
+  "dur": 3.3
+ },
+ {
+  "set": "living",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "tiger",
+    "a": "akimbo",
+    "x": 0
+   }
+  ],
+  "dur": 3.33
+ },
+ {
+  "set": "kitchen",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "tiger",
+    "a": "gasp",
+    "x": -0.33,
+    "turn": 22
+   },
+   {
+    "c": "magpie",
+    "a": "talk",
+    "x": 0.34,
+    "wear": "vest",
+    "y": -0.05,
+    "turn": -18
+   }
+  ],
+  "dur": 4.88
+ },
+ {
+  "set": "kitchen",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "tiger",
+    "a": "chairtalk",
+    "x": 0
+   }
+  ],
+  "dur": 2.94
+ },
+ {
+  "set": "kitchen",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "magpie",
+    "a": "wink",
+    "x": 0,
+    "wear": "vest"
+   }
+  ],
+  "dur": 4.09
+ }
+]
