@@ -134,7 +134,7 @@ def posture(N,q):
         f=np.array([sd,1,1.]);s_='RL'[i];lg,po,ft=(P[n+s_] if P[n+s_] is not None else P[n] for n in ('leg','pole','foot'));off=(B.A-B.H)*f;H0=B.H*f
         if lg is None: v1=off
         else: v1=np.array([lg[0],lg[1],0 if lg[2] is None else lg[2]])*L*f;v1[2]=-B.p['rl'][0]+.95*B.p['rl'][2]+(lg[3]*L if len(lg)>3 else 0) if lg[2] is None else v1[2]
-        v1=v1+np.array([-P['sway'],0,P['dip'] if lg is None or lg[2] is not None else 0]);T=np.eye(3) if P['body'] else Rp.T;kp=np.array([.12,-1,0])*(1-k)+np.array(po,float)*k;kp=T@(kp*f);v=T@(off*(1-k)+v1*k);n=np.linalg.norm(v);a_,b_=np.linalg.norm(B.K-B.H),np.linalg.norm(B.A-B.K);n_=float(np.clip(n,abs(a_-b_)+.25*min(a_,b_),(a_+b_)*.998));d=v/n;x=(a_*a_-b_*b_+n_*n_)/(2*n_);h=math.sqrt(max(0,a_*a_-x*x));kp=kp-d*(kp@d);kp/=np.linalg.norm(kp)+1e-9;K1=H0+d*x+kp*h;A1=H0+d*n_
+        v1=v1+np.array([-P['sway'],0,P['dip'] if lg is None or lg[2] is not None else 0]);T=np.eye(3) if P['body'] else Rp.T;kp=np.array([.12,-1,0])*(1-k)+np.array(po,float)*k;kp=T@(kp*f);dh=(Rp-np.eye(3))@(H0-c/Sc) if p[0]=='stand' else 0.;v=T@(off*(1-k)+v1*k-dh);n=np.linalg.norm(v);a_,b_=np.linalg.norm(B.K-B.H),np.linalg.norm(B.A-B.K);n_=float(np.clip(n,abs(a_-b_)+.25*min(a_,b_),(a_+b_)*.998));d=v/n;x=(a_*a_-b_*b_+n_*n_)/(2*n_);h=math.sqrt(max(0,a_*a_-x*x));kp=kp-d*(kp@d);kp/=np.linalg.norm(kp)+1e-9;K1=H0+d*x+kp*h;A1=H0+d*n_
         a1,n1=nature.between((B.K-B.H)*f,K1-H0);Rh=nature.rm(a1,n1);a2,n2=nature.between((B.A-B.K)*f,Rh.T@(A1-K1));RK=Rh@nature.rm(a2,n2);fo=T@_r('Z',ft[1]*sd*k)@_r('X',ft[0]*k);a3,n3=nature.aa(RK.T@fo);legs.append(dict(h=(a1,n1),k=(a2,n2),a=(a3,n3)));KK.append(K1);AA.append(A1)
     N.pl=dict(lift=P['lift']*L*k,leg=legs,K=KK,A=AA,k=k,head=abs(P['fold'])*k>.5 or P['lay']!=0,Rp=Rp);bpy.context.view_layer.update()
     if not hasattr(N,'_sv'): j=np.flatnonzero(N.wv['S']<.02)[::23];N._sv=(N.v[j],{a:b[j] for a,b in N.wv.items()})
@@ -238,7 +238,7 @@ LOCK=dict(bk=(.95,.55,-.35),arm=(.75,-.55,-.75),hip=(1.,.45,-.10))
 def lock(N,J):
     import nature
     for i,(ref,k,M) in getattr(N,'lk',{}).items():
-        B=N.B;f=np.array([(-1,1)[i],1,1.]);k=float(ss(0,.45,k));o=N.hobj(i);m=o.matrix_world.lerp(M,k);G=np.array(N.g.root.matrix_world);R=np.linalg.inv(G);ax,an=J['bend']['r'];pv=J['bend']['p'];w=pv+nature.rm(ax,-an)@((R@np.array(m))[:3,3]-pv);a=J['arm'][i];S0=B.S*f;S=S0+a['sh']*(1-k);d=w-S;L=np.linalg.norm(d)
+        B=N.B;f=np.array([(-1,1)[i],1,1.]);k=float(ss(0,.45,k));o=N.hobj(i);m=o.matrix_world.lerp(M,k);G=np.array(N.g.root.matrix_world);m.translation=m.translation+Vector(G[:3,0])*(f[0]*(1.3*k*(1-k) if ref=='hip' else 0));R=np.linalg.inv(G);ax,an=J['bend']['r'];pv=J['bend']['p'];w=pv+nature.rm(ax,-an)@((R@np.array(m))[:3,3]-pv);a=J['arm'][i];S0=B.S*f;S=S0+a['sh']*(1-k);d=w-S;L=np.linalg.norm(d)
         if L>B.aL*1.04: w=S+d*(B.aL*1.04/L);L=B.aL*1.04;m.translation=Vector((G@np.r_[pv+nature.rm(ax,an)@(w-pv),1])[:3])
         o.matrix_world=m;d=(w-S)/L;l=B.L1*max(1.,L/(B.aL*.995));h=math.sqrt(max(1e-4,l*l-(L/2)**2));u0=B.u*f;p0=S+nature.rm(*a['s'])@(u0*B.L1)-(S+w)/2;p0=p0/(np.linalg.norm(p0)+1e-9);po=np.array(LOCK[ref])*f;po=po/np.linalg.norm(po)*k+p0*(1-k);po-=d*(po@d);po/=np.linalg.norm(po)+1e-9;e=S+d*L/2+po*h;a1,n1=nature.between(u0,e-S);a2,n2=nature.between(u0,nature.rm(a1,n1).T@(w-e));J['arm'][i]=dict(fd=(w-e)/np.linalg.norm(w-e),s=(a1,n1),e=(a2,n2),sh=S-S0)
     if getattr(N,'lk',None): bpy.context.view_layer.update()

@@ -73,6 +73,7 @@ VAR=dict(
 GEN=[_h(yaw=.11,roll=-.07,px=.10),_h(yaw=-.05,pitch=.06,roll=.06,px=-.09)]                 # act3 에서 따로 정하지 않은 동작의 유지 변주(고개·골반만)
 QUIET=('sebae','sleep','peek','fallback')            # 유지 변주 없음
 PROP=('phone','phonelaugh','text','money','eat','drink')
+FACE={('cry','sheep'):(-.24,.12,.16),('cry','deer'):(-.22,.08,.34),('cry','raccoon'):(-.24,.06,.14),('shock','turtle'):(-.08,.0,-.34)}
 def swing(T,per,seed=0):
     """왼발·오른발에 번갈아 무게(-1~1). 머무는 시간이 조금씩 다르고 옮길 때는 .45 안팎 걸린다"""
     v=0.;t=-per*.35;s_=1. if seed%2 else -1.;i=seed
@@ -105,6 +106,9 @@ def vec(q):
 def feel(n,f,T,D):
     """스프링 앞의 목표 자세(유지 변주 포함)"""
     T=max(0.,T);v=vec(f(T,D))
+    k_=FACE.get((n,WHO))                                   # 손이 눈·입을 가리는 종: 볼 바깥으로(손을 든 만큼만)
+    if k_:
+        for i,sd in ((10,1),(13,-1)): v[i:i+3]+=np.array([k_[0]*sd,k_[1],k_[2]])*min(1,max(0,(v[i+2]+2.42)/.75))
     if n=='oops' and WHO in('rabbit','turtle','raccoon','sheep') and v[12]>-1.5: v[10:13]=(min(v[10],-1.02),v[11],-1.5)      # 팔이 짧아 이마에 못 닿고 눈을 가리던 것: 볼을 친다
     out=1-e(D-.5,D-.1,T)
     for c,k in variant(n,T,D):
@@ -150,7 +154,7 @@ def live(n,f,T,D):
     r=lambda k,f1:S(T*f1+k*1.7+sd)*.6+S(T*f1*.618+k*2.9+sd*.7)*.4
     br=S(T*p['br']);q['breath']=q.get('breath',br)*(1. if 'breath' in q else 1.1);still=0 if mv else 1
     m_=1.9 if WHO in('bear','turtle') else 1.
-    d['yaw']+=m_*.060*r(1,1.25*p['br']/2)*still;d['pitch']+=(m_*.030*r(2,1.05*p['br']/2)-.014*br)*still;d['roll']+=(m_*.036*r(3,.8*p['br']/2)-.28*px)*still;d['hz']+=.012*br*still;d['sq']+=.006*br*still
+    w_=p['br']/2*(1.5 if m_>1 else 1.);d['yaw']+=m_*.060*r(1,1.25*w_)*still;d['pitch']+=(m_*.030*r(2,1.05*w_)-.014*br)*still;d['roll']+=(m_*.036*r(3,.8*w_)-.28*px)*still;d['hz']+=.012*br*still;d['sq']+=.006*br*still
     if n not in PROP and n not in A3: hr+=np.array([.02*r(4,1.1)-.10*px,.02*r(5,.9),.022*br])*still
     if n not in PROP and n not in A3: hl+=np.array([.02*r(6,1.0)-.10*px,.02*r(7,.95),.022*S(T*p['br']-.35)])*still
     d['lean']+=(st['ln']*a-.34*px)*still;d['twist']+=(st['tw']*a+.10*sw/max(.03,p['sway'])*.5)*still;d['hx']+=-.10*px
