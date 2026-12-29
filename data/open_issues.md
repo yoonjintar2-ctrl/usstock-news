@@ -6,3 +6,8 @@
 - 검색어: "Trump sign chip export bill", "반도체 수출통제법 서명"
 - 근거: https://www.investing.com/news/stock-market-news/trump-to-sign-chip-export-controls-into-law-soon-nbc-news-reports-5103996 · https://www.mediapen.com/news/view/1147160 · https://kr.investing.com/news/stock-market-news/article-2218968
 - **정정 할 일:** 12/25 요약에서 '이유를 하나로 짚은 보도는 아직 없다'고 잘못 말함. 다음 요약 영상에서 한 줄로 바로잡는다(예: '어제 반도체가 빠진 이유, 제가 놓쳤습니다. 트럼프 대통령이 수출 규제 법안에 서명하겠다고 했어요.'). 했으면 이 줄을 지운다.
+
+## 구글 제미나이 코드 도난 → AI 규제 (12/29~)
+- 12/24~25 해커가 구글 시험용 클라우드에서 제미나이 4 두 종의 코드를 빼 감(구글 12/29 공개, SEC 신고). 알파벳 -1.6%.
+- 미 하원 에너지상업위, 2027-02-09 AI 안전 청문회: 오픈AI·앤트로픽·알파벳·메타·스페이스X 대표 출석.
+- 이 묶음이 'AI 규제 강화' 걱정의 뿌리. 기술주가 이유 없이 빠져 보이면 여기부터 확인.

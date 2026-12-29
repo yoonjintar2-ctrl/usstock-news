@@ -208,7 +208,7 @@ def scene_base(sc, V):
         for name, v, c in sc['board'][:6]:
             d.text((X0 + 24, y + 4), name, font=f1, fill=INK)
             d.text((X1 - 250, y + 9), v, font=f2, fill=MUTE, anchor='ra')
-            d.text((X1, y + 1), c, font=f3, fill=chg_col(c), anchor='ra')
+            d.text((X1, y + 1), c.replace('+', '▲').replace('-', '▼'), font=f3, fill=INK, anchor='ra')   # 발행인 10/23: 빨강·초록으로 나누지 않는다
             boxes.append((y - 6, y + 70)); y += 100; d.line((X0, y - 16, X1, y - 16), fill=(205, 205, 205), width=2)
         sc['_boxes'] = boxes
     CH = load_chart_series(V['date']) if (sc.get('charts') or sc.get('tag') == '차트 3개') and sc.get('items') else None
@@ -226,9 +226,18 @@ def scene_base(sc, V):
             boxes.append((y0 - 8, y + ph - 12)); y += ph
         sc['_boxes'] = boxes
     elif sc.get('items') and sc['kind'] != 'quotes':
-        f1, f2 = F('ExtraBold', 52), F('SemiBold', 38)
+        big = bool(sc.get('part')) and not sc.get('img') and len(sc['items']) <= 4     # 12/30 총정리: 그림 없는 장면은 글씨를 키워 채운다
+        k_ = {1: 1.5, 2: 1.4, 3: 1.3, 4: 1.12}[len(sc['items'])] if big else 1
+        f1, f2 = F('ExtraBold', int(52 * k_)), F('SemiBold', int(38 * k_))
         boxes = []
-        for a, b in sc['items']:
+        if big:
+            for a, b in sc['items']:
+                y0 = y; d.text((X0 + 28, y), a, font=f2, fill=MUTE); y += int(46 * k_)
+                f_ = f1
+                while d.textlength(b, font=f_) > X1 - X0 - 28 and f_.size > 44: f_ = F('ExtraBold', f_.size - 3)
+                d.text((X0 + 28, y), b, font=f_, fill=INK); y += int(62 * k_)
+                boxes.append((y0 - 6, y + 4)); y += int({1: 0, 2: 60, 3: 40, 4: 24}[len(sc['items'])])
+        for a, b in ([] if big else sc['items']):
             y0 = y
             d.text((X0 + 24, y), a, font=f2, fill=MUTE); y += 46
             for ln in wrap(d, b, f1, X1 - X0 - 24)[:1 if len(sc['items']) > 3 else 2]:
@@ -236,14 +245,15 @@ def scene_base(sc, V):
             boxes.append((y0 - 8, y + 4)); y += 20
         sc['_boxes'] = boxes
     if sc.get('quotes') or sc['kind'] == 'quotes':
-        f1, f2 = F('SemiBold', 34), F('ExtraBold', 46)
+        q_ = 1.25 if sc.get('part') and len(sc['items']) <= 3 else 1
+        f1, f2 = F('SemiBold', int(34 * q_)), F('ExtraBold', int(46 * q_))
         boxes = []
         for a, b in sc['items_q'] if sc.get('items_q') else sc['items']:
             y0 = y
-            d.text((X0 + 24, y), a, font=f1, fill=MUTE); y += 44
+            d.text((X0 + 24, y), a, font=f1, fill=MUTE); y += int(44 * q_)
             for ln in wrap(d, '“' + b + '”', f2, X1 - X0 - 24)[:2]:
-                d.text((X0 + 24, y), ln, font=f2, fill=INK); y += 58
-            boxes.append((y0 - 8, y + 4)); y += 18
+                d.text((X0 + 24, y), ln, font=f2, fill=INK); y += int(58 * q_)
+            boxes.append((y0 - 8, y + 4)); y += int(18 * q_ * q_ * q_)
         sc['_boxes'] = boxes
     if sc['kind'] == 'outro':
         d.text((W // 2, 760), '구독하고', font=F('Black', 96), fill=INK, anchor='mm')

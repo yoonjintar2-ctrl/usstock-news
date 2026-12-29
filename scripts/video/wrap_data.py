@@ -11,7 +11,9 @@ last = D['^GSPC']['date']; out = dict(session=last, index=[], macro=[], signals=
 def row(name, k, kind):
     if k not in D or D[k]['date'] < last: out['missing'].append(name); return None
     c, p = f(k, 'close'), f(k, 'prev')
-    if kind == 'bp': return [name, f'{c:.2f}%', f'{(c - p) * 100:+.0f}bp']
+    if f(k, 'high') == f(k, 'low'): out['missing'].append(name + '(기사로 확인)'); return None   # 월물이 바뀐 날 등 봉이 깨진 값
+    if kind == 'bp':
+        g = f(k, 'chg') / 100; return [name, f'{c:.2f}%', f'{(c - c / (1 + g)) * 100:+.1f}bp']   # 변화율에서 되계산(소수 둘째 자리 반올림 오차 피함)
     return [name, f'{c:,.2f}', f'{(c / p - 1) * 100:+.2f}%']
 for n, k in (('S&P 500', '^GSPC'), ('다우', '^DJI'), ('나스닥', '^IXIC'), ('나스닥 100', '^NDX'), ('러셀 2000', '^RUT'), ('반도체 지수', '^SOX')):
     r = row(n, k, 'pct'); out['index'] += [r] if r else []
