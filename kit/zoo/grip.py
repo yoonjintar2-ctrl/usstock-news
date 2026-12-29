@@ -188,7 +188,7 @@ def spot(N,q,i,ref,p):
         j,u,d=p;f=np.array([(-1,1)[j],1,1]);H0=B.H*f;K=N.pl['K'][j] if N.pl else B.K*f;return G@V(H0+(K-H0)*u)+Z@V(d)*B.p['rl'][1]*Sc,Z
     if ref=='g': x,y,h=p;c=hip+Z@V((x*B.aL,y*B.aL,0))*Sc;c.z=-5.2+h*Sc;return c,Z
     if ref=='hip':                                        # 허리 옆: (높이 0~1, 앞뒤, 띄움)
-        zf,y,o=p;pp=B.p
+        zf,y,o=p;pp=B.p;y-=.42 if getattr(B,'shell',False) else 0      # 거북이는 등딱지 앞쪽 옆구리
         for up in range(9):                                # 팔이 짧거나 몸이 넓으면(양) 닿는 높이까지 올려 짚는다. 억지로 당기면 손이 몸에 묻힌다
             z=pp['cz']+(zf+.05*up)*(pp['sz']-pp['cz']);xs=np.linspace(0,2,90);dd=B.parts(np.c_[xs,0*xs+y,0*xs+z])[0];x=xs[np.flatnonzero(dd<=0)[-1]] if (dd<=0).any() else pp['rb']
             if math.dist((x+o,y,z),B.S)<B.aL*1.0: break
@@ -238,9 +238,9 @@ LOCK=dict(bk=(.95,.55,-.35),arm=(.75,-.55,-.75),hip=(1.,.45,-.10))
 def lock(N,J):
     import nature
     for i,(ref,k,M) in getattr(N,'lk',{}).items():
-        B=N.B;f=np.array([(-1,1)[i],1,1.]);k=float(ss(0,.45,k));o=N.hobj(i);m=o.matrix_world.lerp(M,k);G=np.array(N.g.root.matrix_world);m.translation=m.translation+Vector(G[:3,0])*(f[0]*(1.3*k*(1-k) if ref=='hip' else 0));R=np.linalg.inv(G);ax,an=J['bend']['r'];pv=J['bend']['p'];w=pv+nature.rm(ax,-an)@((R@np.array(m))[:3,3]-pv);a=J['arm'][i];S0=B.S*f;S=S0+a['sh']*(1-k);d=w-S;L=np.linalg.norm(d)
+        B=N.B;f=np.array([(-1,1)[i],1,1.]);k=float(ss(.35,.95,k) if ref=='hip' else ss(0,.45,k));o=N.hobj(i);m=o.matrix_world.lerp(M,k);G=np.array(N.g.root.matrix_world);m.translation=m.translation+Vector(G[:3,0])*(f[0]*(1.3*k*(1-k) if ref=='hip' else 0));R=np.linalg.inv(G);ax,an=J['bend']['r'];pv=J['bend']['p'];w=pv+nature.rm(ax,-an)@((R@np.array(m))[:3,3]-pv);a=J['arm'][i];S0=B.S*f;S=S0+a['sh']*(1-k);d=w-S;L=np.linalg.norm(d)
         if L>B.aL*1.04: w=S+d*(B.aL*1.04/L);L=B.aL*1.04;m.translation=Vector((G@np.r_[pv+nature.rm(ax,an)@(w-pv),1])[:3])
-        o.matrix_world=m;d=(w-S)/L;l=B.L1*max(1.,L/(B.aL*.995));h=math.sqrt(max(1e-4,l*l-(L/2)**2));u0=B.u*f;p0=S+nature.rm(*a['s'])@(u0*B.L1)-(S+w)/2;p0=p0/(np.linalg.norm(p0)+1e-9);po=np.array(LOCK[ref])*f;po=po/np.linalg.norm(po)*k+p0*(1-k);po-=d*(po@d);po/=np.linalg.norm(po)+1e-9;e=S+d*L/2+po*h;a1,n1=nature.between(u0,e-S);a2,n2=nature.between(u0,nature.rm(a1,n1).T@(w-e));J['arm'][i]=dict(fd=(w-e)/np.linalg.norm(w-e),s=(a1,n1),e=(a2,n2),sh=S-S0)
+        o.matrix_world=m;d=(w-S)/L;l=B.L1*max(1.,L/(B.aL*.995));h=math.sqrt(max(1e-4,l*l-(L/2)**2));u0=B.u*f;p0=S+nature.rm(*a['s'])@(u0*B.L1)-(S+w)/2;p0=p0/(np.linalg.norm(p0)+1e-9);po=np.array((1.,-.45,-.25) if ref=='hip' and getattr(B,'shell',False) else LOCK[ref])*f;po=po/np.linalg.norm(po)*k+p0*(1-k);po-=d*(po@d);po/=np.linalg.norm(po)+1e-9;e=S+d*L/2+po*h;a1,n1=nature.between(u0,e-S);a2,n2=nature.between(u0,nature.rm(a1,n1).T@(w-e));J['arm'][i]=dict(fd=(w-e)/np.linalg.norm(w-e),s=(a1,n1),e=(a2,n2),sh=S-S0)
     if getattr(N,'lk',None): bpy.context.view_layer.update()
 def palm(N,i): H=N.hobj(i).matrix_world;return H@Vector((0,N.hm[i][0]*.8,N.hm[i][1]))
 def extras(N,v):
