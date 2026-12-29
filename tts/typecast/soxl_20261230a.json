@@ -1,0 +1,49 @@
+{
+ "name": "soxl_20261230a",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "하룻밤 새 칠천 원이 사라졌어요. 꿀꿀개미의 백만 원은 지금 구십구만 원, 마이너스 일 퍼센트예요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "간밤엔 아마존이 제자리, 메타가 마이너스 일 퍼센트였어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "미국 금리가 뛰고 에이아이 걱정까지 겹쳐서, 기술주가 같이 밀렸거든요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "꿀꿀개미는 이번엔 그대로 뒀어요. 자주 바꾸니 비용만 나갔거든요. 안 따라 산 반도체는 일 점 구 퍼센트 내렸고요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "그런데 사라진 칠천 원 중에 삼천칠백 원은, 주식이 아니라 환율이 깎았어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
