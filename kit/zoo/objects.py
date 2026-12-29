@@ -124,7 +124,7 @@ def phone_ui(kind='chat'):
 def phone(kind='chat',case='9c2f35'):
     bd=pl('폰몸',(.020,.022,.028),.25,.8,.2);cs=pl('폰케이스',hx(case),.55,.1,.45,.10,lift=1.5)
     with grp((0,0,.0803)):
-        slab(.0745,.157,.0082,.0105,bd,im_('화면'+kind,phone_ui(kind),.10,1.,emit=1.25),.0022);slab(.0785,.1605,.0078,.0125,cs,e=.0028,loc=(0,.0022,0))
+        slab(.0745,.157,.0082,.0105,bd,im_('화면'+kind,phone_ui(kind),.10,.25,emit=1.0),.0022);slab(.0785,.1605,.0078,.0125,cs,e=.0028,loc=(0,.0022,0))
         for z,h in ((.030,.024),(.004,.012)): B(.0016,.0035,h,(.0397,.001,z),cs,.0007)
         for z in (.056,.038): lat([(.0001,0),(.0075,0),(.0075,.0018),(.006,.0022),(.0001,.0022)],bd,(-.021,.006,z),(-PI/2,0,0),32)
 @obj('휴대폰(모르는 전화)',18,8)
@@ -133,14 +133,14 @@ def phone_call(): phone('call','2f4a63')
 def phone_lock(): phone('lock','6a5a86')
 def bill_im(s=0):
     """만 원권 '느낌'만: 초록 종이·흰 여백·둥근 꽃무늬. 실제 도안·글자·숫자 없음"""
-    im,d=canvas(1180,544,'cfe0c4');S=np.zeros((544,1180),np.uint8)
+    im,d=canvas(1180,544,'b9d6a8');S=np.zeros((544,1180),np.uint8)
     for k in range(34): cv2.polylines(S,[np.int32([(x,272+(60+k*5)*math.sin(x*.0125+k*.13+s)*math.cos(x*.0041)) for x in range(0,1181,6)])],False,255,1,cv2.LINE_AA)
-    im.paste(Image.new('RGB',im.size,'#8db58a'),mask=Image.fromarray((S*.75).astype('uint8')));d.rectangle([26,26,1153,517],outline='#5f8f63',width=7);d.rectangle([42,42,1137,501],outline='#8fb78c',width=3)
-    d.rectangle([60,60,230,483],fill='#e9efdf');d.ellipse([92,190,198,296],outline='#bccfb2',width=5)
-    for r,c in ((170,'7fae7f'),(150,'dbe8d0'),(128,'6b9d70'),(110,'cfe0c4')): d.ellipse([850-r,272-r*1.15,850+r,272+r*1.15],fill='#'+c)
-    for k in range(12): a=k*PI/6;d.ellipse([850+58*math.cos(a)-26,272+58*math.sin(a)-26,850+58*math.cos(a)+26,272+58*math.sin(a)+26],outline='#4f8357',width=6)
-    flower(d,850,272,56,'5f9566','e6efd9',8)
-    for x in (330,440,550): flower(d,x,410,34,'7dac7f','e6efd9');d.line([(x-40,460),(x+40,460)],fill='#6b9d70',width=6)
+    im.paste(Image.new('RGB',im.size,'#6fa56c'),mask=Image.fromarray((S*.75).astype('uint8')));d.rectangle([26,26,1153,517],outline='#3f7a47',width=7);d.rectangle([42,42,1137,501],outline='#6fa36c',width=3)
+    d.rectangle([60,60,230,483],fill='#dfe9cf');d.ellipse([92,190,198,296],outline='#bccfb2',width=5)
+    for r,c in ((170,'5f9a60'),(150,'cfe3bf'),(128,'4a8652'),(110,'b9d6a8')): d.ellipse([850-r,272-r*1.15,850+r,272+r*1.15],fill='#'+c)
+    for k in range(12): a=k*PI/6;d.ellipse([850+58*math.cos(a)-26,272+58*math.sin(a)-26,850+58*math.cos(a)+26,272+58*math.sin(a)+26],outline='#356e40',width=6)
+    flower(d,850,272,56,'44804e','e6efd9',8)
+    for x in (330,440,550): flower(d,x,410,34,'7dac7f','e6efd9');d.line([(x-40,460),(x+40,460)],fill='#4a8652',width=6)
     for y in (110,146,182): d.rounded_rectangle([300,y,300+260-(y-110)*1.6,y+14],7,fill='#6f9f74')
     return im
 def bill(m,loc,rot,seed=0,amp=.004):
@@ -215,7 +215,7 @@ def piggybank():
             d=smin(d,ell(P,(s_*.040,-.036,.146),(.020,.009,.024),(.35,s_*.5,0)),.010);d=smax(d,-ell(P,(s_*.010,-.098,.090),(.0045,.006,.007)),.003)
         return smax(smax(d,-P[:,2],.004),-np.maximum(np.maximum(np.abs(P[:,0])-.0024,np.abs(P[:,1]-.010)-.020),.135-P[:,2]),.002)
     sdf(f,(-.085,-.115,-.004),(.085,.115,.18),.0030,m);k=pl('돼지눈',(.02,.015,.015),.15,1,0);ch=pl('볼',hx('e0676f'),.35,.5,0)
-    for s_ in (-1,1): ball((s_*.030,-.064,.113),(.0055,.004,.0065),k);ball((s_*.043,-.052,.093),(.010,.007,.0075),ch)
+    for s_ in (-1,1): ball((s_*.030,-.064,.113),(.0055,.004,.0065),k);ball((s_*.0425,-.0555,.093),(.011,.0035,.008),ch,(0,0,s_*.62))
     t=np.linspace(0,1,40);rod(np.c_[.010*np.sin(t*11),.092+.022*t,.092+.010*np.cos(t*11)],np.linspace(.0045,.0025,40),m);g=gold('동전',(.70,.47,.16),.3);pr=[(.0001,0),(.0125,0),(.0132,.0006),(.0132,.0015),(.0125,.0021),(.0001,.0021)];lat(pr,g,(-.001,.010,.156),(0,PI/2,0),48);[lat(pr,g,p,r,48) for p,r in (((.078,-.075,0),(0,0,0)),((.086,-.068,.0021),(.05,0,0)),((-.082,-.070,0),(0,0,0)))]
 # ---------- 2) 건강
 def tablet(m,loc,rot=(0,0,0),r=.0045,h=.0036): lat([(.0001,0),(r*.86,0),(r,h*.22),(r,h*.78),(r*.86,h),(.0001,h*1.08)],m,loc,rot,24)
