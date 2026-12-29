@@ -141,7 +141,7 @@ def plan(fix=None):
         S.append(dict(k=k, type=ty, t0=round(st, 3), t1=round(st + dur, 3), raw=raw, lines=lines, assets=assets, kind=kind, tr=tr,
                       mascot=m, zoom=fix.get(f'zoom{k}', 1.0), fs=fix.get(f'fs{k}', 1.0), lite=bool(fix.get(f'lite{k}'))))
     d = datetime.date.fromisoformat(SP['date'])
-    tl = dict(date=SP['date'], total=round(total, 3), header=f"{d.month}/{d.day} 미장 이슈 · 매일 아침", scenes=S,
+    tl = dict(date=SP['date'], total=round(total, 3), header=f"{d.month}/{d.day} {SP.get('series') or '미장 이슈 · 매일 아침'}", scenes=S,
               note='※ 투자 판단은 본인 책임', seed=SP['date'], mascot_dir=os.path.join(OUT, 'm3d'))
     json.dump(tl, open(TL, 'w'), ensure_ascii=False, indent=1)
     print('plan', len(S), 'scenes', round(total, 1), 's · 전환', [s['tr'] for s in S], '· 마스코트', [s['mascot']['mode'] if s['mascot'] else '-' for s in S])

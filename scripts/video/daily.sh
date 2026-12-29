@@ -29,6 +29,7 @@ setup)
 jobs)
   D=$1; M=$(mmdd $D); mkdir -p $R/tts/typecast
   python3 $R/scripts/video/check_reason.py $R/video/$D.json $R/video/top/$D.json $R/video/top/$D-concept.json || exit 7
+  python3 $R/scripts/video/check_deep.py $D || exit 8
   python3 - $R/tts/typecast $D <<'PY'
 import os, sys, glob, datetime
 q, D = sys.argv[1:3]; d = datetime.date.fromisoformat(D)

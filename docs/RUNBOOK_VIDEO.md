@@ -13,7 +13,7 @@
 ## 월~토
 ### A. 대본·목소리 (발행 작업이 06:45 전에 해 둠)
 1. `archive/D.json`·`video/D.json`·`video/top/D.json`·`video/top/D-top2.json` 이 올 때까지 `for i in $(seq 9); do git pull -q; [ -f video/top/$D.json ] && break; sleep 60; done` 를 반복(09:30 까지). 일요일엔 '일요일' 절로 간다. 미국 휴장 다음 날도 '휴장일 호'와 대본이 나오니 평소처럼 기다린다.
-   - `video/D.json` 은 있는데 8비트 대본(top·top2)이 07:00 까지 없으면 직접 쓴다(형식·규칙: PROMPT.md '8비트 대본 규칙', 본보기 video/top/EXAMPLE-2026-11-26.json, 내용은 archive top).
+   - `video/D.json` 은 있는데 8비트 대본(top·top2)이 07:00 까지 없으면 직접 쓴다(규칙: PROMPT.md 'J', 본보기 video/top/EXAMPLE-deep.json).
 2. `bash scripts/video/daily.sh jobs $D` (이미 있으면 건너뜀). 깃허브 Actions(typecast)가 몇 분 안에 tts/typecast 의 `0us${M}_1sum`·`0us${M}_2top`·`0us${M}_3top2` 를 스스로 가져간다(이름순 = 요약 → top → top2).
 3. 목소리 받기: `bash scripts/video/daily.sh fetch 0us${M}_1sum /tmp/c_sum`. exit 4(아직 없음)면 2분씩 기다리며 다시(최대 15분). 그래도 없으면 `gh api repos/yoonjintar2-ctrl/usstock-news/actions/workflows/typecast.yml/runs?per_page=3` 로 실패 여부를 보고, 실패면 `gh api -X POST repos/yoonjintar2-ctrl/usstock-news/actions/workflows/typecast.yml/dispatches -f ref=main -f 'inputs[job]=tts/typecast/0us${M}_1sum.json'` 로 다시 돌린다. 60초가 넘으면 대본 줄을 빼거나 작업 파일에 `"tc": {"tempo": 1.1}` 을 넣어 다시 만든다.
 
@@ -22,7 +22,7 @@
 2. `bash scripts/video/daily.sh sheet /home/claude/vid/$D-summary.mp4` → 시트를 Read 로 보고 글자 겹침·잘림·빈 화면 확인.
 3. 업로드(아래 '올리기') → 공개.
 
-### C. ② 점심 영상 — 12/12~ 3D A안(화이트 스튜디오)이 기본, 8비트는 대체용 (월요일은 '이번 주 실적·일정 달력')
+### C. ② 점심 영상 — 12/12~ 3D A안(화이트 스튜디오)이 기본, 8비트는 대체용 — 내용은 PROMPT.md 'J. 하루 한 가지 심층'(아침과 다른 주제)
 1. `bash scripts/video/daily.sh fetch 0us${M}_2top /tmp/c_top` .
 2-3D. **백그라운드(timeout 7200000)** `bash scripts/video/daily.sh top3d $D /tmp/c_top` (약 40분: 레이아웃 자동 검수 → 마스코트 → 프레임 → 인코딩). 대본 형식은 8비트와 같다(video/top/D.json).
    - exit 5(자동 보정 뒤에도 레이아웃 문제) · 6(규격·빈 화면) · 그 밖의 오류면 → 아래 2번 `daily.sh top`(8비트)로 대체하고 보고에 이유(qa.json 문제 목록)를 적는다.
@@ -42,7 +42,7 @@
 1. **주간 정리 롱폼 — 12/12 발행인 결정으로 중단(12/6 롱폼 12회·시청 30%). 만들지 않고 건너뛴다.** (옛 절차, 다시 켤 때만 참고:) 재료 = `video/uploaded.json` 에서 키가 `<이번 주 월~토 날짜>:top` 또는 `:top2` 인 것만(`early`·테스트 키는 절대 넣지 않는다). 그중 깃허브 `vid-week` 브랜치에 `<D>_<kind>.mp4` 가 있는 것만 쓴다(yt-upload 가 8일치 보관, 11/27까지 맥으로 올린 영상은 없음): `curl -fsSL -o a.mp4 https://raw.githubusercontent.com/yoonjintar2-ctrl/usstock-news/vid-week/<D>_top.mp4`. **3편 미만이면 롱폼은 만들지 않고 건너뛴다**(11/29 는 11/28 두 편뿐 → 건너뜀, 12/6 부터 정상). 날짜 오름차순, 카드 문구는 그 키 제목에서 'MM/DD 미장 이슈①｜' 머리와 해시태그를 뺀 짧은 문구 앞에 'MM/DD(요일) '.
    `python3 scripts/video/weekly_long.py /home/claude/vid/$D-week.mp4 /home/claude/vid/$D-week-thumb.jpg "M/D~M/D" a.mp4 "12/1(화) …" b.mp4 "…" …`
    → 업로드용 정보 파일 `/tmp/week.json` = `{"title": "주간 미장 정리｜M/D~M/D 이번 주 큰 이슈 N개 #미국주식 #미장", "description": "날짜별 쇼츠: https://youtu.be/<id> 줄을 날짜순으로 + 빈 줄 + '※ 투자 판단과 책임은 본인에게 있습니다.'", "tags": ["미국주식","미장","주간정리"]}` → `bash scripts/video/yt_queue.sh $D:week /home/claude/vid/$D-week.mp4 /home/claude/vid/$D-week-thumb.jpg /tmp/week.json`.
-2. **상시용 개념 쇼츠:** **`video/top/$D-concept.json` 이 이미 있고 `bash scripts/video/daily.sh fetch 0us${M}_3concept /tmp/c_con` 이 되면(전날 미리 준비해 둔 경우) 대본 쓰기·TTS 를 건너뛰고 바로 렌더로 간다.** 없을 때만: docs/EVERGREEN.md 에서 [ ] 첫 주제 → 웹 검색으로 사실 확인 → `video/top/$D-concept.json`(top8 형식, vid `concept$M`) → `python3 scripts/video/top_job.py video/top/$D-concept.json 0us${M}_3concept tts/typecast/0us${M}_3concept.json` push → 받기 → **백그라운드로(timeout 7200000)** `bash scripts/video/daily.sh top3d $D /tmp/c_con video/top/$D-concept.json` (3D A안 기본 — exit≠0 이면 같은 인자로 `daily.sh top` 8비트로 대체, 이유를 보고에)(약 50분) → sheet·썸네일 확인 → 업로드, 키 `D:concept`, EVERGREEN.md 에 [x].
+2. **상시용 개념 쇼츠:** **`video/top/$D-concept.json` 이 이미 있고 `bash scripts/video/daily.sh fetch 0us${M}_3concept /tmp/c_con` 이 되면(전날 미리 준비해 둔 경우) 대본 쓰기·TTS 를 건너뛰고 바로 렌더로 간다.** 없을 때만: docs/EVERGREEN.md 에서 고른 [ ] 주제(지난 일요일이 메모리·반도체였으면 이번엔 그 밖 주제, PROMPT.md J 형식) → 웹 검색으로 사실 확인 → `video/top/$D-concept.json`(top8 형식, vid `concept$M`) → `python3 scripts/video/top_job.py video/top/$D-concept.json 0us${M}_3concept tts/typecast/0us${M}_3concept.json` push → 받기 → **백그라운드로(timeout 7200000)** `bash scripts/video/daily.sh top3d $D /tmp/c_con video/top/$D-concept.json` (3D A안 기본 — exit≠0 이면 같은 인자로 `daily.sh top` 8비트로 대체, 이유를 보고에)(약 50분) → sheet·썸네일 확인 → 업로드, 키 `D:concept`, EVERGREEN.md 에 [x].
 
 3. **(분석 기준은 docs/ANALYSIS.md — 우선순위·허수 거르기·시간대/요일·실험 표)** 3. **주간 채널 분석(매주 일요일, 업로드 끝난 뒤) — 12/12 발행인: 분석에 힘을 더. 결과는 반드시 `docs/INSIGHTS.md` 맨 위에 '이번 주 배운 것 3줄 + 다음 주 시도 2개'로 쌓고(PROMPT.md '★★ 영상 전용 모드'), `video/notes/*.md` 의 화제성 점수와 실제 조회수·시청 비율·구독 전환을 표로 맞대어 본다. 분석 권한이 없으면 그 사실과, 지난주 notes 만으로 본 정성 평가(어떤 후킹·주제를 썼는지)를 적는다.** API(Actions 'yt-stats'): `gh api -X POST repos/yoonjintar2-ctrl/usstock-news/actions/workflows/yt-stats.yml/dispatches -f ref=main` → 2~3분 뒤 `git pull` 해 `data/yt_stats.json`(최근 14일 영상별 조회수·평균 시청 비율·평균 시청 초·구독 전환·좋아요·댓글)을 읽는다. 실패(로그에 '권한 부족'/'권한이 없음')면 분석을 건너뛰고 보고에 그 한 줄을 적는다.
    - **(12/16 발행인 승인) 분석 기준 = docs/INSIGHTS.md '12/16 데일리 4일 정리'의 기준 1~4 그대로:** ① 구독 전환 > 조회수 > 끝까지 본 비율 ② data/yt_ctx.json 으로 ⚠ 날(시장·검색 허수) 빼기 ③ 같은 날 요약 vs 점심, 평온일 2일 이상 같은 방향일 때만 규칙화·한 번에 하나 ④ 시청 곡선(curve)에서 가장 크게 빠진 초 → 그때 화면·대사, 유입(sources: 쇼츠 피드/검색), 템포 해부(data/dissect)를 나란히. + data/ref_shorts.json·ref_thumbs.jpg(잘된 미국주식 쇼츠)와 비교.
