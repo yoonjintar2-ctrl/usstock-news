@@ -1,0 +1,63 @@
+{
+ "name": "0us1230_1sum",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_00_c1",
+   "text": "마이크론이 사 점 오 퍼센트 빠졌어요. 실적 발표 뒤로 하루도 못 올랐대요. 십이월 삼십일 수요일, 출근길 미장입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_00_c1",
+   "text": "마이크론이 반도체 하락을 앞에서 이끌었고, 반도체 지수는 일 점 구 퍼센트 내렸어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_01_c1",
+   "text": "같은 날 미국 십년 국채 금리는 오 점 공칠 퍼센트로 더 올랐어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_00_c1",
+   "text": "아이온큐는 일월 사일 에스앤피 중형주 지수에 들어간다는 소식에, 팔 점 사 퍼센트 올랐어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_00_c1",
+   "text": "내일 새벽 네 시엔 연준 회의록이 나오고, 금요일 새해 첫날은 휴장이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_00_c1",
+   "text": "다만 마이크론은 한 달로 보면 아직 십 퍼센트 올라 있고, 샌디스크는 일 점 사 퍼센트만 내렸어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_01_c1",
+   "text": "실적은 좋았는데, 마이크론은 일주일 새 십일 퍼센트 빠졌어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}

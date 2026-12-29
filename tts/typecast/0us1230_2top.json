@@ -1,0 +1,49 @@
+{
+ "name": "0us1230_2top",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "마이크론이 사 점 오 퍼센트 빠졌어요. 실적 발표 뒤로 하루도 못 올랐대요, 왜죠? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "반도체가 같이 빠졌고, 미국 십 년 국채 금리는 오 퍼센트를 넘었어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "칠백십이 달러, 약 구십사만 팔천 원. 일주일 새 십일 퍼센트 빠졌어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "근데 한 달로 보면 아직 십 퍼센트 올라 있어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "실적은 좋았는데 주가는 왜 이럴까요? 댓글로! 구독! ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
