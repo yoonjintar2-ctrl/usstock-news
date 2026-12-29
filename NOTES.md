@@ -1,5 +1,6 @@
-# lab/setout 진행 메모 (2026-12-29)
-- 한 것: objects.py 68개(그림 확인·고침 끝), objshot.py, sets_out.py 특수 무대 7개(2차 고침), 바깥 무대 8개 1차 코드
-- 다음 1: 그림판 so3(바깥 무대) 보고 고치기
-- 다음 2: 소품 68개 최종 렌더(obF) → /tmp/unpack.sh 방식(--unpack)으로 video/palja/props/obj3d/*.webp 넣기(git add -f, 합 8MB 이하)
-- 다음 3: kit/zoo/SETS_OUT.md, docs/palja/sets_out.jpg·objects.jpg 모음판
+# lab/setout 진행 메모 (2026-12-29 끝)
+- 한 것: 무대 15개(sets_out.py), 소품 68개(objects.py)와 투명 그림(video/palja/props/obj3d, 2.3MB), objshot.py, SETS_OUT.md, docs/palja/sets_out.jpg·objects.jpg
+- film.py 는 고치지 않았다(main 의 연결 코드가 sets_out 을 찾아 쓴다)
+- 남은 것 1: taxi_view 백미러는 작은 동물이면 이마만 보인다(sets_out.py taxi_view 의 e 높이 1.12 를 낮춘다)
+- 남은 것 2: entry 의 구두는 배우에 가려 작게 보인다. 구두 클로즈업은 소품 dress_shoes 로
+- 남은 것 3: 1080폭 본 촬영(움직임)으로는 아직 안 찍어 봤다
