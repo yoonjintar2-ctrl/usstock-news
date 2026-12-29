@@ -1,0 +1,49 @@
+{
+ "title_q": "피한 반도체가 또 올랐다",
+ "thumb_small": "피한 반도체가 또 올랐다",
+ "hook": "구십구만 칠천 원. 꿀꿀개미의 백만 원, 삼일차 성적은 마이너스 영 점 삼 퍼센트예요.",
+ "why_result_big": "메타가 제일 아팠다",
+ "why_result_key": "기술주가 밀리며\n{메타 -1.1%}",
+ "why_result": "오픈에이아이 성장이 주춤하다는 보도에, 메타도 기술주와 함께 밀렸어요.",
+ "why_result_cards": [
+  [
+   "메타 -1.1%",
+   "가진 것 중 제일 많이 내림"
+  ],
+  [
+   "오픈AI 성장 둔화 보도",
+   "AI에 쓴 돈 값을 할까 걱정"
+  ],
+  [
+   "미국의 쿠바 공습",
+   "S&P500 ETF도 -0.2%"
+  ]
+ ],
+ "why_big": "왜 나스닥을 팔았나",
+ "why_key": "규제 걱정에 피했더니\n{반도체 +0.6%}",
+ "why": "대통령이 반도체 규제에 서명한다길래 피했는데, 서명은 안 하겠대요. 피한 반도체는 올랐고요.",
+ "why_cards": [
+  [
+   "결정할 때",
+   "대통령: 규제법에 서명하겠다"
+  ],
+  [
+   "사흘 뒤",
+   "서명 안 한다, 법은 새해 발효"
+  ],
+  [
+   "반도체 ETF +0.6%",
+   "피한 쪽이 올랐다"
+  ]
+ ],
+ "last_big": "수수료가 더 무섭다",
+ "last_key": "잃은 돈 2,886원 중\n{사고판 비용 2,020원}",
+ "last": "더 아픈 건요. 잃은 이천구백 원 중에 이천 원이, 사고판 비용이에요.",
+ "last_act": "empty",
+ "sources": [
+  "https://www.benzinga.com/trading-ideas/movers/26/12/64460635/why-is-meta-stock-falling-today-tech-weakness-weighs-on-shares",
+  "https://www.kmib.co.kr/article/20261228501979",
+  "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-28-dow-sp-500-nasdaq-cuba-strike-143308358.html"
+ ],
+ "move": "꿀꿀개미는 나스닥을 전부 팔고, 에스앤피 오백을 이십오 퍼센트 샀어요."
+}

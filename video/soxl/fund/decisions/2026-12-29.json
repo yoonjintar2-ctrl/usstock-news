@@ -1,0 +1,6 @@
+{"target":{"AMZN":0.25,"META":0.25,"SPY":0.25},"stance":"중립",
+"reason":["그대로 둔다: 사흘 동안 사고판 비용이 2,020원으로 손실 2,886원의 대부분이다. 뚜렷한 이유 없이 또 바꾸지 않는다",
+"수출 규제 법안은 대통령이 서명하지 않아도 새해 초 발효될 전망이고 중국의 맞대응 걱정이 남아, 간밤 오른 반도체를 뒤늦게 따라 사지 않는다",
+"한국시간 12/31 새벽 연준 회의록 공개를 앞두고 1월 금리 인상 확률이 85% 안팎이라 현금 25%를 유지한다"],
+"wrong_if":"반도체가 계속 올라 나스닥100이 S&P500을 크게 앞서거나, 메타가 기술주 약세로 더 밀리면 틀린 것",
+"sources":["https://www.kmib.co.kr/article/20261228501979","https://longbridge.com/en/news/309835854","https://www.benzinga.com/trading-ideas/movers/26/12/64460635/why-is-meta-stock-falling-today-tech-weakness-weighs-on-shares"]}

@@ -222,7 +222,9 @@ class Cute:
         for i,(e,gz,ir,lids,rim,sd) in enumerate(s.eyes):
             gz.rotation_euler=(-q['gz']*.9,0,q['gx']*.9);h=s.ith*(1+(q['pup']-1)*.55);R=ER*1.006;setv(ir,np.stack([R*np.sin(h)*np.cos(s.iph),-R*np.cos(h),R*np.sin(h)*np.sin(s.iph)],1));ed=s.edges(q['lu'][i],q['ll'][i],q['cu'][i],q['tilt'][i],sd)
             for (o,fr,k),x in zip(lids,ed): setv(o,s.lidv(k,x));fr and s.lidfur(fr,x)
-            r=S['rim'];p=np.sin(np.linspace(.12,3.02,s.NU))**.5;setv(rim[0],tube(s.edge(ed[0]),r*p+.001,8)[0]);setv(rim[1],tube(s.edge(ed[1]),r*.30*p+.0005,8)[0])
+            # 눈웃음(감고 ∩): 선을 굵고 진하게, 눈두덩은 살짝 들여 '감은 눈알'이 아니라 웃는 선으로 읽히게
+            z=float(ss(.70,1.,q['lu'][i])*ss(.45,.85,q['cu'][i]));r=S['rim'];p=np.sin(np.linspace(.12,3.02,s.NU))**.5;ey0=s.__dict__.setdefault('ey0',{}).setdefault(i,e.location.y);e.location.y=ey0+.09*ER*z
+            setv(rim[0],tube(s.edge(ed[0],1.062+.045*z),(r+(max(r,.108*ER)-r)*z)*p+.001,8)[0]);setv(rim[1],tube(s.edge(ed[1]),r*.30*(1-z)*p+.0005,8)[0])
         bpy.context.view_layer.update();W=lambda o:np.array(o.matrix_world);A=dict(T=T,dt=dt,wind=q['wind']);pr=q.get('prop');call=lambda i:float(np.clip(q.get('gk',1),0,1)) if pr and pr[0]=='call' and pr[1]==i else 0.
         if S['n']:
             w=s.fw;a=s.ja(q['jaw'])
@@ -246,7 +248,12 @@ class Cute:
 BUN=np.array([.50,.285,.145]);CRM=np.array([.95,.86,.74]);TG=np.array([.30,.45,.13]);TG2=np.array([.43,.58,.20]);TY=np.array([.80,.74,.42])
 def attach(N,q=1.):
     """옛 머리를 숨기고 새 머리를 단다"""
-    if N.nm not in SP: return N
+    if N.nm not in SP:
+        import eyekit;g=N.g;p0=g.pose
+        if hasattr(g,'_l') and getattr(g,'eyes',None):
+            def pose1(qq,T=0.,dt=1/24): p0(qq,T=T,dt=dt);eyekit.smileline(g,qq)
+            g.pose=pose1
+        return N
     old=[];st=list(N.hd.children);fx=set(o for l in getattr(N.g,'fxo',{}).values() for o in l)
     while st:
         o=st.pop();st+=list(o.children)

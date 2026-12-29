@@ -336,8 +336,8 @@ class Char:
     def tailc(s,sw,T):
         k=np.array([[0,0],[.28,-.05],[.76,.05],[1.18,.36],[1.34,.84],[1.14,1.26],[.74,1.40],[.42,1.18],[.46,.88]]);u=np.linspace(0,1,s.TN);kk=np.linspace(0,1,len(k));p=np.stack([np.interp(u,kk,k[:,i]) for i in (0,1)],1)
         for _ in range(26): p[1:-1]=.25*p[:-2]+.5*p[1:-1]+.25*p[2:]
-        ph=1.22+sw*(.12+.42*u)+.05*np.sin(T*2.2-u*4)*u;droop=max(0,-sw*0);r=p[:,0];return np.stack([.05+r*np.sin(ph),.36+r*np.cos(ph)*.80,-2.44+p[:,1]*1.0-.10*abs(sw)*u],1)
-    def tailr(s): u=np.linspace(0,1,s.TN);return .125*(.75+.5*np.sin(np.pi*np.clip(u*1.05,0,1))**.8)*np.sqrt(np.clip(1-((u-.94)/.065)**2*(u>.94),.02,1))
+        ph=.86+sw*(.12+.42*u)+.05*np.sin(T*2.2-u*4)*u;droop=max(0,-sw*0);r=p[:,0];return np.stack([.05+r*np.sin(ph),.36+r*np.cos(ph)*.80,-2.44+p[:,1]*1.0-.10*abs(sw)*u],1)
+    def tailr(s): u=np.linspace(0,1,s.TN);return .165*(.75+.5*np.sin(np.pi*np.clip(u*1.05,0,1))**.8)*np.sqrt(np.clip(1-((u-.94)/.065)**2*(u>.94),.02,1))
     def frames(s,c):
         T=np.gradient(c,axis=0);T/=np.linalg.norm(T,axis=1)[:,None];u=np.cross(T[0],[0,0,1.]);u/=np.linalg.norm(u);U=[u]
         for i in range(1,len(c)): u=U[-1]-T[i]*(U[-1]@T[i]);U.append(u/np.linalg.norm(u))

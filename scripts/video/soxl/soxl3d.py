@@ -173,7 +173,8 @@ def mascot():
             continue
         g = s['raw'].get('gest', []); cue = os.path.join(OUT, f"cue{s['k']:02d}.json")
         json.dump([dict(t=max(m['t0'], l['t0']), kind=k_, force=True, side=1 if i % 2 == 0 else -1) for i, (l, k_) in enumerate(zip(s['lines'], g)) if k_], open(cue, 'w'))
-        subprocess.run(f"SOCK_DROP={s['raw'].get('sock', 0)} CUES={cue} LIGHT=v4_neutral MODE=host STEP=1 python3 talk_render2.py {wav} {d} {m['t0']} {dur:.3f} 510 10 --resume > {d}.log 2>&1", shell=True, cwd=m3, check=True)
+        r = subprocess.run(f"MASCOT3D={m3} CUES={cue} LIGHT=v4_neutral python3 {os.path.join(HERE, 'talk_pig.py')} {wav} {d} {m['t0']} {dur:.3f} 510 8 --resume > {d}.log 2>&1", shell=True)      # 2026-12-29 새 꿀꿀개미(벨벳 털·스프링 움직임)
+        if r.returncode or len(os.listdir(d)) < need - 1: print(open(d + '.log').read()[-1500:]); raise SystemExit('마스코트 렌더 실패')
         print('mascot', s['k'], m['mode'], len(os.listdir(d)), flush=True)
 
 # ------------------------------------------------------------ 크로미움 실행
@@ -339,6 +340,7 @@ def encode(out):
     blanks = []
     for i in range(0, int(dur * 30), 15):
         f = f'{px}/{i:05d}.jpg'
+        if any(abs(i / 30 - s['t0']) < .5 for s in tl['scenes'][1:]): continue            # 장면이 바뀌는 순간의 색 면은 빈 화면이 아니다
         if os.path.exists(f) and max(ImageStat.Stat(Image.open(f).convert('L').resize((108, 192))).stddev) < 6: blanks.append(round(i / 30, 1))
     # 시트(시작·중간·끝 포함 12컷) — 사람이/Claude 가 눈으로 본다
     ts = [0.3, 1.5] + [round(s['t0'] + (s['t1'] - s['t0']) * 0.6, 1) for s in tl['scenes']] + [round(dur - 0.5, 1)]
