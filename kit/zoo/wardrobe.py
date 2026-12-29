@@ -21,16 +21,22 @@ def band(B,base,res,lo,hi):
     if key in C: return C[key][1:]
     lo=np.array(lo,float);n=(np.ceil((np.array(hi)-lo)/res)).astype(int)+1;k=4;m=n//k+2;ax=[lo[i]+np.arange(m[i])*res*k for i in range(3)];G=np.stack(np.meshgrid(*ax,indexing='ij'),-1).reshape(-1,3);dc=np.concatenate([base(g) for g in np.array_split(G,max(1,len(G)//200000))]).reshape(m);near=(dc<.62)&(dc>-.42);I=np.argwhere(near)
     o=np.stack(np.meshgrid(*[np.arange(-k//2,k//2)]*3,indexing='ij'),-1).reshape(-1,3);J=(I[:,None]*k+o[None]).reshape(-1,3);J=J[((J>=0)&(J<n)).all(1)];P=lo+J*res;d=np.concatenate([base(g) for g in np.array_split(P,max(1,len(P)//300000))]);on=(d<.44)&(d>-.16);C[key]=(base,lo,n,J[on],P[on],d[on]);return C[key][1:]
+def relax(v,f,it):
+    """가장자리 톱니를 펴는 부드럽게 하기(부피가 줄지 않게 줄였다 늘린다)"""
+    from scipy.sparse import coo_matrix
+    a=np.r_[f[:,0],f[:,1],f[:,2]];b=np.r_[f[:,1],f[:,2],f[:,0]];A=coo_matrix((np.ones(2*len(a)),(np.r_[a,b],np.r_[b,a])),shape=(len(v),)*2).tocsr();A.data[:]=1;d=np.asarray(A.sum(1)).ravel()[:,None]
+    for i in range(it): v=v+.55*(A@v/d-v);v=v-.56*(A@v/d-v)
+    return v
 class Piece:
     """옷 조각: off(P) 부풀림, keep(P)>0 인 곳만, 두께 th"""
-    def __init__(s,N,name,off,keep,m,th=.035,res=.027,pu=None,smooth=True,seam=None,base=None,wf=None):
+    def __init__(s,N,name,off,keep,m,th=.035,res=.027,pu=None,smooth=True,seam=None,base=None,wf=None,rnd=.012,it=0):
         s.N=N;B=N.B;p=B.p
         from skimage.measure import marching_cubes
         B._b0=B.__dict__.get('_b0') or B.sdf;res=.022 if res<.0235 else .0265;lo,n,J,P,d=band(B,base or B._b0,res,(-2.75,-1.75,p['fz']-.05),(2.75,1.75,p['nz']+.6));kp=np.full(len(P),-1.);G=np.full(n,1.,'float32')
         for i in np.array_split(np.arange(len(P)),max(1,len(P)//400000)):
             kk=keep(P[i]);j=i[kk>-.09]                       # 이 조각이 닿지 않는 점은 버린다
-            if len(j): o=off(P[j]);G[tuple(J[j].T)]=smax(smax(d[j]-o,-(d[j]-(o-th)),.012),-kk[kk>-.09],.012)
-        v,fa,_,_=marching_cubes(G,0,spacing=(res,)*3);v=v+lo;s.v=v;s.w=B.weights(v);s.w=wf(v,s.w) if wf else s.w;s.o=add_mesh(name,v,fa,m,parent=N.g.root);a=s.o.data.attributes.new('rp','FLOAT_VECTOR','POINT');a.data.foreach_set('vector',v.astype('f').ravel())
+            if len(j): o=off(P[j]);G[tuple(J[j].T)]=smax(smax(d[j]-o,-(d[j]-(o-th)),.012),-kk[kk>-.09],rnd)
+        v,fa,_,_=marching_cubes(G,0,spacing=(res,)*3);v=v+lo;v=relax(v,fa,it) if it else v;s.v=v;s.w=B.weights(v);s.w=wf(v,s.w) if wf else s.w;s.o=add_mesh(name,v,fa,m,parent=N.g.root);a=s.o.data.attributes.new('rp','FLOAT_VECTOR','POINT');a.data.foreach_set('vector',v.astype('f').ravel())
         if pu is not None: a=s.o.data.attributes.new('pu','FLOAT','POINT');a.data.foreach_set('value',pu(v).astype('f'))
         a=s.o.data.attributes.new('ed','FLOAT','POINT');a.data.foreach_set('value',(keep(v)-seam if seam else np.full(len(v),9.)).astype('f'))
     def pose(s,J,T,dt): setv(s.o,s.N.B.skin(s.v,s.w,J))
@@ -58,11 +64,11 @@ def front(B,x,z,off):
     return np.array(o)
 def neckr(B): p=B.p;return max(p['neck'][1]*.98,(B.nk[4]+.06) if B.nk else 0)
 def pajama(N,q,A=(.50,.60,.74),S=(.095,.17,.36),T=(.80,.76,.66),short=False):
-    B=N.B;p=B.p;nz,sz,cz,fz=p['nz'],p['sz'],p['cz'],p['fz'];TL=B.TL;hem=cz+.16*TL;vz=sz-.30*TL                       # 밑단 · V 깃 끝
+    B=N.B;p=B.p;nz,sz,cz,fz=p['nz'],p['sz'],p['cz'],p['fz'];TL=B.TL;hem=cz+.16*TL;vz=sz-.08*TL                       # 밑단 · V 깃 끝
     Q=lambda P:np.c_[np.abs(P[:,0]),P[:,1:]];sa=lambda P:(Q(P)-B.S)@B.u
     arm=lambda P:(lambda t,a,l:a<np.minimum(t,l))(*B.parts(P));cuff=B.aL*(.42 if short else .985)
-    nr=neckr(B);vw=lambda z:.44*min(nr,p['neck'][1]*1.1)*np.clip((z-vz)/(nz-.1-vz),0,1)**.8
-    kn=lambda P:np.minimum(np.maximum(np.hypot(P[:,0],P[:,1]-.08)-nr*1.03,sz+.16-P[:,2]),np.maximum(np.abs(P[:,0])-vw(P[:,2]),P[:,1]+.15))      # 목 구멍 + 앞 V
+    nr=neckr(B);vw=lambda z:.24*min(nr,p['neck'][1]*1.1)*np.clip((z-vz)/(nz-.1-vz),0,1)**.8
+    hole=lambda P:np.maximum(np.hypot(P[:,0],P[:,1]-.08)-nr*.97,sz+.16-P[:,2]);vv=lambda P:np.maximum(np.abs(P[:,0])-vw(P[:,2]),P[:,1]+.15);kn=lambda P:np.minimum(hole(P),vv(P))      # 목 구멍 + 앞 V
     # 주름: 뾰족한 산·넓은 골(천이 접힌 느낌). fold(위상,세기)
     fold=lambda ph,k:k*(np.abs(np.cos(ph*.5))**3-.42)
     def off(P):
@@ -73,7 +79,10 @@ def pajama(N,q,A=(.50,.60,.74),S=(.095,.17,.36),T=(.80,.76,.66),short=False):
     pu=lambda P:np.where(arm(P),np.arctan2((Q(P)-B.S)@e1,(Q(P)-B.S)@e2)*p['ra'][1]*1.15,np.arctan2(P[:,0],-P[:,1]+.05)*p['rb']*.95)+10
     ct=cotton('잠옷',A,S);tr=mat('바이어스',T,.75,sheen=.3,bump=[('noise',200,.3,.002)]);out=[Piece(N,'pjtop',off,kt,ct,th=.065,pu=pu,seam=.095)]
     # 깃: 목둘레 따라 덧댄 넓은 칼라
-    kc=lambda P:np.minimum(np.minimum(kn(P)+.02,.16+.14*ss(vz,vz+.7,P[:,2])-kn(P)),P[:,2]-vz+.02);out.append(Piece(N,'collar',lambda P:off(P)+.045,kc,ct,th=.040,pu=lambda P:P[:,2]+10,seam=.032))
+    # 둥근 깃(2026-12-29): 넓은 판자 깃이 턱을 떠받친 것처럼 보였다 → 목둘레를 따라 도는 좁은 띠 + 앞에서 둥글게 모이는 끝, 줄무늬는 깃 가장자리와 나란히
+    cw=.25;hs=lambda P:smax(np.hypot(P[:,0],P[:,1]-.08)-nr*.97,(sz+.16-P[:,2])*.8,.25)
+    cd=lambda P:smax(hs(P)-cw,.10-(np.abs(P[:,0])-vw(P[:,2])*.9)-.085-9.*np.clip(P[:,1]+.1,0,1),.16)          # >0 이면 깃 밖(앞 가운데는 둥글게 갈라짐)
+    kc=lambda P:np.minimum(kn(P)+.02,-cd(P));out.append(Piece(N,'collar',lambda P:.185+.045*ss(sz,hem,P[:,2]),kc,cloth('깃천',tuple(.45*a+.55*b for a,b in zip(A,(.86,.84,.78))),'cotton'),th=.12,res=.022,seam=.035,rnd=.085,it=50))
     # 밑단·소매단·앞여밈 바이어스
     out.append(Piece(N,'trim',lambda P:off(P)+.012,lambda P:np.minimum(np.maximum(np.where(arm(P),-1.,np.minimum(P[:,2]-hem+.004,hem+.055-P[:,2])),np.where(arm(P),np.minimum(cuff+.004-sa(P),sa(P)-cuff+.075),-1.)),kn(P)),tr,th=.05,res=.024))
     zz=np.linspace(vz-.02,hem+.02,60);c=front(B,0*zz+.05,zz,0.);c[:,1]-=off(c)+.004;out.append(Bits(N,'placket',[tube(c,np.full(60,.011),8)],tr))

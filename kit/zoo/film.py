@@ -2,6 +2,7 @@
 샷 = {"set":"hall","dur":2.4,"frame":"full|mid|close","focus":0,"cast":[{"c":"magpie","wear":"rollers+vest","a":"gasp","x":0,"y":0,"turn":0,"dx":0}]}   x·y 는 m, turn 은 도(+ 가 화면 오른쪽)
 캐릭터와 무대를 한 장면으로 계산해 그림자·불빛이 진짜로 생긴다. 배경은 고화질 한 장(plate) + 프레임마다 (사람 있음 − 없음) 차이를 더한다."""
 import sys,json,time,subprocess,cv2
+import gait
 from zoo import *
 import act,nature,props3d,sets,eyekit
 _fu=Fur.update;Fur.update=lambda s,*a,**k:None if s.o.hide_render else _fu(s,*a,**k)      # 안 그리는 털은 계산도 안 한다
@@ -95,14 +96,18 @@ def main():
         if g.spec.get('top') and hasattr(g,'hobj'):
             q0=act.base(0,**act.idle(0,3));q0['post']=('chair',1.);g.pose(q0,T=0,dt=.1);bpy.context.view_layer.update();hv=getattr(g.g,'hvc',g.g.hv);M=np.array(g.hd.matrix_world);t_=((np.c_[hv,np.ones(len(hv))]@M.T)[:,2].max()+5.2)/SC;g.spec['lift']=g.spec['top']-t_;g.top=g.spec['top']
     sc.render.use_persistent_data=True;sc.render.image_settings.file_format='PNG';sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';wd=bpy.data.worlds.new('w');sc.world=wd;wd.use_nodes=True;wd.node_tree.nodes['Background'].inputs[1].default_value=0.
+    for g in cs:                                              # 걷는 배우: 카메라는 지나가는 길의 가운데를 본다
+        g.mv=lambda t,g=g:gait.shift(g,g.spec,t) if gait.ok(g.spec) else (g.spec.get('dx',0)*t,0.);g.x0,g.y0=g.px,g.py;mx,my=g.mv(sh['dur']) if gait.ok(g.spec) else (0,0);g.px+=mx/2;g.py+=my/2
     d=camera(sh,cs);getattr(smod(sh['set']),'front',sets.front)(sh['set'],sc.camera,SC,bpy.data.objects['set'],sh.get('frame','full'));char_lights(sh['set'],cs,None,sh.get('mood'));N=round(sh['dur']*FPS)+1;st=lambda v:[setattr(o,'hide_render',v or getattr(o,'hr0',False)) for o in []]
     act_ob=[(o,o.hide_render) for g in cs for o in bpy.data.objects if (lambda r:r==g.sz)(top_(o)) and o.type in('MESH','CURVES')]
     print('준비',round(time.time()-t0,1),'초 거리',round(d,2),'키',[round(g.top,2) for g in cs],flush=True)
+    ymin=min(g.py for g in cs)
+    for g in cs: g.px,g.py=g.x0,g.y0
     def go(i):
         for h in range(-5,1) if go.last!=i-1 else (0,):
             for kk in (1,0):
                 t=(i+h-kk/2)/FPS
-                for g in cs: c=g.spec;a=c['a'];act.who(c['c']);D0=act.ACTS[a][0];sk=max(x.spec.get('skip',0) for x in cs if x.spec['a'][-2:] in('_a','_b')) if a[-2:] in('_a','_b') else c.get('skip',0);T,D=actT(a,max(0,t)+sk,D0);qq=act.base(T,**getattr(act,a)(T,D));qq.update({'post':('chair',1.)} if c.get('seat') and not qq.get('post') else {});qq['z']=qq.get('z',0)+c.get('lift',0)*SC;T2,_=actT(a,max(0,t-.10)+sk,D0);qq=eyekit.direct(g,cs,qq,act.base(T2,**getattr(act,a)(T2,D)),a,max(0,t),k);qq['twist']=qq.get('twist',0)+(.50 if c['c']=='magpie' and a in('walk','run') else 0);g.sz.location=((g.px+c.get('dx',0)*max(0,t))*SC,g.py*SC,g.bz);g.pose(qq,T=t,dt=.5/FPS);g.PR.set(qq.get('prop') if .1<T or t>.5 else None)
+                for g in cs: c=g.spec;a=c['a'];act.who(c['c']);D0=act.ACTS[a][0];sk=max(x.spec.get('skip',0) for x in cs if x.spec['a'][-2:] in('_a','_b')) if a[-2:] in('_a','_b') else c.get('skip',0);T,D=actT(a,max(0,t)+sk,D0);qq=act.base(T,**getattr(act,a)(T,D));qq.update({'post':('chair',1.)} if c.get('seat') and not qq.get('post') else {});qq['z']=qq.get('z',0)+c.get('lift',0)*SC;T2,_=actT(a,max(0,t-.10)+sk,D0);qq=eyekit.direct(g,cs,qq,act.base(T2,**getattr(act,a)(T2,D)),a,max(0,t),k);qq['twist']=qq.get('twist',0)+(.50 if c['c']=='magpie' and a in('walk','run') else 0);qq=gait.pose(g,c,max(0,t),qq) if gait.ok(c) else qq;gx,gy=g.mv(max(0,t));g.sz.location=((g.px+gx)*SC,(g.py+gy)*SC,g.bz);g.pose(qq,T=t,dt=.5/FPS);g.PR.set(qq.get('prop') if .1<T or t>.5 else None)
         go.last=i
     go.last=-99
     def vis(v): [setattr(o,'hide_render',(True if not v else h)) for o,h in act_ob]
@@ -114,7 +119,7 @@ def main():
     # 사람이 차지하는 자리(그림자 여유 포함)
     f=1920*42/36;co=sc.camera.data;cx=sc.camera.location.x/SC;cz=(sc.camera.location.z+5.2)/SC;xs=[];zs=[]
     for g in cs:
-        for t in (0,sh['dur']): X=g.px+g.spec.get('dx',0)*t;dd=d+g.py-min(q.py for q in cs);xs+=[540+(X-cx-.62*g.top)*f/dd,540+(X-cx+.62*g.top)*f/dd];zs+=[960-(g.top*1.16-cz)*f/dd+co.shift_y*1920,960-(0-cz)*f/dd+co.shift_y*1920+170]
+        for t in (0,sh['dur']): X=g.px+g.mv(t)[0];dd=d+g.py+g.mv(t)[1]-ymin;xs+=[540+(X-cx-.62*g.top)*f/dd,540+(X-cx+.62*g.top)*f/dd];zs+=[960-(g.top*1.16-cz)*f/dd+co.shift_y*1920,960-(0-cz)*f/dd+co.shift_y*1920+170]
     bd=(max(0,min(xs)-90)/W,min(W,max(xs)+90)/W,1-min(H,max(zs))/H,1.);base=render(f'{out}/b{k}.png',40,bd);Y0,Y1,X0,X1=int((1-bd[3])*H)+2*(bd[3]<1),int((1-bd[2])*H)-2*(bd[2]>0),int(bd[0]*W)+2*(bd[0]>0),int(bd[1]*W)-2*(bd[1]<1)  # 위는 늘 화면 끝까지 그린다(토끼 귀가 평평하게 잘리던 것, 2026-12-26). 화면 끝에서는 자르지 않는다(맨 아래 두 줄이 배경으로 남던 것)
     fe=np.ones((Y1-Y0,X1-X0),'float32');m=40;r_=np.linspace(0,1,m)
     if X0>4: fe[:,:m]*=r_
