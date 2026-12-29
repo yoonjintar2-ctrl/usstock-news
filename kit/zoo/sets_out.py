@@ -1,7 +1,7 @@
 """바깥·특수 무대 — taxi 택시(앞에서) · taxi_view 택시(뒷자리에서) · dream 꿈속 복도 · funeral 빈소 · wedding 예식장 입구 · entry 현관 · busin 버스 안
  trail 등산로 쉼터 · summit 산 정상 · yard 시골 마당 · market 시장 골목 · park_fall · park_spring 공원 · playground 밤 놀이터 · sunrise 해맞이 바닷가
 단위 m. film.py 가 이 파일의 무대 함수·LOOK·front 를 찾아 쓴다. 배우는 y 0 근처, full 반폭 ≈ .241×(3.04+y), 눈높이 z≈1.0(화면 57% 자리), 위 1/4 은 제목 자리.
-점검: lab.sh 가지 꼬리표 "py:sets_out.py:taxi+dream,540,0+1" (무대 +로 여럿, 폭, 샷 번호 0 한 마리 full · 1 두 마리 full · 2 mid)
+점검: lab.sh 가지 꼬리표 "py:sets_out.py:taxi+dream,540,0+1" (다섯째 인자는 동물 통일. 무대 +로 여럿, 폭, 샷 번호 0 한 마리 full · 1 두 마리 full · 2 mid)
 방사형 줄무늬 금지: 해는 둥근 원과 부드러운 빛만."""
 import sys,os
 from sets_in import *
@@ -295,7 +295,7 @@ def awning(x,y,w,d,z,c1,c2,sd):
     o=cloth_grid(0,1,0,1,lambda P:np.c_[sd*(x-d*P[:,1]),y+w*(P[:,0]-.5),z-.34*P[:,1]-.05*np.sin(P[:,1]*PI)+.012*np.sin(P[:,0]*30)-np.where(P[:,1]>.97,.10+.03*np.abs(np.sin(P[:,0]*PI*8)),0)],imgmat('차양',im,.85),n);u=np.linspace(0,1,n);U,V=np.meshgrid(u,u,indexing='ij');setuv(o,np.stack([U,V],-1).reshape(-1,2));return o
 def market():
     """재래시장 골목: 양옆 좌판과 간판, 비치는 지붕, 전구 줄"""
-    fl=tile('시장바닥',(.30,.285,.26),(.25,.235,.215),.40,.40,'xy',(.15,.14,.13),.006,.5,.45,.25,.12);ground(fl,16,4);epic(np.array(_daystreet(21)),5.2,3.2,(0,14.5,1.5),.62,name='골목끝');R=np.random.default_rng(3);sh=paint('가게벽',(.42,.36,.28),.8,0,.2,2.);wd=wood('좌판',(.42,.26,.13),(.27,.15,.065),1.,.6,wear=.8);X=1.30
+    fl=tile('시장바닥',(.30,.285,.26),(.25,.235,.215),.40,.40,'xy',(.15,.14,.13),.006,.5,.45,.25,.12);ground(fl,16,4);epic(np.array(_daystreet(21)),5.2,3.2,(0,14.5,1.5),.30,name='골목끝');R=np.random.default_rng(3);sh=paint('가게벽',(.42,.36,.28),.8,0,.2,2.);wd=wood('좌판',(.42,.26,.13),(.27,.15,.065),1.,.6,wear=.8);X=1.30
     rf=epic(np.ones((8,8,3))*np.array([.86,.92,.95]),3.6,18,(0,5.5,3.75),.62,(PI,0,0),'비침지붕');rf.visible_shadow=False;ir=paint('철골',(.20,.27,.29),.5,.2,.2)
     for k in range(8): y=.2+1.7*k;TB(np.c_[1.75*np.cos(np.linspace(0,PI,20)),y+0*np.linspace(0,1,20),3.15+.5*np.sin(np.linspace(0,PI,20))],.028,ir);rod((-1.75,y,3.15),(1.75,y,3.15),.016,ir)
     S=[('반찬','#b9432f'),('과일','#2f7a53'),('생선','#2f5f8f'),('떡집','#8a4f7d'),('건어물','#8a5a2c'),('신발','#3f6f78'),('두부','#5f7d3a'),('잡화','#a0572f')];CL=(('#2f7a5a','#f1ead8'),('#c8622f','#f1ead8'),('#35618f','#f1ead8'),('#a8863a','#f1ead8'))
@@ -394,7 +394,7 @@ def front(n,ca,SC,E,frame_):
 def sets_in_front(n,ca,SC,E,frame_):
     import sets_in as I;I.FRONT[n]=FRONT[n];I.front(n,ca,SC,E,frame_)
 #                 샷별 배우(없으면 기본)
-PAIR=dict(taxi=('rabbit','bear'),taxi_view=('dog','rabbit'),dream=('sheep','rabbit'),funeral=('deer','bear'),wedding=('fox','tiger'),entry=('raccoon','rabbit'),busin=('sheep','magpie'),trail=('dog','fox'),summit=('tiger','bear'),yard=('turtle','sheep'),market=('raccoon','magpie'),park_fall=('deer','bear'),park_spring=('rabbit','dog'),playground=('fox','deer'),sunrise=('tiger','rabbit'))
+PAIR=dict(hall=('dog','fox'),taxi=('rabbit','bear'),taxi_view=('dog','rabbit'),dream=('sheep','rabbit'),funeral=('deer','bear'),wedding=('fox','tiger'),entry=('raccoon','rabbit'),busin=('sheep','magpie'),trail=('dog','fox'),summit=('tiger','bear'),yard=('turtle','sheep'),market=('raccoon','magpie'),park_fall=('deer','bear'),park_spring=('rabbit','dog'),playground=('fox','deer'),sunrise=('tiger','rabbit'))
 def shots(n):
     a,b=PAIR[n];q=lambda c,ac,x=0,y=0,t=0:dict(c=c,a=ac,x=x,y=y,turn=t)
     if n=='taxi': return [dict(set=n,dur=2.4,frame='mid',cast=[q(a,'idle',-.24,.05)]),dict(set=n,dur=2.4,frame='mid',cx=.06,cast=[q(b,'idle',.34,-.82),q('tiger','explain',-.38,.05,8)]),dict(set=n,dur=2.4,frame='close',cast=[q(a,'idle',-.24,.05)])]
@@ -402,6 +402,6 @@ def shots(n):
     return [dict(set=n,dur=2.4,frame='full',cast=[q(a,'idle')]),dict(set=n,dur=2.4,frame='full',cast=[q(a,'explain',-.33,0,14),q(b,'nod',.33,0,-14)]),dict(set=n,dur=2.4,frame='mid',cast=[q(b,'idle')])]
 if __name__=='__main__':
     import json,subprocess
-    A=sys.argv;out=A[1];w=A[3] if len(A)>3 else '480';J='/tmp/setout.json';S=[shots(n)[int(k)] for n in A[2].split('+') for k in (A[4].split('+') if len(A)>4 else '012')];json.dump(S,open(J,'w'));R=[]
+    A=sys.argv;out=A[1];w=A[3] if len(A)>3 else '480';J='/tmp/setout.json';PAIR.update({n:(A[5],A[5]) for n in PAIR} if len(A)>5 else {});S=[shots(n)[int(k)] for n in A[2].split('+') for k in (A[4].split('+') if len(A)>4 else '012')];json.dump(S,open(J,'w'));R=[]
     for k,q in enumerate(S): print(q['set'],flush=True);subprocess.run([sys.executable,'film.py',J,str(k),'/tmp/so','--test','14',w],check=True);R.append(cv2.imread(f'/tmp/so/t{k}_14.png')[...,:3])
     cv2.imwrite(out,np.hstack(R),[1,92])
