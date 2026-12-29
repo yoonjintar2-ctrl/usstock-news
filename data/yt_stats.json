@@ -1,10 +1,27 @@
 {
- "made": "2026-12-28T22:06:10Z",
+ "made": "2026-12-29T21:54:33Z",
  "range": [
-  "2026-12-14",
-  "2026-12-28"
+  "2026-12-15",
+  "2026-12-29"
  ],
  "videos": [
+  {
+   "id": "eNkmR13TdVU",
+   "title": "12/29 미장 이슈｜샌디스크(SNDK) 장중 -5.3%→+0.3%, 트럼프 칩 규제 \"서명 없이 법으로\" #샌디스크 #엔비디아 #미국주식 #shorts",
+   "published": "2026-12-29T03:10:04Z",
+   "kind": "issue",
+   "views": 0,
+   "avg_pct": 0.0,
+   "avg_sec": 0.0,
+   "subs": 0,
+   "likes": 0,
+   "comments": 0,
+   "views_now": 59,
+   "likes_now": 2,
+   "comments_now": 0,
+   "sources": {},
+   "curve": []
+  },
   {
    "id": "qyFatgHo8E4",
    "title": "12/29 출근길 미장뉴스｜샌디스크(SNDK) 장중 -5.3%→+0.3%, 칩 규제 법 확정에도 반도체 지수 +0.8% #샌디스크 #미국주식 #shorts",
@@ -16,7 +33,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 2,
+   "views_now": 62,
    "likes_now": 0,
    "comments_now": 0,
    "sources": {},
@@ -27,54 +44,227 @@
    "title": "메모리 값 16% 빠졌는데 더 비싸게 판다? 현물가 vs 고정거래가 1분 정리 #마이크론 #샌디스크 #메모리 #미국주식 #shorts",
    "published": "2026-12-28T03:10:09Z",
    "kind": "concept",
-   "views": 0,
-   "avg_pct": 0.0,
-   "avg_sec": 0.0,
+   "views": 39,
+   "avg_pct": 63.9,
+   "avg_sec": 23.0,
    "subs": 0,
-   "likes": 0,
+   "likes": 1,
    "comments": 0,
-   "views_now": 62,
+   "views_now": 70,
    "likes_now": 2,
    "comments_now": 0,
-   "sources": {},
-   "curve": []
+   "sources": {
+    "NO_LINK_OTHER": 0,
+    "SUBSCRIBER": 1,
+    "YT_SEARCH": 10,
+    "NOTIFICATION": 4,
+    "SHORTS": 24
+   },
+   "curve": [
+    [
+     0.01,
+     1.27
+    ],
+    [
+     0.06,
+     1.09
+    ],
+    [
+     0.11,
+     1.09
+    ],
+    [
+     0.16,
+     1.09
+    ],
+    [
+     0.21,
+     0.91
+    ],
+    [
+     0.26,
+     0.82
+    ],
+    [
+     0.31,
+     0.82
+    ],
+    [
+     0.36,
+     0.64
+    ],
+    [
+     0.41,
+     0.64
+    ],
+    [
+     0.46,
+     0.55
+    ],
+    [
+     0.51,
+     0.64
+    ],
+    [
+     0.56,
+     0.45
+    ],
+    [
+     0.61,
+     0.45
+    ],
+    [
+     0.66,
+     0.45
+    ],
+    [
+     0.71,
+     0.45
+    ],
+    [
+     0.76,
+     0.45
+    ],
+    [
+     0.81,
+     0.45
+    ],
+    [
+     0.86,
+     0.45
+    ],
+    [
+     0.91,
+     0.45
+    ],
+    [
+     0.96,
+     0.45
+    ]
+   ]
   },
   {
    "id": "lH5fjnDQ2-I",
    "title": "12/28 출근길 미장뉴스｜마이크론(MU) 1주 -11.6%, 메모리 현물값 16% 하락 #마이크론 #미국주식 #shorts",
    "published": "2026-12-27T21:53:43Z",
    "kind": "summary",
-   "views": 0,
-   "avg_pct": 0.0,
-   "avg_sec": 0.0,
+   "views": 214,
+   "avg_pct": 93.0,
+   "avg_sec": 52.0,
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 244,
+   "views_now": 251,
    "likes_now": 0,
    "comments_now": 0,
-   "sources": {},
-   "curve": []
+   "sources": {
+    "NO_LINK_OTHER": 0,
+    "YT_SEARCH": 9,
+    "YT_OTHER_PAGE": 0,
+    "SHORTS": 205
+   },
+   "curve": [
+    [
+     0.01,
+     1.65
+    ],
+    [
+     0.06,
+     1.5
+    ],
+    [
+     0.11,
+     1.33
+    ],
+    [
+     0.16,
+     1.18
+    ],
+    [
+     0.21,
+     1.1
+    ],
+    [
+     0.26,
+     1.05
+    ],
+    [
+     0.31,
+     0.99
+    ],
+    [
+     0.36,
+     0.96
+    ],
+    [
+     0.41,
+     0.95
+    ],
+    [
+     0.46,
+     0.92
+    ],
+    [
+     0.51,
+     0.88
+    ],
+    [
+     0.56,
+     0.85
+    ],
+    [
+     0.61,
+     0.82
+    ],
+    [
+     0.66,
+     0.79
+    ],
+    [
+     0.71,
+     0.76
+    ],
+    [
+     0.76,
+     0.74
+    ],
+    [
+     0.81,
+     0.73
+    ],
+    [
+     0.86,
+     0.72
+    ],
+    [
+     0.91,
+     0.68
+    ],
+    [
+     0.96,
+     0.68
+    ]
+   ]
   },
   {
    "id": "_q19HuXxxXw",
    "title": "디램 87%를 세 회사가? 삼성·SK하이닉스·마이크론, 누가 뭘 잘하나｜메모리 1분 #마이크론 #SK하이닉스 #삼성전자 #메모리 #미국주식 #shorts",
    "published": "2026-12-26T23:13:52Z",
    "kind": "concept",
-   "views": 39,
-   "avg_pct": 60.2,
-   "avg_sec": 36.0,
+   "views": 78,
+   "avg_pct": 61.8,
+   "avg_sec": 37.0,
    "subs": 0,
    "likes": 1,
    "comments": 0,
-   "views_now": 84,
+   "views_now": 88,
    "likes_now": 1,
    "comments_now": 0,
    "sources": {
     "NO_LINK_OTHER": 0,
-    "YT_SEARCH": 9,
-    "NOTIFICATION": 2,
-    "SHORTS": 28
+    "YT_SEARCH": 19,
+    "NOTIFICATION": 3,
+    "SHORTS": 56
    },
    "curve": [
     [
@@ -83,79 +273,79 @@
     ],
     [
      0.06,
-     1.0
+     1.06
     ],
     [
      0.11,
-     0.87
+     0.94
     ],
     [
      0.16,
-     0.73
+     0.87
     ],
     [
      0.21,
-     0.73
+     0.84
     ],
     [
      0.26,
-     0.73
+     0.74
     ],
     [
      0.31,
-     0.73
+     0.71
     ],
     [
      0.36,
-     0.67
+     0.68
     ],
     [
      0.41,
-     0.6
+     0.65
     ],
     [
      0.46,
-     0.6
+     0.65
     ],
     [
      0.51,
-     0.6
+     0.65
     ],
     [
      0.56,
-     0.6
+     0.61
     ],
     [
      0.61,
-     0.6
+     0.58
     ],
     [
      0.66,
-     0.53
+     0.52
     ],
     [
      0.71,
-     0.47
+     0.48
     ],
     [
      0.76,
-     0.47
+     0.48
     ],
     [
      0.81,
-     0.47
+     0.45
     ],
     [
      0.86,
-     0.4
+     0.42
     ],
     [
      0.91,
-     0.4
+     0.42
     ],
     [
      0.96,
-     0.33
+     0.35
     ]
    ]
   },
@@ -164,22 +354,22 @@
    "title": "12/26 미장 이슈｜샌디스크(SNDK) 장중 +4.8%→+0.2%, 트럼프 \"칩 수출 규제 서명하겠다\" #샌디스크 #엔비디아 #미국주식 #shorts",
    "published": "2026-12-26T03:10:09Z",
    "kind": "issue",
-   "views": 267,
-   "avg_pct": 75.6,
+   "views": 278,
+   "avg_pct": 75.2,
    "avg_sec": 26.0,
    "subs": 0,
    "likes": 2,
    "comments": 0,
-   "views_now": 274,
+   "views_now": 276,
    "likes_now": 2,
    "comments_now": 0,
    "sources": {
     "NO_LINK_OTHER": 0,
     "SUBSCRIBER": 1,
-    "YT_SEARCH": 57,
+    "YT_SEARCH": 62,
     "YT_OTHER_PAGE": 2,
     "NOTIFICATION": 4,
-    "SHORTS": 203
+    "SHORTS": 207
    },
    "curve": [
     [
@@ -192,19 +382,19 @@
     ],
     [
      0.11,
-     1.14
+     1.13
     ],
     [
      0.16,
-     1.01
+     1.0
     ],
     [
      0.21,
-     0.94
+     0.92
     ],
     [
      0.26,
-     0.91
+     0.89
     ],
     [
      0.31,
@@ -220,7 +410,7 @@
     ],
     [
      0.46,
-     0.75
+     0.76
     ],
     [
      0.51,
@@ -240,7 +430,7 @@
     ],
     [
      0.71,
-     0.65
+     0.66
     ],
     [
      0.76,
@@ -248,11 +438,11 @@
     ],
     [
      0.81,
-     0.6
+     0.61
     ],
     [
      0.86,
-     0.59
+     0.6
     ],
     [
      0.91,
@@ -269,8 +459,8 @@
    "title": "12/26 출근길 미장뉴스｜샌디스크(SNDK) +0.2%, 트럼프 \"칩 수출 규제 법안 서명하겠다\" #샌디스크 #미국주식 #shorts",
    "published": "2026-12-25T21:55:35Z",
    "kind": "summary",
-   "views": 119,
-   "avg_pct": 48.9,
+   "views": 130,
+   "avg_pct": 48.8,
    "avg_sec": 27.0,
    "subs": 0,
    "likes": 0,
@@ -281,78 +471,77 @@
    "sources": {
     "NO_LINK_OTHER": 0,
     "YT_SEARCH": 1,
-    "EXT_URL": 1,
     "NOTIFICATION": 2,
-    "SHORTS": 115
+    "SHORTS": 126
    },
    "curve": [
     [
      0.01,
-     1.1
+     1.09
     ],
     [
      0.06,
-     1.1
+     1.09
     ],
     [
      0.11,
-     0.93
+     0.91
     ],
     [
      0.16,
-     0.76
+     0.74
     ],
     [
      0.21,
-     0.62
+     0.6
     ],
     [
      0.26,
-     0.55
+     0.53
     ],
     [
      0.31,
-     0.55
+     0.53
     ],
     [
      0.36,
-     0.52
+     0.51
     ],
     [
      0.41,
-     0.48
+     0.47
     ],
     [
      0.46,
-     0.45
+     0.47
     ],
     [
      0.51,
-     0.45
+     0.47
     ],
     [
      0.56,
-     0.45
+     0.47
     ],
     [
      0.61,
-     0.43
+     0.44
     ],
     [
      0.66,
-     0.38
+     0.4
     ],
     [
      0.71,
-     0.38
+     0.4
     ],
     [
      0.76,
-     0.33
+     0.35
     ],
     [
      0.81,
-     0.33
+     0.35
     ],
     [
      0.86,
@@ -364,7 +553,7 @@
     ],
     [
      0.96,
-     0.1
+     0.09
     ]
    ]
   },
@@ -373,9 +562,9 @@
    "title": "12/25 출근길 미장뉴스｜다우(DJI) +0.9%, 미중 휴전 연장에 상승·반도체는 하락 #다우 #미국주식 #shorts",
    "published": "2026-12-24T22:15:21Z",
    "kind": "summary",
-   "views": 144,
-   "avg_pct": 40.0,
-   "avg_sec": 23.0,
+   "views": 142,
+   "avg_pct": 38.5,
+   "avg_sec": 22.0,
    "subs": 0,
    "likes": 0,
    "comments": 0,
@@ -384,10 +573,10 @@
    "comments_now": 0,
    "sources": {
     "NO_LINK_OTHER": 0,
-    "YT_SEARCH": 7,
+    "YT_SEARCH": 8,
     "YT_OTHER_PAGE": 1,
     "NOTIFICATION": 2,
-    "SHORTS": 132
+    "SHORTS": 131
    },
    "curve": [
     [
@@ -469,7 +658,7 @@
    "title": "반도체 지수 +41%인데 3배 상품은 -8%? 반도체 ETF 1분 정리 #샌디스크 #메모리 #미국주식 #shorts",
    "published": "2026-12-24T03:10:06Z",
    "kind": "concept",
-   "views": 104,
+   "views": 105,
    "avg_pct": 69.5,
    "avg_sec": 23.0,
    "subs": 0,
@@ -481,93 +670,11 @@
    "sources": {
     "NO_LINK_OTHER": 0,
     "SUBSCRIBER": 2,
-    "YT_SEARCH": 27,
+    "YT_SEARCH": 28,
     "YT_OTHER_PAGE": 0,
     "NOTIFICATION": 3,
     "SHORTS": 72
-   },
-   "curve": [
-    [
-     0.01,
-     1.25
-    ],
-    [
-     0.06,
-     1.14
-    ],
-    [
-     0.11,
-     0.96
-    ],
-    [
-     0.16,
-     0.96
-    ],
-    [
-     0.21,
-     0.93
-    ],
-    [
-     0.26,
-     0.89
-    ],
-    [
-     0.31,
-     0.82
-    ],
-    [
-     0.36,
-     0.79
-    ],
-    [
-     0.41,
-     0.79
-    ],
-    [
-     0.46,
-     0.71
-    ],
-    [
-     0.51,
-     0.64
-    ],
-    [
-     0.56,
-     0.68
-    ],
-    [
-     0.61,
-     0.61
-    ],
-    [
-     0.66,
-     0.54
-    ],
-    [
-     0.71,
-     0.54
-    ],
-    [
-     0.76,
-     0.57
-    ],
-    [
-     0.81,
-     0.54
-    ],
-    [
-     0.86,
-     0.5
-    ],
-    [
-     0.91,
-     0.43
-    ],
-    [
-     0.96,
-     0.36
-    ]
-   ]
+   }
   },
   {
    "id": "384gEomQI9A",
@@ -587,7 +694,7 @@
     "NO_LINK_OTHER": 0,
     "YT_SEARCH": 14,
     "NOTIFICATION": 2,
-    "SHORTS": 126
+    "SHORTS": 125
    }
   },
   {
@@ -595,19 +702,19 @@
    "title": "12/23 미장 이슈｜샌디스크(SNDK) -6%, AI 칩 수출 규제 법안이 트럼프 책상으로 #샌디스크 #엔비디아 #미국주식 #shorts",
    "published": "2026-12-23T03:10:35Z",
    "kind": "issue",
-   "views": 131,
+   "views": 133,
    "avg_pct": 72.0,
    "avg_sec": 25.0,
    "subs": 1,
    "likes": 0,
    "comments": 0,
-   "views_now": 136,
+   "views_now": 139,
    "likes_now": 0,
    "comments_now": 0,
    "sources": {
     "NO_LINK_OTHER": 0,
     "YT_CHANNEL": 2,
-    "YT_SEARCH": 71,
+    "YT_SEARCH": 73,
     "YT_OTHER_PAGE": 0,
     "NOTIFICATION": 4,
     "SHORTS": 54
@@ -640,8 +747,8 @@
    "title": "샌디스크 석 달 -61%, 그래도 데이터센터는 왜 SSD를 찾나? 낸드·SSD 1분 정리 #샌디스크 #메모리 #미국주식 #shorts",
    "published": "2026-12-22T03:10:03Z",
    "kind": "concept",
-   "views": 151,
-   "avg_pct": 72.1,
+   "views": 157,
+   "avg_pct": 72.5,
    "avg_sec": 31.0,
    "subs": 0,
    "likes": 1,
@@ -652,7 +759,7 @@
    "sources": {
     "NO_LINK_OTHER": 0,
     "YT_CHANNEL": 4,
-    "YT_SEARCH": 100,
+    "YT_SEARCH": 106,
     "YT_OTHER_PAGE": 3,
     "NOTIFICATION": 6,
     "SHORTS": 38
@@ -686,9 +793,9 @@
    "title": "12/21 미장 이슈｜샌디스크(SNDK) 92달러, 내년 디램값 41% 오른다는 전망 #샌디스크 #마이크론 #미국주식 #shorts",
    "published": "2026-12-21T03:10:18Z",
    "kind": "issue",
-   "views": 249,
-   "avg_pct": 58.9,
-   "avg_sec": 34.0,
+   "views": 250,
+   "avg_pct": 58.3,
+   "avg_sec": 33.0,
    "subs": 0,
    "likes": 2,
    "comments": 0,
@@ -699,7 +806,7 @@
     "NO_LINK_OTHER": 0,
     "SUBSCRIBER": 4,
     "YT_CHANNEL": 3,
-    "YT_SEARCH": 38,
+    "YT_SEARCH": 39,
     "YT_OTHER_PAGE": 2,
     "NOTIFICATION": 5,
     "SHORTS": 197
@@ -716,7 +823,7 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 126,
+   "views_now": 127,
    "likes_now": 0,
    "comments_now": 0,
    "sources": {
@@ -732,20 +839,20 @@
    "title": "샌디스크 매출 1년 새 4.8배, 그런데 디램은 안 만든다? 메모리 회사 맞나｜메모리 1분 #샌디스크 #낸드 #메모리 #미국주식 #shorts",
    "published": "2026-12-19T22:25:44Z",
    "kind": "concept",
-   "views": 1016,
+   "views": 1019,
    "avg_pct": 68.7,
    "avg_sec": 39.0,
    "subs": 0,
    "likes": 4,
    "comments": 0,
-   "views_now": 1018,
+   "views_now": 1019,
    "likes_now": 4,
    "comments_now": 0,
    "sources": {
     "NO_LINK_OTHER": 0,
     "SUBSCRIBER": 2,
     "YT_CHANNEL": 3,
-    "YT_SEARCH": 24,
+    "YT_SEARCH": 27,
     "YT_OTHER_PAGE": 36,
     "NOTIFICATION": 3,
     "SHORTS": 948
@@ -891,68 +998,22 @@
    "title": "12/16 미장 이슈｜샌디스크(SNDK) 고점 대비 -72%, JP모건은 왜 '낸드가 먼저 꺾인다' 했나 #샌디스크 #미국주식 #shorts",
    "published": "2026-12-16T03:10:15Z",
    "kind": "issue",
-   "views": 273,
-   "avg_pct": 131.0,
+   "views": 277,
+   "avg_pct": 130.7,
    "avg_sec": 78.0,
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 278,
+   "views_now": 280,
    "likes_now": 0,
    "comments_now": 0,
    "sources": {
     "NO_LINK_OTHER": 0,
     "YT_CHANNEL": 4,
-    "YT_SEARCH": 171,
+    "YT_SEARCH": 175,
     "YT_OTHER_PAGE": 2,
     "NOTIFICATION": 2,
     "SHORTS": 94
-   }
-  },
-  {
-   "id": "hlLKco2zNek",
-   "title": "12/16 출근길 미장뉴스｜샌디스크(SNDK) -4.6%, 고점 대비 -72%… JP모건 '낸드가 먼저 꺾인다' #샌디스크 #미국주식 #shorts",
-   "published": "2026-12-15T21:54:06Z",
-   "kind": "summary",
-   "views": 276,
-   "avg_pct": 64.1,
-   "avg_sec": 38.0,
-   "subs": 1,
-   "likes": 2,
-   "comments": 1,
-   "views_now": 276,
-   "likes_now": 2,
-   "comments_now": 2,
-   "sources": {
-    "NO_LINK_OTHER": 0,
-    "YT_CHANNEL": 11,
-    "YT_SEARCH": 78,
-    "YT_OTHER_PAGE": 6,
-    "EXT_URL": 0,
-    "SHORTS": 181
-   }
-  },
-  {
-   "id": "ZIFBJ-feMfs",
-   "title": "12/15 미장 이슈｜샌디스크(SNDK) 장중 +10.4% → 마감 +0.7%, 메모리 반등은 왜 꺾였나 #샌디스크 #미국주식 #shorts",
-   "published": "2026-12-15T03:10:34Z",
-   "kind": "issue",
-   "views": 260,
-   "avg_pct": 83.5,
-   "avg_sec": 47.0,
-   "subs": 0,
-   "likes": 4,
-   "comments": 0,
-   "views_now": 261,
-   "likes_now": 4,
-   "comments_now": 0,
-   "sources": {
-    "NO_LINK_OTHER": 0,
-    "YT_CHANNEL": 5,
-    "YT_SEARCH": 93,
-    "YT_OTHER_PAGE": 1,
-    "NOTIFICATION": 6,
-    "SHORTS": 155
    }
   }
  ]
