@@ -1,6 +1,6 @@
 """옷 없는 '동물 몸' — 한 덩어리로 이어진 몸통·팔·다리에 온몸 털, 관절은 부분 회전으로 부드럽게 휜다.
 머리·표정·손은 기존 캐릭터 파일 것을 그대로 쓰고, 옛 몸(옷)은 숨긴다. Natural(이름,q,wear) / pose(q,T,dt) 는 옛 Char 와 같다"""
-import grip,eyekit
+import grip,eyekit,life
 import importlib,act
 from zoo import *
 def rot(v,ax,an):
@@ -227,8 +227,8 @@ class Natural:
             if mv or L>B.aL*1.06:                                   # 안 닿으면 손을 닿는 곳으로
                 l_=min(L,B.aL*1.06);w=S1+d*(l_/L);d=w-S1;L=l_;M=s.hobj(i).matrix_world.copy();M.translation=Vector((np.array(g.root.matrix_world)@np.r_[piv+rm(ax,an)@(w-piv),1])[:3]);s.hobj(i).matrix_world=M
             d/=L;e,l=s.elbow(S1,d,L,sd,up);u0=B.u*f;a1,n1=between(u0,e-S1);Rs=rm(a1,n1);a2,n2=between(u0,Rs.T@(w-e));J['arm'].append(dict(fd=(w-e)/np.linalg.norm(w-e),s=(a1,n1),e=(a2,n2),sh=sh))
-            rx,lz=q.get('leg',((0,0),(0,0)))[i];rx=float(np.clip(rx,-.8,.8));H0=B.H*f;A0=B.A*f;off=A0-H0;t=H0+rm((1,0,0),rx)@off+np.array([0,0,lz]);dd=t-H0;Lq=min(np.linalg.norm(dd),(np.linalg.norm(B.K-B.H)+np.linalg.norm(B.A-B.K))*.999);dn=dd/np.linalg.norm(dd);kl=np.linalg.norm(B.K-B.H);k2=np.linalg.norm(B.A-B.K);Lq=max(Lq,abs(kl-k2)+.02);xa=(kl*kl-k2*k2+Lq*Lq)/(2*Lq);kh=math.sqrt(max(0,kl*kl-xa*xa));kp=np.array([sd*.12,-1,0]);kp-=dn*(kp@dn);kp/=np.linalg.norm(kp);K1=H0+dn*xa+kp*kh
-            a1,n1=between((B.K-B.H)*f,K1-H0);Rh=rm(a1,n1);a2,n2=between((B.A-B.K)*f,Rh.T@(H0+dn*Lq-K1));RK=Rh@rm(a2,n2);fo=rm((1,0,0),rx*.55-(.55*max(0,lz) if rx>0 else 0));a3,n3=aa(RK.T@fo);J['leg'].append(dict(h=(a1,n1),k=(a2,n2),a=(a3,n3)))
+            rx,lz=q.get('leg',((0,0),(0,0)))[i];rx=float(np.clip(rx,-.8,.8));H0=B.H*f;A0=B.A*f;off=A0-H0;t=H0+rm((1,0,0),rx)@off+np.array([0,0,lz]);t,Fo=life.foot(s,q,i,t,A0);dd=t-H0;Lq=min(np.linalg.norm(dd),(np.linalg.norm(B.K-B.H)+np.linalg.norm(B.A-B.K))*.999);dn=dd/np.linalg.norm(dd);kl=np.linalg.norm(B.K-B.H);k2=np.linalg.norm(B.A-B.K);Lq=max(Lq,abs(kl-k2)+.02);xa=(kl*kl-k2*k2+Lq*Lq)/(2*Lq);kh=math.sqrt(max(0,kl*kl-xa*xa));kp=np.array([sd*.12,-1,0]);kp-=dn*(kp@dn);kp/=np.linalg.norm(kp);K1=H0+dn*xa+kp*kh
+            a1,n1=between((B.K-B.H)*f,K1-H0);Rh=rm(a1,n1);a2,n2=between((B.A-B.K)*f,Rh.T@(H0+dn*Lq-K1));RK=Rh@rm(a2,n2);fo=Fo@rm((1,0,0),rx*.55-(.55*max(0,lz) if rx>0 else 0));a3,n3=aa(RK.T@fo);J['leg'].append(dict(h=(a1,n1),k=(a2,n2),a=(a3,n3)))
         return J
     def pose(s,q,T=0.,dt=1/24):
         g,B=s.g,s.B;g.pose(q,T=T,dt=dt);bpy.context.view_layer.update();grip.hold(s,q);bpy.context.view_layer.update();grip.limit(s,T,dt);pr=q.get('prop');one=pr[1] if pr else None;two=pr and pr[0] in('phone','cup','money');(None if two else grip.apart(s,one=one));J=s.J=s.joints(q);bpy.context.view_layer.update();J=s.settle(q,J,one) if not two else J;bpy.context.view_layer.update();grip.wrist(s,J,70 if q.get('prop') else 58);vv=B.skin(s.v,s.wv,J);setv(s.o,vv);grip.plant(s,vv,max(0.,q.get('z',0)));P=B.skin(s.fur.P,s.wf,J)

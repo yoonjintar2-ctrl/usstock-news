@@ -202,11 +202,11 @@
       1.04
      ],
      "set": "living",
-     "frame": "mid",
+     "frame": "full",
      "cast": [
       {
        "c": "magpie",
-       "a": "cheer",
+       "a": "busdance",
        "x": 0,
        "wear": "vest"
       }
@@ -223,7 +223,7 @@
      "cast": [
       {
        "c": "tiger",
-       "a": "proud",
+       "a": "akimbo",
        "x": 0
       }
      ],
@@ -321,7 +321,7 @@
      "cast": [
       {
        "c": "tiger",
-       "a": "shytalk",
+       "a": "chairtalk",
        "x": 0
       }
      ]
