@@ -59,7 +59,7 @@ def natural_blink(T,seed):
     """불규칙하게 1.4~3.4초마다. 감을 때 빠르고 뜰 때 느리다. 시간만으로 정해져 어느 컴퓨터가 어느 장을 맡아도 같다"""
     r=np.random.default_rng(seed);t=r.uniform(.5,1.5);v=0.
     while t<T+.2: v=max(v,act.e(t-.09,t,T)*(1-act.e(t+.04,t+.20,T)));t+=.30 if r.random()<.15 else r.uniform(1.4,3.4)
-    return v
+    return act.e(.25,.6,v)
 SOLO=dict(phone=0,phonelaugh=0,text=0,think=0,suspect=0,listen=0,look=0,dizzy=0,nervous=.3,shy=0,shytalk=.6,sigh=0,doze=0,relief=.4,whisper=.3,gossip=.3)      # 혼자일 때 카메라를 보는 정도
 PAIR=dict(phone=.35,phonelaugh=.2,text=0,think=0,doze=0,dizzy=0,look=0,sulk=0,cry=.4,laugh=.5,nervous=.65,sigh=.45,relief=.4,shy=.5,shytalk=.7)                   # 둘일 때 상대를 보는 정도
 def direct(g,cs,q,qd,a,t,k):

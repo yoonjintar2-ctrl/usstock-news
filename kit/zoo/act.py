@@ -6,7 +6,7 @@ def back(a,b,x,c=1.9): t=min(1,max(0,(x-a)/(b-a)));return 1+(c+1)*(t-1)**3+c*(t-
 def blink(T,*at): 
     v=0
     for a in at: v=max(v,1-min(1,abs(T-a)/.10))
-    return v
+    return e(.12,.42,v)      # 반쯤 감긴 채 찍히는 장이 없게: 감거나 뜨거나(발행인 12/29)
 def L(a,b,k): return tuple(np.array(a,float)+(np.array(b,float)-np.array(a,float))*k)
 RH,LH=(-1.22,-.42,-2.42),(1.22,-.42,-2.42)
 def clear_eyes(k):
