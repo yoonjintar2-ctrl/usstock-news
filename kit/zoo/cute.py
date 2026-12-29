@@ -144,7 +144,7 @@ class Cute:
         """눈꺼풀 털색. 너구리는 가장자리가 가면색이고 감기는 선 쪽으로 갈수록 밝아, 원판처럼 도드라지지 않으면서 눈웃음 선이 보인다"""
         def f(P):
             c=cc*(1+.10*noise(P,9,5,2))[:,None]
-            if s.nm=='raccoon': la=np.arcsin(np.clip(P[:,2]/np.linalg.norm(P,axis=1),-1,1))*k;lo=np.abs(np.arctan2(P[:,0],-P[:,1]));m=np.clip(ss(.62,.05,la)*ss(1.0,.45,lo),0,1);import raccoon as M;c=mx(M.MASK*1.5+0*c,np.array([.33,.22,.145]) if k>0 else np.array([.13,.082,.052]),m)
+            if s.nm=='raccoon': la=np.arcsin(np.clip(P[:,2]/np.linalg.norm(P,axis=1),-1,1))*k;lo=np.abs(np.arctan2(P[:,0],-P[:,1]));m=np.clip((ss(.62,.05,la) if k>0 else ss(1.30,.80,la))*ss(1.05,.55,lo),0,1);import raccoon as M;c=mx(M.MASK*1.5+0*c,np.array([.31,.205,.135]),m)
             return c
         return f
     def lid(s):
@@ -275,7 +275,7 @@ class Cute:
                 ir.data.attributes['iv'].data.foreach_set('value',((1.02-.62*np.sin(s.ith)/math.sin(S['IR'])*np.sin(s.iph))*(.40+.60*sh(vi))).astype('f'));w=np.array(S['white'])*sh(s.bv)[:,None];w=w*(1-.30*ss(.95,1.5,np.arccos(np.clip(-s.bv[:,1]/ER,-1,1)))[:,None]*np.array([.4,.9,1.]));ba.data.color_attributes['Col'].data.foreach_set('color',np.c_[w,np.ones(len(w))].astype('f').ravel())
             # 눈웃음(감고 ∩): 선을 굵고 진하게. 울거나 졸 때 감은 눈은 가는 선이라 서로 달라 보인다
             z=float(ss(.70,1.,q['lu'][i])*ss(.45,.85,q['cu'][i]));c_=fl*(1-z);r=S['rim'];p=np.sin(np.linspace(.12,3.02,s.NU))**.5;push=np.array([0,-.030*ER*fl,0])
-            setv(rim[0],tube(eyekit.flat(s.edge(ed[0],1.062+.045*z),fl)+push,(r+(max(r,(.120 if s.nm=='raccoon' else .108)*ER)-r)*z+(.055*ER-r)*c_*(r<.055*ER))*p+.001,8)[0]);setv(rim[1],tube(eyekit.flat(s.edge(ed[1]),fl),r*.30*(1-z)*(1-fl)*p+.0005,8)[0])
+            setv(rim[0],tube(eyekit.flat(s.edge(ed[0],1.062+.045*z),fl)+push,(r+(max(r,(.135 if s.nm=='raccoon' else .108)*ER)-r)*z+(.055*ER-r)*c_*(r<.055*ER))*p+.001,8)[0]);setv(rim[1],tube(eyekit.flat(s.edge(ed[1]),fl),r*.30*(1-z)*(1-fl)*p+.0005,8)[0])
         bpy.context.view_layer.update();W=lambda o:np.array(o.matrix_world);A=dict(T=T,dt=dt,wind=q['wind']);pr=q.get('prop');call=lambda i:float(np.clip(q.get('gk',1),0,1)) if pr and pr[0]=='call' and pr[1]==i else 0.
         if S['n']:
             w=s.fw;a=s.ja(q['jaw'])
