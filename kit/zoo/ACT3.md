@@ -40,3 +40,7 @@
 - 이어 돌리는 동작은 `LOOP3` (film.py 의 LOOP 에 더해야 되감기지 않는다)
 
 점검: `physcheck.py 이름 동작` 에서 stairs 의 '발뜸', wipe 의 '쥠' 은 일부러 그런 것(계단 디딤, 손등에 얹은 수건).
+
+## 촬영 때 조심
+- film.py 는 동작의 76% 를 넘으면 36% 로 되감는다. give_a/b(봉투가 되돌아감)·flop·fallback·sebae 는 샷 길이를 동작 길이의 76% 안으로(give 1.9초, flop 1.9초, fallback 2.1초, sebae 2.5초), stairs·hike 등 `LOOP3` 는 LOOP 에 더한 뒤에 쓴다
+- 양 akimbo·lens·wipe·stepscold·hug_a 는 허리손이 털에 묻힌다(zoo-check 손몸 .4). 클로즈업은 피한다
