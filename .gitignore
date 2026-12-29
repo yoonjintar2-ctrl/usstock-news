@@ -3,7 +3,8 @@ __pycache__/
 scripts/video/shorts/w3dA/node_modules
 scripts/video/soxl/w3d/node_modules
 scripts/video/wallst/w3d/node_modules
-video/palja/props/
+video/palja/props/*
+!video/palja/props/ex3d/
 video/palja/clips/
 video/palja/sets/
 video/palja/filmed/

@@ -193,6 +193,16 @@ def prop(e, z):
         rgb = rgb * 1.3 - cv2.GaussianBlur(rgb, (0, 0), z / 150) * .3; q = np.concatenate([np.clip(rgb, 0, 255), np.clip((al - 90) * 3.2 + 90, 0, 255)], 2).astype('uint8'); pad = z // 8; q = cv2.copyMakeBorder(q, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=0)
         sh = cv2.GaussianBlur(q[..., 3], (0, 0), z / 22).astype('float32') * .42; sh = np.roll(sh, z // 20, 0); A = q[..., 3:].astype('float32') / 255; o = np.zeros_like(q); o[..., 3] = np.clip(A[..., 0] * 255 + sh * (1 - A[..., 0]), 0, 255); o[..., :3] = (q[..., :3] * A * 255 / np.maximum(o[..., 3:], 1)).clip(0, 255); IMG[k] = o
     return IMG[k]
+EX3 = f'{ART}/../props/ex3d'
+def exframe(nm, u, z):
+    """설명용 3D(kit/zoo/EXPLAIN3D.md): 정상→문제로 한 번 움직이고 끝 모습에 멈춘다. props 에 {"e":"ex3d/vessel","wait":1.0,"spd":1.0}"""
+    k = ('ex', nm)
+    if k not in IMG:
+        for q in [q for q in IMG if q[0] in ('ex', 'exf')]: IMG.pop(q)
+        b = subprocess.check_output(['ffmpeg', '-v', 'error', '-c:v', 'libvpx-vp9', '-i', f'{EX3}/{nm}.webm', '-pix_fmt', 'rgba', '-f', 'rawvideo', '-']); IMG[k] = np.frombuffer(b, 'uint8').reshape(-1, 1080, 1080, 4)
+    i = int(np.clip(u * 15, 0, len(IMG[k]) - 1)); f = ('exf', nm, z, i)
+    if f not in IMG: IMG[f] = cv2.resize(IMG[k][i], (z, z), interpolation=cv2.INTER_AREA)
+    return IMG[f]
 def rowcard(s, T, fr):
     """정리표: rows=[[왼쪽,오른쪽],…]. 처음부터 다 보이고(멈춰 놓고 읽게) 읽는 줄(rl=[줄 번호…])만 노랗게"""
     R_ = s['rows']; n = len(R_); y0, y1 = 520, 1330; h = min(150, (y1 - y0 - 40) / n); top = (y0 + y1) / 2 - h * n / 2; k = ('rc', id(s)); x0, x1 = 76, 994
@@ -302,6 +312,7 @@ def propscene(s, T):
         elif m == 'rock': ro += 9 * math.sin(T * 2.6 + i)
         elif m == 'walk': x += (u * p.get('v', 40)); y -= abs(16 * math.sin(T * 5)); ro += 4 * math.sin(T * 5)
         elif m == 'grow': z = 1 + .10 * min(1, u / 3)
+        if p['e'].startswith('ex3d/') and os.path.exists(f"{ART}/../props/{p['e']}.webm"): paste(fr, exframe(p['e'][5:], (u - p.get('wait', .9)) * p.get('spd', 1.), int(p.get('s', 860))), x, y, s=max(.03, k * z), rot=0 if m == 'float' else ro); continue
         paste(fr, prop(p['e'], int(p.get('s', 520))), x, y, s=max(.03, k * z), rot=ro)
     return fr
 def cam(s, T): return shotdraw(s, T) if s.get('shots') else castdraw(cam0(s, T).copy(), s, T) if s.get('cast') else cam0(s, T)
