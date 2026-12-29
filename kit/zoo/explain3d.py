@@ -28,13 +28,15 @@ def fm(F,lo,hi,res,s=4):
     if not D.min()<0<D.max(): return None
     v,t,_,_=marching_cubes(D,0,spacing=(res,)*3);return v+lo,t
 _M={};_C={}
-KIND=dict(soft=dict(rough=.45,coat=.22,sss=.10),wet=dict(rough=.26,coat=.6,sss=.12),matte=dict(rough=.75),clay=dict(rough=.62,sss=.10,sheen=.15),metal=dict(rough=.28,metal=1),paper=dict(rough=.8))
+KIND=dict(soft=dict(rough=.45,coat=.22,sss=.10),wet=dict(rough=.26,coat=.6,sss=.12),matte=dict(rough=.75),fog=dict(rough=1),clay=dict(rough=.62,sss=.10,sheen=.15),metal=dict(rough=.28,metal=1),paper=dict(rough=.8))
 def M(kind='soft',color=None,alpha=1,emit=0):
     k=(kind,color,alpha,emit)
     if k in _M: return _M[k]
     m=mat('ex',color or (.8,.8,.8),attr=None if color else 'Col',emit=emit,**KIND[kind]);n=m.node_tree;I=n.nodes['Principled BSDF'].inputs
     if not color: a=n.nodes.new('ShaderNodeAttribute');a.attribute_name='Glow';n.links.new(a.outputs['Color'],I['Emission Color']);I['Emission Strength'].default_value=1
-    I['Alpha'].default_value=alpha;_M[k]=m;return m
+    I['Alpha'].default_value=alpha
+    if kind=='fog': N_=n.nodes.new;w=N_('ShaderNodeLayerWeight');w.inputs['Blend'].default_value=.5;v=N_('ShaderNodeMath');v.operation='SUBTRACT';v.inputs[0].default_value=1;q=N_('ShaderNodeMath');q.operation='POWER';q.inputs[1].default_value=2.2;r=N_('ShaderNodeMath');r.operation='MULTIPLY';r.inputs[1].default_value=alpha;n.links.new(w.outputs['Facing'],v.inputs[1]);n.links.new(v.outputs[0],q.inputs[0]);n.links.new(q.outputs[0],r.inputs[0]);n.links.new(r.outputs[0],I['Alpha'])
+    _M[k]=m;return m
 def put(F,lo,hi,res=.03,col=(.8,.8,.8),kind='soft',glow=None,key=None,alpha=1,emit=0,xf=None):
     """거리함수 F → 물체. col 색 또는 색함수(P)→(n,3), glow 빛 함수(P)→(n,3), key 를 주면 모양을 다시 재지 않는다"""
     k=key and (key,res);r=_C.get(k) if k else None
@@ -88,8 +90,9 @@ def heart(p,u):
         if X is A and p>.02: tubo(Q[n-5:n+6],r*(1.05+.55*p*bl(np.linspace(-1,1,11),0,.6)),O['fat'],'soft',emit=.25*p)
     return dict(w=5.0,c=(.0,.18),az=-6,el=4)
 @scene
-def vessel(p,u,clot=1):
-    """혈관을 가로로 자른 단면: 깨끗함 → 벽 안쪽에 기름때(죽상반) → 거의 막힘. p>.85 이면 피떡까지"""
+def vessel(p,u,clot=1,tia=0):
+    """혈관을 가로로 자른 단면: 깨끗함 → 벽 안쪽에 기름때(죽상반) → 거의 막힘. p>.7 이면 피떡까지. tia=1 이면 기름때는 그대로 있고 피떡만 생겼다 풀림(잠깐 막힘)"""
+    K=float(ss(.05,.40,p)*ss(.92,.62,p)) if tia else float(ss(.7,1,p)) if clot else 0;p=.70 if tia else p;stop=K>.35 if tia else p>=.8
     a=np.linspace(0,2*pi,144,endpoint=False);w=np.exp(-((np.angle(np.exp(1j*(a+pi/2+.25))))/1.25)**2);ri=1.34-1.02*p*w-.18*p;ro=np.full(144,1.86);rm=np.full(144,1.40);wob=1+.03*p*np.sin(a*5+1)+.02*p*np.sin(a*9);ri=ri*wob
     lx=np.cos(a);lz=np.sin(a);c=-.30*p*0
     def ring(r0,r1,y0,y1,col,kind='soft',bev=.05,emit=0):       # 앞면이 둥글게 깎인 고리
@@ -104,11 +107,11 @@ def vessel(p,u,clot=1):
             if g>.12: x=ri[j]+.09+g*r.uniform(.15,.8);ball((x*math.cos(t),.0,x*math.sin(t)),min(.11,g*.35)*r.uniform(.6,1),(1.,.80,.30),'wet')
     r=np.random.default_rng(5);cz=.62*p;n=30
     for i in range(n):
-        f=(u*(1-.0)+r.random())%1;y=L(3.6,-1.5,f)if p<.8 else L(3.6,.35,f);t=r.uniform(0,6.28);m=math.sqrt(r.random())*.82*np.interp(t%(2*pi),a,ri)*(.80 if p>.5 else 1);q=r.uniform(-1,1,3)
+        f=(u*(1-.0)+r.random())%1;y=L(3.6,.35 if stop else -1.5,f);t=r.uniform(0,6.28);m=math.sqrt(r.random())*.82*np.interp(t%(2*pi),a,ri)*(.80 if p>.5 else 1);q=r.uniform(-1,1,3)
         if r.random()<.55*p: continue
         s=min(1,f/.08,(1-f)/.12)*(.23-.05*p);cell((m*math.cos(t),y,m*math.sin(t)),s,(1.2+q[0]*.6+u*2*pi*round(q[1]),q[1],q[2]*2))
-    if clot and p>.7:
-        k=ss(.7,1,p);r=np.random.default_rng(8);X=ri*lx;Z=ri*lz;cx,cz=X.mean(),Z.mean()
+    if K>.03:
+        k=K*(1.22 if tia else 1);r=np.random.default_rng(8);X=ri*lx;Z=ri*lz;cx,cz=X.mean(),Z.mean()
         F=lambda P:smin(ell(P,(cx,.35,cz+.05),(.80*k,.40,.60*k)),noise(P,5,4)*.10+ell(P,(cx,.32,cz),(.86*k,.36,.52*k)),.1)+.03*noise(P,9,2);put(F,(-1.4,-.4,-1),(1.4,1.1,1.6),.03,(.30,.012,.02),'wet')
     return dict(w=4.9,c=(.22,.10),az=16,el=12)
 LOBE=dict(front=(-1.15,.55),top=(.25,1.10),back=(1.45,.10),side=(-.25,-.45),small=(1.15,-1.0),memory=(-.05,-.40))
@@ -275,7 +278,7 @@ def prostate(p,u):
         f=(u+i/n)%1
         if p>.6 and i%3: continue
         ball((0,.02,-2.35-.55*f),(.085*(1-.45*p),.085*(1-.45*p),.12*(1-.4*p)*min(1,(1-f)*5)),(.98,.72,.08),'wet',emit=.2)
-    return dict(w=5.4,c=(0,-.38),az=0,el=4)
+    return dict(w=5.8,c=(0,-.48),az=0,el=4)
 @scene
 def eye(p,u):
     """눈을 옆에서 반으로 자른 모습(왼쪽이 앞). 문제=수정체(렌즈)가 뿌옇게 되어 빛이 뒤쪽 망막에 모이지 못함"""
@@ -294,7 +297,7 @@ def eye(p,u):
         tubo([(-3.05,-.02,z),(-.95,-.02,z)],.040,(1.,.75,.18),'matte',emit=1.6*fl)
         if p<.97: tubo([(-.55,-.02,z*.92),(L(1.44,.3,p),-.02,L(z*.02,z*.7+.05*np.sign(z),p))],[.036,.026],(1.,.75,.18),'matte',emit=1.5*fl*(1-p)+.02,alpha=float(1-.8*p))
     if p>.1:                                       # 흩어진 빛은 뿌연 안개로(부챗살 줄무늬 금지)
-        for x,rr,al in ((.02,.34,.30),(.26,.56,.20),(.52,.76,.12)): ball((x,-.05,0),(rr*.9,.05,rr*(.6+.4*p)),(1.,.88,.62),'matte',emit=.35*p,alpha=float(al*p))
+        for x,rr,al in ((.02,.34,.30),(.26,.56,.20),(.52,.76,.12)): ball((x,.0,0),(rr*.9,rr*.9,rr*(.6+.4*p)),(1.,.88,.62),'fog',alpha=float(np.round(al*p*2.2,3)),emit=.35)
     ball(tgt,.15*(1-p)+.001,(1.,.80,.30),'matte',emit=3*fl)
     return dict(w=5.6,c=(-.25,0),az=-3,el=4)
 @scene
@@ -380,7 +383,7 @@ def leg(p,u):
     qa,qb,qd=(front(F,x[:,0],x[:,1]) for x in (A,B,D));near=lambda P:np.exp(-(np.minimum.reduce([tub(P,q,0) for q in (qa,qb,qd)])/.13)**2)
     put(F,(-1.1,-1.1,-2.7),(1.1,2,2.5),.032,lambda P:mixc(sk,(.80,.36,.36),near(P)*.55*p),'soft')
     c=mixc((.42,.45,.62),(.12,.13,.52),p)
-    for q,r,s in ((qa,.115,t),(qb,.085,tb),(qd,.05,np.linspace(0,1,50))): tubo(q+V(0,.03-.05*p,0),(.028+r*p*(.75+.35*np.sin(s*36+1)))*(1-.25*s),c,'wet')
+    for q,r,s in () if p<.03 else ((qa,.115,t),(qb,.085,tb),(qd,.05,np.linspace(0,1,50))): tubo(q+V(0,.03-.05*p,0),(.028+r*p*(.75+.35*np.sin(s*36+1)))*(1-.25*s),c,'wet')
     return dict(w=5.2,c=(0,-.05),az=16,el=5)
 @scene
 def pancreas(p,u):
@@ -465,6 +468,7 @@ def face(p,u,sex='m',on='',mole='',tour=0,chg='',a=-1.,b=1.,**kw):
     put(F,(-1.8,-1.6,-2.75),(1.8,1.6,1.9),.026,C,'clay',lambda P:G_(P)[:,None]*V(1,.34,.01)*.60)
     for s in (-1,1):
         c=E*V(s,1,1);ball(c,.238,(.90,.86,.80),'wet');d=V(-.17-s*.02,-1,.03);d/=np.linalg.norm(d);rr=Vector(d).to_track_quat('Z','Y').to_euler();ball(c+d*.150,(.118,.118,.094),(.045,.018,.008),'wet',rot=rr);ball(c+d*.240+V(-.035,0,.040),.016,(1,1,1),'matte',emit=2)
+        if h<.05: x=np.linspace(-.92,.92,22);zc=ez-.005+tl*np.where(x>0,x,.2*x)*.5-.045*(1-x*x);tubo(front(lid,s*(ex+.235*x),zc,-1.4,-.5)+V(0,.004,0),.013*np.interp(np.abs(x),[0,.7,.92],[1,1,.4]),(.20,.09,.06),'clay')
     hc=(.16,.15,.145) if not f else (.060,.040,.032);gb=reg.get('brow',0)
     for s in (-1,1):                               # 눈썹
         n=26;x=np.linspace(.17,.72,n);z=.445+.085*np.sin(np.linspace(.15,2.6,n))+.16*q.browtilt*(x-.44)-.02;Q=front(F,s*x,z);w=(.040+.018*q.browthick)*np.interp(np.linspace(0,1,n),[0,.12,.5,1],[.55,1,1,.25]);tubo(Q+V(0,.012,0),w,mixc(hc,(1.,.55,.08),gb*.8),'clay',emit=.6*gb)
@@ -634,6 +638,10 @@ def main():
         cv2.imwrite(out,np.vstack(R),[1,92]);return
     n,o=parse(A[0]);N=int(A[1]) if len(A)>1 else 28;W=int(A[2]) if len(A)>2 else 1080;cols=7;setup(W,W,22);rw=-(-N//cols);at=np.zeros((rw*W*2,cols*W,3),'uint8');t0=time.time();lin=o.get('tour') or n in('palm','zodiac')
     for i in range(N):
-        t=i/(N-1);frame(n,o,t if lin else ss(.12,.86,t),(i/N)%1);shot('/tmp/e.png');q=cv2.imread('/tmp/e.png',-1).astype('f');y,x=i//cols*W,i%cols*W;at[y:y+W,x:x+W]=q[...,:3]*(q[...,3:]/255);at[rw*W+y:rw*W+y+W,x:x+W]=q[...,3:]*(247/255)+4
+        t=i/(N-1);frame(n,o,t if lin else ss(.12,.86,t),(i/N)%1);shot('/tmp/e.png');q=cv2.imread('/tmp/e.png',-1).astype('f');br=lambda q:q[...,:3][q[...,3]>200].mean()
+        for k in range(3):
+            if br(q)>45: break
+            print('검은 장',i);bpy.context.scene.cycles.seed=k+1;bpy.context.scene.cycles.use_denoising=k<1;shot('/tmp/e.png');q=cv2.imread('/tmp/e.png',-1).astype('f');bpy.context.scene.cycles.use_denoising=True
+        y,x=i//cols*W,i%cols*W;at[y:y+W,x:x+W]=q[...,:3]*(q[...,3:]/255);at[rw*W+y:rw*W+y+W,x:x+W]=q[...,3:]*(247/255)+4
     cv2.imwrite(out,at,[1,95]);print(A[0],'장당',round((time.time()-t0)/N,1),'초')
 if __name__=='__main__': main()
