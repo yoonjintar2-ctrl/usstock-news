@@ -203,6 +203,14 @@ def scene_base(sc, V):
             d.text((X0, y), name, font=f1, fill=INK)
             d.text((X1, y), c, font=f2, fill=chg_col(c), anchor='ra')
             y += 96; d.line((X0, y - 12, X1, y - 12), fill=(200, 200, 200), width=2)
+    if sc.get('board'):                         # 12/30: 마감 숫자판 — 이름 · 값 · 변화(최대 6줄)
+        f1, f2, f3 = F('Bold', 50), F('SemiBold', 44), F('ExtraBold', 54); boxes = []
+        for name, v, c in sc['board'][:6]:
+            d.text((X0 + 24, y + 4), name, font=f1, fill=INK)
+            d.text((X1 - 250, y + 9), v, font=f2, fill=MUTE, anchor='ra')
+            d.text((X1, y + 1), c, font=f3, fill=chg_col(c), anchor='ra')
+            boxes.append((y - 6, y + 70)); y += 100; d.line((X0, y - 16, X1, y - 16), fill=(205, 205, 205), width=2)
+        sc['_boxes'] = boxes
     CH = load_chart_series(V['date']) if (sc.get('charts') or sc.get('tag') == '차트 3개') and sc.get('items') else None
     if CH:
         boxes = []; f1, f2 = F('ExtraBold', 40), F('SemiBold', 34)

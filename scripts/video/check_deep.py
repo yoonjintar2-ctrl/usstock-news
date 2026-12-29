@@ -14,8 +14,8 @@ if len(sys.argv) > 2: t = load(sys.argv[2])   # 본보기·초안 따로 점검
 if t:
     n = len(text(t)); lane = t.get('lane')
     if lane not in LANES: bad.append(f'점심 lane 이 없거나 틀림({lane}) — {sorted(LANES)}')
-    if not 300 <= n <= 450: bad.append(f'점심 내레이션 {n}자 — 320~430자(얕거나 너무 김)')
-    if len(t['scenes']) < 7: bad.append(f"점심 장면 {len(t['scenes'])}개 — 7개 이상")
+    if not 470 <= n <= 680: bad.append(f'점심 내레이션 {n}자 — 500~640자, 완성 70~90초(얕거나 너무 김)')
+    if len(t['scenes']) < 9: bad.append(f"점심 장면 {len(t['scenes'])}개 — 9개 이상")
     if not str(t.get('question', '')).strip().endswith('?'): bad.append('점심 question(질문 한 문장)이 없음')
     if len(t.get('facts', [])) < 3: bad.append('점심 facts(아침에 없던 사실) 3개 미만')
     if len([u for u in t.get('read', []) if str(u).startswith('http')]) < 2: bad.append('점심 read(본문을 읽은 주소) 2개 미만')

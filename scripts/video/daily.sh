@@ -30,6 +30,7 @@ jobs)
   D=$1; M=$(mmdd $D); mkdir -p $R/tts/typecast
   python3 $R/scripts/video/check_reason.py $R/video/$D.json $R/video/top/$D.json $R/video/top/$D-concept.json || exit 7
   python3 $R/scripts/video/check_deep.py $D || exit 8
+  python3 $R/scripts/video/check_wrap.py $D || exit 9
   python3 - $R/tts/typecast $D <<'PY'
 import os, sys, glob, datetime
 q, D = sys.argv[1:3]; d = datetime.date.fromisoformat(D)
@@ -78,7 +79,7 @@ top)
   python3 $R/scripts/video/pitch_check.py $C | tail -5 || true
   TOP8_SPEC=$S python3 narr_prep.py $C - top8 | tail -2
   python3 top8.py $S times
-  L=$(python3 -c "import json;print(json.load(open('$O/spec.json'))['total'])"); python3 -c "import sys; sys.exit(0 if $L <= 60 else 1)" || { echo '!! 60초 넘음 — 덜 중요한 줄을 빼고 다시'; exit 3; }
+  L=$(python3 -c "import json;print(json.load(open('$O/spec.json'))['total'])"); python3 -c "import sys; sys.exit(0 if $L <= 95 else 1)" || { echo '!! 95초 넘음 — 덜 중요한 줄을 빼고 다시'; exit 3; }
   python3 top8.py $S audio
   bash $K/hosts_any.sh $O | tail -1
   rm -rf $O/px; python3 top8.py $S full | tail -1
@@ -97,7 +98,7 @@ top3d)
   python3 $R/scripts/video/pitch_check.py $C | tail -5 || true
   TOP8_SPEC=$S python3 narr_prep.py $C - top8 | tail -2
   python3 top8.py $S times
-  L=$(python3 -c "import json;print(json.load(open('$O/spec.json'))['total'])"); python3 -c "import sys; sys.exit(0 if $L <= 60 else 1)" || { echo '!! 60초 넘음 — 덜 중요한 줄을 빼고 다시'; exit 3; }
+  L=$(python3 -c "import json;print(json.load(open('$O/spec.json'))['total'])"); python3 -c "import sys; sys.exit(0 if $L <= 95 else 1)" || { echo '!! 95초 넘음 — 덜 중요한 줄을 빼고 다시'; exit 3; }
   python3 top8.py $S audio
   python3 $X/top3d.py $S qa || exit 5            # 레이아웃 자동 검수(겹침·안전영역·잘림) + 자동 보정
   python3 $X/top3d.py $S mascot                  # 마스코트 전신·구석 구간(bpy)

@@ -19,7 +19,7 @@ import requests, sys
 
 S = requests.Session()
 S.headers['User-Agent'] = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36'
-SUMMARY = ['^IXIC', '^GSPC', '^DJI', 'SOXX', 'QQQ', 'SPY', '^VIX', '^TNX', 'DX-Y.NYB', 'KRW=X', 'CL=F', '^SOX', '^RUT', 'GC=F', 'NVDA', 'SNDK', 'MU']
+SUMMARY = ['^IXIC', '^GSPC', '^DJI', 'SOXX', 'QQQ', 'SPY', '^VIX', '^TNX', 'DX-Y.NYB', 'KRW=X', 'CL=F', '^SOX', '^RUT', 'GC=F', 'NVDA', 'SNDK', 'MU', '^NDX', 'US2Y', 'NG=F']
 IDX = {'^IXIC': (1, 'QQQ'), '^GSPC': (10, 'SPY'), 'SOXX': (100, 'SOXX')}
 MOVERS = ('AAPL ADBE AMD AMZN ARM ASML ASTS AVGO BA BAC BRK-B COIN COST CRM CRWD CVX DIS GLD GOOGL HOOD IBIT INTC IONQ JNJ JPM KO LLY MA MCD '
           'META MSFT MSTR MU NFLX NKE NOW NVDA OKLO ORCL PANW PEP PFE PLTR QCOM QQQ RIVN RKLB SBUX SCHD SHOP SMCI SNDK SNOW SOFI SOXL SOXX SPY STX '
@@ -28,7 +28,7 @@ MOVERS = ('AAPL ADBE AMD AMZN ARM ASML ASTS AVGO BA BAC BRK-B COIN COST CRM CRWD
 
 FAIL = {}
 CN = {'^IXIC': '.IXIC', '^GSPC': '.SPX', '^DJI': '.DJI', '^VIX': '.VIX', '^TNX': 'US10Y', 'DX-Y.NYB': '.DXY', 'KRW=X': 'KRW=',
-      'CL=F': '@CL.1', 'GC=F': '@GC.1', '^SOX': '.SOX', '^RUT': '.RUT'}
+      'CL=F': '@CL.1', 'GC=F': '@GC.1', '^SOX': '.SOX', '^RUT': '.RUT', '^NDX': '.NDX', 'US2Y': 'US2Y', 'NG=F': '@NG.1'}
 
 
 def cnbc(sym, days=380):
