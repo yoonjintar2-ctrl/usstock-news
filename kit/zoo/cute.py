@@ -92,7 +92,8 @@ class Cute:
     def ja(s,j): o=float(ss(.16,.34,j));j=max(0.,j-.05);return -.026-.026*o+.50*(j+.7*j*max(0,1-j))      # 다문 입은 face() 가 붙여 주므로 턱을 더 올리지 않는다(옆에서 붉은 쐐기가 보이던 것)
     def nosef(s,P): (c,r)=s.S['nose'];Q=ab(P);d=smin(ell(Q,(r[0]*.36,c[1],c[2]+r[2]*.22),(r[0]*.72,r[1],r[2]*.62)),ell(P,(0,c[1]+.005,c[2]-r[2]*.42),(r[0]*.42,r[1]*.92,r[2]*.62)),.045);return smax(d,-ell(Q,(r[0]*.52,c[1]-r[1]*.98,c[2]-r[2]*.02),(r[0]*.20,r[1]*.42,r[2]*.17),(0,.5,0)),.010) if s.nm!='rabbit' else d
     def face(s,P,q,W=None):
-        o=P.copy();zl=s.lz(np.abs(P[:,0]),P[:,1]);nr=ss(.075,.030,np.abs(P[:,2]-zl))*ss(s.mw+.05,s.mw-.01,np.abs(P[:,0]))*ss(-.40,-.55,P[:,1]);cl=1-float(ss(.16,.34,q['jaw']));o[:,2]=zl+(P[:,2]-zl)*(1-.90*nr*cl);P0=P;w=s.jawW(P) if W is None else W;a=s.ja(q['jaw']);JP=s.JP;c,n=np.cos(a*w),np.sin(a*w);y,z=o[:,1]-JP[1],o[:,2]-JP[2];o[:,1]=JP[1]+c*y-n*z;o[:,2]=JP[2]+n*y+c*z;k=1.25 if s.nm=='turtle' else 1.;mxx=s.mw*1.05;my=s.S['parts'][2][0][1]-.12;bx,bz=s.S['brow'];sm=q['smile'];zk=min(1.,s.mw/.24)*(1. if sm>.35 else 1.45 if s.nm=='turtle' else 1.2)
+        o=P.copy();zl=s.lz(np.abs(P[:,0]),P[:,1]);nr=ss(.075,.030,np.abs(P[:,2]-zl))*ss(s.mw+.05,s.mw-.01,np.abs(P[:,0]))*ss(-.40,-.55,P[:,1]);cl=1-float(ss(.16,.34,q['jaw']));o[:,2]=zl+(P[:,2]-zl)*(1-.90*nr*cl);P0=P;w=s.jawW(P) if W is None else W;a=s.ja(q['jaw']);JP=s.JP;c,n=np.cos(a*w),np.sin(a*w);y,z=o[:,1]-JP[1],o[:,2]-JP[2];o[:,1]=JP[1]+c*y-n*z;o[:,2]=JP[2]+n*y+c*z;k=1.25 if s.nm=='turtle' else 1.;mxx=s.mw*1.05;my=s.S['parts'][2][0][1]-.12;bx,bz=s.S['brow'];sm=q['smile'];zk=min(1.,s.mw/.24)*(1. if sm>.35 else 1.2)
+        if s.nm=='turtle' and sm<.35: sm=.35-1.55*math.tanh((.35-sm)*1.6)      # 웃는 입매가 기본이라 놀람·화남에서 입꼬리를 더 내린다
         for sd,i in ((-1,0),(1,1)):
             g=G(P,(sd*mxx,my,-.40),(.150*k,.34,.13));o+=g[:,None]*np.array([sd*(.050 if sm>.35 else .030),.035,.080*zk])*((sm-.35)*(1.14 if sd>0 else .88))
             g=G(P,(sd*.50,-.46,-.20),(.26,.32,.18));o+=g[:,None]*np.array([sd*.045,-.055,.055])*max(0,sm)
@@ -143,7 +144,7 @@ class Cute:
         """눈꺼풀 털색. 너구리는 가장자리가 가면색이고 감기는 선 쪽으로 갈수록 밝아, 원판처럼 도드라지지 않으면서 눈웃음 선이 보인다"""
         def f(P):
             c=cc*(1+.10*noise(P,9,5,2))[:,None]
-            if s.nm=='raccoon': la=np.arcsin(np.clip(P[:,2]/np.linalg.norm(P,axis=1),-1,1))*k;lo=np.abs(np.arctan2(P[:,0],-P[:,1]));m=np.clip(ss(.62,.05,la)*ss(1.0,.45,lo),0,1);import raccoon as M;c=mx(M.MASK*1.5+0*c,np.array([.235,.150,.095]),m)
+            if s.nm=='raccoon': la=np.arcsin(np.clip(P[:,2]/np.linalg.norm(P,axis=1),-1,1))*k;lo=np.abs(np.arctan2(P[:,0],-P[:,1]));m=np.clip(ss(.62,.05,la)*ss(1.0,.45,lo),0,1);import raccoon as M;c=mx(M.MASK*1.5+0*c,np.array([.33,.22,.145]) if k>0 else np.array([.13,.082,.052]),m)
             return c
         return f
     def lid(s):
@@ -284,7 +285,7 @@ class Cute:
         ea=float(np.clip(q['ear'],-1,1))
         for i,(e,fr,sd,o,v0,(EL,sp,fw,fo)) in enumerate(s.ears):
             kc=call(i);d=dict(rabbit=-.32,fox=.60,dog=.55,sheep=.45,deer=.50).get(s.nm,.25);e.rotation_euler=(fw+.1*max(0,ea)+.35*kc,sd*(sp+d*max(0,ea)+.25*min(0,ea)-(.0 if s.nm!='sheep' else .6*kc)),sd*(-.22+(.5*kc)));fk=fo+dict(rabbit=.0,dog=.8,fox=.2,sheep=.3).get(s.nm,.1)*float(ss(.1,1.,ea));bpy.context.view_layer.update();setv(o,s.fold(v0,fk,EL));P,D=s.fold(fr.P,fk,EL,fr.D);fr.update(P,lambda _,D=D:D,W(e),**A)
-        for i,(e,fr,sd,p) in enumerate(getattr(s,'tv',())): zb_=p[2]+.060*q['brow'][i];e.location=(p[0],float(s.surf(np.array([p[0]]),np.array([zb_]))[0])-.012,zb_);e.rotation_euler=(0,sd*(.42*q['tilt'][i])*1.,0)
+        for i,(e,fr,sd,p) in enumerate(getattr(s,'tv',())): zb_=p[2]+.060*min(q['brow'][i],.9);e.location=(p[0],float(s.surf(np.array([p[0]]),np.array([zb_]))[0])-.012-.030*float(np.clip(q['brow'][i],0,1)),zb_);e.rotation_euler=(0,sd*(.42*q['tilt'][i])*1.,0)
         # 눈물·하트·핏대는 새 얼굴 겉으로 옮긴다
         cs=S['cs'];off=np.array(S['off'])
         for k,l in getattr(s.N.g,'fxo',{}).items():
