@@ -205,7 +205,7 @@ def exframe(nm, u, z):
     return IMG[f]
 def rowcard(s, T, fr):
     """정리표: rows=[[왼쪽,오른쪽],…]. 처음부터 다 보이고(멈춰 놓고 읽게) 읽는 줄(rl=[줄 번호…])만 노랗게"""
-    R_ = s['rows']; n = len(R_); y0, y1 = 520, 1330; h = min(150, (y1 - y0 - 40) / n); top = (y0 + y1) / 2 - h * n / 2; k = ('rc', id(s)); x0, x1 = 76, 994
+    R_ = s['rows']; n = len(R_); y0, y1 = 520, 1330; h = min(150, (y1 - y0 - 40) / n); top = (y0 + y1) / 2 - h * n / 2; k = ('rc', str(R_)); x0, x1 = 76, 994
     if k not in IMG:
         im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle((x0, top - 24, x1, top + h * n + 24), 34, fill=(255, 253, 246, 255))
         lw = 360 if any(len(r) > 1 and r[1] for r in R_) else 880; fl = min((fit(r[0], lambda z: PF('Black', z), int(h * .52), lw) for r in R_), key=lambda f: f.size); fr2 = [r[1] for r in R_ if len(r) > 1 and r[1]]; fg = min((fit(r, lambda z: PF('ExtraBold', z), int(h * .46), 455) for r in fr2), key=lambda f: f.size) if fr2 else None
