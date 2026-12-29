@@ -170,7 +170,7 @@ def cash():
 def money_envelope(word='감사합니다'):
     im,d=canvas(560,1100,'f6f2e8');[text(d,280,300+i*116,c,92,'2a2a2e','SemiBold') for i,c in enumerate(word)];m=im_('봉투',im,.8,0,.05,.5);bk=solid('봉투뒤','f2ecdf')
     with grp((0,0,.098),(-.06,0,0)):
-        with grp((.002,-.004,.062),(0,PI/2,0)): bills(6,.055)
+        with grp((.002,-.004,.062),(0,PI/2,0)): bills(5,.022)
         pouch(.096,.196,.018,m,bk,3)
 @obj('축의금 봉투',-12,8)
 def gift_envelope():
