@@ -21,7 +21,6 @@ SPC=dict(
  raccoon=dict(om=20,ze=.62,ant=.24,lag=(.03,.05),sway=0.15,per=2.5,kn=.060,br=2.4,bob=1.05,bounce=.010),
  dog=dict(om=21,ze=.58,ant=.24,lag=(.03,.05),sway=0.14,per=2.4,kn=.060,br=2.7,bob=1.1,bounce=.012),
  sheep=dict(om=17,ze=.70,ant=.20,lag=(.05,.06),sway=0.14,per=2.9,kn=.055,br=2.1,bob=.9,bounce=.0))
-clear=None                                             # act.clear_eyes(act.py 가 넣는다)
 WHO=None;LEN={}                                            # LEN: 동작의 제 길이(act.py 가 채운다)
 def who(nm): 
     global WHO
@@ -185,7 +184,6 @@ def live(n,f,T,D):
     if mv: q['hands']=(tuple(v[10:13]),tuple(v[13:16]))
     q['hrot']=(tuple(v[16:19]),tuple(v[19:22]))
     if bird and not mv and not sit and not pair: q['x']+=5.2*S(q['lean'])*.9;q['leg']=tuple((x,max(0,z-kn)) for x,z in q['leg'])
-    if clear is not None: q=clear(q)                       # 층을 얹은 뒤에도 웃을 때 반눈 금지
     if 'stand' in q: q['stand']['x']=-q['x']
     # 고개가 크게 돌 때 눈을 깜빡인다(놀람·감은 눈은 빼고)
     if n not in('shock','cheeks','gasp','laugh','phonelaugh','doze','dizzy','no','run','glare','angry'):
