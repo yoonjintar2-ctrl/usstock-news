@@ -316,7 +316,7 @@ def ear(p,u):
         j=int(f*39)
         if p<.85: ball(N[j]+V(0,-.17,0),.085*(1-p)+.01,(1.,.80,.15),'matte',emit=2*(1-p)+.05)
     for i in range(12): e=H[8+i*10]+V(0,-.2*(1-i/16),0);ball(e,.042,tuple(mixc((1.,.80,.15),(.22,.20,.22),p*(1.2 if i%2 else .9))),'matte',emit=float(max(0,1.4*(1-1.15*p)*(.6+.4*math.sin(2*pi*(u-i/12))))))
-    return dict(w=5.9,c=(-.15,.05),az=0,el=5)
+    return dict(w=6.4,c=(-.15,.05),az=0,el=5)
 @scene
 def airway(p,u):
     """누워 자는 옆얼굴 단면: 코·입 → 목구멍 → 숨길. 문제=혀뿌리와 목젖이 뒤로 처져 숨길이 좁아짐(코골이)"""
