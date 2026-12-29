@@ -11,6 +11,7 @@ LET = dict(AMD='에이엠디', TSMC='티에스엠씨', JP모건='제이피모건
 def pct(v, d=1): return ('+' if v > 0 else '-' if v < 0 else '') + f'{abs(v):.{d}f}%'
 def spct(v, d=1):
     a = f'{abs(v):.{d}f}'.rstrip('0').rstrip('.') or '0'; return ('플러스 ' if v > 0 else '마이너스 ' if v < 0 else '') + K.num(a).strip() + ' 퍼센트'
+def mvw(v): return spct(v) if abs(v) >= .05 else '제자리'                # 0.0%는 '영 퍼센트' 대신
 def won(v): return f'{v:,}원'
 def swon(v):                                        # 만 원 아래는 천 원까지만 읽는다(화면에는 정확한 금액)
     m, r = divmod(round(v / 1000), 10); return (K.sino(m) + '만' if m else '') + (f' {"" if r == 1 else K.sino(r)}천' if r else '') + ' 원'
@@ -25,7 +26,7 @@ sc.append(dict(type='stage', big='100만 원, 지금 얼마?', small='꿀꿀개�
     lines=[[f'100만 원 {day}\n{{지금 {won(val)}}}', say.get('hook') or f'꿀꿀개미가 백만 원을 굴리면 얼마가 될까요? {K.sino(n)}일차, 지금 {swon(val)}. {spct(ret)}예요.']]))
 rows = [[h['name'], f"{h['weight']:.0f}%", f"{won(h['krw'])} · 간밤 {pct(h['day'])}"] for t, h in sorted(L['hold'].items(), key=lambda x: -x[1]['krw'])] + ([['현금', f"{L['cash'] / val * 100:.0f}%", won(L['cash']), 'cash']] if L['cash'] > val * .005 else [])
 H = sorted(L['hold'].values(), key=lambda h: -h['day']); g = lambda w: '이' if (ord(w[-1]) - 0xAC00) % 28 else '가'
-hs = '전부 현금이라 그대로예요' if not H else f"간밤엔 {rd(H[0]['name'])}{g(rd(H[0]['name']))} {spct(H[0]['day'])}" + (f", {rd(H[-1]['name'])}{g(rd(H[-1]['name']))} {spct(H[-1]['day'])}" if len(H) > 1 else '')
+hs = '전부 현금이라 그대로예요' if not H else f"간밤엔 {rd(H[0]['name'])}{g(rd(H[0]['name']))} {mvw(H[0]['day'])}" + (f", {rd(H[-1]['name'])}{g(rd(H[-1]['name']))} {mvw(H[-1]['day'])}" if len(H) > 1 else '')
 sc.append(dict(type='react', mode='hold', small=f"{int(L['date'][5:7])}/{int(L['date'][8:])} 미국장 마감 기준", big='꿀꿀개미가 지금 가진 것', cards=rows[:4], lines=[[f"하루 {pct(dret)}", f"{hs}{'' if not H else '였어요'}."]]))
 if say.get('why_result'): sc.append(dict(type='react', small='간밤 성적의 이유', big=say.get('why_result_big', '왜 이렇게 됐나'), cards=say['why_result_cards'][:3], lines=[[say.get('why_result_key', '{이유}'), say['why_result']]]))
 if c:
@@ -52,7 +53,7 @@ tn = say.get('title') or (f"꿀꿀개미가 100만 원 굴렸더니 {day}, 지�
 ACT = (lambda q: q[n // 2 * 3 % 8])(['peek', 'shh', 'think', 'hide', 'whisper', 'doubt', 'ask', 'wow'] if HIDE else ['cheer', 'coinrain', 'dance', 'moneyfan', 'jump', 'party', 'proud', 'hugcoin'] if ret > 0 else ['cry', 'panic', 'rain', 'facepalm', 'empty', 'wail', 'sweat', 'deflate'])      # 썸네일 동작(pigact.py 이름)
 desc = ['꿀꿀개미가 100만 원을 매일 굴리면 얼마가 되는지 기록합니다. 꿀꿀개미는 AI가 종목을 고르는 캐릭터이고, 가상 계좌라서 실제 돈이나 실제 주문은 없습니다.', '', f'■ {day} 수익 인증(가상 계좌, 미국장 {L["date"]} 마감)', f'· 잔고 {won(val)} ({dw}, {pct(ret, 2)}), 하루 {pct(dret, 2)}',
     f'· 비교: 같은 날 S&P500 ETF(SPY)를 사서 가만히 둔 100만 원 = {won(L["bench"])} ({pct(b, 2)})'] + [f"· 보유 {h['name']}({t}) {h['weight']}% · {won(h['krw'])}" for t, h in L['hold'].items()] + [f'· 현금 {won(L["cash"])}']
-if c: desc += ['', '■ 간밤에 바꾼 것(미국장 시초가 기준)'] + [f'· {nm[t]}({t}) {w}%' for t, w in new.items()] + [f'· 현금 {cn}%', '', '■ 결정할 때 적어 둔 이유'] + ['· ' + x for x in c['reason']]
+if c: desc += ['', '■ 간밤에 바꾼 것(미국장 시초가 기준)' if say_mv else '■ 간밤 목표 비중(바꾼 종목 없음)'] + [f'· {nm[t]}({t}) {w}%' for t, w in new.items()] + [f'· 현금 {cn}%', '', '■ 결정할 때 적어 둔 이유'] + ['· ' + x for x in c['reason']]
 desc += ['', '■ 계산 규칙', '· 결정은 미국장이 열리기 전에 기록하고 시초가에 체결한 것으로 계산. 수수료·환전 비용 0.15% 반영, 양도세 제외, 환율은 그날 종가.', '· 최대 3종목, 한 종목 최대 60%, 3배 상품 합계 최대 50%.', '', '참고: ' + ' '.join(say.get('sources', [])[:4]), '시세: Yahoo Finance', '', '※ 가상 계좌의 실험 기록이며 투자 권유나 자문이 아닙니다. 따라 사지 마세요. 투자 판단과 책임은 본인에게 있습니다. 운영자가 영상에 나온 종목을 보유하고 있을 수 있습니다. AI 음성·그래픽으로 만든 영상입니다.', '', '#꿀꿀개미 #미국주식 #AI투자 #100만원']
 o = dict(date=D, kind='soxl', vid='fund' + D[5:7] + D[8:] + 'a', no='', badge=f'100만 원으로 시작 · {day} {pct(ret)}', title=tn + ' #꿀꿀개미 #미국주식 #AI투자 #shorts', description='\n'.join(desc),
     tags=['꿀꿀개미', 'AI 투자기록', 'AI 주식', 'AI 투자', '100만원 투자', '100만원 굴리기', '미국주식', '포트폴리오', '수익률 공개', 'AI 매매'] + [h['name'] for h in L['hold'].values()], thumb_label=f'{day} · 가상 계좌', thumb=dict(style='abc'[n % 3], act=say.get('act') or ACT, top='꿀꿀개미의 100만 원', big='얼마?' if HIDE else pct(ret), small=f'{day} 결과 공개' if HIDE else say['thumb_small']), scenes=sc)

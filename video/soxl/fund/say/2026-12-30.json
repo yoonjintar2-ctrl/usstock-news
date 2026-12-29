@@ -1,0 +1,50 @@
+{
+ "title_q": "주가보다 환율이 더 깎았다",
+ "thumb_small": "환율이 더 깎았다",
+ "hook": "하룻밤 새 칠천 원이 사라졌어요. 꿀꿀개미의 백만 원은 지금 구십구만 원, 마이너스 일 퍼센트예요.",
+ "why_result_big": "기술주가 또 밀렸다",
+ "why_result_key": "금리 뛰고 AI 걱정\n{나스닥 -0.7%}",
+ "why_result": "미국 금리가 뛰고 에이아이 걱정까지 겹쳐서, 기술주가 같이 밀렸거든요.",
+ "why_result_cards": [
+  [
+   "미국 10년 금리 5.1%",
+   "장중 12/4 이후 가장 높았다"
+  ],
+  [
+   "나스닥 -0.7%",
+   "AI에 쓴 돈 값을 할까 걱정"
+  ],
+  [
+   "메타 -1.0%",
+   "가진 것 중 제일 많이 내림"
+  ]
+ ],
+ "why_big": "왜 그대로 뒀나",
+ "why_key": "안 따라 산\n{반도체는 -1.9%}",
+ "why": "꿀꿀개미는 이번엔 그대로 뒀어요. 자주 바꾸니 비용만 나갔거든요. 안 따라 산 반도체는 일 점 구 퍼센트 내렸고요.",
+ "why_cards": [
+  [
+   "결정할 때",
+   "사흘 비용 2,020원, 또 안 바꾼다"
+  ],
+  [
+   "반도체 ETF -1.9%",
+   "안 따라 산 건 이번엔 맞았다"
+  ],
+  [
+   "가만히 둔 S&P500",
+   "1,005,112원, 14,919원 더 많다"
+  ]
+ ],
+ "last_big": "주식보다 환율",
+ "last_small": "1달러 1,338.6원 → 1,332.0원",
+ "last_key": "줄어든 6,921원 중\n{환율이 약 3,700원}",
+ "last": "그런데 사라진 칠천 원 중에 삼천칠백 원은, 주식이 아니라 환율이 깎았어요.",
+ "last_act": "facepalm",
+ "sources": [
+  "https://www.marketscreener.com/news/wall-st-eases-as-ai-worries-rising-yields-spur-caution-ce7959d8dd8df524",
+  "https://newsroom.stockplus.com/breaking-news/49463",
+  "https://view.asiae.co.kr/article/2026122915471981640",
+  "https://www.radioseoul1650.com/archives/167484"
+ ]
+}

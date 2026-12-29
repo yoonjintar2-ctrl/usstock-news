@@ -1,0 +1,19 @@
+{
+ "target": {
+  "AMZN": 0.25,
+  "META": 0.25,
+  "SPY": 0.25
+ },
+ "stance": "중립",
+ "reason": [
+  "그대로 둔다: 12/29 하락은 금리 상승과 AI 투자 걱정이 넓게 번진 것이라 아마존·메타만의 나쁜 소식은 찾지 못했다. 이유 없이 바꾸면 비용만 든다",
+  "반도체는 계속 담지 않는다: 대중 수출 규제 법안이 대통령 서명 없이 발효될 예정이고 반도체 ETF가 하루 1.9% 내렸다",
+  "한국시간 12/31 새벽 연준 12월 회의록이 나오고 미국 10년 금리가 장중 5.105%까지 올라 현금 25%를 유지한다"
+ ],
+ "wrong_if": "회의록 뒤 금리가 내리고 반도체가 크게 되오르면 현금과 반도체 회피가 손해다",
+ "sources": [
+  "https://www.marketscreener.com/news/wall-st-eases-as-ai-worries-rising-yields-spur-caution-ce7959d8dd8df524",
+  "https://www.radioseoul1650.com/archives/167484",
+  "https://cnbc.com/2026/12/27/trump-chip-export-control-bill.html"
+ ]
+}
