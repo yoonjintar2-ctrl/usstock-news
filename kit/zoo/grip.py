@@ -55,7 +55,7 @@ def wrist(N,J,lim):
         if a>m: r=Matrix.Rotation(a-m,3,t.cross(f)).to_quaternion()@r;o.matrix_world=Matrix.LocRotScale(l,r,s);a=m
         N.wr[i]=math.degrees(a)
     q=getattr(N,'q',None) or {};n=getattr(N,'_fw',0)            # 새 동작: 손목까지 정한 뒤 얼굴에 묻힌 손을 빼고 팔을 다시 푼다
-    if q.get('at') and n<4 and hasattr(N,'hsv'):
+    if (q.get('at') or not q.get('prop')) and n<4 and hasattr(N,'hsv'):      # 옛 동작도 마지막에 한 번 더 뺀다(12/29)
         if face(N): N._fw=n+1;J2=N.joints(q);J.clear();J.update(J2);bpy.context.view_layer.update();wrist(N,J,lim)
         N._fw=0
 def limit(N,T,dt,vmax=14.):
@@ -92,20 +92,47 @@ def plant(N,v,hop):
     """발은 바닥에 붙는다. 뛸 때만 뛴 만큼 뜬다"""
     G=np.array(N.g.root.matrix_world);z=v@G[2,:3]+G[2,3];pl=getattr(N,'pl',None);z0=z.min() if not (pl and pl['head']) else min(z.min(),headlow(N))
     hop+=pl['lift'] if pl else 0;N.g.root.location.z+=(-5.2+hop*abs(G[2,2])-z0)/N.sz.matrix_world.to_scale().z;bpy.context.view_layer.update();extras(N,v)
+_D6=[Vector(d) for d in ((1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1))]
+def headcol(N,fur=.10):
+    """보이는 머리 겉(살갗+털 두께+눈알). 머리 좌표"""
+    from mathutils.bvhtree import BVHTree
+    hm=max(meshes(N.hd),key=lambda o:(len(o.data.vertices) if o.name.startswith(('head','hd','face')) else 0) or len(o.data.vertices)/1e6);Hi=np.linalg.inv(np.array(N.hd.matrix_world));V=[];F=[];n=0
+    for o in [hm]+[o for o in meshes(N.hd) if o.name.startswith('ball')]:
+        k=len(o.data.vertices);a=np.empty(k*3,'f');o.data.vertices.foreach_get('co',a);b=np.empty(k*3,'f');o.data.vertices.foreach_get('normal',b);M=Hi@np.array(o.matrix_world);v=a.reshape(-1,3)@M[:3,:3].T+M[:3,3];m=b.reshape(-1,3)@M[:3,:3].T;m/=np.linalg.norm(m,axis=1)[:,None]+1e-9
+        V+=[tuple(x) for x in v+m*(fur if o is hm else .03)];F+=[tuple(i+n for i in q.vertices) for q in o.data.polygons];n+=k
+    return BVHTree.FromPolygons(V,F)
+def inside(T,p):
+    """점이 머리 속이면 겉까지 깊이, 아니면 0. 목이 뚫린 모양이라 법선만 보면 멀리 있는 점도 속이라고 한다 → 사방이 막혔는지도 본다"""
+    p=Vector(p);c,n,i,r=T.find_nearest(p)
+    if c is None or (p-c).dot(n)>=0: return 0.
+    return r if sum(T.ray_cast(p,d)[0] is not None for d in _D6)>=3 else 0.      # 눈·입 구멍이 뚫려 있어 다섯 가운데 셋
 def face(N,tol=.05):
     """손이 얼굴 속으로 파고들지 않고 털에 닿기만 한다. 움직였으면 True"""
     from mathutils.bvhtree import BVHTree
-    if not hasattr(N,'hbv'):
-        o=max(meshes(N.hd),key=lambda o:(len(o.data.vertices) if o.name.startswith(('head','hd','face')) else 0) or len(o.data.vertices)/1e6);a=np.empty(len(o.data.vertices)*3,'f');o.data.vertices.foreach_get('co',a);v=(np.c_[a.reshape(-1,3),np.ones(len(a)//3)]@(np.linalg.inv(np.array(N.hd.matrix_world))@np.array(o.matrix_world)).T)[:,:3];N.hbv=BVHTree.FromPolygons([tuple(x) for x in v],[tuple(p.vertices) for p in o.data.polygons])
+    if not hasattr(N,'hbv'): N.hbv=headcol(N)
     H=np.array(N.hd.matrix_world);Hi=np.linalg.inv(H);mv=False
     for i in (0,1):
-        for _ in range(3):
-            P=(np.c_[N.hsv[i][::4],np.ones(len(N.hsv[i][::4]))]@(Hi@np.array(N.hobj(i).matrix_world)).T)[:,:3];b=(0,None)
+        # 2026-12-29 발행인 지적(여우 손이 이마를 뚫고 나옴): 깊이와 상관없이, 손 전체가 머리 밖으로 나올 때까지 가장 짧은 쪽으로 한 번에 뺀다
+        for _ in range(2):
+            P=(np.c_[N.hsv[i][::3],np.ones(len(N.hsv[i][::3]))]@(Hi@np.array(N.hobj(i).matrix_world)).T)[:,:3];In=[];dm=0
             for p in P:
-                c,n,j,r=N.hbv.find_nearest(Vector(p))
-                if c is not None and r<.6 and (Vector(p)-c).dot(n)<0 and r>b[0]: b=(r,n)
-            if b[0]<=tol: break
-            n=b[1].copy();n.y=min(n.y,-.25);n.normalize();o=N.hobj(i);m=o.matrix_world.copy();m.translation=m.translation+(Matrix(H).to_3x3()@n)*(b[0]-tol*.6);o.matrix_world=m;mv=True;bpy.context.view_layer.update()
+                r=inside(N.hbv,p)
+                if r: In.append(Vector(p));dm=max(dm,r)
+            if dm<=tol: break
+            sx=-1 if i==0 else 1;c0=P.mean(0);best=(9,None)
+            for d in ((0,-1,0),(sx*.5,-.86,0),(sx*.86,-.5,0),(sx,0,0),(0,-.86,-.5),(sx*.7,-.4,-.6)):
+                d=Vector(d).normalized();m=0
+                for p in In:
+                    q_=p.copy();t=0
+                    for _k in range(6):                      # 귀·주름처럼 겹친 면은 끝까지 뚫고 나간다
+                        h,n_,j,l=N.hbv.ray_cast(q_,d)
+                        if h is None: break
+                        t+=l+1e-3;q_=h+d*1e-3
+                    m=max(m,t)
+                m*=1.12 if d.x*sx<.2 and abs(c0[0])>.55 else 1.
+                if m<best[0]: best=(m,d)
+            if best[1] is None: break
+            o=N.hobj(i);m=o.matrix_world.copy();m.translation=m.translation+(Matrix(H).to_3x3()@best[1])*max(0,best[0]-tol*.6);o.matrix_world=m;mv=True;bpy.context.view_layer.update()
     return mv
 # ================= 2026-12-29 새 자세·손 자리·딸린 물건 (act3.py 가 쓴다. 이 키가 없는 옛 동작은 하나도 안 바뀐다)
 # post=(이름, 세기 0~1[, 덮어쓰기])  앉기·꿇기·눕기·허리 굽히기.  길이는 다리 길이 배수라 체형이 달라도 같은 자세가 된다

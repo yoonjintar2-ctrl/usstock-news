@@ -20,6 +20,16 @@ def build_set(n):
         if o.type=='LIGHT': l=o.data;o.location=Vector(o.location)*SC+Vector((0,0,-5.2));l.energy*=SC*SC;(setattr(l,'size',l.size*SC) if l.type=='AREA' else setattr(l,'shadow_soft_size',l.shadow_soft_size*SC))
         else: o.parent=E
     return ob
+def seats(sh):
+    """차 안처럼 자리가 정해진 무대: 배우를 정해진 자리에 앉힌다. 자리보다 배우가 많으면 멈춘다"""
+    Z=getattr(smod(sh['set']),'SEAT',{}).get(sh['set'])
+    if not Z: return
+    free=[z for z in Z if z not in [c.get('seat') for c in sh['cast']]]
+    for c in sh['cast']:
+        if c.get('seat') is None:
+            if not free: raise SystemExit(f"{sh['set']} 에는 자리가 {len(Z)}개뿐이다")
+            c['seat']=free.pop(0)
+        c.update(Z[c['seat']])
 def put_objs(sh):
     """샷에 소품 놓기: "objs":[{"n":"jeonbok_sang","at":[x,y,z],"rz":도,"s":크기,…만드는 값}] 단위 m, 배우 앞은 y 음수"""
     if not sh.get('objs'): return
@@ -75,12 +85,15 @@ def actT(a,T,D):
     """되감지 않는다: 시간은 그대로 흐르고, 끝맺는 몸짓이 나오지 않게 길이만 아주 길게 준다. 유지 구간의 변주·되풀이는 life.py 와 각 동작이 맡는다"""
     return T,D if a in FIX else 99.
 def main():
-    A=sys.argv;S=json.load(open(A[1]));k=int(A[2]);out=A[3];sh=S[k];test='--test' in A;q=.55 if test else 1.;os.makedirs(out,exist_ok=True);t0=time.time()
-    reset();sc=bpy.context.scene;sc.render.engine='CYCLES';sets.CTX['cast']=[(c.get('x',0)+sx,c.get('y',0)-.05,.11) for c in sh['cast'] for sx in ((-.13,.13) if c['c']!='magpie' else (-.09,.09))];build_set(sh['set']);put_objs(sh);cs=[]
+    A=sys.argv;S=json.load(open(A[1]));k=int(A[2]);out=A[3];sh=S[k];test='--test' in A;chk='--check' in A;q=.06 if chk else .55 if test else 1.;os.makedirs(out,exist_ok=True);t0=time.time()
+    seats(sh);reset();sc=bpy.context.scene;sc.render.engine='CYCLES';sets.CTX['cast']=[(c.get('x',0)+sx,c.get('y',0)-.05,.11) for c in sh['cast'] for sx in ((-.13,.13) if c['c']!='magpie' else (-.09,.09))];build_set(sh['set']);put_objs(sh);cs=[]
     for c in sorted(sh['cast'],key=lambda c:c['c']!='magpie'):
         g=nature.make(c['c'],q*c.get('q',1.),c.get('wear'),c.get('size'));g.px,g.py=c.get('x',0),c.get('y',0);g.spec=c;g.PR=props3d.Props(g);bz=g.sz.location.z;g.bz=bz;g.sz.location=(g.px*SC,g.py*SC,bz);g.sz.rotation_euler=(0,0,math.radians(c.get('turn',0)));g.pose(act.base(0,**act.idle(0,3)),T=0,dt=.1);bpy.context.view_layer.update()
         hv=getattr(g.g,'hvc',g.g.hv);M=np.array((g.hd if c['c']!='magpie' else g.root).matrix_world);z=(np.c_[hv,np.ones(len(hv))]@M.T)[:,2].max();g.top=(z+5.2)/SC;cs.append(g)
     c=sc.cycles;c.device='CPU';c.use_adaptive_sampling=True;c.adaptive_threshold=.035;c.adaptive_min_samples=16;c.caustics_reflective=False;c.caustics_refractive=False;c.use_denoising=True;c.max_bounces=5;c.diffuse_bounces=2;c.glossy_bounces=3;c.transmission_bounces=4;c.transparent_max_bounces=8;c.sample_clamp_indirect=3;c.seed=0;c.use_animated_seed=False;sc.cycles_curves.shape='RIBBONS';sc.cycles_curves.subdivisions=2
+    for g in cs:                                              # 앉은 배우: 정수리가 자리마다 정한 높이에 오게 올린다(작은 동물도 방석 위로)
+        if g.spec.get('top') and hasattr(g,'hobj'):
+            q0=act.base(0,**act.idle(0,3));q0['post']=('chair',1.);g.pose(q0,T=0,dt=.1);bpy.context.view_layer.update();hv=getattr(g.g,'hvc',g.g.hv);M=np.array(g.hd.matrix_world);t_=((np.c_[hv,np.ones(len(hv))]@M.T)[:,2].max()+5.2)/SC;g.spec['lift']=g.spec['top']-t_;g.top=g.spec['top']
     sc.render.use_persistent_data=True;sc.render.image_settings.file_format='PNG';sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';wd=bpy.data.worlds.new('w');sc.world=wd;wd.use_nodes=True;wd.node_tree.nodes['Background'].inputs[1].default_value=0.
     d=camera(sh,cs);getattr(smod(sh['set']),'front',sets.front)(sh['set'],sc.camera,SC,bpy.data.objects['set'],sh.get('frame','full'));char_lights(sh['set'],cs,None,sh.get('mood'));N=round(sh['dur']*FPS)+1;st=lambda v:[setattr(o,'hide_render',v or getattr(o,'hr0',False)) for o in []]
     act_ob=[(o,o.hide_render) for g in cs for o in bpy.data.objects if (lambda r:r==g.sz)(top_(o)) and o.type in('MESH','CURVES')]
@@ -89,10 +102,11 @@ def main():
         for h in range(-5,1) if go.last!=i-1 else (0,):
             for kk in (1,0):
                 t=(i+h-kk/2)/FPS
-                for g in cs: c=g.spec;a=c['a'];act.who(c['c']);D0=act.ACTS[a][0];sk=max(x.spec.get('skip',0) for x in cs if x.spec['a'][-2:] in('_a','_b')) if a[-2:] in('_a','_b') else c.get('skip',0);T,D=actT(a,max(0,t)+sk,D0);qq=act.base(T,**getattr(act,a)(T,D));T2,_=actT(a,max(0,t-.10)+sk,D0);qq=eyekit.direct(g,cs,qq,act.base(T2,**getattr(act,a)(T2,D)),a,max(0,t),k);qq['twist']=qq.get('twist',0)+(.50 if c['c']=='magpie' and a in('walk','run') else 0);g.sz.location=((g.px+c.get('dx',0)*max(0,t))*SC,g.py*SC,g.bz);g.pose(qq,T=t,dt=.5/FPS);g.PR.set(qq.get('prop') if .1<T or t>.5 else None)
+                for g in cs: c=g.spec;a=c['a'];act.who(c['c']);D0=act.ACTS[a][0];sk=max(x.spec.get('skip',0) for x in cs if x.spec['a'][-2:] in('_a','_b')) if a[-2:] in('_a','_b') else c.get('skip',0);T,D=actT(a,max(0,t)+sk,D0);qq=act.base(T,**getattr(act,a)(T,D));qq.update({'post':('chair',1.)} if c.get('seat') and not qq.get('post') else {});qq['z']=qq.get('z',0)+c.get('lift',0)*SC;T2,_=actT(a,max(0,t-.10)+sk,D0);qq=eyekit.direct(g,cs,qq,act.base(T2,**getattr(act,a)(T2,D)),a,max(0,t),k);qq['twist']=qq.get('twist',0)+(.50 if c['c']=='magpie' and a in('walk','run') else 0);g.sz.location=((g.px+c.get('dx',0)*max(0,t))*SC,g.py*SC,g.bz);g.pose(qq,T=t,dt=.5/FPS);g.PR.set(qq.get('prop') if .1<T or t>.5 else None)
         go.last=i
     go.last=-99
     def vis(v): [setattr(o,'hide_render',(True if not v else h)) for o,h in act_ob]
+    if chk: import shotcheck;return shotcheck.run(k,sh,cs,go,N,sc)
     if test:
         i=int(A[A.index('--test')+1]);w=int(A[A.index('--test')+2]);go(i);t1=time.time();render(f'{out}/t{k}_{i}.png',24,None,w);print('한 장',round(time.time()-t1,1),'초');return
     a,b=(int(A[4]),int(A[5])) if len(A)>5 else (0,N);b=min(b,N)

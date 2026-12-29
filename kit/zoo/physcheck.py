@@ -9,9 +9,7 @@ def bvh(o,M):
     a=np.empty(len(o.data.vertices)*3,'f');o.data.vertices.foreach_get('co',a);v=np.c_[a.reshape(-1,3),np.ones(len(a)//3)]@np.array(M).T;return BVHTree.FromPolygons([tuple(x) for x in v[:,:3]],[tuple(p.vertices) for p in o.data.polygons])
 def depth(T,P):
     d=0
-    for p in P:
-        c,n,i,r=T.find_nearest(Vector(p))
-        if c is not None and r<.8 and (Vector(p)-c).dot(n)<0: d=max(d,r)
+    for p in P: d=max(d,grip.inside(T,p))
     return d
 Fur.update=lambda s,*a,**k:None
 def run(nm,acts=None,wear=None,q=.06):
