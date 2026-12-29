@@ -5,7 +5,7 @@ import sys,json,time,subprocess,cv2
 from zoo import *
 import act,nature,props3d,sets,eyekit
 _fu=Fur.update;Fur.update=lambda s,*a,**k:None if s.o.hide_render else _fu(s,*a,**k)      # 안 그리는 털은 계산도 안 한다
-SC=4.225;FPS=15;W,H=1080,1920;LOOP=('walk','run','sneak','idle','dance','doze')
+SC=4.225;FPS=15;W,H=1080,1920
 SM=[sets]                                                  # 무대 파일: sets + (있으면) sets_in 실내 추가분 · sets_out 바깥
 for _n in ('sets_in','sets_out'):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),_n+'.py')): SM.append(__import__(_n))
@@ -65,11 +65,8 @@ def matte(p):
     m=next(v.pixels for z in OpenEXR.File(q,separate_channels=True).parts for k,v in z.channels.items() if 'Object Index' in k);os.remove(q)
     return cv2.GaussianBlur(cv2.medianBlur((m>.5).astype('uint8')*255,5),(0,0),1.5).astype('f')/255
 def actT(a,T,D):
-    """시작 동작 뒤에는 가운데 구간을 오가며 감정을 유지"""
-    if a in LOOP: return T%D
-    e0,e1=D*.36,D*.76
-    if T<e1: return T
-    m=(T-e1)%(2*(e1-e0));return e1-m if m<=e1-e0 else e0+m-(e1-e0)
+    """되감지 않는다: 시간은 그대로 흐르고, 끝맺는 몸짓이 나오지 않게 길이만 아주 길게 준다. 유지 구간의 변주·되풀이는 life.py 와 각 동작이 맡는다"""
+    return T,99.
 def main():
     A=sys.argv;S=json.load(open(A[1]));k=int(A[2]);out=A[3];sh=S[k];test='--test' in A;q=.55 if test else 1.;os.makedirs(out,exist_ok=True);t0=time.time()
     reset();sc=bpy.context.scene;sc.render.engine='CYCLES';sets.CTX['cast']=[(c.get('x',0)+sx,c.get('y',0)-.05,.11) for c in sh['cast'] for sx in ((-.13,.13) if c['c']!='magpie' else (-.09,.09))];build_set(sh['set']);cs=[]
@@ -85,7 +82,7 @@ def main():
         for h in range(-5,1) if go.last!=i-1 else (0,):
             for kk in (1,0):
                 t=(i+h-kk/2)/FPS
-                for g in cs: c=g.spec;a=c['a'];D=act.ACTS[a][0];T=actT(a,max(0,t)+c.get('skip',0),D);qq=act.base(T,**getattr(act,a)(T,D));T2=actT(a,max(0,t-.10)+c.get('skip',0),D);qq=eyekit.direct(g,cs,qq,act.base(T2,**getattr(act,a)(T2,D)),a,max(0,t),k);qq['twist']=qq.get('twist',0)+(.50 if c['c']=='magpie' and a in('walk','run') else 0);g.sz.location=((g.px+c.get('dx',0)*max(0,t))*SC,g.py*SC,g.bz);g.pose(qq,T=t,dt=.5/FPS);g.PR.set(qq.get('prop') if .1<T or t>.5 else None)
+                for g in cs: c=g.spec;a=c['a'];act.who(c['c']);D0=act.ACTS[a][0];T,D=actT(a,max(0,t)+c.get('skip',0),D0);qq=act.base(T,**getattr(act,a)(T,D));T2,_=actT(a,max(0,t-.10)+c.get('skip',0),D0);qq=eyekit.direct(g,cs,qq,act.base(T2,**getattr(act,a)(T2,D)),a,max(0,t),k);qq['twist']=qq.get('twist',0)+(.50 if c['c']=='magpie' and a in('walk','run') else 0);g.sz.location=((g.px+c.get('dx',0)*max(0,t))*SC,g.py*SC,g.bz);g.pose(qq,T=t,dt=.5/FPS);g.PR.set(qq.get('prop') if .1<T or t>.5 else None)
         go.last=i
     go.last=-99
     def vis(v): [setattr(o,'hide_render',(True if not v else h)) for o,h in act_ob]
