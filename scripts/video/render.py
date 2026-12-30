@@ -434,12 +434,12 @@ def main(spec, outdir, dry=False):
             elif pic:
                 P_, (x, y, pw, ph) = pic; ls = [q for q in timeline if q[2] == si]; li = max([q[4] for q in ls if q[0] <= tt] or [0]); g = [min(k, len(P_) - 1) for k in range(20)]
                 cur_ = P_[g[li]]; mine = [q for q in ls if P_[g[q[4]]] is cur_]; t0 = a if mine[0][4] == 0 else mine[0][0]; t1 = b if mine[-1][4] == ls[-1][4] else mine[-1][1] + GAP
-                img_ = cur_.at(min(1, max(0, (tt - t0) / max(.1, t1 - t0)))); e = 1 - (1 - min(1, (tt - t0) / .4)) ** 3
+                img_ = cur_.at(min(1, max(0, (tt - t0) / max(.1, t1 - t0)))); e = 1 - (1 - min(1, max(0, (tt - t0) / .4))) ** 3
                 if e < 1 and t0 > a and hasattr(cur_, 'date'): img_ = Image.blend(P_[g[li - 1]].at(1.), img_, e)
                 elif e < 1 and t0 > a: old = P_[g[li - 1]].at(1.); old.paste(img_, (int(pw * (1 - e)), 0)); img_ = old
                 if e < 1 and t0 == a: fr.paste(img_.crop((0, 0, max(1, int(pw * e)), ph)), (x, y))
                 else: fr.paste(img_, (x, y))
-                ImageDraw.Draw(fr).rectangle((x, y, x + (pw if t0 > a else int(pw * e)) - 1, y + ph - 1), outline=INK, width=4)
+                ImageDraw.Draw(fr).rectangle((x, y, x + (pw if t0 > a else max(1, int(pw * e))) - 1, y + ph - 1), outline=INK, width=4)
         elif pic:
             p, (x, y, pw, ph) = pic
             a, b = scenes[si]; prog = min(1, max(0, (tt - a) / max(0.1, b - a)))
