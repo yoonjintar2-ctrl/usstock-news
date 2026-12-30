@@ -1,0 +1,49 @@
+{
+ "name": "soxl_20261231a",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "메타 하나가 하룻밤에 오천 원을 날렸어요. 꿀꿀개미의 백만 원은 지금 구십팔만 이천 원, 마이너스 일 점 팔 퍼센트예요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "간밤엔 아마존이 마이너스 영 점 팔 퍼센트, 메타가 마이너스 이 점 삼 퍼센트였어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "메타 에이아이 책임자의 막말 녹음이 보도돼 사과까지 했고, 연준은 금리를 더 올리겠다는 분위기였거든요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "꿀꿀개미는 메타만의 나쁜 소식은 없다고 보고 그대로 뒀어요. 그 판단, 틀렸어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "그런데 에스앤피 오백에 넣고 가만히 둔 백만 원도, 간밤에 처음으로 본전이 깨졌어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}

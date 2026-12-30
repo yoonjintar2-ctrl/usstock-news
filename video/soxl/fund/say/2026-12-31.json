@@ -1,0 +1,51 @@
+{
+ "title_q": "가만히 둔 돈도 본전이 깨졌다",
+ "thumb_small": "가만히 둔 돈도 본전 밑",
+ "hook": "메타 하나가 하룻밤에 오천 원을 날렸어요. 꿀꿀개미의 백만 원은 지금 구십팔만 이천 원, 마이너스 일 점 팔 퍼센트예요.",
+ "first_act": "phoneshock",
+ "why_result_big": "메타에 무슨 일이",
+ "why_result_key": "막말 녹음 보도 뒤\n{메타 -2.3%}",
+ "why_result": "메타 에이아이 책임자의 막말 녹음이 보도돼 사과까지 했고, 연준은 금리를 더 올리겠다는 분위기였거든요.",
+ "why_result_cards": [
+  [
+   "메타 -2.3%",
+   "AI 책임자 막말 녹음 보도, 본인 사과"
+  ],
+  [
+   "연준 12월 회의록",
+   "거의 모두가 추가 인상에 무게"
+  ],
+  [
+   "S&P500 -0.8%",
+   "사흘 연속 하락"
+  ]
+ ],
+ "why_big": "뭘 놓쳤나",
+ "why_key": "그대로 뒀더니\n{이번엔 틀렸다}",
+ "why": "꿀꿀개미는 메타만의 나쁜 소식은 없다고 보고 그대로 뒀어요. 그 판단, 틀렸어요.",
+ "why_cards": [
+  [
+   "결정할 때 적은 말",
+   "메타만의 나쁜 소식은 못 찾았다"
+  ],
+  [
+   "하루에 줄어든 돈 8,032원",
+   "그중 메타가 약 5,200원"
+  ],
+  [
+   "남겨 둔 현금 25%",
+   "이만큼은 하락을 피했다"
+  ]
+ ],
+ "last_big": "가만히도 본전 밑",
+ "last_small": "S&P500에 넣고 가만히 둔 100만 원",
+ "last_key": "처음으로 본전이 깨졌다\n{998,810원}",
+ "last": "그런데 에스앤피 오백에 넣고 가만히 둔 백만 원도, 간밤에 처음으로 본전이 깨졌어요.",
+ "last_act": "fall",
+ "sources": [
+  "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html",
+  "https://www.fxleaders.com/news/2026/12/30/meta-platforms-tests-700-support-as-ai-chiefs-remarks-and-spending-plan-raise-new-questions/",
+  "https://www.ibtimes.com/stocks-fall-fed-minutes-further-rate-hikes-3811453",
+  "https://thecompanychronicle.com/story/stocks-fall-fed-minutes-two-officials-half-point-hike-december-30-2026"
+ ]
+}
