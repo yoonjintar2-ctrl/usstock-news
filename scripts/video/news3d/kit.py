@@ -324,7 +324,7 @@ def _bbox(co, objs):
 def fit_cam(co, objs):
     """12/31 표지 '50,000' 잘림 사고 뒤: 주인공 물건 전체가 안전 상자 안에 들어올 때까지 카메라를 자동으로 옮기고 넓힌다.
     안전 상자 = 천천히 확대(최대 12%) + 휴대폰이 좌우 5%를 자르는 것까지 뺀 자리. 표지는 더 좁다"""
-    cd = co.data; cov = os.path.basename(OUT).startswith('cover'); mx, my = (.13, .13) if cov else (.085, .09); l0 = cd.lens
+    cd = co.data; cov = os.path.basename(OUT).startswith('cover'); mx, my = (.13, .13) if cov else (.085, .12); l0 = cd.lens
     for _ in range(12):
         bpy.context.view_layer.update(); x0, x1, y0, y1 = _bbox(co, objs)
         if x0 >= mx and x1 <= 1 - mx and y0 >= my and y1 <= 1 - my: break
