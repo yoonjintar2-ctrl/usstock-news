@@ -33,5 +33,10 @@ ax = V.get('axes', {})
 if not closed:
     for k in ('정책의회', '전쟁외교_후속', '메모리6종_이유', 'AI계약_자금', '투자의견_공매도', '수사_해킹_소송', '지표결과'):
         if not str(ax.get(k, '')).strip(): bad.append(f"axes.{k} 를 찾아보지 않음(없었으면 '없음'이라고 적는다)")
+if V.get('layout') != 'photo': bad.append('"layout": "photo" 가 없음 — 3D 신문 화면(docs/NEWS3D.md)')
+ps = [q for s in S for q in ([s['pic']] if isinstance(s.get('pic'), str) else s.get('pic') or [])]
+if len(set(ps)) < (4 if closed else 7): bad.append(f'3D 사진 {len(set(ps))}가지 — 표지 포함 서로 다른 그림 7가지 이상')
+for s in S:
+    if not s.get('board') and not s.get('pic'): bad.append(f"사진 없는 장면: {s.get('head')}")
 if bad: print('\n'.join('✗ ' + b for b in bad)); print("→ docs/PROMPT.md 'L. 아침 = 마감 총정리'"); sys.exit(9)
 print('총정리 점검 OK', n, '자')

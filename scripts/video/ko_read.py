@@ -67,6 +67,7 @@ def read(text: str) -> str:
     t = re.sub(r'\d[\d,]*(?:\.\d+)?', lambda m: num(m[0]), t)
     t = t.replace('·', ', ').replace('→', '에서 ').replace('~', ' 에서 ').replace('&', ' 앤 ')
     t = re.sub(r'[()「」\'"‘’“”]', ' ', t)
+    t = re.sub(r'(?<![가-힣])십월', '시월', re.sub(r'(?<![가-힣])육월', '유월', t))
     return re.sub(r'\s+', ' ', t).strip()
 
 
