@@ -1,0 +1,91 @@
+{
+ "name": "0us1231_2top",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "남의 AI 답을 모아서 내 AI를 가르치면, 이거 도둑질일까요? ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "뉴욕타임스 보도예요. 스페이스X 엔지니어들이 앤트로픽의 클로드 답으로, 자기 회사 AI 그록을 몰래 가르쳤대요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "이걸 증류라고 불러요. 선생님 AI의 답을 잔뜩 모아서, 학생 AI에게 외우게 하는 거죠. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "한 프로젝트는 코딩 문제를 푼 과정을 백만 개나 모으려 했대요. 막히자 개인 계정으로 돌아간 사람도 있었고요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "대부분 AI 회사는 약관으로 이걸 막아요. 앤트로픽이 걱정한 건 답보다, 한 단계씩 푼 과정이었대요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_0_c1",
+   "text": "앤트로픽은 스페이스X 데이터센터를 빌려 쓰는 고객이에요. 2029년까지 최대 천이백억 달러, 우리 돈 약 백육십조 원을 낼 수 있대요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s06_0_c1",
+   "text": "스페이스X AI 사업은 매출 대부분을 경쟁사에 데이터센터를 빌려주며 번대요. 손님의 답으로 공부한 셈이죠. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_0_c1",
+   "text": "근데 말이죠, 머스크는 사월 재판에서, 다른 AI로 내 AI를 확인하는 건 흔한 방식이라고 말했어요. 두 회사는 바로 답하지 않았고요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s08_0_c1",
+   "text": "그록을 가르치던 사람들은 영구 차단됐고, 앤트로픽은 사용 내역을 들여다볼 권리를 얻었대요. 스페이스X 주가는 장중 삼 퍼센트 넘게 빠졌다가 소폭 오른 채 끝났어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s09_0_c1",
+   "text": "볼 날짜는 이월 구일이에요. 하원 AI 안전 청문회에 두 회사 대표가 같이 나와요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s10_0_c1",
+   "text": "AI 시대엔, 답보다 푸는 과정이 더 비싼 재산이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
