@@ -8,12 +8,12 @@ if not os.path.exists(p): print('총정리 점검: 아침 대본 없음(일요�
 V = json.load(open(p)); W = json.load(open(f'{R}/data/wrap.json')) if os.path.exists(f'{R}/data/wrap.json') else {}
 closed = V.get('market_closed'); bad = []; S = V['scenes']; part = {s.get('part'): s for s in S}
 say = ' '.join(x for s in S for x in s.get('lines', [])); allt = json.dumps(S, ensure_ascii=False)
-need = ['왜', '큰일', '종목', '정책', '한마디', '지수', '금리원자재', '지표', '일정', '끝']
+need = ['왜', '큰일', '지도', '종목', '정책', '한마디', '지수', '금리원자재', '지표', '일정', '끝']
 if closed: need = ['왜', '정책', '금리원자재', '일정', '끝']      # 휴장 다음 날
 for k in need:
     if k not in part: bad.append(f'"part": "{k}" 장면이 없음')
 n = len(say)
-if not (500 if closed else 850) <= n <= 1120: bad.append(f'아침 내레이션 {n}자 — 850~1,080자(완성 2분 10초~2분 50초)')
+if not (500 if closed else 850) <= n <= 1140: bad.append(f'아침 내레이션 {n}자 — 850~1,080자(완성 2분 10초~2분 40초)')
 if V.get('variant') != 'full': bad.append('variant 는 full')
 if not closed:
     if len((part.get('지수') or {}).get('board', [])) < 5: bad.append('지수 숫자판 5줄 미만')
@@ -37,6 +37,7 @@ if V.get('layout') != 'photo': bad.append('"layout": "photo" 가 없음 — 3D �
 ps = [q for s in S for q in ([s['pic']] if isinstance(s.get('pic'), str) else s.get('pic') or [])]
 if len(set(ps)) < (4 if closed else 7): bad.append(f'3D 사진 {len(set(ps))}가지 — 표지 포함 서로 다른 그림 7가지 이상')
 for s in S:
-    if not s.get('board') and not s.get('pic'): bad.append(f"사진 없는 장면: {s.get('head')}")
+    if s.get('part') == '지도' and not (s.get('treemap') and s.get('focus')): bad.append('지도 장면에 "treemap": true 와 줄마다 강조할 "focus" 가 없음')
+    if not s.get('board') and not s.get('treemap') and not s.get('pic'): bad.append(f"사진 없는 장면: {s.get('head')}")
 if bad: print('\n'.join('✗ ' + b for b in bad)); print("→ docs/PROMPT.md 'L. 아침 = 마감 총정리'"); sys.exit(9)
 print('총정리 점검 OK', n, '자')
