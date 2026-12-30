@@ -146,7 +146,7 @@ def give_b(T,D):
 # ===== 2026-12-30 우는 전화 편(처음부터 끝까지 이어 도는 동작이라 LOOP3)
 CALLH=(-.96,-1.18,-.92)
 def phoneshock(T,D):
-    t=S(T*31)*.012+S(T*23+1)*.010;b=S(T*2.6);return dict(bl=(9,),lean=-.03,twist=.04*b,yaw=.05*b+t,roll=-.10+t,pitch=-.05+.02*S(T*5.2),hz=.02,jaw=.16+.08*max(0,S(T*3.1)),smile=-1.25,brow=(.95+.05*b,)*2,tilt=(.75,)*2,lu=-.62,ll=(-.62,)*2,pup=.80,ear=-.35+.08*S(T*9),tail=0,breath=1.2*S(T*5.2),fx=(sweat_(T,.8),),hands=(CALLH,(.46,-1.30+.01*S(T*27),-1.62+.02*S(T*29))),curl=(.7,.35),prop=('call',0,1),gk=1)
+    t=S(T*31)*.012+S(T*23+1)*.010;b=S(T*2.6);return dict(bl=(9,),lean=-.03,twist=.04*b,yaw=.05*b+t,roll=-.10+t,pitch=-.05+.02*S(T*5.2),hz=.02,jaw=.29+.07*S(T*3.1),smile=-1.0,brow=(.95+.05*b,)*2,tilt=(.75,)*2,lu=-.62,ll=(-.62,)*2,pup=.80,ear=-.35+.08*S(T*9),tail=0,breath=1.2*S(T*5.2),fx=(sweat_(T,.8),),hands=(CALLH,(.46,-1.30+.01*S(T*27),-1.62+.02*S(T*29))),curl=(.7,.35),prop=('call',0,1),gk=1)
 def phoneturn(T,D):
     k=e(.15,.55,T);t=S(T*27)*.010;return dict(bl=(9,),twist=.16*k,yaw=.42*k+t,roll=-.08+.04*S(T*2),pitch=-.04*k,hz=.02*k,jaw=.10+.18*k,smile=.1-1.*k,brow=(.5+.5*k,)*2,tilt=(.45,)*2,lu=-.40-.25*k,ll=(-.6,)*2,gx=.45*k,ear=-.2*k,breath=1.*S(T*4.6),hands=(CALLH,(.55,-1.10,-2.25+.02*S(T*25))),curl=(.7,.30),prop=('call',0,1),gk=1)
 def phonesly(T,D):

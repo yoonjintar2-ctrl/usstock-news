@@ -20,3 +20,7 @@
 - 글자·숫자는 모두 지어낸 것이다. 방사형 무늬를 쓰지 않는다.
 - 렌더 시간: 같은 기계·같은 동물(백구 full, 540폭)로 재면 hall 의 0.99~1.13배(ward·saju 1.13, kitchen 은 못 잼).
 - 점검: `lab.sh 가지 꼬리표 "py:sets_in.py:cafe,540,0+1"` (0 한 마리 full, 1 두 마리 full, 2 mid)
+
+## 밤 무대 (`sets_night.py`, 2026-12-30)
+- `nightliving` 밤 거실: 오른쪽 뒤 방문이 열린다. 샷 값 `"door":1`(0.3~1.5초에 열림, `"frame":"wide","cx":.08`, 배우 x -.28) · `"doorstay":1`(내내 열림) · 없으면 닫힘. 한 번 열렸으면 뒤 컷에도 doorstay 를 준다.
+- `daughterroom` 딸 방. 소품을 든 새 동작: phoneshock phoneturn phonesly bankbookshake peelpear pearserve pearshock.

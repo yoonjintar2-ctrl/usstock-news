@@ -11,7 +11,8 @@
     "turn": 24
    }
   ],
-  "cx": -0.05,
+  "cx": 0.02,
+  "zoom": 0.86,
   "dur": 3.26
  },
  {
@@ -72,7 +73,8 @@
    }
   ],
   "mood": "tense",
-  "cx": -0.05,
+  "cx": 0.02,
+  "zoom": 0.86,
   "dur": 5.26
  },
  {
@@ -91,17 +93,18 @@
  },
  {
   "set": "nightliving",
-  "frame": "full",
+  "frame": "wide",
   "cast": [
    {
     "c": "rabbit",
     "a": "phoneturn",
     "wear": "pajama",
-    "x": -0.33,
+    "x": -0.28,
     "turn": 25
    }
   ],
   "door": 1,
+  "cx": 0.08,
   "dur": 3.71
  },
  {
@@ -138,8 +141,9 @@
     "turn": 6
    }
   ],
-  "cx": -0.05,
+  "cx": 0.02,
   "doorstay": 1,
+  "zoom": 0.86,
   "dur": 3.79
  },
  {
@@ -155,7 +159,7 @@
    },
    {
     "c": "deer",
-    "a": "cheeks",
+    "a": "pearshock",
     "wear": "cardigan",
     "x": 0.36,
     "turn": -18
@@ -177,6 +181,7 @@
    }
   ],
   "cx": -0.05,
+  "doorstay": 1,
   "dur": 2.16
  },
  {
@@ -185,7 +190,7 @@
   "cast": [
    {
     "c": "deer",
-    "a": "gasp",
+    "a": "pearshock",
     "wear": "cardigan",
     "x": 0,
     "turn": -10
@@ -206,7 +211,9 @@
     "turn": 24
    }
   ],
-  "cx": -0.05,
+  "cx": 0.02,
+  "zoom": 0.86,
+  "doorstay": 1,
   "dur": 2.71
  }
 ]
