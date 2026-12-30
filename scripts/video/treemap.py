@@ -1,6 +1,6 @@
 """시장 지도(트리맵) — 12/30 발행인 "트리맵도 적절한 부분에 표시해줘".
 칸 크기 = S&P 500 비중(data/sp500_top100.txt), 등락 = 직전 거래일 종가(data/tm_daily.json). 상위 약 90개.
-빨강·초록을 쓰지 않는다(국장·미장이 반대라 헷갈림): 오름 = 노랑 ▲, 내림 = 남색 ▼.
+12/30 발행인: 트리맵만은 미국식 — 오름 = 녹색 ▲, 내림 = 붉은색 ▼. 강조하지 않는 칸은 같은 색 계열에서 채도만 낮춘다.
 대본: {"part": "지도", "kind": "news", "treemap": true, "focus": [["반도체", "GOOGL"], ["에너지"]], ...} — focus 는 줄마다 강조할 묶음 이름이나 티커.
 미리보기: python3 scripts/video/treemap.py /tmp/t.png"""
 import json, os, sys
@@ -48,7 +48,7 @@ def squarify(it, x, y, w, h):
 
 
 def color(c):
-    t = min(1, abs(c) / 3) ** .6; a, b = ((226, 222, 212), (240, 158, 22)) if c > 0.05 else ((206, 212, 222), (24, 58, 122)) if c < -.05 else ((205,) * 3,) * 2
+    t = min(1, abs(c) / 3) ** .55; a, b = ((150, 186, 160), (14, 138, 62)) if c >= .05 else ((206, 160, 156), (196, 28, 32)) if c <= -.05 else ((150, 152, 156),) * 2
     return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
 
@@ -64,8 +64,8 @@ class Tree:
             im = Image.new('RGB', (W, H), (237, 237, 237)); d = ImageDraw.Draw(im)
             for g, (x, y, gw, gh) in gs.items(): d.rectangle((x + 3, y + 3, x + gw - 3, y + gh - 3), fill=(30, 30, 30)); d.text((x + 14, y + 8), g, font=F('Bold', 34), fill=(235,) * 3)
             for g, t, x, y, cw, ch, c in cells:
-                on = only is None or g in only or t in only; col = color(c); lum = sum(col) / 3; ink = (255,) * 3 if lum < 135 else (17,) * 3
-                if not on: col = tuple(int(v * .16 + 205 * .84) for v in col); ink = (150,) * 3
+                on = only is None or g in only or t in only; col = color(c); lum = sum(col) / 3; ink = (255,) * 3
+                if not on: m = sum(col) / 3; col = tuple(int((v * .34 + m * .66) * .45 + 212 * .55) for v in col); ink = (118,) * 3
                 d.rectangle((x + 2, y + 2, x + cw - 2, y + ch - 2), fill=col)
                 a = KO.get(t, t); b = f"{'▲' if c >= .05 else '▼' if c <= -.05 else ''}{abs(c):.1f}%"; s = int(min(88, ch * .32))
                 while s > 17 and max(d.textlength(a, font=F('ExtraBold', s)), d.textlength(b, font=F('Bold', int(s * .82)))) > cw - 16: s -= 1

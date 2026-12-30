@@ -213,7 +213,7 @@ def scene_photo(sc, V, si):
     if sc.get('treemap'):
         from treemap import Tree
         fo = sc.get('focus') or [[]]; pics = ([Tree(X1 - X0, 690, f_) for f_ in fo], (X0, 552, X1 - X0, 690)); it = []; P = 0; big = 44
-        d.text((W // 2, 1272), '칸이 클수록 큰 회사   ·   노랑 ▲ 오름   ·   남색 ▼ 내림', font=F('SemiBold', 32), fill=(95,) * 3, anchor='mm')
+        d.text((W // 2, 1272), '칸이 클수록 큰 회사   ·   녹색 ▲ 오름   ·   빨강 ▼ 내림', font=F('SemiBold', 32), fill=(95,) * 3, anchor='mm')
     elif ok and all(ok):
         ph = 540 if len(it) <= 3 else 490; u = {}
         pics = ([u.setdefault(q, Pic3D(q, X1 - X0, ph, si + i)) for i, q in enumerate(ok)], (X0, y, X1 - X0, ph)); y += ph + 20; P = {0: 62, 1: 92, 2: 88, 3: 62, 4: 58}[min(4, len(it))]; big = 50 if P > 80 else 44
