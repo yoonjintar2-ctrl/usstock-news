@@ -29,5 +29,9 @@ if len(c) < 6: bad.append('cross(다른 마감 기사 3곳의 큰 소식 6개 �
 if len({x.get('src') for x in c}) < 3: bad.append('cross 의 출처가 3곳 미만')
 for x in c:
     if not x.get('in') and not x.get('why'): bad.append(f"큰 소식을 뺀 이유가 없음: {x.get('news')}")
+ax = V.get('axes', {})
+if not closed:
+    for k in ('정책의회', '전쟁외교_후속', '메모리6종_이유', 'AI계약_자금', '투자의견_공매도', '수사_해킹_소송', '지표결과'):
+        if not str(ax.get(k, '')).strip(): bad.append(f"axes.{k} 를 찾아보지 않음(없었으면 '없음'이라고 적는다)")
 if bad: print('\n'.join('✗ ' + b for b in bad)); print("→ docs/PROMPT.md 'L. 아침 = 마감 총정리'"); sys.exit(9)
 print('총정리 점검 OK', n, '자')
