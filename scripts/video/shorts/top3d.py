@@ -256,6 +256,9 @@ def qa(max_round=6):
                 fix[f'fs{k}'] = round(fix.get(f'fs{k}', 1.0) * 0.93, 3); done.add(('fs', k)); over |= fix[f'fs{k}'] < 0.8
         if over: print('!! 보정 한도 초과'); break
     json.dump(dict(round=rnd + 1, problems=[dict(T=T, who=w, why=y) for T, w, y in bad], fix=fix), open(os.path.join(OUT, 'qa.json'), 'w'), ensure_ascii=False, indent=1)
+    # 12/31: 움직이는 중에 한두 컷 스치는 정도로 영상 전체를 8비트로 넘기지 않는다
+    left = [(w, y, Ts) for (w, y), Ts in summarize(bad) if len(Ts) > 2 or '잘림' in y]
+    if bad and not left: print('남은 문제는 움직임 중 1~2컷뿐 → 통과(시트에서 눈으로 확인)', summarize(bad)); bad = []
     if bad: print('!! 자동 보정 후에도 레이아웃 문제가 남음 → 8비트로 대체'); raise SystemExit(5)
     print('QA 통과', fix)
 

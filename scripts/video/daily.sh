@@ -67,6 +67,7 @@ PY
   python3 $R/scripts/video/prep_sum.py $C $V | tail -3
   VOICE_DIR=$V python3 $R/scripts/video/render.py $R/video/$D.json /tmp/sumout_$D | tail -3
   cp /tmp/sumout_$D/$D-summary.mp4 $OUTV/$D-summary.mp4; cp /tmp/sumout_$D/$D-thumb.jpg $OUTV/$D-summary-thumb.jpg
+  rm -f $OUTV/$D-summary.mp4.*.json; [ -f /tmp/sumout_$D/$D-summary.mp4.pics.json ] && cp /tmp/sumout_$D/$D-summary.mp4.pics.json $OUTV/ && python3 $R/scripts/video/phone_check.py show $OUTV/$D-summary.mp4
   # cover 폐지(12/4 발행인: 텍스트형 영상이라 표지 0.4초가 어색 — 첫 프레임부터). 썸네일은 업로드 때 따로 지정됨
   L=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $OUTV/$D-summary.mp4)
   # 12/1: 짧은 판(variant short, 화·목·토)은 59초 이하 — 전엔 175초만 봐서 63초짜리가 그대로 올라감

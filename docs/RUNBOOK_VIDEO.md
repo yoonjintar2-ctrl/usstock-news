@@ -18,16 +18,16 @@
 3. 목소리 받기: `bash scripts/video/daily.sh fetch 0us${M}_1sum /tmp/c_sum`. exit 4(아직 없음)면 2분씩 기다리며 다시(최대 15분). 그래도 없으면 `gh api repos/yoonjintar2-ctrl/usstock-news/actions/workflows/typecast.yml/runs?per_page=3` 로 실패 여부를 보고, 실패면 `gh api -X POST repos/yoonjintar2-ctrl/usstock-news/actions/workflows/typecast.yml/dispatches -f ref=main -f 'inputs[job]=tts/typecast/0us${M}_1sum.json'` 로 다시 돌린다. 60초가 넘으면 대본 줄을 빼거나 작업 파일에 `"tc": {"tempo": 1.1}` 을 넣어 다시 만든다.
 
 ### B. ① 요약 (07:30 전에 공개가 목표)
-0. **3D 사진 확인(12/30~ A안):** 대본의 `pic` 이름마다 `img/n3/D/<이름>.jpg` 와 `_z.png` 가 있는지 본다. 없으면 07:05 까지 1분마다 pull 하며 기다린다(대본 작업이 그리는 중). 그래도 없으면 여기서 직접 그린다: `python3 scripts/video/news3d/n3.py D <없는 이름>`(장면 파일도 없으면 docs/NEWS3D.md 대로 짧게 쓴다. 백그라운드 timeout 3600000). 07:30 이 넘으면 있는 그림만으로 만든다(없는 장면은 글자 화면). `python3 -c "import cv2"` 가 안 되면 `pip install -q opencv-python-headless --break-system-packages`.
-   시트에서 사진이 비었거나, 표가 자막에 닿거나, 물건이 잘린 장면을 특히 본다.
+0. **3D 사진 완성 도장 기다리기(12/31 사고 뒤):** `img/n3/D/DONE` 이 올라올 때까지 1분마다 pull 하며 **07:20 까지** 기다린다. 도장 전의 그림으로 렌더하지 않는다(대본 작업이 고치는 중일 수 있다). 07:20 이 넘으면 여기서 이어받는다: 빠진 그림을 `python3 scripts/video/news3d/n3.py D` 로 그리고, /tmp/n3d/sheet.jpg 를 Read 로 본 뒤 `n3.py D --done`. 늦어지는 것보다 잘린 채 나가는 것이 더 나쁘다. bpy·cv2 가 없으면 `pip install -q bpy==5.2.3 opencv-python-headless --break-system-packages`.
 1. `bash scripts/video/daily.sh sum $D /tmp/c_sum` — 피치 경고(⚠)가 난 줄은 `python3 scripts/video/sum_job.py video/$D.json 0us${M}_1sumr tts/typecast/0us${M}_1sumr.json --retake s03_01,...` → push → 받아서 /tmp/c_sum 에 합친 뒤 다시 sum. 길이 한도(12/30~ 아침은 긴 판 2분 55초, 점심은 95초)를 넘으면 exit 3 → video/D.json 에서 덜 중요한 줄을 빼고(그 줄의 /tmp/c_sum wav 도 지우고 뒤 번호를 당긴다) 또는 문장 뒷부분을 무음 지점에서 잘라(ffmpeg silencedetect) 대본 글자도 똑같이 고친 뒤 다시. 대본을 고쳤으면 commit·push.
-2. `bash scripts/video/daily.sh sheet /home/claude/vid/$D-summary.mp4` → 시트를 Read 로 보고 글자 겹침·잘림·빈 화면 확인.
+2. **휴대폰 화면 검수(건너뛸 수 없음 — 안 하면 업로드가 거부된다):** sum 이 끝에 알려 준 `$D-summary.mp4.phone1.jpg, phone2.jpg …` 를 **전부** Read 로 연다. 분홍 자리(상단 메뉴, 오른쪽 버튼, 아래 설명)와 겹치는 글자·숫자, 잘린 물건, 빈 화면, 제목과 안 맞는 그림을 찾는다. 하나라도 있으면 고쳐서 다시 렌더한다. 없으면 `python3 scripts/video/phone_check.py ok /home/claude/vid/$D-summary.mp4 "0:무엇이 보이고 이상 없음" "1:…" …` 로 장면마다 실제로 본 것을 적는다(본 적 없는 장면을 적지 않는다). 썸네일도 Read 로 본다.
 3. 업로드(아래 '올리기') → 공개.
 
 ### C. ② 점심 영상 — 12/12~ 3D A안(화이트 스튜디오)이 기본, 8비트는 대체용 — 내용은 PROMPT.md 'J. 하루 한 가지 심층'(아침과 다른 주제)
 1. `bash scripts/video/daily.sh fetch 0us${M}_2top /tmp/c_top` .
 2-3D. **백그라운드(timeout 7200000)** `bash scripts/video/daily.sh top3d $D /tmp/c_top` (약 40분: 레이아웃 자동 검수 → 마스코트 → 프레임 → 인코딩). 대본 형식은 8비트와 같다(video/top/D.json).
-   - exit 5(자동 보정 뒤에도 레이아웃 문제) · 6(규격·빈 화면) · 그 밖의 오류면 → 아래 2번 `daily.sh top`(8비트)로 대체하고 보고에 이유(qa.json 문제 목록)를 적는다.
+   - **(12/31) 3D 가 막히면 8비트로 바로 넘어가지 않는다.** qa.json 의 문제 시각(T)이 속한 장면 하나만 고친다: 그 장면의 type 을 `cards` 로 바꾸고(내용·lines 는 그대로, 카드 2~3장) 다시 top3d. 두 번 고쳐도 안 되고 11:15 가 넘었을 때만 8비트. `compare` 장면은 `"icons": ["doc","rack"]` 처럼 주제에 맞는 소품을 적는다(DRAM·NAND 는 메모리 얘기일 때만).
+   - (위를 다 해 본 뒤에도) exit 5 · 6 · 그 밖의 오류면 → 아래 2번 `daily.sh top`(8비트)로 대체하고 보고에 이유(qa.json 문제 목록)를 적는다.
    - (12/22) 로그에 '전환 자동 교체'가 보이면 정상 복구된 것이다 — 그대로 올리고 보고에 한 줄만 적는다. encode 의 '빈 화면'은 0.2초 넘게 이어진 구간(시작, 끝)이다.
    - **(12/14) 8비트로 대체했으면 반드시:** 보고 첫 줄에 '⚠ 점심 영상 3D 실패 → 8비트 대체: <qa.json 문제 한 줄>'을 적고, `cp $K/top_<vid>/out/qa.json data/qa_fail/$D.json` 을 commit·push 한다(저녁 분석에서 원인을 엔진에서 고친다). 3D 가 실패한 채로 넘어가 발행인이 먼저 알게 되는 일이 없게.
    - **꼼꼼 검수(발행인 12/12 요구, 건너뛰지 않음):** ① `/home/claude/vid/$D-top.mp4.sheet.jpg` 를 Read 로 열어 장면마다 겹침·잘림·빈 화면·마스코트가 내용을 가리는지 본다 ② 이상한 장면이 있으면 그 구간 정지 컷을 크게 본다: `cd scripts/video/shorts/w3dA && node shoot.mjs stills $K/top_<vid>/out/tl.json /tmp/chk <초,초,...>` ③ 문제면 scene.html/대본을 고쳐 qa→frames→encode 다시(이미 그린 마스코트는 재사용). 고친 점은 보고에 적는다.

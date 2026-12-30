@@ -307,8 +307,33 @@ def cross(tk='^GSPC', x0=-2.9, x1=2.35):
 # ---------------------------------------------------------------- 무대·빛·렌더
 def light(loc, tgt, e, size=2, c='FFFFFF'):
     d = bpy.data.lights.new('L', 'AREA'); d.energy = e; d.color = hx(c)[:3]; d.size = size; o = bpy.data.objects.new('L', d); col.objects.link(o); o.location = loc; o.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); return o
+BLEED = set()
+def bleed(*groups):
+    """화면 밖으로 이어져도 되는 '배경' 물건 표시(바다, 뒤에 늘어선 서버). bleed(new(lambda: rack(..))) — 주인공에는 쓰지 않는다"""
+    for g in groups:
+        for o in (g if isinstance(g, (list, tuple)) else [g]): BLEED.add(o.name); BLEED.update(c.name for c in o.children_recursive)
+def _bbox(co, objs):
+    from bpy_extras.object_utils import world_to_camera_view as wc
+    dg = bpy.context.evaluated_depsgraph_get(); P = []
+    for o in objs:
+        e = o.evaluated_get(dg)
+        try: me = e.to_mesh()
+        except RuntimeError: me = None
+        if me and len(me.vertices): V = list(me.vertices); P += [wc(sc, co, e.matrix_world @ v.co) for v in V[::max(1, len(V) // 600)]]
+    return min(p.x for p in P), max(p.x for p in P), min(p.y for p in P), max(p.y for p in P)
+def fit_cam(co, objs):
+    """12/31 표지 '50,000' 잘림 사고 뒤: 주인공 물건 전체가 안전 상자 안에 들어올 때까지 카메라를 자동으로 옮기고 넓힌다.
+    안전 상자 = 천천히 확대(최대 12%) + 휴대폰이 좌우 5%를 자르는 것까지 뺀 자리. 표지는 더 좁다"""
+    cd = co.data; cov = os.path.basename(OUT).startswith('cover'); mx, my = (.13, .13) if cov else (.085, .09); l0 = cd.lens
+    for _ in range(12):
+        bpy.context.view_layer.update(); x0, x1, y0, y1 = _bbox(co, objs)
+        if x0 >= mx and x1 <= 1 - mx and y0 >= my and y1 <= 1 - my: break
+        cd.shift_x += (x0 + x1) / 2 - .5; cd.shift_y += ((y0 + y1) / 2 - .5) * .6
+        k = max((x1 - x0) / (1 - 2 * mx), (y1 - y0) / (1 - 2 * my)); cd.lens /= max(1., k * 1.006)
+    print(f'FIT {x0:.3f} {x1:.3f} {y0:.3f} {y1:.3f} lens {l0:.0f}->{cd.lens:.0f}', 'OK' if x0 >= mx - .004 and x1 <= 1 - mx + .004 and y0 >= my - .004 and y1 <= 1 - my + .004 else 'BAD')
 def shoot(cam=(-2.2, -9, 3.2), tgt=(0, 0, 1.3), lens=50, focus=-.6, f=4., key=1.):
     """마지막에 한 번 부른다. 화면 비율 5:3. 물건은 대략 x -3~3, z 0~3.4 안에"""
+    main = [o for o in col.all_objects if o.type in ('MESH', 'FONT', 'CURVE') and o.name not in BLEED]
     prof = [(-40, 0)] + [(5 + 5 * math.sin(a), 5 - 5 * math.cos(a)) for a in [pi / 2 * i / 24 for i in range(25)]] + [(10, 40)]
     n = len(prof); me = bpy.data.meshes.new('c'); me.from_pydata([(x, y, h) for x in (-60, 60) for y, h in prof], [], [(j, j + 1, n + j + 1, n + j) for j in range(n - 1)]); o = bpy.data.objects.new('c', me); col.objects.link(o); fin(o, mat('bg', .8))
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; bg = w.node_tree.nodes.get('Background') or w.node_tree.nodes.new('ShaderNodeBackground'); bg.inputs[0].default_value = hx('E8EDF4'); bg.inputs[1].default_value = .32
@@ -317,6 +342,7 @@ def shoot(cam=(-2.2, -9, 3.2), tgt=(0, 0, 1.3), lens=50, focus=-.6, f=4., key=1.
     cd.dof.use_dof = True; cd.dof.focus_distance = (Vector(cam) - Vector((tgt[0], focus, tgt[2]))).length; cd.dof.aperture_fstop = f
     sc.render.engine = 'CYCLES'; c = sc.cycles; c.samples = 14 if DRAFT else int(os.environ.get('N3_SPP', 80)); c.use_adaptive_sampling = True; c.adaptive_threshold = .02; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_prefilter = 'ACCURATE'; c.max_bounces = 7; c.sample_clamp_indirect = 6; c.caustics_reflective = c.caustics_refractive = False
     sc.render.resolution_x, sc.render.resolution_y = (400, 240) if DRAFT else (1200, 720); sc.render.resolution_percentage = 100
+    fit_cam(co, main)
     vs = sc.view_settings; vs.view_transform = 'Khronos PBR Neutral'; vs.exposure = .1; vs.gamma = 1.
     sc.render.image_settings.file_format = 'PNG'; sc.render.filepath = os.path.abspath(OUT); bpy.ops.render.render(write_still=True)
     if not DRAFT:                                   # 깊이 그림(입체로 움직이는 카메라용)

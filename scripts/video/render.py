@@ -118,7 +118,8 @@ def wrap(d, text, font, maxw):
     return lines
 
 
-def sub_chunks(text, maxw=X1 - X0 - 40):
+def sub_chunks(text, maxw=None):
+    maxw = maxw or ((XR - X0 - 30) if PHOTO[0] else X1 - X0 - 40)
     """자막 한 줄씩(1~4어절, 폭 넘으면 끊기). 원문 그대로."""
     d = ImageDraw.Draw(Image.new('L', (10, 10)))
     f = F('ExtraBold', 62)
@@ -181,6 +182,8 @@ def draw_mini_chart(d, c, box):
 
 # ── 12/30 A안 '신문 사진칸'(발행인 선택): 장면마다 3D 사진 한 장 + 짧은 표 ─────────────────
 PHOTO = [False]
+XR = 880          # 12/31 휴대폰 실측: y 1040 아래는 오른쪽 버튼(좋아요·공유)이 x 905 부터 덮는다. 위쪽 y 375 까지는 상단 메뉴가 덮는다
+PICS = {}         # 영상에 실제로 들어간 그림의 지문(업로드 직전 최신 그림과 대조)
 def pic_path(V, n):
     p = os.path.join(ROOT, 'img', 'n3', V['date'], n + '.jpg'); return p if os.path.exists(p) else None
 
@@ -190,7 +193,7 @@ class Pic3D:
     def __init__(self, path, w, h, k=0):
         import cv2
         self.cv = cv2; self.w, self.h = w, h; im = np.asarray(Image.open(path).convert('RGB')); self.im = im; H0, W0 = im.shape[:2]; self.s = max(1, 0) * W0 / w; self.H0, self.W0 = H0, W0
-        zp = path[:-4] + '_z.png'; z = np.asarray(Image.open(zp).convert('L').resize((W0, H0)), np.float32) / 255 if os.path.exists(zp) else np.full((H0, W0), .5, np.float32)
+        PICS[os.path.relpath(path, ROOT)] = __import__('hashlib').md5(open(path, 'rb').read()).hexdigest(); zp = path[:-4] + '_z.png'; z = np.asarray(Image.open(zp).convert('L').resize((W0, H0)), np.float32) / 255 if os.path.exists(zp) else np.full((H0, W0), .5, np.float32)
         z = cv2.GaussianBlur(cv2.dilate(z, np.ones((13, 13), np.uint8)), (0, 0), 5)
         yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); self.x = xx - w / 2; self.y = yy - h / 2; self.k = k
         self.z = cv2.remap(z, self.x * self.s / 1.09 + W0 / 2, self.y * self.s / 1.09 + H0 / 2, cv2.INTER_LINEAR) - .5
@@ -212,8 +215,8 @@ def scene_photo(sc, V, si):
     y = 556
     if sc.get('treemap'):
         from treemap import Tree
-        fo = sc.get('focus') or [[]]; pics = ([Tree(X1 - X0, 690, f_) for f_ in fo], (X0, 552, X1 - X0, 690)); it = []; P = 0; big = 44
-        d.text((W // 2, 1272), '칸이 클수록 큰 회사   ·   녹색 ▲ 오름   ·   빨강 ▼ 내림', font=F('SemiBold', 32), fill=(95,) * 3, anchor='mm')
+        fo = sc.get('focus') or [[]]; pics = ([Tree(XR - X0, 690, f_) for f_ in fo], (X0, 552, XR - X0, 690)); it = []; P = 0; big = 44
+        d.text(((X0 + XR) // 2, 1272), '칸이 클수록 큰 회사   ·   녹색 ▲ 오름   ·   빨강 ▼ 내림', font=F('SemiBold', 31), fill=(95,) * 3, anchor='mm')
     elif ok and all(ok):
         ph = 540 if len(it) <= 3 else 490; u = {}
         pics = ([u.setdefault(q, Pic3D(q, X1 - X0, ph, si + i)) for i, q in enumerate(ok)], (X0, y, X1 - X0, ph)); y += ph + 20; P = {0: 62, 1: 92, 2: 88, 3: 62, 4: 58}[min(4, len(it))]; big = 50 if P > 80 else 44
@@ -221,27 +224,29 @@ def scene_photo(sc, V, si):
     if sc.get('board'):
         n = len(sc['board'][:6]); P = 676 // n; y = 580
         for a, v, c in sc['board'][:6]:
-            d.text((X0, y + 14), a, font=F('Bold', 54), fill=INK); d.text((X1 - 270, y + 20), v, font=F('SemiBold', 46), fill=MUTE, anchor='ra'); d.text((X1, y + 10), c.replace('+', '▲').replace('-', '▼'), font=F('ExtraBold', 58), fill=INK, anchor='ra')
-            boxes.append((y + 4, y + P - 14)); y += P; d.line((X0, y - 6, X1, y - 6), fill=(200,) * 3, width=2)
+            d.text((X0, y + 14), a, font=F('Bold', 54), fill=INK); d.text((XR - 262, y + 20), v, font=F('SemiBold', 46), fill=MUTE, anchor='ra'); d.text((XR, y + 10), c.replace('+', '▲').replace('-', '▼'), font=F('ExtraBold', 58), fill=INK, anchor='ra')
+            boxes.append((y + 4, y + P - 14)); y += P; d.line((X0, y - 6, XR, y - 6), fill=(200,) * 3, width=2)
     else:
         for a, b in it[:4]:
-            b = re.sub(r'(?<![\d~])-(?=\d)', '▼', b); fa = F('SemiBold', 34 if big < 60 else 42); o = (P - 62) // 2
-            d.text((X0, y + o + 6), a, font=fa, fill=(95,) * 3); d.text((X1, y + o), b, font=fit(b, 'ExtraBold', big, X1 - X0 - d.textlength(a, font=fa) - 30), fill=INK, anchor='ra')
-            boxes.append((y + 2, y + P - 8)); y += P; d.line((X0, y - 3, X1, y - 3), fill=(200,) * 3, width=2)
-    sc['_boxes'] = boxes; d.text((X0, 1840), '※ 투자 판단과 책임은 본인에게 있습니다', font=F('SemiBold', 28), fill=MUTE); return im, pics
+            a, b = (re.sub(r'(?<![\d~])-(?=\d)', '▼', q) for q in (a, b)); fa = F('SemiBold', 34 if big < 60 else 42); o = (P - 62) // 2
+            d.text((X0, y + o + 6), a, font=fa, fill=(95,) * 3); d.text((XR, y + o), b, font=fit(b, 'ExtraBold', big, XR - X0 - d.textlength(a, font=fa) - 30), fill=INK, anchor='ra')
+            boxes.append((y + 2, y + P - 8)); y += P; d.line((X0, y - 3, XR, y - 3), fill=(200,) * 3, width=2)
+    sc['_boxes'] = boxes; d.text((X0, 1406), '※ 투자 판단과 책임은 본인에게 있습니다', font=F('SemiBold', 24), fill=MUTE); return im, pics
 
 
 def cover_photo(V, out, sub=True):
-    """표지·썸네일: 큰 날짜 띠 + 3D 사진 + 큰 제목. sub=True 는 영상 첫 장면(자막 자리 비움)"""
-    T = V.get('thumb', {}); im = Image.new('RGB', (W, H), PAPER); d = ImageDraw.Draw(im); m, dd = int(V['date'][5:7]), int(V['date'][8:10]); o = 0 if sub else 90
-    d.rectangle((0, 0, W, 430 + o), fill=INK); d.text((X0, 250 + o), f'{m}.{dd}', font=F('Black', 220), fill=PAPER, anchor='lm'); x = X0 + d.textlength(f'{m}.{dd}', font=F('Black', 220)) + 34
-    d.text((x, 205 + o), f"{V['wd']}요일", font=F('ExtraBold', 56), fill=PAPER, anchor='lm'); d.text((x, 285 + o), T.get('kicker', '미장 총정리'), font=F('ExtraBold', 56), fill=PAPER, anchor='lm')
-    box_ = (0, 430 + o, W, 620); y = 430 + o + 620; z = 150
-    while z > 90 and d.textlength(T.get('head', ''), font=F('Black', z)) > X1 - X0: z -= 4
-    d.text((W // 2, y + 98 + o // 3), T.get('head', ''), font=F('Black', z), fill=INK, anchor='mm'); d.text((W // 2, y + 205 + o // 2), T.get('sub', ''), font=F('ExtraBold', 60), fill=(200, 40, 30), anchor='mm')
-    if not sub: d.text((W // 2, 1690), '미국주식 늬우스', font=F('Bold', 48), fill=MUTE, anchor='mm')
-    p = pic_path(V, T.get('pic', 'cover')); P = Pic3D(p, W, 620, 0) if p else None
-    if P: im.paste(P.at(.5), (0, 430 + o))
+    """표지·썸네일. sub=True = 영상 첫 장면(휴대폰 상단 메뉴·오른쪽 버튼·자막 자리를 비움), False = 썸네일(메뉴가 없는 목록 화면)"""
+    T = V.get('thumb', {}); im = Image.new('RGB', (W, H), PAPER); d = ImageDraw.Draw(im); m, dd = int(V['date'][5:7]), int(V['date'][8:10])
+    band, yd, zd = (540, 455, 150) if sub else (520, 340, 220); ph = 560 if sub else 620; fd = F('Black', zd); k = 40 if sub else 56
+    d.rectangle((0, 0, W, band), fill=INK); d.text((X0, yd), f'{m}.{dd}', font=fd, fill=PAPER, anchor='lm'); x = X0 + d.textlength(f'{m}.{dd}', font=fd) + 30
+    d.text((x, yd - k * .72), f"{V['wd']}요일", font=F('ExtraBold', k), fill=PAPER, anchor='lm'); d.text((x, yd + k * .72), T.get('kicker', '미장 총정리'), font=F('ExtraBold', k), fill=PAPER, anchor='lm')
+    y = band + ph; box_ = (0, band, W, ph); R_ = XR if sub else X1; cx = (X0 + R_) // 2; z = 150
+    while z > 70 and d.textlength(T.get('head', ''), font=F('Black', z)) > R_ - X0: z -= 2
+    if sub: d.text((cx, (y + 1306) // 2), T.get('head', ''), font=F('Black', z), fill=INK, anchor='mm')
+    else:
+        d.text((cx, y + 135), T.get('head', ''), font=F('Black', z), fill=INK, anchor='mm'); d.text((cx, y + 255), T.get('sub', ''), font=F('ExtraBold', 60), fill=(200, 40, 30), anchor='mm'); d.text((W // 2, 1690), '미국주식 늬우스', font=F('Bold', 48), fill=MUTE, anchor='mm')
+    p = pic_path(V, T.get('pic', 'cover')); P = Pic3D(p, W, ph, 0) if p else None
+    if P: im.paste(P.at(.5), (0, band))
     im.save(out, quality=92); return im, P, box_
 
 
@@ -333,7 +338,10 @@ def draw_sub(im, text):
     d = ImageDraw.Draw(im)
     f = F('ExtraBold', 62)
     tw = d.textlength(text, font=f)
-    x = (W - tw) / 2
+    if PHOTO[0]:
+        k = 62
+        while tw > XR - X0 - 30 and k > 40: k -= 2; f = F('ExtraBold', k); tw = d.textlength(text, font=f)
+    x = (X0 + XR - tw) / 2 if PHOTO[0] else (W - tw) / 2
     y_ = 1382 if PHOTO[0] else SUB_Y
     d.rounded_rectangle((x - 26, y_ - 70, x + tw + 26, y_ + 18), 14, fill=(255, 255, 255), outline=INK, width=3)
     d.text((x, y_ - 62), text, font=f, fill=INK)
@@ -472,6 +480,7 @@ def main(spec, outdir, dry=False):
     cs.save(os.path.join(outdir, f"{V['date']}-sheet.jpg"), quality=80)
     (cover_photo(V, os.path.join(outdir, f"{V['date']}-thumb.jpg"), False) if PHOTO[0] else thumbnail(V, os.path.join(outdir, f"{V['date']}-thumb.jpg")))
     json.dump({'mp4': mp4, 'sec': round(total, 1), 'subs': [x[3] for x in timeline]}, open(os.path.join(outdir, f"{V['date']}-render.json"), 'w', encoding='utf-8'), ensure_ascii=False)
+    if PHOTO[0]: json.dump(dict(pics=PICS, scenes=[[round(a, 2), round(b, 2)] for a, b in scenes], heads=[q['head'] for q in V['scenes']]), open(mp4 + '.pics.json', 'w'), ensure_ascii=False, indent=1)
     print('ok', mp4, round(total, 1), 's')
 
 
