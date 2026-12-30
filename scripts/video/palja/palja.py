@@ -57,14 +57,14 @@ for i, sc in enumerate(SP['scenes']):
     t += .10; S.append(dict(sc, t0=st, t1=t, ls=ls))
 TOT = t + SP.get('tail', .25); S[-1]['t1'] = TOT + 1      # 마지막 말 뒤 0.35초에 뚝 끊는다(2026-12-27 발행인 참고 영상)
 for s in S:                                                              # 짧은 틈에는 앞 자막을 유지
-    f = [c for l in s['ls'] for c in l]
+    f = [c for l in s['ls'] for c in l]; wh = [s.get('who', {}).get(str(i)) for i, l in enumerate(s['ls']) for c in l]      # 말하는 이가 바뀌는 데서는 자막을 합치지 않는다
     for a in range(len(f) - 1):
         if f[a + 1][0] - f[a][1] < .45: f[a] = (f[a][0], f[a + 1][0], f[a][2])
     a = 0                                                                 # 0.75초도 안 뜨는 조각은 옆 조각에 붙인다(어르신 읽기)
     while len(f) > 1 and a < len(f):
         if f[a][1] - f[a][0] < .75:
-            c = [k for k in (a - 1, a) if 0 <= k < len(f) - 1 and f[k + 1][0] - f[k][1] < .3 and len(f[k][2] + f[k + 1][2]) <= 13 and f[k][2][-1] not in '.?!']
-            if c: k = min(c, key=lambda k: len(f[k][2] + f[k + 1][2])); f[k:k + 2] = [(f[k][0], f[k + 1][1], f[k][2] + ' ' + f[k + 1][2])]; a = max(0, k); continue
+            c = [k for k in (a - 1, a) if 0 <= k < len(f) - 1 and wh[k] == wh[k + 1] and f[k + 1][0] - f[k][1] < .3 and len(f[k][2] + f[k + 1][2]) <= 13 and f[k][2][-1] not in '.?!']
+            if c: k = min(c, key=lambda k: len(f[k][2] + f[k + 1][2])); f[k:k + 2] = [(f[k][0], f[k + 1][1], f[k][2] + ' ' + f[k + 1][2])]; wh[k:k + 2] = [wh[k]]; a = max(0, k); continue
         a += 1
     f[-1] = (f[-1][0], max(f[-1][1], s['t1']), f[-1][2]); s['cap'] = f
 if SP.get('film'):
