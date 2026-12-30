@@ -23,7 +23,7 @@ def A(k, s):                                            # 신문 지면 + 3D 사
         d.text((90, y + 5), a, font=F('SemiBold', 34), fill=(105,) * 3); d.text((990, y), b, font=fit(d, b, 'ExtraBold', 44, 680), fill=K, anchor='ra'); y += 62; d.line((90, y - 3, 990, y - 3), fill=(200,) * 3, width=2)
     sub(d, s['sub'], 1312); d.text((90, 1840), '※ 투자 판단과 책임은 본인에게 있습니다', font=F('SemiBold', 28), fill=(110,) * 3); return im
 def B(k, s):                                            # 화면 가득 시네마틱
-    p = Image.open(f'{D}/{k}_dark.png').convert('RGB'); im = Image.new('RGB', (W, H)); im.paste(p, (0, 170)); top = p.crop((0, 0, W, 8)).resize((W, 170)); im.paste(top, (0, 0))
+    p = Image.open(f'{D}/{k}_dark.png').convert('RGB'); im = Image.new('RGB', (W, H)); off, k_ = dict(heist=(-40, 1), cross=(60, 1), hearing=(165, .8))[k]; q = p.resize((int(W * k_), int(H * k_)), Image.LANCZOS); im.paste(q, ((W - q.width) // 2, off))
     g = Image.new('L', (1, H), 0)
     for y in range(H): g.putpixel((0, y), int(max(0, 1 - y / 640) ** .8 * 170 + max(0, (y - 1080) / 500) * 235) if (y < 640 or y > 1080) else 0)
     im.paste(Image.new('RGB', (W, H), (4, 8, 16)), (0, 0), g.resize((W, H)).point(lambda v: min(v, 235))); d = ImageDraw.Draw(im)
@@ -33,8 +33,8 @@ def B(k, s):                                            # 화면 가득 시네�
     for a, b in s['rows'][:2]: d.text((90, y + 4), a, font=F('SemiBold', 34), fill=(140, 165, 195)); d.text((860, y), b, font=fit(d, b, 'ExtraBold', 44, 560), fill=(240, 245, 255), anchor='ra'); y += 62
     d.text((90, 1840), '※ 투자 판단과 책임은 본인에게 있습니다', font=F('SemiBold', 28), fill=(110, 125, 150)); return im
 def C(k, s):                                            # 마스코트 미니어처 + 둥근 카드
-    p = Image.open(f'{D}/{k}_diorama.png').convert('RGB'); im = Image.new('RGB', (W, H)); im.paste(p.crop((0, 0, W, 10)).resize((W, 330)), (0, 0)); im.paste(p, (0, 300))
-    b = p.crop((0, 1070, W, 1080)).resize((W, H - 1380)); im.paste(b, (0, 1380)); m = Image.new('L', (W, 40)); [m.paste(int(255 * i / 40), (0, i, W, i + 1)) for i in range(40)]; im.paste(p.crop((0, 0, W, 40)), (0, 300), m)
+    p = Image.open(f'{D}/{k}_diorama.png').convert('RGB'); im = Image.new('RGB', (W, H)); T = H - p.height
+    im.paste(p.crop((0, 0, W, 6)).resize((W, 6)).filter(ImageFilter.GaussianBlur(40)).resize((W, T + 4)), (0, 0)); im.paste(p, (0, T))
     d = ImageDraw.Draw(im); K = (16, 42, 67); d.rounded_rectangle((90, 160, 90 + d.textlength(s['tag'], font=F('ExtraBold', 40)) + 48, 222), 31, fill=(240, 106, 91)); d.text((114, 166), s['tag'], font=F('ExtraBold', 40), fill=(255,) * 3); d.text((990, 170), '12.30 마감 총정리', font=F('Bold', 38), fill=(120, 110, 95), anchor='ra')
     d.text((90, 238), s['head'], font=fit(d, s['head'], 'Black', 96, 900), fill=K)
     sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((90, 1196, 990, 1404), 34, fill=(60, 40, 10, 70)); im.paste(Image.new('RGB', (W, H), (110, 85, 50)), (0, 8), sh.filter(ImageFilter.GaussianBlur(16)).split()[3]); d = ImageDraw.Draw(im); d.rounded_rectangle((90, 1190, 990, 1398), 34, fill=(255, 255, 255)); y = 1208

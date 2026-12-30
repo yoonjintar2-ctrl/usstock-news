@@ -207,9 +207,12 @@ else:
     light('AREA', (-4.5, -5.5, 7.5), (0, 0, 1), 760, 2.2, 'FFF0D8'); light('AREA', (6, -2, 4), (0, 0, 1), 200, 4, 'D6E6FF'); light('AREA', (0, 5, 5.5), (0, 0, 1.5), 260, 3, 'FFE3C2')
 asp = W / H
 if style == 'diorama': d = Vector(cam) - Vector(tgt); cam = tuple(Vector(tgt) + d * (1.12 if scene != 'hearing' else 1.18) + Vector((0, 0, 1.2))); tgt = (0, -.3, tgt[2] - .25); lens = 50
-if asp < .8: cam = tuple(Vector(tgt) + (Vector(cam) - Vector(tgt)) * {'heist': 1.5, 'hearing': 1.62, 'cross': 1.75}[scene]); tgt = (tgt[0], tgt[1], tgt[2] - .35)
-cd = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cd); col.objects.link(co); sc.camera = co; co.location = cam; co.rotation_euler = (Vector(tgt) - Vector(cam)).to_track_quat('-Z', 'Y').to_euler(); cd.lens = lens; cd.sensor_fit = 'HORIZONTAL' if asp >= .8 else 'VERTICAL'
-if asp < .8: cd.sensor_height = 36; cd.lens = lens * 1.05
+tall = asp < .8 and style == 'dark'
+if style == 'diorama' and asp < .8: cam = tuple(Vector(tgt) + (Vector(cam) - Vector(tgt)) * 1.17); tgt = (tgt[0] - .12, tgt[1], tgt[2] - 2.15)
+if style == 'studio' and scene == 'hearing': cam = tuple(Vector(tgt) + (Vector(cam) - Vector(tgt)) * 1.3); tgt = (tgt[0], tgt[1], tgt[2] + .12)
+if tall: cam = tuple(Vector(tgt) + (Vector(cam) - Vector(tgt)) * {'heist': 1.5, 'hearing': 1.62, 'cross': 1.75}[scene]); tgt = (tgt[0], tgt[1], tgt[2] - .35)
+cd = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cd); col.objects.link(co); sc.camera = co; co.location = cam; co.rotation_euler = (Vector(tgt) - Vector(cam)).to_track_quat('-Z', 'Y').to_euler(); cd.lens = lens; cd.sensor_fit = 'VERTICAL' if tall else 'HORIZONTAL'
+if tall: cd.sensor_height = 36; cd.lens = lens * 1.05
 cd.dof.use_dof = True; cd.dof.focus_distance = (Vector(cam) - Vector((tgt[0], -.6, tgt[2]))).length; cd.dof.aperture_fstop = {'studio': 4., 'dark': 1.6, 'diorama': 1.1}[style]
 sc.render.engine = 'CYCLES'; c = sc.cycles; c.samples = SPP; c.use_adaptive_sampling = True; c.adaptive_threshold = .02; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_prefilter = 'ACCURATE'; c.max_bounces = 6; c.sample_clamp_indirect = 6; c.caustics_reflective = c.caustics_refractive = False
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = W, H, 100; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast' if style != 'dark' else 'AgX - High Contrast'; sc.view_settings.exposure = {'studio': .55, 'dark': .35, 'diorama': .45}[style]
