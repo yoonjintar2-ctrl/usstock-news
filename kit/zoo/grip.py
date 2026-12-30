@@ -36,9 +36,9 @@ def hold(N,q):
     elif kind=='phone':                                  # 두 손으로 받쳐 들고 화면 보기
         c=reach(N,(h[0]+h[1])/2);e=N.hd.matrix_world@Vector((0,-.6,-.1));n=(e-c).normalized()+Rg@Vector((0,.5,0));M=frame(n,Rg@Vector((0,0,1)))
         for j,d in ((0,-1),(1,1)): put(N,j,c+M.col[0]*(-d if (M.col[0]@(Rg@Vector((1,0,0))))<0 else d)*.27*s-M.col[2]*.16*s,M.col[1],M.col[2]+(Rg@Vector((-d*.45,0,0))),.05*s,k)
-    elif kind in GRIP: grab(N,q,kind,i,sc,k,h);return
+    elif kind in GRIP or kind in TWO: grab(N,q,kind,i,sc,k,h);return
     else:                                                # 양옆에서 손바닥으로 잡기(찻잔·지폐), 김밥은 한 손
-        r=dict(cup=.235,money=.40,kimbap=.200)[kind]*s;two=kind!='kimbap';c=reach(N,(h[0]+h[1])/2+Rg@Vector((0,-.10*S,.10*S))) if two else h[i]+Rg@Vector((-sd*.15*S,-.28*S,.18*S));tl=dict(cup=0,money=-.35,kimbap=.25)[kind];M=(Rg.to_matrix()@Euler((tl,0,0) if kind!='kimbap' else (0,0,tl)).to_matrix())
+        r=dict(cup=.235,money=.40,kimbap=.200,pear=.38)[kind]*s;two=kind!='kimbap';c=reach(N,(h[0]+h[1])/2+Rg@Vector((0,-.10*S,.10*S))) if two else h[i]+Rg@Vector((-sd*.15*S,-.28*S,.18*S));tl=dict(cup=0,money=-.35,kimbap=.25,pear=.12)[kind];M=(Rg.to_matrix()@Euler((tl,0,0) if kind!='kimbap' else (0,0,tl)).to_matrix())
         for j,d in (((0,-1),(1,1)) if two else ((i,sd),)): put(N,j,c,Rg@Vector((-d,.10,0)),Rg@Vector((-d*.12,-1,.45)),r,k)
     N.pm=(i,N.hobj(i).matrix_world.inverted()@(Matrix.Translation(c)@M.to_4x4()@Matrix.Scale(s,4)) if k>.999 else None,c,M,s)
 def prop_matrix(N):
@@ -242,14 +242,15 @@ def place(N,q):
         if ref in LOCK and k>0: N.lk[i]=(ref,k,N.hobj(i).matrix_world.copy())
     if q.get('at'): bpy.context.view_layer.update()
 # 한 손에 쥐는 물건: 반지름, 손바닥 방향(오른손 기준, 왼손은 좌우 뒤집음), 손끝 방향, 물건 기울기, 틀(y 몸 방향, h 머리)
+TWO=dict(pearplate=(.46,.02,.42),passbook=(.40,.17,-.30))
 GRIP=dict(lens=(.055,(1,.1,0),(.1,-1,.15),(0,.10,0),'y'),mirror=(.06,(1,.1,0),(.1,-1,.15),(-.10,0,.35),'y'),mic=(.075,(.8,.5,0),(.5,-.8,.1),(-.75,.35,0),'y'),remote=(.07,(.35,.2,1),(.35,-1,.1),(-1.35,0,0),'y'),envelope=(.10,(.25,.2,1),(.35,-1,.05),(-1.25,0,.1),'y'),towel=(.07,(.3,1,0),(.3,0,1),(0,0,0),'h'),water=(.16,(1,.1,0),(.15,-1,.05),(0,0,0),'y'),rag=(.10,(0,0,-1),(.12,-1,0),(0,0,0),'y'),stick=(.05,(1,0,0),(.1,-1,.1),None,'y'),vacuum=(.05,(.8,0,-.4),(.2,-1,-.2),None,'y'),table=(.0,None,None,None,'y'))
 def grab(N,q,kind,i,sc,k,h):
-    G=N.g.root.matrix_world;S=N.hobj(i).matrix_world.to_scale().x;s=S*sc*1.4;sd=(-1,1)[i];Z=N.sz.matrix_world.to_quaternion().to_matrix()@Matrix(yawm(N,q).tolist());r,n,f,E,fr=GRIP[kind]
-    if kind=='table':
-        c=(h[0]+h[1])/2;w=.66*s;x=Z@Vector((1,0,0))
+    G=N.g.root.matrix_world;S=N.hobj(i).matrix_world.to_scale().x;s=S*sc*1.4;sd=(-1,1)[i];Z=N.sz.matrix_world.to_quaternion().to_matrix()@Matrix(yawm(N,q).tolist());r,n,f,E,fr=GRIP['table' if kind in TWO else kind]
+    if kind=='table' or kind in TWO:                       # 두 손바닥 사이에 얹는 것: TWO=(손 간격 절반, 높이, 앞으로 기울기)
+        W2,H2,X2=TWO.get(kind,(.66,.10,0));c=(h[0]+h[1])/2;w=W2*s;x=Z@Vector((1,0,0))
         for j,d in ((0,-1),(1,1)): put(N,j,c+x*d*w,Z@Vector((-d*.55,-.1,.85)),Z@Vector((-d*.35,-1,.0)),.03*s,k)
         def M_():
-            P=[palm(N,j) for j in (0,1)];x=(P[1]-P[0]).normalized();y=Vector((0,0,1)).cross(x).normalized();return Matrix.Translation((P[0]+P[1])/2+Vector((0,0,.10*s)))@Matrix((x,y,x.cross(y))).transposed().to_4x4()@Matrix.Scale(s,4)
+            P=[palm(N,j) for j in (0,1)];x=(P[1]-P[0]).normalized();y=Vector((0,0,1)).cross(x).normalized();return Matrix.Translation((P[0]+P[1])/2+Vector((0,0,H2*s)))@Matrix((x,y,x.cross(y))).transposed().to_4x4()@Matrix.Rotation(X2,4,'X')@Matrix.Scale(s,4)
         N.pm=(i,M_);return
     if fr=='h': Z=N.hd.matrix_world.to_quaternion().to_matrix()
     m=lambda v:Z@Vector((-sd*v[0],v[1],v[2]));n,f=(m(v) for v in q.get('pg',(n,f))[:2]);c=h[i];put(N,i,c,n,f,r*s,k)

@@ -89,6 +89,28 @@ def m_door(e):                                             # 왼쪽 모서리가
     ball(e,(.32,-.20,3.35),(.13,.13,.13),mat('손잡이쇠',(.75,.55,.22),.25,metal=1))
 def m_step(e): ob(box(2.5,.95,.56,.03),mat('계단',(.52,.47,.40),.8,bump=[('noise',14,.4,.02)]),e,(0,0,-.28));ob(box(2.5,.10,.05,.015),mat('계단코',(.30,.26,.21),.7),e,(0,-.43,.005))
 def m_mat(e): ob(box(4.4,3.0,.06,.02),mat('방바닥깔개',(.40,.30,.16),.9,bump=[('noise',60,.4,.01)]),e,(0,0,.03))
+def m_passbook(e):
+    """통장: 겉장이 보는 사람 쪽(-y)"""
+    import objects as OB
+    im,d=OB.canvas(1000,680,'2f6f8f');d.polygon([(0,470),(1000,290),(1000,680),(0,680)],fill='#e9efe9');d.polygon([(0,470),(1000,290),(1000,335),(0,515)],fill='#e8b84a');OB.text(d,500,190,'통 장',230,'ffffff','ExtraBold')
+    ob(box(.86,.050,.585,.010,2),mat('통장속지',(.80,.77,.68),.85),e);ob(box(.88,.012,.60,.006,2),mat('통장뒷장',(.045,.16,.24),.5,coat=.2),e,(0,.030,0));ob(box(.88,.012,.60,.006,2),mat('통장앞장',(.045,.16,.24),.5,coat=.2),e,(0,-.030,0))
+    v=np.array([(-.43,-.0372,-.29),(.43,-.0372,-.29),(.43,-.0372,.29),(-.43,-.0372,.29)]);o=add_mesh('통장그림',v,[(0,1,2,3)],OB.im_('통장겉',im,.45,.3,.0),parent=e,smooth=False) if 'smooth' in add_mesh.__code__.co_varnames else add_mesh('통장그림',v,[(0,1,2,3)],OB.im_('통장겉',im,.45,.3,.0),parent=e)
+    uv=o.data.uv_layers.new(name='UVMap');[setattr(uv.data[i],'uv',c) for i,c in enumerate(((0,0),(1,0),(1,1),(0,1)))]
+PSK=lambda:mat('배껍질',(.62,.36,.10),.55,coat=.25,bump=[('noise',70,.25,.006)]);PFL=lambda:mat('배속살',(.90,.78,.40),.38,sss=.25,coat=.35,bump=[('noise',26,.12,.004)])
+def m_pearplate(e):
+    """깎은 배 여섯 쪽과 포크 둘을 담은 접시"""
+    v,f=lathe([(.001,0),(.30,0),(.33,.015),(.50,.085),(.515,.10),(.500,.108),(.33,.045),(.001,.036)],72);add_mesh('접시',v,f,mat('접시도자',(.10,.26,.36),.16,coat=.9),parent=e);v,f=lathe([(.462,.0925),(.482,.1015),(.487,.1050),(.467,.0965)],72);add_mesh('접시줄',v,f,mat('접시파랑',(.75,.72,.62),.25,coat=.7),parent=e)
+    v,f=mesh_sdf(lambda P:smax(np.linalg.norm(P*np.array([1,1,1.05]),axis=1)-.27,smax(P@np.array([-.50,-.866,0]),P@np.array([-.50,.866,0]),.02),.03),(-.1,-.30,-.30),(.32,.30,.30),.012);fl=PFL()
+    for i in range(6): a=i*math.pi/3+.2;o=add_mesh('배쪽',v,f,fl,parent=e);o.scale=(.78,.72,.72);o.rotation_euler=(math.pi/2-.25,.25,a+math.pi/2);o.location=(.235*math.cos(a),.235*math.sin(a),.150)
+    st=mat('포크',(.62,.62,.62),.2,metal=1)
+    for a,x in ((1.1,-.03),(2.0,.06)):
+        c,q=math.cos(a),math.sin(a);cyl(e,[(x,0,.27),(x+.12*c,.12*q,.40),(x+.24*c,.24*q,.53)],.012,st,10);cyl(e,[(x+.22*c,.22*q,.51),(x+.32*c,.32*q,.62)],[.02,.028],mat('포크자루',(.70,.09,.10),.35,coat=.5),14)
+def m_pear(e):
+    """깎는 중인 배(왼손, +x)와 과도(오른손, -x), 늘어진 껍질"""
+    g=empty('배',(.13,0,0),e);sf=lambda P:np.linalg.norm(P*np.array([1,1,1.08]),axis=1)-.235+.03*np.exp(-((P[:,0]**2+P[:,1]**2)/.004))*(P[:,2]>0)
+    v,f=mesh_sdf(sf,(-.3,-.3,-.3),(.3,.3,.3),.012);k=v[f].mean(1)[:,2]>.02;add_mesh('배살',v,f[k],PFL(),parent=g);add_mesh('배겉',v*1.012,f[~k],PSK(),parent=g);cyl(g,[(0,0,.20),(.01,0,.27),(.03,0,.32)],.011,mat('배꼭지',(.13,.07,.03),.8),8)
+    t=np.linspace(0,1,46);a=-2.2+t*5.2;r=np.where(t<.25,.238,.238-.10*(t-.25));P=np.c_[r*np.cos(a)-.05*t,r*np.sin(a)-.10*t,.03-.62*np.clip(t-.12,0,1)**1.15];w=.034;v=np.concatenate([P+np.array([0,0,w]),P-np.array([0,0,w])]);n=len(P);add_mesh('껍질',v,[(i,i+1,n+i+1,n+i) for i in range(n-1)],PSK(),parent=g).modifiers.new('두께','SOLIDIFY').thickness=.012
+    st=mat('과도날',(.66,.67,.68),.13,metal=1);v=np.array([(-.02,-.235,.06),(-.34,-.25,.03),(-.34,-.25,.115),(-.05,-.235,.115)]);add_mesh('날',v,[(0,1,2,3)],st,parent=e).modifiers.new('두께','SOLIDIFY').thickness=.010;cyl(e,[(-.33,-.25,.072),(-.45,-.245,.066),(-.60,-.235,.055)],[.030,.038,.030],mat('과도자루',(.40,.045,.04),.35,coat=.5),18)
 MORE={k[2:]:f for k,f in list(globals().items()) if k.startswith('m_')}
 #            손 기준 위치(손끝 -z, 손바닥 +y), 회전
 AT=dict(call=((0,.33,-.30),(0,0,0)),phone=((0,.33,-.30),(0,0,0)),money=((0,.10,-.42),(0,0,0)),cup=((0,.20,-.36),(0,0,0)),kimbap=((0,.06,-.62),(0,0,0)))

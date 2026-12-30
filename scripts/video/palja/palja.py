@@ -52,6 +52,7 @@ for i, sc in enumerate(SP['scenes']):
     if i: t += .20
     for j, (d, s) in enumerate(sc['lines']):
         x, sr = rd(f'{VO}/s{i:02d}_{j}_c1.wav'); x = narr_prep.clean(x, sr, s); x = np.asarray(x[0] if isinstance(x, tuple) else x, float); x = resample_poly(x, SR, sr)
+        if j in sc.get('tel', []): from scipy.signal import butter, sosfilt; r0 = np.sqrt(np.mean(x ** 2)); x = sosfilt(butter(4, (420, 3000), 'band', fs=SR, output='sos'), x); x = np.tanh(x / max(1e-6, r0) * .9); x *= r0 / max(1e-6, np.sqrt(np.mean(x ** 2)))      # 전화기 속 목소리: "tel":[줄 번호]
         ls.append([(t + a, t + b, c) for a, b, c in chunks(x, d.split('|'), s.split('|'))]); voice.append((t, x)); t += len(x) / SR + (.30 if len(syl_ := s) > 4 else .24)
     t += .10; S.append(dict(sc, t0=st, t1=t, ls=ls))
 TOT = t + SP.get('tail', .25); S[-1]['t1'] = TOT + 1      # 마지막 말 뒤 0.35초에 뚝 끊는다(2026-12-27 발행인 참고 영상)
@@ -73,7 +74,7 @@ if SP.get('film'):
         o = []
         for s in S:
             tb = [s['t0'] if i == 0 else s['ls'][p['line']][0][0] - .10 for i, p in enumerate(s.get('shots', []))] + [min(s['t1'], TOT)]
-            for i, p in enumerate(s.get('shots', [])): o.append(dict({k: v for k, v in p.items() if k in ('set', 'frame', 'focus', 'zoom', 'cx', 'head', 'cast', 'objs', 'mood')}, dur=round(tb[i + 1] - tb[i] + .4, 2)))
+            for i, p in enumerate(s.get('shots', [])): o.append(dict({k: v for k, v in p.items() if k in ('set', 'frame', 'focus', 'zoom', 'cx', 'head', 'cast', 'objs', 'mood', 'door', 'doorstay')}, dur=round(tb[i + 1] - tb[i] + .4, 2)))
         os.makedirs(R + '/video/palja/film', exist_ok=True); json.dump(o, open(f"{R}/video/palja/film/{os.path.basename(SPEC)}", 'w'), ensure_ascii=False, indent=1); print('샷', len(o), '프레임', sum(round(x['dur'] * 15) + 1 for x in o)); sys.exit()
 print('길이', round(TOT, 1), '초 · 장면', len(S)); 
 if TOT > 59.5: sys.exit('!! 59초 초과')
@@ -83,6 +84,8 @@ def sfx(k):                                                               # 샷 
     n = lambda d: np.arange(int(d * SR)) / SR; z = np.random.default_rng(8)
     if k == 'door': q = n(.5); b = np.convolve(z.normal(0, 1, len(q)), np.ones(30) / 30, 'same'); return 1.5 * b * np.exp(-q / .05) + .5 * np.sin(2 * np.pi * 75 * q * (1 - .3 * q)) * np.exp(-q / .11)
     if k == 'sting': q = n(.8); return sum(.10 * np.sin(2 * np.pi * f * q) * np.exp(-q / .28) * (1 + .3 * np.sin(2 * np.pi * 6 * q)) for f in (311, 440, 622, 932))
+    if k == 'creak':                                                       # 문이 스르륵(끼이익) 열린다
+        q = n(1.15); f = 210 + 120 * q + 22 * np.sin(2 * np.pi * 3.1 * q); g = np.sin(2 * np.pi * np.cumsum(f) / SR); g = np.tanh(4 * g) * (.5 + .5 * np.sign(np.sin(2 * np.pi * np.cumsum(34 + 26 * q) / SR))); b = np.convolve(z.normal(0, 1, len(q)), np.ones(9) / 9, 'same'); return (.075 * np.convolve(g, np.ones(7) / 7, 'same') + .05 * b) * np.minimum(1, q / .15) * np.minimum(1, (1.15 - q) / .35)
     if k == 'spark':
         o = np.zeros(int(.9 * SR))
         for i, f in enumerate((1047, 1319, 1568, 2093, 2637)): x = tone(f, .5, .13, .09); a = int(i * .07 * SR); o[a:a + len(x)] += x

@@ -8,7 +8,7 @@ import act,nature,props3d,sets,eyekit
 _fu=Fur.update;Fur.update=lambda s,*a,**k:None if s.o.hide_render else _fu(s,*a,**k)      # 안 그리는 털은 계산도 안 한다
 SC=4.225;FPS=15;W,H=1080,1920
 SM=[sets]                                                  # 무대 파일: sets + (있으면) sets_in 실내 추가분 · sets_out 바깥
-for _n in ('sets_in','sets_out'):
+for _n in ('sets_in','sets_out','sets_night'):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),_n+'.py')): SM.append(__import__(_n))
 def smod(n): return next(m for m in SM if hasattr(m,n))
 def build_set(n):
@@ -103,7 +103,9 @@ def main():
     print('준비',round(time.time()-t0,1),'초 거리',round(d,2),'키',[round(g.top,2) for g in cs],flush=True)
     ymin=min(g.py for g in cs)
     for g in cs: g.px,g.py=g.x0,g.y0
+    tick=getattr(smod(sh['set']),'TICK',{}).get(sh['set'],lambda sh,t:None);tick(sh,0)      # 움직이는 무대(방문): 무대 파일의 TICK[이름](샷, 초)
     def go(i):
+        tick(sh,i/FPS)
         for h in range(-5,1) if go.last!=i-1 else (0,):
             for kk in (1,0):
                 t=(i+h-kk/2)/FPS
@@ -120,7 +122,7 @@ def main():
     f=1920*42/36;co=sc.camera.data;cx=sc.camera.location.x/SC;cz=(sc.camera.location.z+5.2)/SC;xs=[];zs=[]
     for g in cs:
         for t in (0,sh['dur']): X=g.px+g.mv(t)[0];dd=d+g.py+g.mv(t)[1]-ymin;xs+=[540+(X-cx-.62*g.top)*f/dd,540+(X-cx+.62*g.top)*f/dd];zs+=[960-(g.top*1.16-cz)*f/dd+co.shift_y*1920,960-(0-cz)*f/dd+co.shift_y*1920+170]
-    bd=(max(0,min(xs)-90)/W,min(W,max(xs)+90)/W,1-min(H,max(zs))/H,1.);base=render(f'{out}/b{k}.png',40,bd);Y0,Y1,X0,X1=int((1-bd[3])*H)+2*(bd[3]<1),int((1-bd[2])*H)-2*(bd[2]>0),int(bd[0]*W)+2*(bd[0]>0),int(bd[1]*W)-2*(bd[1]<1)  # 위는 늘 화면 끝까지 그린다(토끼 귀가 평평하게 잘리던 것, 2026-12-26). 화면 끝에서는 자르지 않는다(맨 아래 두 줄이 배경으로 남던 것)
+    bd=(max(0,min(xs)-90)/W,min(W,max(xs)+90)/W,1-min(H,max(zs))/H,1.);bd=(0.,1.,0.,1.) if sh.get('door') else bd;base=render(f'{out}/b{k}.png',40,bd);Y0,Y1,X0,X1=int((1-bd[3])*H)+2*(bd[3]<1),int((1-bd[2])*H)-2*(bd[2]>0),int(bd[0]*W)+2*(bd[0]>0),int(bd[1]*W)-2*(bd[1]<1)  # 위는 늘 화면 끝까지 그린다(토끼 귀가 평평하게 잘리던 것, 2026-12-26). 화면 끝에서는 자르지 않는다(맨 아래 두 줄이 배경으로 남던 것)
     fe=np.ones((Y1-Y0,X1-X0),'float32');m=40;r_=np.linspace(0,1,m)
     if X0>4: fe[:,:m]*=r_
     if X1<W-4: fe[:,-m:]*=r_[::-1]

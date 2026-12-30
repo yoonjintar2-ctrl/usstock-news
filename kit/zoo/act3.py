@@ -143,9 +143,25 @@ def give_b(T,D):
     r=e(.50,.90,T);bk=e(1.30,1.70,T);z=1-e(D-.35,D-.05,T);a=r*(1-bk);h=e(1.25,1.6,T)*z;has=1.12<=T<D-.08;u=min(1,a+h);q=dict(side=-1,bl=(9,),twist=-.28*r*z,yaw=-.22*r*z,pitch=.10*a+.12*h+.04*S(T*4.2)*h,roll=-.10*h+.06*S(T*2.6)*h,sq=.03*h*abs(S(T*8)),jaw=.05+.20*a+.35*h,smile=.75+.5*u,brow=(.9*u,)*2,lu=-.30-.4*a*(1-h)+1.42*h,ll=(-.55+1.75*h,)*2,cu=(.85*h,)*2,pup=1+.1*a,puff=.2*h,ear=.2*h,tail=1.3*S(T*3),post=('stand',one(u),dict(fold=.14*a+.05*h)),hands=(L(RH,(-.62,-1.45,-1.85),u),L(LH,(.35,-1.40,-1.85),u)),at=((0,'m',(.38,0,0),None,None,a),(0,'s',(.10,-.68,-.52),None,None,h)),pg=((0,.1*Cc(.9*h)-S(.9*h),Cc(.9*h)),(-.95,-.45*Cc(.9*h),-.45*S(.9*h))),pe=(-1.35+.9*h,0,-1.25*(1-h)),curl=(.02+.48*(1-h) if has else .1,.15))
     if has: q.update(prop=('envelope',0,1),gk=one(u))
     return q
-NEW3=dict(chairtalk=(3.0,'의자에 앉아 말하기'),chairsigh=(2.8,'의자에 앉아 한숨'),floortalk=(3.0,'양반다리로 말하기'),flop=(2.6,'털썩 주저앉기'),fallback=(2.8,'뒤로 자빠지기'),floorlaugh=(2.6,'바닥 치며 웃기'),wail=(3.0,'땅 치며 울기'),pressure=(3.0,'혈압 재기'),sleep=(4.0,'코 골며 자기'),bedphone=(3.2,'이불 속 휴대폰'),sebae=(3.4,'세배(큰절)'),mopping=(2.1,'걸레질'),
+# ===== 2026-12-30 우는 전화 편(처음부터 끝까지 이어 도는 동작이라 LOOP3)
+CALLH=(-.96,-1.18,-.92)
+def phoneshock(T,D):
+    t=S(T*31)*.012+S(T*23+1)*.010;b=S(T*2.6);return dict(bl=(9,),lean=-.03,twist=.04*b,yaw=.05*b+t,roll=-.10+t,pitch=-.05+.02*S(T*5.2),hz=.02,jaw=.16+.08*max(0,S(T*3.1)),smile=-1.25,brow=(.95+.05*b,)*2,tilt=(.75,)*2,lu=-.62,ll=(-.62,)*2,pup=.80,ear=-.35+.08*S(T*9),tail=0,breath=1.2*S(T*5.2),fx=(sweat_(T,.8),),hands=(CALLH,(.46,-1.30+.01*S(T*27),-1.62+.02*S(T*29))),curl=(.7,.35),prop=('call',0,1),gk=1)
+def phoneturn(T,D):
+    k=e(.15,.55,T);t=S(T*27)*.010;return dict(bl=(9,),twist=.16*k,yaw=.42*k+t,roll=-.08+.04*S(T*2),pitch=-.04*k,hz=.02*k,jaw=.10+.18*k,smile=.1-1.*k,brow=(.5+.5*k,)*2,tilt=(.45,)*2,lu=-.40-.25*k,ll=(-.6,)*2,gx=.45*k,ear=-.2*k,breath=1.*S(T*4.6),hands=(CALLH,(.55,-1.10,-2.25+.02*S(T*25))),curl=(.7,.30),prop=('call',0,1),gk=1)
+def phonesly(T,D):
+    m=talk_(T);n=S(T*3.1);return dict(bl=(1.9,),lean=.03*n,twist=-.06,roll=-.12+.03*n,yaw=.10+.05*S(T*1.7),pitch=.03+.03*S(T*6.2),jaw=.05+.42*m,smile=.95,brow=(.85+.1*n,.10),gx=-.12,ear=.10*n,tail=.8*S(T*3),hands=(CALLH,(1.02,-1.22,-1.72+.12*S(T*4.1))),curl=(.7,.08),prop=('call',0,1),gk=1)
+def bankbookshake(T,D):
+    t=.022*S(T*34)+.016*S(T*26+1);b=S(T*2.4);return dict(bl=(1.4,),pitch=.20+.02*b,roll=.05*b+t*.4,yaw=.05*b,hz=-.03,jaw=.12+.05*abs(S(T*6)),smile=-1.25,brow=(.75,)*2,tilt=(.95,)*2,lu=-.38,ll=(-.5,)*2,gz=-.45,ear=.25,breath=1.4*S(T*5.4),fx=(sweat_(T,.7),),hands=((-.42+t,-1.50,-2.02+t),(.42+t,-1.50,-2.02-t)),curl=(.35,.35),prop=('passbook',0,.85),gk=1)
+def peelpear(T,D):
+    w=S(T*4.2);b=S(T*2.1);return dict(bl=(1.6,),pitch=.20,roll=.09*b,yaw=.06*b,jaw=.05+.04*max(0,b),smile=.95,brow=(.45,.45),lu=-.45,gz=-.20,ear=.10*b,tail=.7*S(T*4.2),post=('chair',1,dict(fold=.05,legL=(.12,-.60,-.48),legR=(.12,-.60,-.48))),ex=(ST,),hands=((-.40+.03*w,-1.35,-2.02+.03*w),(.40+.01*w,-1.35,-2.02)),curl=(.55,.45),prop=('pear',0,.95),gk=1)
+def pearserve(T,D):
+    m=talk_(T,5.6);b=S(T*2.8);return dict(bl=(1.2,),twist=-.08,pitch=.02+.03*b,roll=.09*b,yaw=-.10,jaw=.05+.46*m,smile=1.0,brow=(.55,.55),ear=.10*b,tail=1.0*S(T*4.4),post=('stand',1,dict(fold=.05)),hands=((-.62,-1.45,-2.02+.02*b),(.62,-1.45,-2.02+.02*b)),curl=(.3,.3),prop=('pearplate',0,.92),gk=1)
+def pearshock(T,D):
+    k=e(.1,.35,T);t=S(T*29)*.010*k;return dict(bl=(2.6,),lean=-.05*k,twist=-.06,pitch=-.07*k,yaw=-.12+t,roll=t,hz=.03*k,jaw=.05+.34*k,smile=.3-1.4*k,brow=(.95*k,)*2,tilt=(.3*k,)*2,lu=-.30-.32*k,ll=(-.62,)*2,pup=1-.2*k,ear=.25*k,sq=.04*k,post=('stand',1,dict(fold=-.03*k)),hands=((-.62,-1.45,-2.02+t),(.62,-1.45,-2.02-t)),curl=(.3,.3),prop=('pearplate',0,.92),gk=1)
+NEW3=dict(pearshock=(3.0,'접시 든 채 굳기'),phoneshock=(3.0,'우는 전화에 질리기'),phoneturn=(3.0,'전화 든 채 옆을 돌아보기'),phonesly=(3.0,'전화로 능청 떨기'),bankbookshake=(3.0,'통장 쥐고 떨기'),peelpear=(3.0,'앉아서 배 깎기'),pearserve=(3.0,'배 접시 내밀기'),chairtalk=(3.0,'의자에 앉아 말하기'),chairsigh=(2.8,'의자에 앉아 한숨'),floortalk=(3.0,'양반다리로 말하기'),flop=(2.6,'털썩 주저앉기'),fallback=(2.8,'뒤로 자빠지기'),floorlaugh=(2.6,'바닥 치며 웃기'),wail=(3.0,'땅 치며 울기'),pressure=(3.0,'혈압 재기'),sleep=(4.0,'코 골며 자기'),bedphone=(3.2,'이불 속 휴대폰'),sebae=(3.4,'세배(큰절)'),mopping=(2.1,'걸레질'),
  stepscold=(2.52,'삿대질하며 다가서기'),crosshuff=(2.4,'팔짱 끼고 고개 홱'),peek=(3.0,'문 뒤에서 엿보기'),eavesdrop=(2.8,'귀 대고 엿듣기'),stroll=(3.8,'뒷짐 지고 어슬렁'),backcry=(2.8,'등 돌리고 울기'),kneeslap=(2.88,'손뼉 치고 무릎 치며 웃기'),akimbo=(2.4,'허리에 손 얹고 째려보기'),count=(3.4,'손가락으로 세기'),
  eyepoint=(2.6,'눈꼬리 짚기'),browpoint=(2.6,'이마 짚기'),lippoint=(2.6,'입술 짚기'),nosepoint=(2.6,'콧방울 짚기'),earpoint=(2.6,'귓불 만지기'),mirror=(3.2,'거울 보며 얼굴 만지기'),lens=(3.0,'돋보기로 들여다보기'),
  serve=(3.0,'밥상 내밀기'),vacuum=(2.6,'청소기 밀기'),hike=(3.0,'지팡이 짚고 등산'),stairs=(3.6,'계단 힘겹게 오르기'),pant=(2.48,'숨 헐떡이기'),wipe=(2.6,'식은땀 닦기'),pill=(3.2,'약 먹기'),photo=(2.6,'사진 찍기'),trot=(2.4,'마이크 잡고 트로트'),busdance=(1.84,'관광버스 춤'),
  massage_a=(2.8,'어깨 주물러 주기'),massage_b=(2.8,'어깨 안마 받기'),hug_a=(3.2,'어깨동무 하기'),hug_b=(3.2,'어깨동무 받기'),comfort_a=(2.75,'등 두드려 주기'),comfort_b=(2.75,'토닥임 받으며 울기'),tug_a=(2.8,'리모컨 안 뺏기기'),tug_b=(2.8,'리모컨 뺏기'),give_a=(2.6,'봉투 건네기'),give_b=(2.6,'봉투 받기'))
-LOOP3=('stroll','hike','stairs','vacuum','mopping','trot','busdance','sleep')      # 되감지 말고 이어 돌려야 하는 동작(film.py LOOP 에 더할 것)
+LOOP3=('pearshock','phoneshock','phoneturn','phonesly','bankbookshake','peelpear','pearserve','stroll','hike','stairs','vacuum','mopping','trot','busdance','sleep')      # 되감지 말고 이어 돌려야 하는 동작(film.py LOOP 에 더할 것)

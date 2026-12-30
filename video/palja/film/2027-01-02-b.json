@@ -1,0 +1,212 @@
+[
+ {
+  "set": "nightliving",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "phoneshock",
+    "wear": "pajama",
+    "x": 0,
+    "turn": 24
+   }
+  ],
+  "cx": -0.05,
+  "dur": 3.26
+ },
+ {
+  "set": "daughterroom",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "deer",
+    "a": "peelpear",
+    "wear": "cardigan",
+    "x": 0,
+    "turn": 14
+   }
+  ],
+  "dur": 3.55
+ },
+ {
+  "set": "nightliving",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "phone",
+    "wear": "pajama",
+    "x": 0,
+    "turn": -15
+   }
+  ],
+  "cx": -0.05,
+  "dur": 4.24
+ },
+ {
+  "set": "nightliving",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "phoneshock",
+    "wear": "pajama",
+    "x": 0,
+    "turn": 24
+   }
+  ],
+  "mood": "tense",
+  "cx": -0.05,
+  "dur": 3.8
+ },
+ {
+  "set": "nightliving",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "phoneshock",
+    "wear": "pajama",
+    "x": 0,
+    "turn": 24
+   }
+  ],
+  "mood": "tense",
+  "cx": -0.05,
+  "dur": 5.26
+ },
+ {
+  "set": "nightliving",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "bankbookshake",
+    "wear": "pajama",
+    "x": 0,
+    "turn": -10
+   }
+  ],
+  "dur": 4.49
+ },
+ {
+  "set": "nightliving",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "phoneturn",
+    "wear": "pajama",
+    "x": -0.33,
+    "turn": 25
+   }
+  ],
+  "door": 1,
+  "dur": 3.71
+ },
+ {
+  "set": "nightliving",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "phoneturn",
+    "wear": "pajama",
+    "x": -0.36,
+    "turn": 25
+   },
+   {
+    "c": "deer",
+    "a": "pearserve",
+    "wear": "cardigan",
+    "x": 0.36,
+    "turn": -18
+   }
+  ],
+  "doorstay": 1,
+  "dur": 2.84
+ },
+ {
+  "set": "nightliving",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "phoneturn",
+    "wear": "pajama",
+    "x": 0,
+    "turn": 6
+   }
+  ],
+  "cx": -0.05,
+  "doorstay": 1,
+  "dur": 3.79
+ },
+ {
+  "set": "nightliving",
+  "frame": "full",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "phoneturn",
+    "wear": "pajama",
+    "x": -0.36,
+    "turn": 20
+   },
+   {
+    "c": "deer",
+    "a": "cheeks",
+    "wear": "cardigan",
+    "x": 0.36,
+    "turn": -18
+   }
+  ],
+  "doorstay": 1,
+  "dur": 3.31
+ },
+ {
+  "set": "nightliving",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "phonesly",
+    "wear": "pajama",
+    "x": 0,
+    "turn": 24
+   }
+  ],
+  "cx": -0.05,
+  "dur": 2.16
+ },
+ {
+  "set": "nightliving",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "deer",
+    "a": "gasp",
+    "wear": "cardigan",
+    "x": 0,
+    "turn": -10
+   }
+  ],
+  "doorstay": 1,
+  "dur": 2.52
+ },
+ {
+  "set": "nightliving",
+  "frame": "close",
+  "cast": [
+   {
+    "c": "rabbit",
+    "a": "phonesly",
+    "wear": "pajama",
+    "x": 0,
+    "turn": 24
+   }
+  ],
+  "cx": -0.05,
+  "dur": 2.71
+ }
+]

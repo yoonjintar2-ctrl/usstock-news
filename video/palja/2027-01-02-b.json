@@ -52,10 +52,12 @@
        "a": "phoneshock",
        "wear": "pajama",
        "x": 0,
-       "turn": -12
+       "turn": 24
       }
      ],
-     "snd": "sting"
+     "snd": "sting",
+     "cx": 0.02,
+     "zoom": 0.86
     },
     {
      "line": 1,
@@ -114,7 +116,8 @@
        "x": 0,
        "turn": -15
       }
-     ]
+     ],
+     "cx": -0.05
     },
     {
      "line": 1,
@@ -130,10 +133,11 @@
        "a": "phoneshock",
        "wear": "pajama",
        "x": 0,
-       "turn": 10
+       "turn": 24
       }
      ],
-     "mood": "tense"
+     "mood": "tense",
+     "cx": -0.05
     }
    ]
   },
@@ -166,10 +170,12 @@
        "a": "phoneshock",
        "wear": "pajama",
        "x": 0,
-       "turn": 16
+       "turn": 24
       }
      ],
-     "mood": "tense"
+     "mood": "tense",
+     "cx": 0.02,
+     "zoom": 0.86
     },
     {
      "line": 1,
@@ -220,18 +226,19 @@
       1.04
      ],
      "set": "nightliving",
-     "frame": "full",
+     "frame": "wide",
      "cast": [
       {
        "c": "rabbit",
        "a": "phoneturn",
        "wear": "pajama",
-       "x": -0.33,
+       "x": -0.28,
        "turn": 25
       }
      ],
      "door": 1,
-     "snd": "creak"
+     "snd": "creak",
+     "cx": 0.08
     },
     {
      "line": 1,
@@ -270,13 +277,16 @@
      "cast": [
       {
        "c": "rabbit",
-       "a": "phoneshock",
+       "a": "phoneturn",
        "wear": "pajama",
        "x": 0,
-       "turn": 0
+       "turn": 6
       }
      ],
-     "snd": "sting"
+     "snd": "sting",
+     "cx": 0.02,
+     "doorstay": 1,
+     "zoom": 0.86
     }
    ]
   },
@@ -363,7 +373,7 @@
       },
       {
        "c": "deer",
-       "a": "cheeks",
+       "a": "pearshock",
        "wear": "cardigan",
        "x": 0.36,
        "turn": -18
@@ -385,9 +395,10 @@
        "a": "phonesly",
        "wear": "pajama",
        "x": 0,
-       "turn": -10
+       "turn": 24
       }
-     ]
+     ],
+     "cx": -0.05
     }
    ]
   },
@@ -421,7 +432,7 @@
      "cast": [
       {
        "c": "deer",
-       "a": "gasp",
+       "a": "pearshock",
        "wear": "cardigan",
        "x": 0,
        "turn": -10
@@ -443,11 +454,13 @@
        "a": "phonesly",
        "wear": "pajama",
        "x": 0,
-       "turn": 10
+       "turn": 24
       }
      ],
      "snd": "fail",
-     "sat": 1.0
+     "sat": 1.0,
+     "cx": 0.02,
+     "zoom": 0.86
     }
    ]
   }
