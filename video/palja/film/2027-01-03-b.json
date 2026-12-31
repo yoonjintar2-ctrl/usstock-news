@@ -1,0 +1,222 @@
+[
+ {
+  "set": "taxi",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "magpie",
+    "a": "gossip",
+    "seat": "back",
+    "wear": "vest"
+   },
+   {
+    "c": "bear",
+    "a": "drivetense",
+    "seat": "driver",
+    "wear": "driver"
+   }
+  ],
+  "focus": 1,
+  "cx": -0.25,
+  "zoom": 1.12,
+  "head": 330,
+  "dur": 3.68
+ },
+ {
+  "set": "taxi",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "magpie",
+    "a": "gossip",
+    "seat": "back",
+    "wear": "vest"
+   },
+   {
+    "c": "bear",
+    "a": "drivetense",
+    "seat": "driver",
+    "wear": "driver"
+   }
+  ],
+  "focus": 1,
+  "cx": 0.25,
+  "mood": "tense",
+  "dur": 4.16
+ },
+ {
+  "set": "taxi",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "magpie",
+    "a": "gossip",
+    "seat": "back",
+    "wear": "vest"
+   },
+   {
+    "c": "bear",
+    "a": "mirrorpeek",
+    "seat": "driver",
+    "wear": "driver"
+   }
+  ],
+  "focus": 1,
+  "cx": 0.05,
+  "head": 470,
+  "dur": 3.1
+ },
+ {
+  "set": "taxi",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "magpie",
+    "a": "gossip",
+    "seat": "back",
+    "wear": "vest"
+   },
+   {
+    "c": "bear",
+    "a": "drivetense",
+    "seat": "driver",
+    "wear": "driver"
+   }
+  ],
+  "focus": 1,
+  "cx": -0.22,
+  "zoom": 1.2,
+  "head": 320,
+  "dur": 4.31
+ },
+ {
+  "set": "taxi_view",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "bear",
+    "a": "mirrorpeek",
+    "seat": "driver",
+    "wear": "driver"
+   }
+  ],
+  "cx": 0.1,
+  "zoom": 1.6,
+  "head": 1050,
+  "mood": "tense",
+  "dur": 3.84
+ },
+ {
+  "set": "taxi",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "magpie",
+    "a": "gossip",
+    "seat": "back",
+    "wear": "vest"
+   },
+   {
+    "c": "bear",
+    "a": "mirrorpeek",
+    "seat": "driver",
+    "wear": "driver"
+   }
+  ],
+  "focus": 1,
+  "cx": -0.25,
+  "zoom": 1.12,
+  "head": 330,
+  "dur": 3.69
+ },
+ {
+  "set": "taxi",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "magpie",
+    "a": "gossip",
+    "seat": "back",
+    "wear": "vest"
+   },
+   {
+    "c": "bear",
+    "a": "drivetense",
+    "seat": "driver",
+    "wear": "driver"
+   }
+  ],
+  "focus": 1,
+  "cx": 0.1,
+  "head": 470,
+  "dur": 3.67
+ },
+ {
+  "set": "taxi",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "magpie",
+    "a": "gossip",
+    "seat": "back",
+    "wear": "vest"
+   },
+   {
+    "c": "bear",
+    "a": "drivetense",
+    "seat": "driver",
+    "wear": "driver"
+   }
+  ],
+  "focus": 1,
+  "cx": 0.27,
+  "zoom": 1.12,
+  "mood": "tense",
+  "dur": 3.65
+ },
+ {
+  "set": "taxi",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "magpie",
+    "a": "caughtphone",
+    "seat": "back",
+    "wear": "vest"
+   },
+   {
+    "c": "bear",
+    "a": "capoff",
+    "seat": "driver",
+    "wear": "driver_off",
+    "sturn": -35
+   }
+  ],
+  "focus": 1,
+  "cx": 0.17,
+  "head": 520,
+  "dur": 6.18
+ },
+ {
+  "set": "taxi",
+  "frame": "mid",
+  "cast": [
+   {
+    "c": "magpie",
+    "a": "caughtphone",
+    "seat": "back",
+    "wear": "vest"
+   },
+   {
+    "c": "bear",
+    "a": "deadpan",
+    "seat": "driver",
+    "wear": "driver_off"
+   }
+  ],
+  "focus": 1,
+  "cx": 0.08,
+  "head": 450,
+  "dur": 4.74
+ }
+]

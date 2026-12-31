@@ -111,6 +111,9 @@ def m_pear(e):
     v,f=mesh_sdf(sf,(-.3,-.3,-.3),(.3,.3,.3),.012);k=v[f].mean(1)[:,2]>.02;add_mesh('배살',v,f[k],PFL(),parent=g);add_mesh('배겉',v*1.012,f[~k],PSK(),parent=g);cyl(g,[(0,0,.20),(.01,0,.27),(.03,0,.32)],.011,mat('배꼭지',(.13,.07,.03),.8),8)
     t=np.linspace(0,1,46);a=-2.2+t*5.2;r=np.where(t<.25,.238,.238-.10*(t-.25));P=np.c_[r*np.cos(a)-.05*t,r*np.sin(a)-.10*t,.03-.62*np.clip(t-.12,0,1)**1.15];w=.034;v=np.concatenate([P+np.array([0,0,w]),P-np.array([0,0,w])]);n=len(P);add_mesh('껍질',v,[(i,i+1,n+i+1,n+i) for i in range(n-1)],PSK(),parent=g).modifiers.new('두께','SOLIDIFY').thickness=.012
     st=mat('과도날',(.66,.67,.68),.13,metal=1);v=np.array([(-.02,-.235,.06),(-.34,-.25,.03),(-.34,-.25,.115),(-.05,-.235,.115)]);add_mesh('날',v,[(0,1,2,3)],st,parent=e).modifiers.new('두께','SOLIDIFY').thickness=.010;cyl(e,[(-.33,-.25,.072),(-.45,-.245,.066),(-.60,-.235,.055)],[.030,.038,.030],mat('과도자루',(.40,.045,.04),.35,coat=.5),18)
+def m_dcap(e):
+    import wardrobe as WD
+    g=empty('벗은모자',(0,-.10,.16),e);g.rotation_euler=(.15,0,0);WD.capmesh(g,lambda t:.47+0*np.asarray(t,float),.30,.52)
 MORE={k[2:]:f for k,f in list(globals().items()) if k.startswith('m_')}
 #            손 기준 위치(손끝 -z, 손바닥 +y), 회전
 AT=dict(call=((0,.33,-.30),(0,0,0)),phone=((0,.33,-.30),(0,0,0)),money=((0,.10,-.42),(0,0,0)),cup=((0,.20,-.36),(0,0,0)),kimbap=((0,.06,-.62),(0,0,0)))

@@ -30,7 +30,7 @@ def seats(sh):
         if c.get('seat') is None:
             if not free: raise SystemExit(f"{sh['set']} 에는 자리가 {len(Z)}개뿐이다")
             c['seat']=free.pop(0)
-        c.update(Z[c['seat']])
+        c.update(Z[c['seat']]);c.update(turn=c['sturn']) if 'sturn' in c else None      # sturn: 자리는 그대로, 몸만 돌려 앉기
 def put_objs(sh):
     """샷에 소품 놓기: "objs":[{"n":"jeonbok_sang","at":[x,y,z],"rz":도,"s":크기,…만드는 값}] 단위 m, 배우 앞은 y 음수"""
     if not sh.get('objs'): return

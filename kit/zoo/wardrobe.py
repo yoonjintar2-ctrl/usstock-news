@@ -198,7 +198,23 @@ def hathead(N,col=(.34,.10,.045),band=(.05,.045,.04)):
     for _ in range(3): p[1:-1]=p[:-2]*.25+p[1:-1]*.5+p[2:]*.25
     def fn(v): a=np.arctan2(v[:,1],v[:,0]);k=np.hypot(v[:,0],v[:,1]);b=ss(1.05,1.5,k);r=(R(a)+.055)*np.minimum(k,1.05)+np.maximum(k-1.05,0)*.62;return np.c_[np.cos(a)*r,np.sin(a)*r,v[:,2]+b*(.035*np.sin(2*a+.6)+.02*np.sin(3*a+1))+.008*noise(v,4,8)]
     v,f=lathe(p,120,fn);add_mesh('hat',v,[x[::-1] for x in f],m,parent=e);a=np.linspace(0,2*np.pi,121);c=fn(np.c_[1.045*np.cos(a),1.045*np.sin(a),0*a+.045]);add_mesh('hband',*tube(c+np.array([0,0,.01]),np.full(121,.026),10,False),mat('모자끈',band,.7),parent=e);return []
-def hike(N,q,A=(.42,.045,.035),B2=(.045,.050,.060)):
+def capmesh(e,R,h,k=1.):
+    """택시 기사 모자: 앞이 살짝 솟은 둥근 윗면, 금줄 띠, 앞 챙. R(각도)=머리 둘레 반지름, 앞은 -y"""
+    na=mat('기사모자',(.018,.030,.075),.62,sheen=.2,bump=[('noise',150,.25,.005)]);p=np.array([(.002,h+.20),(.45,h+.20),(.85,h+.17),(1.12,h+.10),(1.215,h+.045),(1.21,h+.01),(1.12,h*.72),(1.02,h*.52),(1.005,h*.45),(1.005,-.02),(.96,-.03),(.95,.05)]);t=np.r_[0,np.cumsum(np.hypot(*np.diff(p,axis=0).T))];tt=np.linspace(0,t[-1],90);p=np.c_[np.interp(tt,t,p[:,0]),np.interp(tt,t,p[:,1])]
+    for _ in range(3): p[1:-1]=p[:-2]*.25+p[1:-1]*.5+p[2:]*.25
+    def fn(v): a=np.arctan2(v[:,1],v[:,0]);r=(R(a)+.05*k)*np.hypot(v[:,0],v[:,1]);up=ss(h*.55,h+.05,v[:,2])*np.maximum(0,-np.sin(a))*.16*k;return np.c_[np.cos(a)*r,np.sin(a)*r,v[:,2]*k+up]
+    v,f=lathe(p,120,fn);add_mesh('hat',v,[x[::-1] for x in f],na,parent=e);a=np.linspace(0,2*np.pi,121)
+    for z,w,m in ((.045,.020,mat('기사금줄',(.72,.46,.10),.3,metal=1)),(h*.45,.020,mat('기사금줄',(.72,.46,.10),.3,metal=1))): c=fn(np.c_[1.02*np.cos(a),1.02*np.sin(a),0*a+z]);add_mesh('hband',*tube(c,np.full(121,w*k),10,False),m,parent=e)
+    U,V=40,10;q=[]
+    for j in range(V+1):
+        for i in range(U+1): t=-np.pi/2+(i/U-.5)*2.15;w=np.sqrt(max(0,1-(2*i/U-1)**2))**.8;r=(R(np.array([t]))[0]+.05*k)+j/V*.52*k*w;q.append((r*np.cos(t),r*np.sin(t),(-.01-.20*(j/V)**1.4*w)*k))
+    f=[(j*(U+1)+i,j*(U+1)+i+1,(j+1)*(U+1)+i+1,(j+1)*(U+1)+i) for j in range(V) for i in range(U)];add_mesh('hvisor',np.array(q),f,mat('기사챙',(.008,.009,.012),.16,coat=1.),parent=e).modifiers.new('두께','SOLIDIFY').thickness=.035*k
+    F=R(np.array([-np.pi/2]))[0]+.05*k;a=np.linspace(0,np.pi,24);b=np.linspace(0,2*np.pi,33);A_,B_=np.meshgrid(a,b,indexing='ij');V_=np.c_[(np.sin(A_)*np.cos(B_)).ravel()*.095*k,-F-.03*k+(np.sin(A_)*np.sin(B_)).ravel()*.03*k,h*.28*k+.03+np.cos(A_).ravel()*.075*k];add_mesh('hbadge',V_,[(r*33+c,r*33+c+1,(r+1)*33+c+1,(r+1)*33+c) for r in range(23) for c in range(32)],mat('기사금줄',(.72,.46,.10),.3,metal=1),parent=e)
+def capdriver(N):
+    par,yc,z0,top,R=hatfit(N);e=empty('hat_n',(0,0,0),par.parent);e.matrix_basis=par.matrix_basis@Matrix.Translation((0,yc,z0+.02))@Matrix.Rotation(-.10,4,'X');capmesh(e,R,top-z0);return []
+def driver(N,q): return hike(N,q,(.030,.050,.105),(.016,.024,.050),capdriver)
+def driver_off(N,q): return hike(N,q,(.030,.050,.105),(.016,.024,.050),lambda N:[])
+def hike(N,q,A=(.42,.045,.035),B2=(.045,.050,.060),hat=None):
     """등산 조끼: 앞 지퍼, 주머니 넷, 어깨 덧천"""
     F=Fit(N);B=F.B;hem=F.cz+.20*F.TL;vz=F.sz-.02;off=F.off(hem,.075,.8);m=cloth('조끼천',A,'nylon');d=cloth('덧천',B2,'nylon');zp=mat('지퍼',(.62,.62,.60),.3,metal=1.)
     ah=lambda P:(lambda t,a,l:np.maximum((a-np.minimum(t,l))-.05,.03-F.sa(P)))(*B.parts(P));st=still(.35);k=lambda P:np.minimum(np.minimum(P[:,2]-hem,F.neck(P,vz,.9)),ah(P));o=[Piece(N,'nvest',off,k,m,th=.06,seam=.06,wf=st)]
@@ -207,7 +223,7 @@ def hike(N,q,A=(.42,.045,.035),B2=(.045,.050,.060)):
     pt,pb=F.sz-.20*F.TL,hem+.12;ps=pt-pb                 # 위아래 주머니가 겹치지 않게 남은 길이를 나눈다
     for zt,h,x0,w in ((pt,.32*ps,.40*F.rb,.17*F.rb),(pb+.46*ps,.46*ps,.46*F.rb,.22*F.rb)):
         kp=lambda P,zt=zt,h=h,x0=x0,w=w:np.minimum(np.minimum(w-np.abs(np.abs(P[:,0])-x0),P[:,2]-zt+h),zt-P[:,2])-9.*(P[:,1]>0)-9.*F.arm(P);o.append(Piece(N,'npk',lambda P:off(P)+.040,kp,m,th=.05,res=.024,seam=.022));o.append(Piece(N,'nflap',lambda P:off(P)+.054,lambda P,zt=zt,x0=x0,w=w:np.minimum(np.minimum(w+.012-np.abs(np.abs(P[:,0])-x0),P[:,2]-zt+.075),zt+.012-P[:,2])-9.*(P[:,1]>0)-9.*F.arm(P),d,th=.045,res=.024))
-    F.cover(k,.05);hathead(N);return o
+    F.cover(k,.05);(hat or hathead)(N);return o
 def cardigan(N,q,A=(.36,.13,.17),T=(.80,.74,.62)):
     """카디건: 앞이 살짝 열린 뜨개옷, 골지 단"""
     F=Fit(N);B=F.B;hem=F.cz+.13*F.TL;vz=F.sz-.40*F.TL;off=F.off(hem,.080,1.);m=cloth('뜨개',A,'knit',rough=.92,sheen=.5);t=cloth('골지',tuple(np.array(A)*.62),'knit',rough=.92,sheen=.5);cuff=B.aL*.97
