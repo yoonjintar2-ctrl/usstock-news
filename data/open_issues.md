@@ -16,3 +16,13 @@
 - 뉴욕타임스: 스페이스X 엔지니어들이 클로드 답으로 그록 학습, 11월 접근 차단. 스페이스X 장중 -3%대 → +0.4% 마감. 두 회사 공식 답변 아직.
 - 다음에 볼 것: 회사 공식 입장, 소송 여부, 2/9 하원 AI 청문회.
 - 근거: https://www.forbes.com/sites/maryroeloffs/2026/12/30/spacex-engineers-caught-secretly-training-grok-on-anthropics-claude-report-says/
+
+## 미국-이란: 공습 재개 검토 · 호르무즈 기뢰 (12/31~)
+- 12/31 뉴욕타임스: 트럼프, 이란 대규모 공습 재개를 진지하게 검토(결정 전). 이란군: 호르무즈 근처 배 7척 기뢰 피해. 아라그치 외무장관 '위협하지 말라'. WTI +5.61%(80.64달러), 항공·크루즈 약세.
+- 다음에 볼 것: 실제 공습 결정, 해협 통항, 유가 85달러 선, 항공주.
+- 근거: https://www.stocktitan.net/articles/stock-market-today-live-december-31-2026 · https://www.benzinga.com/markets/equities/26/12/64537621/stock-market-today-copper-tariff-oil-iran-sp500-final-day-2026
+
+## 정제 구리 관세 15% (2027-01-01 시행, 2028년 30%)
+- 12/30 밤 포고 서명. 코멕스 구리 밤새 최고 +19%, 마감 약 +10%. 프리포트 약 +12%. 코멕스-런던 차이 톤당 약 900달러.
+- 다음에 볼 것: 상무부 추가 파생품 목록(몇 주 안), 무역 합의국 면제, 프리포트 실적(1/21쯤).
+- 근거: https://finance.yahoo.com/markets/commodities/articles/trump-tariff-flipped-copper-whole-123728989.html
