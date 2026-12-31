@@ -1,0 +1,19 @@
+{
+ "target": {
+  "AMZN": 0.25,
+  "SPY": 0.25,
+  "META": 0.15
+ },
+ "stance": "조심",
+ "reason": [
+  "그대로 둔다: 12/31 하락은 이란 공격 검토 보도로 브렌트유가 7.1% 뛰고 미국 10년 금리가 장중 5.2%까지 오른 탓이라 지수 전체가 내렸다. 아마존·메타만의 새 악재는 찾지 못했고, 지난번 변경은 피한 손실(129원)보다 비용(143원)이 컸다",
+  "현금 35%를 유지한다: 1/1 휴장과 주말 사이에 이란 공격 결정이 나올 수 있고, 거의 모든 연준 위원이 2027년 추가 인상을 예상한다. 1/8에는 고용지표가 나온다",
+  "반도체는 계속 담지 않는다: 대중 첨단 반도체 규제 법이 1/2 발효되고 중국의 맞대응이 남아 있다. 12/31 반도체 ETF는 1.6% 내렸다"
+ ],
+ "wrong_if": "공격이 보류돼 기름값과 금리가 내리고 지수·반도체가 크게 되오르면 늘려 둔 현금과 반도체 회피가 손해다",
+ "sources": [
+  "https://theinference.org/article/brent-jumps-5-6-to-89-as-trump-weighs-major-new-strikes-on-iran",
+  "https://www.bnnbloomberg.ca/business/2026/12/31/markets-dip-oil-prices-soar-and-us-treasury-yields-rise-to-close-out-a-turbulent-2026/",
+  "https://admiralmarkets.com/analytics/traders-blog/week-ahead-4-january-2027"
+ ]
+}
