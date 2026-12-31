@@ -1,0 +1,168 @@
+{
+ "name": "0us0101_1sum",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_00_c1",
+   "text": "이란을 다시 때린다는 보도에 기름값이 오 점 육 퍼센트 뛰었어요. 그 바람에 미국 증시는 한 해 마지막 날까지 내렸죠. 일월 일일 금요일, 출근길 미장입니다. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_00_c1",
+   "text": "에스앤피 오백은 나흘 연속 내렸어요. 기름값이 뛰자 물가 걱정에 십년물 금리가 오 점 이 퍼센트까지 올랐죠. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_01_c1",
+   "text": "구리 관세까지 겹쳐 기술주가 특히 눌렸어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_00_c1",
+   "text": "뉴욕타임스는 트럼프가 이란 대규모 공습 재개를 검토 중이라고 보도했어요. 결정은 아직이고요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_01_c1",
+   "text": "이란군은 호르무즈 근처에서 배 일곱 척이 기뢰에 맞았다고 했어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_00_c1",
+   "text": "한 해 성적표도 나왔어요. 에스앤피 오백은 오 점 구 퍼센트, 나스닥은 오 점 일 퍼센트, 다우는 이 점 구 퍼센트 올랐어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_01_c1",
+   "text": "네 해 연속 올랐지만, 산타 랠리는 결국 없었어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_00_c1",
+   "text": "시장 지도예요. 반도체와 마이크로소프트, 엔비디아 같은 큰 칸이 지수를 끌어내렸어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_01_c1",
+   "text": "반대로 기름값이 오르자 엑슨모빌과 셰브런 같은 에너지 칸은 올랐죠. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_00_c1",
+   "text": "프리포트 맥모란은 구리 관세 소식에 약 십이 퍼센트 뛰었어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_01_c1",
+   "text": "앤트로픽은 장중 칠 퍼센트대 빠졌어요. 일월 오일부터 묶였던 주식 삼억 주 넘게 풀리거든요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_02_c1",
+   "text": "기름값이 뛰자 항공, 크루즈주가 약했어요. 제트블루는 장중 십일 퍼센트 넘게 빠졌고요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_03_c1",
+   "text": "마이크론도 반도체 약세 속에 이 점 육 퍼센트 내렸어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s06_00_c1",
+   "text": "수입 정제 구리에 십오 퍼센트 관세가 오늘부터 붙어요. 이천이십팔년엔 삼십 퍼센트로 오르고요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s06_01_c1",
+   "text": "이란 외무장관은 위협하지 말라고 맞받았어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_00_c1",
+   "text": "월가 반응이에요. 앱터스 캐피털의 와그너는, 시장이 내년 비관론을 이미 꽤 반영했다고 봤어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s07_01_c1",
+   "text": "제이 캐피털의 아슬람은, 내년엔 에이아이에 쓴 큰돈을 정당화하는 게 숙제라고 했고요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s08_00_c1",
+   "text": "마감 숫자예요. 세 지수 모두 일 퍼센트 가까이 내렸고, 반도체 지수는 일 점 육 퍼센트 빠졌어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s09_00_c1",
+   "text": "금리는 크게 뛰었고, 유가는 팔십달러, 우리 돈 약 십만 팔천 원이 됐어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s10_00_c1",
+   "text": "새로 실업수당을 신청한 사람은 십팔만 팔천 명으로, 예상보다 조금 적었어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s11_00_c1",
+   "text": "미국은 오늘 쉬어요. 다음 주 수요일 밤 열두 시엔 제조업 지표, 금요일 밤 열 시 반엔 십이월 고용이 나와요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s12_00_c1",
+   "text": "한 해 마지막 날을 끌어내린 건, 실적이 아니라 이란발 기름값이었어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
