@@ -823,4 +823,49 @@ for _k in Z_KO: OBJ['zodiac_'+_k]=dict(fn=globals()['z_'+_k],ko=Z_KO[_k]+'띠 �
 def zodiac_all():
     for i,n in enumerate(Z_KO):
         with grp(((i%4-1.5)*.105,.115-(i//4)*.115,0),(0,0,.12*(1.5-i%4))): globals()['z_'+n]()
+# ---------- 신라(2027-01-01 아침 편)
+@obj('비단 치마(붉은 주름치마)',10,6)
+def silk_chima():
+    s=pl('비단',hx('b3222f'),.34,.25,0,.12,sheen=.6);b=pl('비단단',hx('1f3f78'),.34,.25,0,.10,sheen=.6);w=pl('말기',hx('f3ead6'),.6,.1,0,.06);g=gold()
+    def sk(z0,z1,off=0.):
+        def fn(U,V):
+            z=z0+(z1-z0)*V;a=2*PI*U;k=1-z/.90;R=.115+.27*np.maximum(k,0)**.62;R=R+(.006+.017*np.maximum(k,0))*np.sin(26*a+.7*np.sin(3*a))+off;zz=z+.012*np.maximum(k,0)*np.sin(5*a+1);return np.c_[R*np.sin(a),-R*np.cos(a)*.82,zz]
+        return fn
+    grid(sk(.10,.90),s,500,60,.002);grid(sk(.02,.105,.001),b,500,12,.002);grid(sk(.100,.110,.005),g,500,4,.002)
+    a=np.linspace(0,2*PI,97)[:-1];o=lat([(.112,.885),(.122,.89),(.122,.975),(.112,.98)],w,seg=96,sc=(1,.82,1))
+    for x,l,r in ((-.012,.34,-.10),(.020,.27,.13)):
+        def rb(U,V,x=x,l=l,r=r): z=.93-l*(1-V);t=(1-V);return np.c_[x+r*.55*t+(U-.5)*.036,-.108-.17*t**.62-.010*np.sin(t*7),z]
+        grid(rb,w,6,40,.002)
+    for q in (-1,1): torus(.030,.011,w,(q*.034,-.112,.932),(0,q*.35,0),40,1.25,.62)
+    ball((0,-.120,.932),(.015,.012,.015),w)
+@obj('신라 금관',12,8)
+def silla_crown():
+    g=pl('금판',(.83,.55,.13),.27,0,0,.08,1.,sc=80);j=pl('곡옥',hx('2f8f5b'),.18,.7,0,.12);R=.095
+    lat([(R,0),(R+.0025,.0005),(R+.0025,.0445),(R,.045)],g,seg=96)
+    for z in (.004,.041): torus(R+.0025,.0016,g,(0,0,z),(PI/2,0,0),96)
+    def jade(p,s=1.):
+        ball(p,.0052*s,j);t=np.linspace(0,1,10);rod(np.c_[p[0]+.0045*s*np.sin(t*2.6),0*t+p[1],p[2]-.013*s*t],.0040*s*(1-.72*t),j,10)
+    def bar(x,z,w,h): slab(w,h,.0020,.0008,g,e=.0005,loc=(x,-.0012 if w>h else 0,z))
+    for A in (-52,0,52):                                            # 앞의 出 자 세움 장식 셋
+        a=math.radians(A)
+        with grp((R*math.sin(a),-(R+.003)*math.cos(a),.040),(0,0,a)):
+            bar(0,.075,.010,.150)
+            for z in (.045,.082,.119):
+                bar(0,z,.058,.009)
+                for q in (-1,1): bar(q*.0265,z+.014,.008,.030);jade((q*.0265,-.004,z+.022),.8)
+                ball((0,-.003,z-.012),(.0045,.0014,.0045),g)
+            slab(.024,.024,.002,.001,g,e=.0005,loc=(0,-.0012,.156),rot=(0,PI/4,0));jade((0,-.004,.158))
+    for A in (128,-128):                                            # 뒤의 사슴뿔 장식 둘
+        a=math.radians(A);s=1 if A>0 else -1
+        with grp((R*math.sin(a),-R*math.cos(a),.040),(0,0,0)):
+            t=np.linspace(0,1,24);rod(np.c_[s*.045*t**1.4,0*t,.175*t],.0040,g)
+            for k,(z,q) in enumerate(((.05,-1),(.085,1),(.12,-1))): x=s*.045*(z/.175)**1.4;u=np.linspace(0,1,14);rod(np.c_[x+s*q*.038*u**.6,0*u,z+.034*u],.0032,g);ball((x+s*q*.038,0,z+.036),.0055,g)
+    for k in range(13): a=math.radians(-78+13*k);p=((R+.006)*math.sin(a),-(R+.006)*math.cos(a),.026);ball(p,(.0055,.0022,.0055),g) if k%2 else jade(p,.75)
+    for s in (-1,1):                                                # 옆으로 늘어진 드리개
+        x,y=s*(R+.003)*math.sin(math.radians(72)),-(R+.003)*math.cos(math.radians(72))
+        for dx,n in ((0,11),(.010*s,8)):
+            for k in range(n): ball((x+dx,y,-.006-.0095*k),(.0042,.0022,.0046),g)
+            jade((x+dx,y,-.010-.0095*n),1.2)
+@obj('만 원권 느낌 지폐 한 장',-10,10)
+def one_bill(): bill(im_('지폐',bill_im(),.75,0,.08,.3),(0,0,.04),(-.25,.10,0),5,.010)
 if __name__=='__main__': print(len(OBJ),'개');[print(f'{k:16s}{v["ko"]}') for k,v in OBJ.items()]
