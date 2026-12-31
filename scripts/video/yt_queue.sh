@@ -3,6 +3,7 @@
 # bash scripts/video/yt_queue.sh <key 예: 2026-11-28:top2> <mp4> <thumb.jpg> <대본 json(title/description/tags)> [publish_at ISO]
 set -e
 KEY=$1; MP4=$2; TH=$3; SPEC=$4; PA=$5
+case "$KEY" in *:top|*:top2) [ -f "$(dirname "$0")/../../video/LUNCH_OFF" ] && { echo '점심 영상은 중단됨(video/LUNCH_OFF) — 올리지 않는다'; exit 0; };; esac
 python3 $(dirname "$0")/phone_check.py gate "$MP4" || exit 7   # 12/31: 검수 안 한 영상·옛 그림으로 만든 영상은 못 올린다
 # 12/4: 8비트(top)는 기본 12:10 KST 예약 공개(점심 노출). 이미 11:55 가 지났거나 예약 시각이 10분 안이면 바로 공개.
 if [ -z "$PA" ] && [ "${KEY##*:}" = "top" ]; then PA="${KEY%%:*}T12:10:00+09:00"; fi

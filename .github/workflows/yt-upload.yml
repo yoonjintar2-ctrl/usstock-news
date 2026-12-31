@@ -24,6 +24,7 @@ jobs:
           for d in /tmp/q/q/*/; do
             [ -f "$d/job.json" ] || continue
             K=$(python3 -c "import json;print(json.load(open('$d/job.json'))['key'])")
+            case "$K" in *:top|*:top2) if [ -f video/LUNCH_OFF ]; then echo "점심 중단 — 올리지 않음 $K"; rm -rf "$d"; continue; fi;; esac
             PA=$(python3 -c "import json;print(json.load(open('$d/job.json')).get('publish_at') or '')")
             python3 scripts/video/upload.py "$d/video.mp4" "$d/thumb.jpg" "$d/spec.json" --key "$K" ${PA:+--publish-at $PA} 2>&1 | tee -a /tmp/log.txt
             mkdir -p /tmp/wk && cp "$d/video.mp4" "/tmp/wk/${K//:/_}.mp4"

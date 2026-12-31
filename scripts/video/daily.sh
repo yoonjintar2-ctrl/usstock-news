@@ -40,7 +40,7 @@ for f in glob.glob(os.path.join(q, '0us*.json')):
     if b[3:7].isdigit() and b[3:7] not in keep: os.remove(f)
 PY
   [ -f $R/tts/typecast/0us${M}_1sum.json ] || python3 $R/scripts/video/sum_job.py $R/video/$D.json 0us${M}_1sum $R/tts/typecast/0us${M}_1sum.json
-  if [ -f $R/video/top/$D.json ] && [ ! -f $R/tts/typecast/0us${M}_2top.json ]; then
+  if [ ! -f $R/video/LUNCH_OFF ] && [ -f $R/video/top/$D.json ] && [ ! -f $R/tts/typecast/0us${M}_2top.json ]; then
     python3 $R/scripts/video/top_job.py $R/video/top/$D.json 0us${M}_2top $R/tts/typecast/0us${M}_2top.json
   fi
   if [ -f $R/video/top/$D-top2.json ] && [ ! -f $R/tts/typecast/0us${M}_3top2.json ]; then
