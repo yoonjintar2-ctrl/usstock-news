@@ -101,3 +101,8 @@
 | `zodiac_dog` | 개띠 나무 조각 |  |
 | `zodiac_pig` | 돼지띠 나무 조각 |  |
 | `zodiac_all` | 열두 띠 나무 조각 한 벌 |  |
+
+## 택시 편에서 정한 구도 (2026-12-31, `2027-01-03-b`)
+- `taxi` 는 `"frame":"mid","focus":1`(기사 기준). 'close' 는 카메라가 계기판 속에 들어가 까맣게 나온다. 손님 강조 `cx -.25, zoom 1.12, head 330` · 기사 강조 `cx .25` · 둘 다 `cx .05~.10, head 450~470`(자막이 손님 얼굴을 안 가림).
+- 백미러 확대 `taxi_view, mid, cx .10, zoom 1.6, head 1050`. 기사 몸은 화면 밖이라 점검기가 잘림·가림을 띄운다(그림 보고 FORCE=1).
+- 옷 `driver`(모자)·`driver_off`(모자 벗음), 자리는 그대로 두고 몸만 돌리기 `"sturn":-35`. 동작 gossip drivetense mirrorpeek capoff deadpan caughtphone.
