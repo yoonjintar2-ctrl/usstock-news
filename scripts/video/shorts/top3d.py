@@ -356,7 +356,7 @@ def encode(out):
     # 최종 검수: 규격·길이·빈 화면
     pr = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_name,width,height,r_frame_rate:format=duration', '-of', 'json', out], capture_output=True, text=True).stdout)
     v = [s for s in pr['streams'] if s['codec_name'] == 'h264'][0]; dur = float(pr['format']['duration'])
-    ok = v['width'] == 1080 and v['height'] == 1920 and v['r_frame_rate'] == '30/1' and dur <= 60.5
+    ok = v['width'] == 1080 and v['height'] == 1920 and v['r_frame_rate'] == '30/1' and dur <= 95.5   # 12/30~ 점심 70~90초(daily.sh 95초 한도와 맞춤)
     from PIL import Image
     blanks = [(round(a / 30, 1), round(b / 30, 1)) for a, b in blank_runs(px, int(dur * 30))]
     # 시트(시작·중간·끝 포함 12컷) — 사람이/Claude 가 눈으로 본다
