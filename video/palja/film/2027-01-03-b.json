@@ -90,9 +90,15 @@
   "dur": 4.31
  },
  {
-  "set": "taxi_view",
+  "set": "taxi",
   "frame": "mid",
   "cast": [
+   {
+    "c": "magpie",
+    "a": "gossip",
+    "seat": "back",
+    "wear": "vest"
+   },
    {
     "c": "bear",
     "a": "mirrorpeek",
@@ -100,9 +106,10 @@
     "wear": "driver"
    }
   ],
-  "cx": 0.1,
-  "zoom": 1.6,
-  "head": 1050,
+  "focus": 1,
+  "cx": 0.33,
+  "zoom": 1.4,
+  "head": 620,
   "mood": "tense",
   "dur": 3.84
  },

@@ -166,12 +166,13 @@
      "zoom": 1.2,
      "head": 320
     }
-   ]
+   ],
+   "capy": 1440
   },
   {
    "style": "photo",
-   "small": "거울 속에서",
-   "big": "눈이 마주쳤다",
+   "small": "기사님이 거울로",
+   "big": "힐끔 쳐다봤다",
    "lines": [
     [
      "기사님이 거울로,|힐끔, 쳐다보고요.",
@@ -190,11 +191,17 @@
      "line": 0,
      "z": [
       1.0,
-      1.04
+      1.05
      ],
-     "set": "taxi_view",
+     "set": "taxi",
      "frame": "mid",
      "cast": [
+      {
+       "c": "magpie",
+       "a": "gossip",
+       "seat": "back",
+       "wear": "vest"
+      },
       {
        "c": "bear",
        "a": "mirrorpeek",
@@ -202,9 +209,10 @@
        "wear": "driver"
       }
      ],
-     "cx": 0.1,
-     "zoom": 1.6,
-     "head": 1050,
+     "focus": 1,
+     "cx": 0.33,
+     "zoom": 1.4,
+     "head": 620,
      "mood": "tense",
      "snd": "sting"
     },
@@ -235,7 +243,8 @@
      "zoom": 1.12,
      "head": 330
     }
-   ]
+   ],
+   "capy": 1440
   },
   {
    "style": "pop",
