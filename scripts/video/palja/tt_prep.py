@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """소곤수첩 틱톡 게재 준비(발행인 2027-01-01). 절차: docs/RUNBOOK_PALJA_TIKTOK.md
 python3 scripts/video/palja/tt_prep.py            → 유튜브에 공개됐고 틱톡에 안 올린 편 중 가장 새 것 하나를 받아 조각과 설명을 만든다
+python3 scripts/video/palja/tt_prep.py get KEY    → 지정한 편을 준비(발행인이 따로 부탁한 때만)
 python3 scripts/video/palja/tt_prep.py done KEY   → 게시 확인 뒤 video/palja/tiktok.json 에 기록"""
 import datetime, json, os, re, subprocess, sys
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); LOG = f'{R}/video/palja/tiktok.json'; Q = 'refs/remotes/origin/wallst-queue'
@@ -12,11 +13,13 @@ if sys.argv[1:2] == ['done']:
     k = sys.argv[2]
     if not any(x['key'] == k for x in L): L.append(dict(key=k, at=now.isoformat(timespec='minutes'))); json.dump(L, open(LOG, 'w'), ensure_ascii=False, indent=1)
     print('기록함', k); sys.exit(0)
-if any(x['at'][:10] == now.date().isoformat() for x in L): sys.exit('오늘은 이미 한 편 올림 → 끝낸다')
+ONE = sys.argv[2] if sys.argv[1:2] == ['get'] else None
+if ONE and any(x['key'] == ONE for x in L): sys.exit(f'이미 틱톡에 올림 {ONE}')
+if not ONE and any(x['at'][:10] == now.date().isoformat() for x in L): sys.exit('오늘은 이미 한 편 올림 → 끝낸다')
 done = {x['key'] for x in L}; C = []
 for x in json.load(open(f'{R}/video/wallst/uploaded.json')):
     k = x['key'].replace('palja-', '')
-    if not x['key'].startswith('palja-') or not re.fullmatch(r'\d{4}-\d\d-\d\d-[ab]', k) or k < FIRST or k in done | SKIP: continue
+    if not x['key'].startswith('palja-') or not re.fullmatch(r'\d{4}-\d\d-\d\d-[ab]', k) or k in done | SKIP or (k != ONE if ONE else k < FIRST): continue
     p = x.get('publishAt') or x['at'].replace('Z', '+00:00')
     if datetime.datetime.fromisoformat(p) <= now: C.append((k, x['title']))
 if not C: sys.exit('올릴 영상이 없음 → 끝낸다')
