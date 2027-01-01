@@ -1,0 +1,22 @@
+name: yt-ref
+# 참고 영상 한 편의 제목·설명을 읽기 전용으로 가져와 1일짜리 첨부로 남긴다. 저장소에는 쓰지 않는다.
+on:
+  workflow_dispatch:
+    inputs:
+      id: {description: 유튜브 영상 id, required: true}
+permissions:
+  contents: read
+jobs:
+  ref:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      REF_ID: ${{ inputs.id }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python3 scripts/video/ref_video.py
+      - uses: actions/upload-artifact@v4
+        with: {name: ref, path: /tmp/ref, retention-days: 1}
