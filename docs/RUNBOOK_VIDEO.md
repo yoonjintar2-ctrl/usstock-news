@@ -12,8 +12,8 @@
 
 ## 월~토
 ### A. 대본·목소리 (발행 작업이 06:45 전에 해 둠)
-1. `archive/D.json`·`video/D.json`·`video/top/D.json`·`video/top/D-top2.json` 이 올 때까지 `for i in $(seq 9); do git pull -q; [ -f video/top/$D.json ] && break; sleep 60; done` 를 반복(09:30 까지). 일요일엔 '일요일' 절로 간다. 미국 휴장 다음 날도 '휴장일 호'와 대본이 나오니 평소처럼 기다린다.
-   - `video/D.json` 은 있는데 8비트 대본(top·top2)이 07:00 까지 없으면 직접 쓴다(규칙: PROMPT.md 'J', 본보기 video/top/EXAMPLE-deep.json).
+1. **하루 한 편(2027-01-01 발행인):** `video/D.json` 이 올 때까지 `for i in $(seq 9); do git pull -q; [ -f video/$D.json ] && break; sleep 60; done`(늦으면 07:10 까지 반복). 점심 대본(`video/top/D.json`)은 오지 않는 게 정상이니 기다리지 않고 쓰지도 않는다. 일요일엔 '일요일' 절로 간다. 미국 휴장 다음 날도 대본이 나오니 평소처럼 기다린다.
+   - 07:10 까지 `video/D.json` 이 없으면 보고 맨 앞에 적는다.
 2. `bash scripts/video/daily.sh jobs $D` (이미 있으면 건너뜀). 깃허브 Actions(typecast)가 몇 분 안에 tts/typecast 의 `0us${M}_1sum`·`0us${M}_2top`·`0us${M}_3top2` 를 스스로 가져간다(이름순 = 요약 → top → top2).
 3. 목소리 받기: `bash scripts/video/daily.sh fetch 0us${M}_1sum /tmp/c_sum`. exit 4(아직 없음)면 2분씩 기다리며 다시(최대 15분). 그래도 없으면 `gh api repos/yoonjintar2-ctrl/usstock-news/actions/workflows/typecast.yml/runs?per_page=3` 로 실패 여부를 보고, 실패면 `gh api -X POST repos/yoonjintar2-ctrl/usstock-news/actions/workflows/typecast.yml/dispatches -f ref=main -f 'inputs[job]=tts/typecast/0us${M}_1sum.json'` 로 다시 돌린다. 60초가 넘으면 대본 줄을 빼거나 작업 파일에 `"tc": {"tempo": 1.1}` 을 넣어 다시 만든다.
 
@@ -72,7 +72,7 @@
 4. **12/11(목) 실행에서만:** 업로드 뒤 스튜디오 분석으로 11/27~12/10 요약 짧은 판(화·목·토) vs 긴 판(수·금)의 평균 시청 비율·조회수·구독 전환을 비교해 보고에 덧붙인다.
 
 ## 업로드 절제 (발행인 11/27 — 알고리즘에 나쁜 신호)
-- 채널에는 **정규 3편(요약·①·②)만** 올린다(일요일은 롱폼·개념 쇼츠). 그 밖의 추가·특집 영상은 발행인이 요청할 때만.
+- 채널에는 **하루 한 편만** 올린다(월~토 아침 총정리, 일요일 개념 쇼츠 — 2027-01-01 발행인). 틱톡도 같은 영상 한 편이다. 그 밖의 추가·특집 영상은 발행인이 요청할 때만.
 - **시험 업로드를 채널에 하지 않는다.** 업로드 경로 점검은 영상 없이(토큰 확인 등) 한다.
 - **다시 올리기·비공개 전환·삭제를 하지 않는다.** 작은 품질 문제는 다음 영상부터 고친다. 사실이 틀렸거나 음성이 깨진 것처럼 심각할 때만 발행인에게 먼저 묻고, 답이 없으면 그대로 두고 보고한다.
 - 그래서 올리기 전 검수(시트·소리 높이·길이)를 더 꼼꼼히 한다: 완성본 목소리 높이(pyin 중앙값)가 원본과 비슷한지, 길이가 원본 음성 합과 비슷한지 확인.
