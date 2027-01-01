@@ -14,7 +14,7 @@
 - 매수·매도 권유, 목표가, "따라 하세요" 금지.
 
 ## 매일 순서 (D = 한국 날짜)
-1. 저장소 pull. `video/soxl/uploaded.json` 에 `D-a` 가 있으면 끝낸다.
+1. 저장소 pull. (pull 이 2분 넘게 멈추면 `git config remote.origin.fetch '+refs/heads/main:refs/remotes/origin/main'` 뒤 `git config --add remote.origin.fetch '+refs/heads/soxl-queue:refs/remotes/origin/soxl-queue'`, `git checkout -B main origin/main`. 둘째 줄을 빼면 queue 가 거절된다.) 말하는 마스코트는 1프레임 약 6.5초(2코어)라 전신 장면은 2개 안쪽으로 잡아야 07:40 에 맞는다. `video/soxl/uploaded.json` 에 `D-a` 가 있으면 끝낸다.
 2. 시세: `gh api -X POST repos/yoonjintar2-ctrl/usstock-news/actions/workflows/soxl-data.yml/dispatches -f ref=main` → 1분마다 pull, `data/fund/SPY.csv` 마지막 날짜가 방금 끝난 미국 거래일인지 확인(최대 12분, 안 되면 한 번 더 부른다).
 3. `python3 scripts/video/soxl/fund.py settle`. 새 날이 생겼으면 **결과 편**, 휴장이라 없으면 아래 **쉬는 날 편**.
 4. 결과 편 대본
