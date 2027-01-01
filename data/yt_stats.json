@@ -1,8 +1,8 @@
 {
- "made": "2026-12-31T22:06:24Z",
+ "made": "2027-01-01T21:57:29Z",
  "range": [
-  "2026-12-17",
-  "2026-12-31"
+  "2026-12-18",
+  "2027-01-01"
  ],
  "videos": [
   {
@@ -16,8 +16,8 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 1,
-   "likes_now": 0,
+   "views_now": 134,
+   "likes_now": 2,
    "comments_now": 0,
    "sources": {},
    "curve": []
@@ -27,16 +27,20 @@
    "title": "AI가 AI를 베끼면 도둑? 스페이스X, 클로드 풀이 100만 개 노렸다 #스페이스X #AI #미국주식 #shorts",
    "published": "2026-12-31T03:10:11Z",
    "kind": "concept",
-   "views": 0,
-   "avg_pct": 0.0,
-   "avg_sec": 0.0,
+   "views": 2,
+   "avg_pct": 62.4,
+   "avg_sec": 58.0,
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 4,
+   "views_now": 2,
    "likes_now": 0,
    "comments_now": 0,
-   "sources": {},
+   "sources": {
+    "NO_LINK_OTHER": 0,
+    "YT_SEARCH": 1,
+    "NOTIFICATION": 1
+   },
    "curve": []
   },
   {
@@ -44,30 +48,117 @@
    "title": "12/31 출근길 미장뉴스｜연준 \"더 올린다\", 다우 5만 붕괴 — 마감 총정리 #연준 #미국주식 #shorts",
    "published": "2026-12-30T22:00:15Z",
    "kind": "summary",
-   "views": 0,
-   "avg_pct": 0.0,
-   "avg_sec": 0.0,
+   "views": 90,
+   "avg_pct": 71.8,
+   "avg_sec": 112.0,
    "subs": 0,
-   "likes": 0,
+   "likes": 1,
    "comments": 0,
-   "views_now": 105,
+   "views_now": 129,
    "likes_now": 1,
    "comments_now": 0,
-   "sources": {},
-   "curve": []
+   "sources": {
+    "NO_LINK_OTHER": 0,
+    "YT_SEARCH": 1,
+    "YT_OTHER_PAGE": 5,
+    "EXT_URL": 4,
+    "SHORTS": 80
+   },
+   "curve": [
+    [
+     0.01,
+     1.44
+    ],
+    [
+     0.06,
+     1.19
+    ],
+    [
+     0.11,
+     0.96
+    ],
+    [
+     0.16,
+     0.92
+    ],
+    [
+     0.21,
+     0.9
+    ],
+    [
+     0.26,
+     0.9
+    ],
+    [
+     0.31,
+     0.88
+    ],
+    [
+     0.36,
+     0.77
+    ],
+    [
+     0.41,
+     0.73
+    ],
+    [
+     0.46,
+     0.69
+    ],
+    [
+     0.51,
+     0.62
+    ],
+    [
+     0.56,
+     0.6
+    ],
+    [
+     0.61,
+     0.6
+    ],
+    [
+     0.66,
+     0.6
+    ],
+    [
+     0.71,
+     0.58
+    ],
+    [
+     0.76,
+     0.56
+    ],
+    [
+     0.81,
+     0.56
+    ],
+    [
+     0.86,
+     0.52
+    ],
+    [
+     0.91,
+     0.46
+    ],
+    [
+     0.96,
+     0.46
+    ]
+   ]
   },
   {
    "id": "jUD9rkG7Ny8",
    "title": "12/30 미장 이슈｜마이크론(MU) -4.5%, 실적 발표 뒤 하루도 못 올랐다 #마이크론 #샌디스크 #미국주식 #shorts",
    "published": "2026-12-30T03:10:22Z",
    "kind": "issue",
-   "views": 15,
-   "avg_pct": 332.8,
-   "avg_sec": 96.0,
+   "views": 23,
+   "avg_pct": 166.8,
+   "avg_sec": 48.0,
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 21,
+   "views_now": 25,
    "likes_now": 0,
    "comments_now": 0,
    "sources": {
@@ -75,7 +166,8 @@
     "YT_CHANNEL": 1,
     "YT_SEARCH": 4,
     "EXT_URL": 4,
-    "SHORTS": 6
+    "NOTIFICATION": 1,
+    "SHORTS": 13
    },
    "curve": []
   },
@@ -84,102 +176,103 @@
    "title": "구글 AI 코드가 털렸다, S&P 500엔 데드크로스까지｜어젯밤 미국장 2분 정리 #구글 #미국주식 #shorts",
    "published": "2026-12-30T01:38:00Z",
    "kind": "concept",
-   "views": 133,
-   "avg_pct": 56.7,
-   "avg_sec": 87.0,
+   "views": 279,
+   "avg_pct": 63.3,
+   "avg_sec": 98.0,
    "subs": 0,
-   "likes": 2,
+   "likes": 5,
    "comments": 0,
-   "views_now": 282,
+   "views_now": 286,
    "likes_now": 5,
    "comments_now": 0,
    "sources": {
     "NO_LINK_OTHER": 1,
     "YT_SEARCH": 2,
-    "YT_OTHER_PAGE": 1,
+    "YT_OTHER_PAGE": 5,
     "EXT_URL": 3,
-    "SHORTS": 126
+    "NOTIFICATION": 1,
+    "SHORTS": 267
    },
    "curve": [
     [
      0.01,
-     1.27
+     1.34
     ],
     [
      0.06,
-     1.01
+     1.06
     ],
     [
      0.11,
-     0.82
+     0.88
     ],
     [
      0.16,
-     0.7
+     0.78
     ],
     [
      0.21,
-     0.69
+     0.76
     ],
     [
      0.26,
-     0.66
+     0.74
     ],
     [
      0.31,
-     0.61
+     0.69
     ],
     [
      0.36,
-     0.59
+     0.67
     ],
     [
      0.41,
-     0.58
+     0.65
     ],
     [
      0.46,
-     0.55
+     0.62
     ],
     [
      0.51,
-     0.54
+     0.6
     ],
     [
      0.56,
-     0.54
+     0.59
     ],
     [
      0.61,
-     0.51
+     0.57
     ],
     [
      0.66,
-     0.49
+     0.55
     ],
     [
      0.71,
-     0.49
+     0.55
     ],
     [
      0.76,
-     0.42
+     0.49
     ],
     [
      0.81,
-     0.38
+     0.45
     ],
     [
      0.86,
-     0.36
+     0.43
     ],
     [
      0.91,
-     0.35
+     0.43
     ],
     [
      0.96,
-     0.31
+     0.38
     ]
    ]
   },
@@ -188,9 +281,9 @@
    "title": "12/30 출근길 미장뉴스｜마이크론(MU) -4.5%, 실적 발표 뒤 하루도 못 올랐다 #마이크론 #미국주식 #shorts",
    "published": "2026-12-29T21:54:41Z",
    "kind": "summary",
-   "views": 46,
-   "avg_pct": 53.7,
-   "avg_sec": 25.0,
+   "views": 57,
+   "avg_pct": 49.7,
+   "avg_sec": 23.0,
    "subs": 0,
    "likes": 1,
    "comments": 0,
@@ -199,91 +292,92 @@
    "comments_now": 0,
    "sources": {
     "NO_LINK_OTHER": 0,
-    "YT_SEARCH": 2,
+    "YT_SEARCH": 3,
+    "YT_OTHER_PAGE": 1,
     "EXT_URL": 3,
     "NOTIFICATION": 2,
-    "SHORTS": 39
+    "SHORTS": 48
    },
    "curve": [
     [
      0.01,
-     1.25
+     1.22
     ],
     [
      0.06,
-     1.15
+     1.13
     ],
     [
      0.11,
-     1.1
+     1.09
     ],
     [
      0.16,
-     0.9
+     0.91
     ],
     [
      0.21,
-     0.75
-    ],
-    [
-     0.26,
      0.7
     ],
     [
+     0.26,
+     0.65
+    ],
+    [
      0.31,
-     0.6
+     0.57
     ],
     [
      0.36,
-     0.6
+     0.52
     ],
     [
      0.41,
-     0.5
+     0.43
     ],
     [
      0.46,
-     0.4
+     0.35
     ],
     [
      0.51,
-     0.4
+     0.35
     ],
     [
      0.56,
-     0.35
+     0.3
     ],
     [
      0.61,
-     0.35
+     0.3
     ],
     [
      0.66,
-     0.35
+     0.3
     ],
     [
      0.71,
-     0.35
+     0.3
     ],
     [
      0.76,
-     0.35
+     0.3
     ],
     [
      0.81,
-     0.3
+     0.26
     ],
     [
      0.86,
-     0.3
+     0.26
     ],
     [
      0.91,
-     0.3
+     0.26
     ],
     [
      0.96,
-     0.3
+     0.26
     ]
    ]
   },
@@ -292,13 +386,13 @@
    "title": "12/29 미장 이슈｜샌디스크(SNDK) 장중 -5.3%→+0.3%, 트럼프 칩 규제 \"서명 없이 법으로\" #샌디스크 #엔비디아 #미국주식 #shorts",
    "published": "2026-12-29T03:10:04Z",
    "kind": "issue",
-   "views": 70,
-   "avg_pct": 88.5,
+   "views": 86,
+   "avg_pct": 89.6,
    "avg_sec": 29.0,
    "subs": 0,
    "likes": 2,
    "comments": 0,
-   "views_now": 87,
+   "views_now": 94,
    "likes_now": 2,
    "comments_now": 0,
    "sources": {
@@ -307,12 +401,12 @@
     "YT_SEARCH": 48,
     "YT_OTHER_PAGE": 1,
     "NOTIFICATION": 2,
-    "SHORTS": 17
+    "SHORTS": 33
    },
    "curve": [
     [
      0.01,
-     1.54
+     1.53
     ],
     [
      0.06,
@@ -320,15 +414,15 @@
     ],
     [
      0.11,
-     1.15
+     1.16
     ],
     [
      0.16,
-     1.08
+     1.06
     ],
     [
      0.21,
-     1.04
+     1.03
     ],
     [
      0.26,
@@ -340,35 +434,35 @@
     ],
     [
      0.36,
-     0.85
+     0.88
     ],
     [
      0.41,
-     0.81
+     0.84
     ],
     [
      0.46,
-     0.81
+     0.84
     ],
     [
      0.51,
-     0.81
+     0.84
     ],
     [
      0.56,
-     0.81
+     0.84
     ],
     [
      0.61,
-     0.81
+     0.84
     ],
     [
      0.66,
-     0.81
+     0.84
     ],
     [
      0.71,
-     0.85
+     0.84
     ],
     [
      0.76,
@@ -376,19 +470,19 @@
     ],
     [
      0.81,
-     0.85
+     0.84
     ],
     [
      0.86,
-     0.85
-    ],
-    [
-     0.91,
      0.81
     ],
     [
+     0.91,
+     0.78
+    ],
+    [
      0.96,
-     0.73
+     0.72
     ]
    ]
   },
@@ -403,97 +497,97 @@
    "subs": 0,
    "likes": 0,
    "comments": 0,
-   "views_now": 67,
+   "views_now": 70,
    "likes_now": 0,
    "comments_now": 0,
    "sources": {
     "NO_LINK_OTHER": 1,
     "SUBSCRIBER": 1,
     "YT_CHANNEL": 1,
-    "YT_SEARCH": 25,
+    "YT_SEARCH": 22,
     "NOTIFICATION": 3,
-    "SHORTS": 40
+    "SHORTS": 39
    },
    "curve": [
     [
      0.01,
-     1.22
+     1.23
     ],
     [
      0.06,
-     1.04
+     1.05
     ],
     [
      0.11,
-     0.96
+     0.95
     ],
     [
      0.16,
-     0.83
+     0.82
     ],
     [
      0.21,
-     0.78
+     0.77
     ],
     [
      0.26,
-     0.65
+     0.64
     ],
     [
      0.31,
-     0.61
+     0.59
     ],
     [
      0.36,
-     0.57
+     0.55
     ],
     [
      0.41,
-     0.52
+     0.5
     ],
     [
      0.46,
-     0.43
+     0.41
     ],
     [
      0.51,
-     0.39
+     0.36
     ],
     [
      0.56,
-     0.35
+     0.32
     ],
     [
      0.61,
-     0.35
+     0.32
     ],
     [
      0.66,
-     0.3
+     0.27
     ],
     [
      0.71,
-     0.3
+     0.27
     ],
     [
      0.76,
-     0.3
+     0.27
     ],
     [
      0.81,
-     0.3
+     0.27
     ],
     [
      0.86,
-     0.3
+     0.27
     ],
     [
      0.91,
-     0.3
+     0.27
     ],
     [
      0.96,
-     0.3
+     0.27
     ]
    ]
   },
@@ -502,7 +596,7 @@
    "title": "메모리 값 16% 빠졌는데 더 비싸게 판다? 현물가 vs 고정거래가 1분 정리 #마이크론 #샌디스크 #메모리 #미국주식 #shorts",
    "published": "2026-12-28T03:10:09Z",
    "kind": "concept",
-   "views": 74,
+   "views": 72,
    "avg_pct": 70.9,
    "avg_sec": 25.0,
    "subs": 1,
@@ -514,7 +608,7 @@
    "sources": {
     "NO_LINK_OTHER": 0,
     "SUBSCRIBER": 1,
-    "YT_SEARCH": 20,
+    "YT_SEARCH": 18,
     "YT_OTHER_PAGE": 2,
     "NOTIFICATION": 4,
     "SHORTS": 45
@@ -525,7 +619,7 @@
    "title": "12/28 출근길 미장뉴스｜마이크론(MU) 1주 -11.6%, 메모리 현물값 16% 하락 #마이크론 #미국주식 #shorts",
    "published": "2026-12-27T21:53:43Z",
    "kind": "summary",
-   "views": 255,
+   "views": 251,
    "avg_pct": 91.8,
    "avg_sec": 51.0,
    "subs": 0,
@@ -545,13 +639,13 @@
    "title": "디램 87%를 세 회사가? 삼성·SK하이닉스·마이크론, 누가 뭘 잘하나｜메모리 1분 #마이크론 #SK하이닉스 #삼성전자 #메모리 #미국주식 #shorts",
    "published": "2026-12-26T23:13:52Z",
    "kind": "concept",
-   "views": 91,
+   "views": 88,
    "avg_pct": 59.5,
    "avg_sec": 35.0,
    "subs": 0,
    "likes": 1,
    "comments": 0,
-   "views_now": 88,
+   "views_now": 89,
    "likes_now": 1,
    "comments_now": 0,
    "sources": {
@@ -566,19 +660,19 @@
    "title": "12/26 미장 이슈｜샌디스크(SNDK) 장중 +4.8%→+0.2%, 트럼프 \"칩 수출 규제 서명하겠다\" #샌디스크 #엔비디아 #미국주식 #shorts",
    "published": "2026-12-26T03:10:09Z",
    "kind": "issue",
-   "views": 278,
-   "avg_pct": 75.7,
+   "views": 280,
+   "avg_pct": 75.5,
    "avg_sec": 26.0,
    "subs": 0,
    "likes": 2,
    "comments": 0,
-   "views_now": 281,
+   "views_now": 283,
    "likes_now": 2,
    "comments_now": 0,
    "sources": {
     "NO_LINK_OTHER": 0,
     "SUBSCRIBER": 1,
-    "YT_SEARCH": 65,
+    "YT_SEARCH": 67,
     "YT_OTHER_PAGE": 2,
     "NOTIFICATION": 4,
     "SHORTS": 206
@@ -676,7 +770,7 @@
    "title": "12/23 미장 이슈｜샌디스크(SNDK) -6%, AI 칩 수출 규제 법안이 트럼프 책상으로 #샌디스크 #엔비디아 #미국주식 #shorts",
    "published": "2026-12-23T03:10:35Z",
    "kind": "issue",
-   "views": 139,
+   "views": 140,
    "avg_pct": 73.3,
    "avg_sec": 25.0,
    "subs": 1,
@@ -688,7 +782,7 @@
    "sources": {
     "NO_LINK_OTHER": 0,
     "YT_CHANNEL": 2,
-    "YT_SEARCH": 79,
+    "YT_SEARCH": 80,
     "YT_OTHER_PAGE": 0,
     "NOTIFICATION": 4,
     "SHORTS": 54
@@ -773,7 +867,7 @@
    "subs": 0,
    "likes": 2,
    "comments": 0,
-   "views_now": 250,
+   "views_now": 251,
    "likes_now": 2,
    "comments_now": 0,
    "sources": {
@@ -803,7 +897,7 @@
    "sources": {
     "NO_LINK_OTHER": 0,
     "YT_CHANNEL": 4,
-    "YT_SEARCH": 59,
+    "YT_SEARCH": 58,
     "NOTIFICATION": 3,
     "SHORTS": 61
    }
@@ -853,51 +947,6 @@
     "YT_SEARCH": 45,
     "YT_OTHER_PAGE": 6,
     "SHORTS": 287
-   }
-  },
-  {
-   "id": "UNoNs2MMul8",
-   "title": "12/19 출근길 미장뉴스｜마이크론(MU) -6.2%, 신기록 실적 다음 날 메모리만 빠졌다 #마이크론 #미국주식 #shorts",
-   "published": "2026-12-18T21:53:37Z",
-   "kind": "summary",
-   "views": 331,
-   "avg_pct": 69.1,
-   "avg_sec": 38.0,
-   "subs": 0,
-   "likes": 3,
-   "comments": 0,
-   "views_now": 331,
-   "likes_now": 3,
-   "comments_now": 0,
-   "sources": {
-    "NO_LINK_OTHER": 0,
-    "YT_CHANNEL": 2,
-    "YT_SEARCH": 24,
-    "YT_OTHER_PAGE": 5,
-    "SHORTS": 300
-   }
-  },
-  {
-   "id": "LlspjSjjVo0",
-   "title": "12/18 미장 이슈｜마이크론(MU) 매출 4.7배 신기록, 그런데 발표 직후 -5%… 왜? #마이크론 #샌디스크 #미국주식 #shorts",
-   "published": "2026-12-18T03:10:17Z",
-   "kind": "issue",
-   "views": 151,
-   "avg_pct": 72.1,
-   "avg_sec": 40.0,
-   "subs": 0,
-   "likes": 1,
-   "comments": 0,
-   "views_now": 151,
-   "likes_now": 1,
-   "comments_now": 0,
-   "sources": {
-    "NO_LINK_OTHER": 0,
-    "YT_CHANNEL": 4,
-    "YT_SEARCH": 24,
-    "YT_OTHER_PAGE": 1,
-    "NOTIFICATION": 1,
-    "SHORTS": 121
    }
   }
  ]
