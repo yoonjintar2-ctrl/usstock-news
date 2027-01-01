@@ -1,11 +1,11 @@
 name: yt-ref
-# 참고 영상 한 편의 제목·설명을 읽기 전용으로 가져와 1일짜리 첨부로 남긴다. 저장소에는 쓰지 않는다.
+# 참고 영상 한 편의 제목·설명을 읽기 전용으로 가져와 임시 브랜치로 넘긴다(읽은 뒤 삭제). main 에는 쓰지 않는다.
 on:
   workflow_dispatch:
     inputs:
       id: {description: 유튜브 영상 id, required: true}
 permissions:
-  contents: read
+  contents: write
 jobs:
   ref:
     runs-on: ubuntu-latest
@@ -18,5 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q requests && python3 scripts/video/ref_video.py
-      - uses: actions/upload-artifact@v4
-        with: {name: ref, path: /tmp/ref, retention-days: 1}
+      - name: 임시 브랜치(ref-tmp)로 전달 — 읽은 쪽이 바로 지운다
+        run: |
+          cd /tmp/ref && git init -q && git checkout -q -b ref-tmp && git add -A && git -c user.name=ref -c user.email=ref@users.noreply.github.com commit -qm ref
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ref-tmp
