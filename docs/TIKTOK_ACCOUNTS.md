@@ -4,7 +4,7 @@
 | 채널 | 크롬 프로필 | 틱톡 계정 | Claude in Chrome 연결 |
 |---|---|---|---|
 | 샌디스크 올인 | yoonjintar2 | @captainbeer_kor (맥주 좋아하는 아저씨) | deviceId 8a3eb13e-06c0-45fc-8165-53175917c94c (2027-01-01 확인) |
-| 소곤수첩 | 동건 (yoonjintar4) | 연결되면 적는다 | 아직 연결 안 됨(2027-01-01 23:15) |
+| 소곤수첩 | 동건 (yoonjintar4) | @sogon_note (소곤수첩) | deviceId b8d42725-e716-46b5-b5d8-2e343f1c22f3 (2027-01-01 확인) |
 
 ## 지킬 것
 1. 시작할 때 list_connected_browsers 로 연결된 크롬을 본다. 둘이면 위 표의 자기 채널 것을 select_browser 로 고른다(발행인이 정한 짝). 내 것이 없으면 다른 것으로 대신하지 않고 보고만 한다.
