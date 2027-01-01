@@ -19,7 +19,7 @@ if not ONE and any(x['at'][:10] == now.date().isoformat() for x in L): sys.exit(
 done = {x['key'] for x in L}; C = []
 for x in json.load(open(f'{R}/video/wallst/uploaded.json')):
     k = x['key'].replace('palja-', '')
-    if not x['key'].startswith('palja-') or not re.fullmatch(r'\d{4}-\d\d-\d\d-[ab]', k) or k in done | SKIP or (k != ONE if ONE else k < FIRST): continue
+    if not x['key'].startswith('palja-') or not re.fullmatch(r'\d{4}-\d\d-\d\d-[ab]', k) or k in done or (k != ONE if ONE else k in SKIP or k < FIRST): continue
     p = x.get('publishAt') or x['at'].replace('Z', '+00:00')
     if datetime.datetime.fromisoformat(p) <= now: C.append((k, x['title']))
 if not C: sys.exit('올릴 영상이 없음 → 끝낸다')
