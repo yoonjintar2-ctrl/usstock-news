@@ -1,0 +1,56 @@
+{
+ "name": "soxl_20270102a",
+ "mode": "clone",
+ "ref_audio": "out/casual1/E_think.wav",
+ "ref_text": "음… 그럼 데이터센터는 이제 못 짓는 건가?",
+ "gen": {
+  "temperature": 0.65,
+  "top_p": 0.9
+ },
+ "reload_every": 4,
+ "retries": 4,
+ "items": [
+  {
+   "id": "s00_0_c1",
+   "text": "백만 원을 매일 사고팔면, 일 년 뒤 사십칠만 원만 남아요. 주가는 그대로인데도요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s01_0_c1",
+   "text": "팔 때 영 점 일오 퍼센트, 다시 살 때 또 영 점 일오 퍼센트. 하루에 삼천 원쯤 나가거든요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s02_0_c1",
+   "text": "한 달이면 육만 원, 반년이면 삼십일만 원, 일 년이면 오십삼만 원이 사라져요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s03_0_c1",
+   "text": "똑같은 돈도 한 달에 한 번만 바꾸면, 삼만 오천 원이에요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s04_0_c1",
+   "text": "꿀꿀개미도 엿새 동안, 비용으로 이천백육십구 원을 냈어요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  },
+  {
+   "id": "s05_0_c1",
+   "text": "매일 사고팔면서 본전만 지키려 해도, 일 년에 백십삼 퍼센트를 벌어야 해요. ,",
+   "gen": {
+    "non_streaming_mode": true
+   }
+  }
+ ]
+}
