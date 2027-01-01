@@ -22,3 +22,4 @@ jobs:
         run: |
           cd /tmp/ref && git init -q && git checkout -q -b ref-tmp && git add -A && git -c user.name=ref -c user.email=ref@users.noreply.github.com commit -qm ref
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ref-tmp
+          sleep 75; git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" --delete ref-tmp   # 남의 글을 저장소에 남기지 않는다
