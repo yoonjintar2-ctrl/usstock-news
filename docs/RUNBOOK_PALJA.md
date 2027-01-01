@@ -113,7 +113,7 @@
 - **말투·발음·자막은 `docs/PALJA_VOICE.md`를 그대로 따른다**(발행인 지시, 매번 읽는다).
 
 ## 매일 순서 (D = 한국 날짜, a 07:00 · b 19:00)
-1. 저장소 pull. `video/wallst/uploaded.json` 에 `palja-D-a`·`palja-D-b` 가 있으면 그 편은 건너뛴다. 둘 다 있으면 끝.
+1. 저장소 pull. (2027-01-02: 영상 브랜치까지 받느라 pull 이 2분 넘게 멈추면 `git config remote.origin.fetch '+refs/heads/main:refs/remotes/origin/main'` 을 먼저 한다. HEAD 가 가지에서 떨어져 있으면 목소리 작업 push 가 조용히 실패하니 `git checkout -B main` 으로 붙인다.) `video/wallst/uploaded.json` 에 `palja-D-a`·`palja-D-b` 가 있으면 그 편은 건너뛴다. 둘 다 있으면 끝.
 2. `bash scripts/video/palja/palja.sh setup`(소품 1,000개 이상 나와야 함).
 3. 주제 고르기·사실 확인 → notes → 대본 `video/palja/D-a.json`, `D-b.json`(vid = palja+MMDD+a|b).
    - **2026-12-26: 아침 편은 전날 밤 예약까지 끝났고(업로드 기록에 없으면 대기열부터 확인, 다시 만들지 않는다), 저녁은 `sample-1`(각방)이 따로 올라간다. 12/27 저녁 관상 편도 이미 촬영을 걸어 두었다(다시 `shoot` 하지 않는다). 이날 할 일은 확인뿐이고, 촬영이 비면 12/28 저녁 안마기 편을 `job`→`fetch`→`shoot` 한다.** 저녁 순서는 하루씩 밀렸다(표: `docs/PALJA_TOPICS.md`).
