@@ -29,9 +29,18 @@ if len(c) < 6: bad.append('cross(다른 마감 기사 3곳의 큰 소식 6개 �
 if len({x.get('src') for x in c}) < 3: bad.append('cross 의 출처가 3곳 미만')
 for x in c:
     if not x.get('in') and not x.get('why'): bad.append(f"큰 소식을 뺀 이유가 없음: {x.get('news')}")
+wd = json.load(open(f'{R}/data/wrap.json')) if os.path.exists(f'{R}/data/wrap.json') else {}
+yr = {p['name']: float(p['올해'].rstrip('%')) for p in wd.get('period', []) if p.get('올해')}
+for s in S:
+    tx = ' '.join(s['lines']) + ' ' + ' '.join(' '.join(map(str, i)) for i in s.get('items') or [])
+    if wd.get('session', '') >= '2026-12-31' and re.search(r'성적표|연간|한 해 동안|올해 들어', tx + s.get('head', '')):
+        for n, v in yr.items():
+            m = re.search(re.escape(n) + r'[은는이가,: ]*\s*[▲▼+-]?\s*(\d+(?:\.\d+)?)%', tx)
+            if m and abs(float(m[1]) - abs(v)) > .15: bad.append(f'연간 등락 {n} {m[1]}% — 우리 종가 계산은 {v:+.1f}% (장중 기사 숫자를 쓰지 않는다)')
+if sum(' '.join(s['lines']).count('장중') for s in S) >= 2: bad.append("내레이션에 '장중' 숫자가 둘 이상 — 마감 총정리는 종가로 말한다(장중은 뒤집힌 날 한 번만)")
 ax = V.get('axes', {})
 if not closed:
-    for k in ('정책의회', '전쟁외교_후속', '메모리6종_이유', 'AI계약_자금', '투자의견_공매도', '수사_해킹_소송', '지표결과'):
+    for k in ('정책의회', '전쟁외교_후속', '메모리6종_이유', 'AI계약_자금', '투자의견_공매도', '수사_해킹_소송', '지표결과', '기간기록', '연준_인상확률', '업종_폭', '암호화폐'):
         if not str(ax.get(k, '')).strip(): bad.append(f"axes.{k} 를 찾아보지 않음(없었으면 '없음'이라고 적는다)")
 if V.get('layout') != 'photo': bad.append('"layout": "photo" 가 없음 — 3D 신문 화면(docs/NEWS3D.md)')
 ps = [q for s in S for q in ([s['pic']] if isinstance(s.get('pic'), str) else s.get('pic') or [])]
