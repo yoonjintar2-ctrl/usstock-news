@@ -16,7 +16,7 @@ film) F=$R/video/palja/filmed; mkdir -p $F; gh api repos/$REPO/releases/tags/zoo
 still) python3 $X/palja.py $S /tmp/c_$J $OUTV/palja-$KEY.mp4 still $3 ;;
 make) python3 $X/fresh.py $S && python3 $X/palja.py $S /tmp/c_$J $OUTV/palja-$KEY.mp4 ;;
 queue) # 발행인 2026-12-27: 한 번 올린 편은 다시 올리지 않는다
-  cd $R; git pull -q --rebase --autostash; [[ $KEY =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}-[ab]$ ]] || { echo "막음: 새 판(-v2 등)은 올리지 않는다 $KEY"; exit 1; }
+  cd $R; git pull -q --rebase --autostash; [[ ! $KEY =~ ^2027-01-(0[4-9]|10)-b$ ]] || { echo "막음: 1/4~1/10 저녁은 가로 영상 자리 $KEY"; exit 1; }; [[ $KEY =~ ^([0-9]{4}-[0-9]{2}-[0-9]{2}-[ab]|long-[0-9]{4}-[0-9]{2}-[0-9]{2})$ ]] || { echo "막음: 새 판(-v2 등)은 올리지 않는다 $KEY"; exit 1; }
   ! grep -q "palja-$KEY[\"-]" video/wallst/uploaded.json || { echo "막음: 이미 올린 편 $KEY"; exit 1; }
   PA=$3; W=/tmp/pq_$$; cd $R; git fetch -q origin wallst-queue:refs/remotes/origin/wallst-queue; git worktree add -q --detach $W origin/wallst-queue
   D=$W/q/palja-$KEY; mkdir -p $D; cp $OUTV/palja-$KEY.mp4 $D/video.mp4; cp $OUTV/palja-$KEY-thumb.jpg $D/thumb.jpg; cp $S $D/spec.json
