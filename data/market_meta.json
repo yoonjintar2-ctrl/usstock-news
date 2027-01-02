@@ -1,1 +1,1 @@
-{"fetched_utc": "2027-01-01T01:54:07", "last_session": "2026-12-31", "missing": ["CL=F", "NG=F"], "via": "cnbc", "fail": {"CL=F": "yahoo 429", "NG=F": "yahoo 429"}}
+{"fetched_utc": "2027-01-02T01:13:20", "last_session": "2026-12-31", "missing": [], "via": "cnbc", "fail": {}}
