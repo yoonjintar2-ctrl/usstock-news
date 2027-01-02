@@ -42,7 +42,9 @@ def tag(w=268, h=88):
 def put(fr, a, cx, cy, s=1., al=1.):
     if s <= .03 or al <= .01: return
     if abs(s - 1) > .004: a = cv2.resize(a, None, fx=s, fy=s)
-    h, w = a.shape[:2]; H, W = fr.shape[:2]; x, y = int(cx - w / 2), int(cy - h / 2); x0, y0 = max(0, x), max(0, y); x1, y1 = min(W, x + w), min(H, y + h); p = a[y0 - y:y1 - y, x0 - x:x1 - x].astype('f'); k = p[..., 3:] / 255 * al; fr[y0:y1, x0:x1] = (fr[y0:y1, x0:x1] * (1 - k) + p[..., :3] * k).astype('uint8')
+    h, w = a.shape[:2]; H, W = fr.shape[:2]; x, y = int(cx - w / 2), int(cy - h / 2); x0, y0 = max(0, x), max(0, y); x1, y1 = min(W, x + w), min(H, y + h)
+    if x1 <= x0 or y1 <= y0: return
+    p = a[y0 - y:y1 - y, x0 - x:x1 - x].astype('f'); k = p[..., 3:] / 255 * al; fr[y0:y1, x0:x1] = (fr[y0:y1, x0:x1] * (1 - k) + p[..., :3] * k).astype('uint8')
 def choice(t, n, col, w, h):
     k = ('c', t, n, w, h)
     if k not in _c:
