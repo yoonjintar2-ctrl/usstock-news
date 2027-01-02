@@ -24,6 +24,7 @@ jobs:
           pip install -q requests
           git config user.name "yt-bot"; git config user.email "yt-bot@users.noreply.github.com"
           if [[ "$MODE" == hold:* ]]; then python3 scripts/video/wallst/yt_wallst.py hold "${MODE#hold:}"; exit 0; fi
+          if [[ "$MODE" == move:* ]]; then for m in ${MODE#move:}; do python3 scripts/video/wallst/yt_wallst.py move "$m"; done; git add video/wallst; git commit -qm "소곤수첩 예약 시각 이동"; for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 5; done; exit 0; fi
           if [ "$MODE" != "upload" ]; then python3 scripts/video/wallst/yt_wallst.py check; else
             git fetch -q origin wallst-queue && git worktree add -q /tmp/q origin/wallst-queue; FAIL=0
             for d in /tmp/q/q/*/; do [ -f "$d/job.json" ] || continue

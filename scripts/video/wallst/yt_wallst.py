@@ -75,4 +75,9 @@ if __name__ == '__main__':
         H, c = auth(); v = requests.get(API + '/videos', headers=H, params=dict(part='status', id=sys.argv[2]), timeout=30).json()['items'][0]['status']
         if v['privacyStatus'] == 'public': sys.exit('이미 공개된 영상이라 그대로 둔다')
         r = requests.put(API + '/videos', headers=H, params=dict(part='status'), json=dict(id=sys.argv[2], status=dict(privacyStatus='private', selfDeclaredMadeForKids=False, containsSyntheticMedia=True)), timeout=30); print('예약 해제', sys.argv[2], r.status_code, json.dumps(r.json().get('status', r.text[:200]), ensure_ascii=False)); r.raise_for_status()
+    elif sys.argv[1] == 'move':                              # move ID=2027-01-03T07:00:00+09:00 — 아직 공개 전인 예약 영상의 공개 시각만 바꾼다(영상·제목은 그대로)
+        i, pa = sys.argv[2].split('='); H, c = auth(); v = requests.get(API + '/videos', headers=H, params=dict(part='status', id=i), timeout=30).json()['items'][0]['status']
+        if v['privacyStatus'] == 'public': sys.exit('이미 공개된 영상이라 그대로 둔다')
+        r = requests.put(API + '/videos', headers=H, params=dict(part='status'), json=dict(id=i, status=dict(privacyStatus='private', publishAt=pa, selfDeclaredMadeForKids=False, containsSyntheticMedia=True)), timeout=30); print('예약 이동', i, r.status_code, json.dumps(r.json().get('status', r.text[:200]), ensure_ascii=False)); r.raise_for_status()
+        L = json.load(open(LOG, encoding='utf-8')); [x.update(publishAt=pa) for x in L if x['id'] == i]; json.dump(L, open(LOG, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     else: upload(sys.argv[2].rstrip('/'))
