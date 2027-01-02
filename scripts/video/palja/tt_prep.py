@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """소곤수첩 틱톡 게재 준비(발행인 2027-01-01). 절차: docs/RUNBOOK_PALJA_TIKTOK.md
-python3 scripts/video/palja/tt_prep.py            → 유튜브에 공개됐고 틱톡에 안 올린 편 중 가장 새 것 하나를 받아 조각과 설명을 만든다
+python3 scripts/video/palja/tt_prep.py            → 유튜브에 공개됐고 틱톡에 안 올린 최근 편 중 조회수가 가장 높은 것 하나를 받아 조각과 설명을 만든다
 python3 scripts/video/palja/tt_prep.py get KEY    → 지정한 편을 준비(발행인이 따로 부탁한 때만)
 python3 scripts/video/palja/tt_prep.py done KEY   → 게시 확인 뒤 video/palja/tiktok.json 에 기록"""
 import datetime, json, os, re, subprocess, sys
@@ -23,7 +23,14 @@ for x in json.load(open(f'{R}/video/wallst/uploaded.json')):
     p = x.get('publishAt') or x['at'].replace('Z', '+00:00')
     if datetime.datetime.fromisoformat(p) <= now: C.append((k, x['title']))
 if not C: sys.exit('올릴 영상이 없음 → 끝낸다')
-k, title = max(C)
+# 최근 나흘 편 중 유튜브 조회수가 가장 높은 것(2027-01-02: '가장 새 것'으로 하면 저녁 편에 밀려 잘된 아침 편이 빠졌다). 없으면 가장 새 것
+V = {}
+try:
+    for e in json.load(open(f'{R}/data/palja_stats.json'))['videos'].values(): V[e['title'].strip()] = (e.get('log') or e.get('points') or [[0, 0]])[-1][1]
+except Exception as x: print('조회수 자료를 못 읽음 → 가장 새 것으로', x, file=sys.stderr)
+views = lambda t: next((v for n, v in V.items() if n[:25] == t.strip()[:25]), 0)
+lim = (now - datetime.timedelta(days=4)).date().isoformat(); N = [c for c in C if c[0] >= lim]
+k, title = max(N, key=lambda c: (views(c[1]), c[0])) if N else max(C)
 subprocess.run(['git', '-C', R, 'fetch', '-q', 'origin', f'wallst-queue:{Q}'], check=True); n = f'q/palja-{k}/video.mp4'
 c = g('log', Q, '--diff-filter=AM', '--format=%H', '-1', '--', n).stdout.decode().strip()
 if not c: sys.exit(f'영상 파일을 찾지 못함 {k} → 보고하고 끝낸다')
