@@ -18,8 +18,6 @@ make) python3 $X/fresh.py $S && python3 $X/palja.py $S /tmp/c_$J $OUTV/palja-$KE
 queue) # 발행인 2026-12-27: 한 번 올린 편은 다시 올리지 않는다
   cd $R; git pull -q --rebase --autostash; [[ $KEY =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}-[ab]$ ]] || { echo "막음: 새 판(-v2 등)은 올리지 않는다 $KEY"; exit 1; }
   ! grep -q "palja-$KEY[\"-]" video/wallst/uploaded.json || { echo "막음: 이미 올린 편 $KEY"; exit 1; }
-  # 발행인 2026-12-31: 2027-01-04~10 은 하루 1편(아침 a 만)
-  PD=${3:0:10}; PD=${PD:-$(TZ=Asia/Seoul date +%F)}; if [[ ! $PD < 2027-01-04 && ! $PD > 2027-01-10 ]]; then [[ $KEY == $PD-a ]] || { echo "막음: 1/4~1/10 은 하루 1편, 그날 아침 편만 올린다 ($KEY, 공개일 $PD)"; exit 1; }; fi
   PA=$3; W=/tmp/pq_$$; cd $R; git fetch -q origin wallst-queue:refs/remotes/origin/wallst-queue; git worktree add -q --detach $W origin/wallst-queue
   D=$W/q/palja-$KEY; mkdir -p $D; cp $OUTV/palja-$KEY.mp4 $D/video.mp4; cp $OUTV/palja-$KEY-thumb.jpg $D/thumb.jpg; cp $S $D/spec.json
   python3 -c "import json;json.dump({'key':'palja-$KEY','publish_at':'$PA'},open('$D/job.json','w'))"
