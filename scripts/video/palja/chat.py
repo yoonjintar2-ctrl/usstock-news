@@ -65,18 +65,18 @@ def page(s, T, first, prop):
     j = len(it) - 1; fr = memo.paper(W, H).copy(); v = T - st[j] if j >= 0 else 9; u = min(1, max(0, v / .2)); e = 1 - (1 - u) ** 3; vis = MID - TOP - 10; py = it[-2][3] + it[-2][1].shape[0] if j > 0 else 0
     off = (py - vis) * (1 - e) + (y - vis) * e if j else y - vis                # 새 말은 늘 아래(인물 바로 위)에서 올라온다
     for q in it:
-        w0 = T - st[q[0]]; z = 1. if first and q[0] == 0 else max(.03, memo.back(w0 / .24)); yy = TOP + q[3] - off; h, w = q[1].shape[:2]
+        w0 = T - st[q[0]]; z = 1.; fa = 1. if first and q[0] == 0 else min(1, max(0, w0 / .16))      # 말풍선은 흔들지도 튕기지도 않는다(발행인 2027-01-02 21:20): 밀려 올라오며 나타난 뒤 가만히; yy = TOP + q[3] - off; h, w = q[1].shape[:2]
         if yy + h < TOP - 40: continue
-        x = RR - w if q[2] else L; x += 8 * math.sin(w0 * 70) * math.exp(-w0 * 8) * (3 if s.get('emo', {}).get(str(q[0])) == 'angry' else .6); memo.put(fr, q[1], x + w / 2, yy + h / 2, z, 1. if q[0] == j else .62)
+        x = RR - w if q[2] else L; memo.put(fr, q[1], x + w / 2, yy + h / 2, z, fa if q[0] == j else .62)
     fr[:TOP - 16] = memo.paper(W, H)[:TOP - 16]; cv2.line(fr, (0, TOP - 16), (W, TOP - 16), (150, 140, 120), 4); fr[MID:] = stage(); cv2.line(fr, (0, MID), (W, MID), INK, 7)
     sp = who[j]; names = list(dict.fromkeys(who)); oth = [x for x in names if x != c['me']][0]
     for nm in ([oth, c['me']] if sp == c['me'] else [c['me'], oth]):          # 말하는 쪽을 나중에(앞에) 그린다
         mine = nm == c['me']; on = nm == sp; im = None
         for a in range(j, -1, -1):
             if str(a) in c.get('f', {}).get(nm, {}): im = c['f'][nm][str(a)]; break
-        b = bust(im or c['face'][nm], prop); ang = on and s.get('emo', {}).get(str(j)) == 'angry'; z = (.90 + .20 * memo.back(v / .22)) if on else 1.10 - .22 * e; z = min(z, 1.16); z *= 1 + (.012 * math.sin(T * 9) if on else .004 * math.sin(T * 2))
-        x = (725 if mine else 300) + (10 * math.sin(T * 60) * math.exp(-v * 4) if ang else 0) + (-26 if mine else 26) * (e if on else 0); h = int(b.shape[0] * z); d = b if on else np.dstack([(b[..., :3] * .62).astype('uint8'), b[..., 3]])
-        memo.put(fr, d, x, 1760 - h / 2 + 5 * math.sin(T * 7) * on, z)
+        b = bust(im or c['face'][nm], prop); ang = on and s.get('emo', {}).get(str(j)) == 'angry'; z = (.90 + .20 * memo.back(v / .22)) if on else 1.10 - .22 * e; z = min(z, 1.16); z *= 1 + (.006 * math.sin(T * 3) if on else 0)
+        x = (725 if mine else 300) + 0 + (-26 if mine else 26) * (e if on else 0); h = int(b.shape[0] * z); d = b if on else np.dstack([(b[..., :3] * .62).astype('uint8'), b[..., 3]])
+        memo.put(fr, d, x, 1760 - h / 2, z)
     fr[TB:] = table(None); [memo.put(fr, name(nm, nm == c['me']), 800 if nm == c['me'] else 220, TB - 24) for nm in names]
     dc = c.get('doc')                                                          # 각서처럼 이야기의 물건: 말이 나온 줄에서 화면 가운데로 튀어나온다
     for q in (dc or {}).get('at', []):
