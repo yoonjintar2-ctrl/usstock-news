@@ -1,6 +1,6 @@
 #!/bin/bash
 # 팔자수첩: job KEY(목소리 요청) → fetch KEY → make KEY → queue KEY [공개시각 ISO] · KEY = 2026-12-25-a
-set -e; R=$(cd "$(dirname "$0")/../../.." && pwd); X=$R/scripts/video/palja; KEY=$2; S=$R/video/palja/$KEY.json; J=palja_${KEY//-/}; OUTV=/home/claude/vid; mkdir -p $OUTV; REPO=yoonjintar2-ctrl/usstock-news
+set -e; R=$(cd "$(dirname "$0")/../../.." && pwd); X=$R/scripts/video/palja; KEY=$2; S=$R/video/palja/$KEY.json; [[ $KEY == long-* ]] && S=$R/video/palja/long/${KEY#long-}.json; J=palja_${KEY//-/}; OUTV=/home/claude/vid; mkdir -p $OUTV; REPO=yoonjintar2-ctrl/usstock-news
 case $1 in
 setup) bash $R/scripts/video/daily.sh setup $R/kit/daily_kit.tgz
   [ -f $R/video/palja/props/1f9b5.webp ] || { T=$(mktemp -d); (cd $T && npm pack @lobehub/fluent-emoji-3d@1.1.0 -s && tar xzf *.tgz && mkdir -p $R/video/palja/props && cp package/assets/*.webp $R/video/palja/props/); }; C=$R/video/palja/clips; mkdir -p $C; gh api --paginate "repos/$REPO/releases/$(gh api repos/$REPO/releases/tags/zoo-clips -q .id)/assets?per_page=100" -q '.[]|select(.name|endswith(".webm"))|.name+" "+.browser_download_url' 2>/dev/null | while read n u; do [ -s $C/$n ] || curl -sL -o $C/$n "$u"; done; E=$R/video/palja/sets; mkdir -p $E; gh api "repos/$REPO/releases/tags/zoo-sets" -q '.assets[]|.name+" "+.browser_download_url' 2>/dev/null | while read n u; do [ -s $E/$n ] || curl -sL -o $E/$n "$u"; done; echo "무대 $(ls $E | wc -l) · 동물 클립 $(ls $C | wc -l)"; echo "소품 $(ls $R/video/palja/props | wc -l)" ;;

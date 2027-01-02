@@ -18,14 +18,14 @@ def back(u): u = min(1, max(0, u)); c = 1.5; return 1 + (c + 1) * (u - 1) ** 3 +
 disp = lambda s: re.sub(r'\{([^|}]*)\|([^}]*)\}', r'\1', s); say = lambda s: re.sub(r'\{([^|}]*)\|([^}]*)\}', r'\2', s)
 # ---------- 소리·시간
 def rd(p): w = wave.open(p); x = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(float) / 32768; return x.reshape(-1, w.getnchannels()).mean(1), w.getframerate()
-def split(l, mx=21):
-    """자막 조각: 문장부호에서 먼저 끊고 한 줄 21자 안쪽"""
+def split(l, mx=25):
+    """자막 조각: 문장부호에서 먼저 끊고 한 줄 25자 안쪽"""
     o = []; cur = []; n = 0
     for t in l.split():
         d = disp(t)
         if cur and n + 1 + len(d) > mx: o.append(cur); cur = []; n = 0
         cur.append(t); n += len(d) + (1 if n else 0)
-        if d[-1] in '.?!' or (d[-1] == ',' and n >= 9): o.append(cur); cur = []; n = 0
+        if d[-1] in '.?!' or (d[-1] == ',' and n >= 13): o.append(cur); cur = []; n = 0
     if cur: o.append(cur)
     i = 0
     while i < len(o):                                     # 너무 짧은 조각은 옆에 붙인다
@@ -103,7 +103,7 @@ def wrap(t, w, size, mw, rows):
         def rec(i, n):
             if n == 1: return [[' '.join(k[i:])]]
             return [[' '.join(k[i:j])] + r for j in range(i + 1, len(k) - n + 2) for r in rec(j, n - 1)]
-        best = '\n'.join(min(rec(0, n), key=lambda r: max(len(x) for x in r)))
+        best = '\n'.join(min(rec(0, n), key=lambda r: max(len(x) for x in r) + sum(0 if x[-1] in ',.?!' else 2 + 5 * (len(x.split()[-1]) == 1) for x in r[:-1])))
         if wid(best, PF(w, size)) <= mw: break
     return best
 @memo
@@ -127,7 +127,7 @@ def pic(nm, h):
 def medal(e, z):
     """띠 그림 동그라미"""
     Z = z * 2; im = Image.new('RGBA', (z + 30, z + 40), (0, 0, 0, 0)); d = Image.new('RGBA', (Z + 60, Z + 80), (0, 0, 0, 0)); q = ImageDraw.Draw(d); q.ellipse((30, 54, Z + 30, Z + 54), fill=(0, 0, 0, 70)); q.ellipse((30, 30, Z + 30, Z + 30), fill=(255, 206, 70, 255)); m = Z // 26; q.ellipse((30 + m, 30 + m, Z + 30 - m, Z + 30 - m), fill=(255, 250, 236, 255)); im = d.resize((z + 30, z + 40), Image.LANCZOS)
-    a = np.asarray(Image.open(f'{R}/video/palja/props/{e}.webp').convert('RGBA').resize((int(z * .74),) * 2, Image.LANCZOS)).copy(); rgb = a[..., :3].copy(); a[..., :3] = cv2.addWeighted(rgb, 1.5, cv2.GaussianBlur(rgb, (0, 0), 2.), -.5, 0); g = Image.fromarray(a); o = int(z * .13) + 15; im.alpha_composite(g, (o, o)); return pre(im)
+    a = np.asarray(Image.open(f'{R}/video/palja/props/{e}.webp').convert('RGBA').resize((int(z * .70),) * 2, Image.LANCZOS)).copy(); rgb = a[..., :3].copy(); a[..., :3] = cv2.addWeighted(rgb, 1.5, cv2.GaussianBlur(rgb, (0, 0), 2.), -.5, 0); g = Image.fromarray(a); o = int(z * .15) + 15; im.alpha_composite(g, (o, o)); return pre(im)
 @memo
 def bgimg(k):
     a, b = (np.array(c, 'f') for c in BG[k]); y, x = np.mgrid[0:H, 0:W].astype('f'); r = np.sqrt(((x - 560) / 1400) ** 2 + ((y - 430) / 900) ** 2); u = np.clip(r, 0, 1)[..., None]; im = a * (1 - u) + b * u; n = cv2.GaussianBlur(np.random.default_rng(5).normal(0, 1, (H, W)).astype('f'), (0, 0), 1.1)[..., None]; im = im + n * 5
@@ -154,11 +154,13 @@ def body(s, T, fr):
     u = T - s['t0']; lt = s['lt']; k = s['t']; X = 1010; rise = lambda d: 26 * (1 - eo((u - d) / .4)); fa = lambda d: min(1, max(0, (u - d) / .25))
     if k in ('host', 'talk'): actor(fr, s['pic'], u, T)
     if k == 'host':
+        lat = next((c[0] for c in s['cap'] if s.get('late') and s['late'] in c[2]), 0)
         big = wrap(s['big'], 'Black', 120, 850, 3); n = len(big.split('\n')); np_ = len(s['pts']); y = 400 - 60 * np_ / 2 - (n - 1) * 30
-        put(fr, card(s['chip'], 'ExtraBold', 50, 700, NAVY, MUST), X, y - 150 - (n - 1) * 40 + rise(.1), fa(.1), 1, 'l'); put(fr, text(big, 'Black', 120, 850, WHITE, 0, None, 'l'), X, y + rise(.2), fa(.2), 1, 'l')
+        put(fr, card(s['chip'], 'ExtraBold', 50, 700, NAVY, MUST), X, y - 150 - (n - 1) * 40 + rise(.1), fa(.1), 1, 'l'); put(fr, text(big, 'Black', 120, 850, WHITE, 0, None, 'l'), X + (230 if s.get('em') else 0), y + rise(.2), fa(.2) * (T >= lat), 1, 'l')
+        if s.get('em') and T >= lat: put(fr, medal(s['em'], 190), X + 95, y, 1, .6 + .4 * back((T - lat) / .4))
         for i, (j, t_) in enumerate(s['pts']): v = T - lt[j]; put(fr, card(t_, 'ExtraBold', 58, 800, NAVY, CREAM), X, y + 190 + (n - 1) * 50 + 120 * i, min(1, max(0, v / .2)), .9 + .1 * back(v / .35), 'l')
     elif k == 'talk':
-        c = [c for c in s['cap'] if c[0] - .05 <= T] or [s['cap'][0]]; j = c[-1][3]; t_ = wrap(disp(s['lines'][j]), 'ExtraBold', 76, 780, 4); v = T - lt[j]; p = card(t_, 'ExtraBold', 76, 790, NAVY, WHITE, 52, 44, 44, 'm'); put(fr, p, 1400, 440, min(1, max(0, (v + .1) / .2)), .9 + .1 * back((v + .1) / .35)); put(fr, medal(s['em'], 150), 1010, 160, fa(0)); put(fr, text(s['z'] + '띠', 'Black', 84, 500, MUST, 0, None, 'l'), 1100, 160, fa(0), 1, 'l')
+        c = [c for c in s['cap'] if c[0] - .05 <= T] or [s['cap'][0]]; j = c[-1][3]; t_ = wrap(disp(s['lines'][j]), 'ExtraBold', 76, 780, 4); v = T - lt[j]; p = card(t_, 'ExtraBold', 76, 790, NAVY, WHITE, 52, 44, 44, 'm'); put(fr, p, 1400, 270 + p[0].shape[0] / 2 if p[0].shape[0] > 420 else 490, min(1, max(0, (v + .1) / .2)), .9 + .1 * back((v + .1) / .35)); put(fr, medal(s['em'], 150), 1010, 160, fa(0)); put(fr, text(s['z'] + '띠', 'Black', 84, 500, MUST, 0, None, 'l'), 1100, 160, fa(0), 1, 'l')
     elif k == 'zod':
         z = medal(s['em'], 600); put(fr, z, 480, 440 + 8 * math.sin(T * 1.6), min(1, u / .15), .7 + .3 * back(u / .55)); put(fr, card(f"{ZN[s['z']]} / 12", 'ExtraBold', 44, 300, WHITE, (0, 0, 0, 110), 28, 12), 480, 815, fa(.3))
         nm = text(s['z'] + '띠', 'Black', 170, 700, MUST, 0, None, 'l'); put(fr, nm, X - 12, 165 + rise(.1), fa(.1), 1, 'l'); put(fr, text(s['yr'], 'Bold', 58, 840, WHITE, 0, None, 'l'), X - 12, 290 + rise(.18), fa(.18), 1, 'l')
@@ -180,7 +182,7 @@ def body(s, T, fr):
         put(fr, text(s['chip'], 'Black', 92, 1600, MUST, 0, None, 'm'), W / 2, 90 + rise(.05), fa(.05)); cc = [(38, 138, 148), (196, 84, 100), (190, 82, 46), (98, 88, 148)]; on = max([-1] + [i for i, j in enumerate(s['rl']) if T >= lt[j]]); end = T > lt[-1]
         for i, r in enumerate(s['rows']):
             y = 245 + 172 * i; a = .55 if (on >= 0 and i != on and not end) else 1; a *= fa(.1 + .06 * i); put(fr, bar(1700, 152, cc[i]), W / 2, y, a); put(fr, text(r[0], 'Black', 70, 560, WHITE, 0, None, 'l'), 160, y, a, 1, 'l')
-            for m, z in enumerate(r[1]): x = 800 + 370 * m; put(fr, medal(E_[z], 118), x, y + 2, a); put(fr, text(z + '띠', 'Black', 66, 270, WHITE, 0, None, 'l'), x + 68, y, a, 1, 'l')
+            for m, z in enumerate(r[1]): x = 735 + 385 * m; put(fr, medal(E_[z], 118), x, y + 2, a); put(fr, text(z + '띠', 'Black', 62, 270, WHITE, 0, None, 'l'), x + 68, y, a, 1, 'l')
 E_ = {s['z']: s['em'] for s in S if s['t'] == 'zod'}
 @memo
 def bar(w, h, col): im = Image.new('RGBA', (w + 20, h + 24), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle((10, 16, w + 9, h + 15), 28, fill=(0, 0, 0, 60)); d.rounded_rectangle((10, 8, w + 9, h + 7), 28, fill=col); return pre(im)
@@ -195,7 +197,7 @@ def frame(T, s):
     return fr
 def at(T): return max((s for s in S if s['t0'] <= T), key=lambda s: s['t0'])
 def thumb(p):
-    q = SP['thumb']; fr = bgimg('brick').copy(); fr[895:] = fr[880:881]; P = pic(q['pic'], 960); put(fr, P, 1480, 600, 1, 1.05)
+    q = SP['thumb']; fr = bgimg('brick').copy(); fr[780:] = cv2.GaussianBlur(fr[779:780], (0, 0), 60); P = pic(q['pic'], 960); put(fr, P, 1530, 600, 1, 1.05)
     put(fr, text(q['top'], 'Black', 150, 1100, WHITE, 14, NAVY, 'l'), 50, 160, 1, 1, 'l'); put(fr, text(q['big'], 'Black', 250, 1180, MUST, 20, NAVY, 'l'), 40, 400, 1, 1, 'l'); put(fr, card(q['small'], 'Black', 130, 1050, WHITE, RED, 44, 24), 50, 640, 1, 1, 'l')
     for i, e in enumerate(q.get('em', [])): put(fr, medal(e, 230), 190 + 270 * i, 900)
     Image.fromarray(fr).resize((1280, 720), Image.LANCZOS).save(p, quality=90)
@@ -207,10 +209,10 @@ if MODE[0] == 'still':
     for i, x in enumerate(MODE[1].split(',')): x = float(x); Image.fromarray(frame(x, at(x))).resize((960, 540), Image.LANCZOS).save(f'{OUT[:-4]}-still{i:02d}.jpg', quality=88)
     sys.exit()
 if MODE[0] == 'part':                                     # 반씩 나눠 그린다
-    a, b = int(MODE[1]), int(MODE[2]); f = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-g', '60', '-pix_fmt', 'yuv420p', MODE[3]], stdin=subprocess.PIPE)
+    a, b = int(MODE[1]), int(MODE[2]); f = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-g', '60', '-pix_fmt', 'yuv420p', MODE[3]], stdin=subprocess.PIPE)
     for n in range(a, b): T = n / FPS; f.stdin.write(frame(T, at(T)).tobytes())
     f.stdin.close(); sys.exit(f.wait())
 N = int(TOT * FPS); m = N // 2; P = [subprocess.Popen([sys.executable, __file__, SPEC, VO, CUT, OUT, 'part', str(a), str(b), f'{OUT}.p{i}.mp4']) for i, (a, b) in enumerate([(0, m), (m, N)])]
 mix(OUT[:-4] + '.wav'); assert all(p.wait() == 0 for p in P); open(OUT + '.txt', 'w').write(''.join(f"file '{OUT}.p{i}.mp4'\n" for i in range(2)))
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', OUT + '.txt', '-i', OUT[:-4] + '.wav', '-c:v', 'copy', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', OUT], check=True)
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', OUT + '.txt', '-i', OUT[:-4] + '.wav', '-c:v', 'copy', '-af', 'loudnorm=I=-16:TP=-2.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', OUT], check=True)
 thumb(OUT[:-4] + '-thumb.jpg'); print('완성', OUT, os.path.getsize(OUT) >> 20, 'MB')
