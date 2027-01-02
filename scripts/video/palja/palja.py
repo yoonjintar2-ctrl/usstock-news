@@ -7,6 +7,7 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy.signal import resample_poly
 H0 = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H0, '..', '..', '..'); KIT = os.environ.get('PIXEL_KIT', '/home/claude/pixel_kit'); sys.path.insert(0, KIT)
 import narr_prep, bgm_kit
+sys.path.insert(0, H0); import memo                                      # 수첩 종이 마무리(발행인 2027-01-02)
 SPEC, VO, OUT = sys.argv[1:4]; SP = json.load(open(SPEC, encoding='utf-8')); ART = os.path.join(R, 'video', 'palja', 'art')
 W, H, FPS, SR, CX = 1080, 1920, 30, 48000, 535
 cv2.setNumThreads(2); rng = random.Random(int(hashlib.md5(SP['vid'].encode()).hexdigest()[:8], 16))
@@ -46,6 +47,8 @@ def chunks(x, disp, say):
         acc += n[k]; t = float(np.searchsorted(cv, acc / tot)) * .02; g = [q for q in gaps if abs((q[0] + q[1]) / 2 - t) < (.45 if say[k][-1] in ',.!?' else .22) and q[0] > b[-1] + .15]
         b.append(min(g, key=lambda q: abs((q[0] + q[1]) / 2 - t))[1] - .03 if g else max(t, b[-1] + .2))
     b.append(len(x) / SR); return [(b[i], b[i + 1], disp[i]) for i in range(len(disp))]
+for q in SP['scenes']:
+    if q.get('ask'): q.update(style='ink', small='', big='', parts=[])
 S = []; t = .12; voice = []
 for i, sc in enumerate(SP['scenes']):
     st = 0. if i == 0 else t; ls = []
@@ -154,6 +157,7 @@ def cached(k, fn):
     if k not in _c: _c[k] = fn()
     return _c[k]
 def badge(st):
+    return memo.tag()
     bg, fg = STY[st]['badge']; f = PF('ExtraBold', 42); im = Image.new('RGBA', (250, 84), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle((8, 6, 242, 78), 36, fill=bg); d.text((125, 41), '소곤수첩', font=f, fill=fg, anchor='mm'); return np.asarray(im)
 def caption(t):
     return layer(t, fit(t, lambda s: PF('Black', s), 136, 760), C['white'], 15, C['navy'])
@@ -172,7 +176,7 @@ def spr(kind, col, z=72):
     return np.asarray(im.resize((z, z), Image.LANCZOS))
 def parts(s, k):
     st = s['style']; r = random.Random(k * 7 + 1)
-    if s.get('props') or s.get('rows') or s.get('cast') or s.get('shots'): return []
+    if s.get('ask') or s.get('props') or s.get('rows') or s.get('cast') or s.get('shots'): return []
     kd = 'heart' if s['img'] in ('heart', 'hand', 'summit') else dict(sign='coin', signdark='petal', ink='petal', photo='leaf')[st]
     if s['img'] == 'next' or s['img'] == 'advice': return []
     cl = dict(heart=[(232, 62, 74), (244, 120, 130)], coin=[(246, 190, 52)], leaf=[(214, 84, 36), (232, 140, 44), (190, 48, 34)], petal=[(236, 150, 140), (250, 236, 214)])[kd]
@@ -341,7 +345,14 @@ def shade(fr, st):
     return cv2.multiply(fr, SHADE['p'], scale=1 / 255)
 PT = [parts(s, k) for k, s in enumerate(S)]
 def scene(k, T):
-    s = S[k]; st = s['style']; fr = shade(cam(s, T), st); tt = T - s['t0'] + (1.5 if k == 0 else 0); E = STY[st]
+    s = S[k]; st = s['style']
+    if s.get('ask'):
+        fr = memo.page(W, H, s['ask'], T - s['t0'], .35)
+        for a0, b0, c in s['cap']:
+            if a0 <= T < b0: paste(fr, cached(('c', c), lambda: caption(c)), CX, 1360); break
+        if SP.get('note') and T > TOT - 2.4: paste(fr, cached(('n', 'ink'), lambda: layer(SP['note'], PF('Bold', 42), C['ink'])), CX, 1480, al=.85)
+        return fr
+    fr = shade(cam(s, T), st); tt = T - s['t0'] + (1.5 if k == 0 else 0); E = STY[st]
     for p in PT[k]:
         v = (p['ph'] + (T) * p['sp']) % 1; y = (H + 80 - v * (H + 160)) if p['up'] else (-80 + v * (H + 160)); x = p['x'] + p['sw'] * math.sin(T * 1.3 + p['ph'] * 9)
         paste(fr, p['a'], x, y, al=.9, rot=(p['rv'] * T) % 360 if not p['up'] else 10 * math.sin(T * 2 + p['ph'] * 6))

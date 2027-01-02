@@ -7,7 +7,7 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 from scipy.signal import resample_poly
 H0 = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H0 + '/../../..'); sys.path.insert(0, os.environ.get('PIXEL_KIT', '/home/claude/pixel_kit'))
-import narr_prep, bgm_kit
+sys.path.insert(0, H0); import narr_prep, bgm_kit, memo as MEMO
 SPEC, VO, CUT, OUT = sys.argv[1:5]; MODE = sys.argv[5:] or ['make']; SP = json.load(open(SPEC, encoding='utf-8'))
 W, H, FPS, SR = 1920, 1080, 30, 48000; cv2.setNumThreads(1)
 PF = lambda w, s: ImageFont.truetype(f'{R}/assets/fonts/Pretendard-{w}.otf', int(s))
@@ -55,7 +55,7 @@ def chunks(x, ps):
 S = SP['scenes']; t = .15; VOX = []
 for i, s in enumerate(S):
     s['t0'] = 0. if i == 0 else t; t += .28 if i else 0
-    if s['t'] in ('group',): t += .35
+    if s.get('t') in ('group',): t += .35
     s['lt'] = []; s['cap'] = []
     for j, l in enumerate(s['lines']):
         x, sr = rd(f'{VO}/s{i:02d}_{j}_c1.wav'); x = narr_prep.clean(x, sr, say(l)); x = np.asarray(x[0] if isinstance(x, tuple) else x, float); x = resample_poly(x, SR, sr)
@@ -73,8 +73,8 @@ def mix(p):
     vo *= .12 / np.sqrt(np.mean(vo[np.abs(vo) > .01] ** 2)); z = np.random.default_rng(3).normal(0, 1, int(.4 * SR)); z = np.convolve(z, np.ones(14) / 14, 'same'); wh = .2 * z * np.sin(np.pi * np.arange(len(z)) / len(z)) ** 2
     def tone(f, d, k, v): q = np.arange(int(d * SR)) / SR; return v * np.sin(2 * np.pi * f * q) * np.exp(-q / k)
     for i, s in enumerate(S):
-        if i: put(fx, s['t0'] - .12, wh * (1 if s['t'] in ('group', 'zod') else .5))
-        if s['t'] == 'group': [put(fx, s['t0'] + .15 + .12 * k, tone(f, .6, .16, .09)) for k, f in enumerate((523, 659, 784))]
+        if i: put(fx, s['t0'] - .12, wh * (1 if s.get('t') in ('group', 'zod') else .5))
+        if s.get('t') == 'group': [put(fx, s['t0'] + .15 + .12 * k, tone(f, .6, .16, .09)) for k, f in enumerate((523, 659, 784))]
         for q in s.get('pts', []): put(fx, s['lt'][q[0]], tone(880, .2, .05, .07))
     sg = np.asarray(bgm_kit.bgm(SP.get('bgm', 'kalimba'), 200), float); sg = sg.mean(1) if sg.ndim == 2 else sg; r0 = bgm_kit.SR; g = math.gcd(SR, r0); sg = resample_poly(sg, SR // g, r0 // g) if r0 != SR else sg; sg = sg[:198 * SR]
     f = 3 * SR; rp = np.linspace(0, 1, f); sg[:f] *= rp; sg[-f:] *= rp[::-1]; q = np.zeros(N); k = 0
@@ -149,7 +149,7 @@ def actor(fr, nm, u, T, cx=480, h=770):
     p = pic(nm, h); k = back(u / .5); hh, ww = p[0].shape[:2]; put(fr, shadow(int(ww * .7)), cx, 872, min(1, u / .3)); s = .94 + .06 * k; s *= 1 + .006 * math.sin(T * 2.2); put(fr, p, cx, 872 - hh * s / 2, min(1, u / .18), s)
 ZN = {}
 for s in S:
-    if s['t'] == 'zod': ZN[s['z']] = len(ZN) + 1
+    if s.get('t') == 'zod': ZN[s['z']] = len(ZN) + 1
 def body(s, T, fr):
     u = T - s['t0']; lt = s['lt']; k = s['t']; X = 1010; rise = lambda d: 26 * (1 - eo((u - d) / .4)); fa = lambda d: min(1, max(0, (u - d) / .25))
     if k in ('host', 'talk'): actor(fr, s['pic'], u, T)
@@ -183,12 +183,18 @@ def body(s, T, fr):
         for i, r in enumerate(s['rows']):
             y = 245 + 172 * i; a = .55 if (on >= 0 and i != on and not end) else 1; a *= fa(.1 + .06 * i); put(fr, bar(1700, 152, cc[i]), W / 2, y, a); put(fr, text(r[0], 'Black', 70, 560, WHITE, 0, None, 'l'), 160, y, a, 1, 'l')
             for m, z in enumerate(r[1]): x = 735 + 385 * m; put(fr, medal(E_[z], 118), x, y + 2, a); put(fr, text(z + '띠', 'Black', 62, 270, WHITE, 0, None, 'l'), x + 68, y, a, 1, 'l')
-E_ = {s['z']: s['em'] for s in S if s['t'] == 'zod'}
+E_ = {s['z']: s['em'] for s in S if s.get('t') == 'zod'}
 @memo
 def bar(w, h, col): im = Image.new('RGBA', (w + 20, h + 24), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle((10, 16, w + 9, h + 15), 28, fill=(0, 0, 0, 60)); d.rounded_rectangle((10, 8, w + 9, h + 7), 28, fill=col); return pre(im)
 def frame(T, s):
+    if s.get('ask'):                                       # 수첩 종이 마무리
+        fr = MEMO.page(W, H, s['ask'], T - s['t0'], .35)
+        for a, b, c, j in s['cap']:
+            if a <= T < b: put(fr, text(c, 'Black', 78, 1700, WHITE, 9, NAVY, 'm'), W / 2, 935)
+        if T > TOT - 3: put(fr, text(SP['note'], 'SemiBold', 32, 1200, MEMO.INK, 0, None, 'm'), W / 2, 1035, .8)
+        return fr
     fr = bgimg(s['bg']).copy(); body(s, T, fr)
-    put(fr, text('소곤수첩', 'ExtraBold', 34, 300, (255, 255, 255), 0, None, 'm'), 110, 44, .7)
+    put(fr, C.setdefault('tag', pre(Image.fromarray(MEMO.tag(230, 78)))), 135, 48)          # 수첩에서 뜯은 이름표
     if s.get('note') and T > s['lt'][0]: put(fr, text(SP['note'], 'SemiBold', 30, 900, WHITE, 0, None, 'm'), W / 2, 882, .75)
     if not (s['t'] == 'talk'):
         for a, b, c, j in s['cap']:
