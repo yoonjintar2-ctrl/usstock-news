@@ -22,6 +22,7 @@
 1. 대본: `video/palja/long/mk_DATE.py` 를 복사해 새로 쓴다 → `video/palja/long/DATE.json` 과 목소리 요청 `tts/typecast/palja_long_DATE.json`. 1편은 113줄·4,172자에 10분 1초(12분이면 5,000자쯤). push 하면 목소리가 2~3분 뒤 온다 → `daily.sh fetch`.
 2. 점검 `voicecheck.py`(메모리 때문에 3D와 같이 돌리지 않는다) → 나쁜 줄만 `_r` 로 세 번 읽혀 고른다.
 3. 그림: `cut.py` 한 장 50~90초, **한 번에 한 장씩 따로 실행**(여러 장이면 메모리 부족으로 죽는다). 매 편 새로 20장 안팎.
+   - **그림마다 목·소매를 2배로 확대해 확인한 뒤** 다음으로 간다(RUNBOOK_PALJA 의 한복 깃 규칙).
 4. `long.py 대본 음성 그림 결과 info|still|thumb` 로 배치 확인 → 만들기 6분.
 5. `palja.sh queue long-DATE 공개시각`. 파일은 95MB 아래(crf 21이면 10분에 70MB).
 - 예약 시각 변경은 이 연결로는 안 된다(권한 없음). 크롬 스튜디오에서 바꾼다.
