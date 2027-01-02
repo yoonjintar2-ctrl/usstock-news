@@ -64,8 +64,8 @@ def page(s, T, first, prop):
         mine = who[j] == c['me']; b = bubble(l[0], mine, c.get('red', [])); it.append((j, b, mine, y + 14)); y = it[-1][3] + b.shape[0]
     j = len(it) - 1; fr = memo.paper(W, H).copy(); v = T - st[j] if j >= 0 else 9; u = min(1, max(0, v / .2)); e = 1 - (1 - u) ** 3; vis = MID - TOP - 10; py = it[-2][3] + it[-2][1].shape[0] if j > 0 else 0
     off = (py - vis) * (1 - e) + (y - vis) * e if j else y - vis                # 새 말은 늘 아래(인물 바로 위)에서 올라온다
-    for q in it:
-        w0 = T - st[q[0]]; z = 1.; fa = 1. if first and q[0] == 0 else min(1, max(0, w0 / .16))      # 말풍선은 흔들지도 튕기지도 않는다(발행인 2027-01-02 21:20): 밀려 올라오며 나타난 뒤 가만히; yy = TOP + q[3] - off; h, w = q[1].shape[:2]
+    for q in it:                                                               # 말풍선은 흔들지도 튕기지도 않는다(발행인 2027-01-02 21:20)
+        w0 = T - st[q[0]]; z = 1.; fa = 1. if first and q[0] == 0 else min(1, max(0, w0 / .16)); yy = TOP + q[3] - off; h, w = q[1].shape[:2]
         if yy + h < TOP - 40: continue
         x = RR - w if q[2] else L; memo.put(fr, q[1], x + w / 2, yy + h / 2, z, fa if q[0] == j else .62)
     fr[:TOP - 16] = memo.paper(W, H)[:TOP - 16]; cv2.line(fr, (0, TOP - 16), (W, TOP - 16), (150, 140, 120), 4); fr[MID:] = stage(); cv2.line(fr, (0, MID), (W, MID), INK, 7)
