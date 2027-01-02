@@ -62,9 +62,10 @@ def main():
     J = json.load(open(sys.argv[1], encoding='utf-8')); V = sys.argv[2]; pick = sys.argv[sys.argv.index('--pick') + 1] if '--pick' in sys.argv else None; G = {}
     for it in J['items']:
         f = f"{V}/{it['id']}.wav"; t = hear(f); a, b = sound(it['text']), sound(t); m, e = pitch(f); G.setdefault(it['id'].split('__')[0], []).append((lev(a, b) / max(1, len(a)), t, it, f, m, e))
-    med = float(np.median([g[4] for l in G.values() for g in l if g[4]])); bad = 0; tot = []
+    V0 = lambda it: it.get('tc', {}).get('voice'); MD = {v: float(np.median([g[4] for l in G.values() for g in l if g[4] and V0(g[2]) == v] or [200])) for v in {V0(it) for it in J['items']}}; med = MD.get(None) or list(MD.values())[0]; bad = 0; tot = []
     if pick: os.makedirs(pick, exist_ok=True)
     for k, l in G.items():
+        med = MD[V0(l[0][2])]
         q = lambda g: g[0] + .25 * abs(np.log((g[4] or med) / med)) + (.05 if g[5] > 1.12 and '?' not in g[2]['text'] else 0); l.sort(key=q); e, t, it, f, m, en = l[0]; tot.append(e); no = e > .10; bad += no
         if pick: shutil.copy(f, f'{pick}/{k}.wav')
         w = ([f'높이 {m / med:.2f}배'] if m and abs(np.log(m / med)) > .28 else []) + (['끝이 올라감'] if en > 1.12 and '?' not in it['text'] else [])

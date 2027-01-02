@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy.signal import resample_poly
 H0 = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H0, '..', '..', '..'); KIT = os.environ.get('PIXEL_KIT', '/home/claude/pixel_kit'); sys.path.insert(0, KIT)
 import narr_prep, bgm_kit
-sys.path.insert(0, H0); import memo                                      # 수첩 종이 마무리(발행인 2027-01-02)
+sys.path.insert(0, H0); import memo, chat                                      # 수첩 종이 마무리(발행인 2027-01-02)
 SPEC, VO, OUT = sys.argv[1:4]; SP = json.load(open(SPEC, encoding='utf-8')); ART = os.path.join(R, 'video', 'palja', 'art')
 W, H, FPS, SR, CX = 1080, 1920, 30, 48000, 535
 cv2.setNumThreads(2); rng = random.Random(int(hashlib.md5(SP['vid'].encode()).hexdigest()[:8], 16))
@@ -48,6 +48,7 @@ def chunks(x, disp, say):
         b.append(min(g, key=lambda q: abs((q[0] + q[1]) / 2 - t))[1] - .03 if g else max(t, b[-1] + .2))
     b.append(len(x) / SR); return [(b[i], b[i + 1], disp[i]) for i in range(len(disp))]
 for q in SP['scenes']:
+    if q.get('chat'): q.update(style='photo', small='', big='', parts=[], img='next')
     if q.get('ask'): q.update(style='ink', small='', big='', parts=[])
 S = []; t = .12; voice = []
 for i, sc in enumerate(SP['scenes']):
@@ -56,7 +57,7 @@ for i, sc in enumerate(SP['scenes']):
     for j, (d, s) in enumerate(sc['lines']):
         x, sr = rd(f'{VO}/s{i:02d}_{j}_c1.wav'); x = narr_prep.clean(x, sr, s); x = np.asarray(x[0] if isinstance(x, tuple) else x, float); x = resample_poly(x, SR, sr)
         if j in sc.get('tel', []): from scipy.signal import butter, sosfilt; r0 = np.sqrt(np.mean(x ** 2)); x = sosfilt(butter(4, (420, 3000), 'band', fs=SR, output='sos'), x); x = np.tanh(x / max(1e-6, r0) * .9); x *= r0 / max(1e-6, np.sqrt(np.mean(x ** 2)))      # 전화기 속 목소리: "tel":[줄 번호]
-        ls.append([(t + a, t + b, c) for a, b, c in chunks(x, d.split('|'), s.split('|'))]); voice.append((t, x)); t += len(x) / SR + (.30 if len(syl_ := s) > 4 else .24)
+        ls.append([(t + a, t + b, c) for a, b, c in chunks(x, d.split('|'), s.split('|'))]); voice.append((t, x)); t += len(x) / SR + sc.get('gap', .22)
     t += .10; S.append(dict(sc, t0=st, t1=t, ls=ls))
 TOT = t + SP.get('tail', .25); S[-1]['t1'] = TOT + 1      # 마지막 말 뒤 0.35초에 뚝 끊는다(2026-12-27 발행인 참고 영상)
 for s in S:                                                              # 짧은 틈에는 앞 자막을 유지
@@ -115,6 +116,7 @@ def mix(path):
         if s.get('move') == 'beat': [put(fx, b, tone(62, .22, .07, .32)) or put(fx, b + .17, tone(55, .2, .06, .22)) for b in np.arange(s['t0'] + .5, s['t1'] - .3, .86)]
         for i, p in enumerate(s.get('shots', [])):
             if p.get('snd'): put(fx, (s['t0'] if i == 0 else s['ls'][p['line']][0][0] - .10) + p.get('sat', .02), sfx(p['snd']))
+        if s.get('chat'): [put(fx, l[0][0] - .10, tone(880 if s['who'].get(str(j)) == s['chat']['me'] else 620, .16, .05, .16)) for j, l in enumerate(s['ls'])]; [put(fx, s['ls'][int(j)][0][0] - .10, sfx(v)) for j, v in s.get('snds', {}).items()]
         for (tx, ty, w_, li) in s.get('tags', []): put(fx, s['ls'][li][0][0], tone(740, .2, .06, .14))
     q = bgm_kit.bgm(SP.get('bgm', 'kalimba'), TOT); q = q[0] if isinstance(q, tuple) and np.ndim(q[0]) > 1 else q; q = np.asarray(q, float); q = q.T if q.ndim == 2 and q.shape[0] < 5 else q; q = q.mean(1) if q.ndim == 2 else q
     sr0 = bgm_kit.SR; q = resample_poly(q, SR // math.gcd(SR, sr0), sr0 // math.gcd(SR, sr0)) if sr0 != SR else q; q = np.pad(q, (0, max(0, N - len(q))))[:N]; q *= .026 / max(1e-6, np.sqrt(np.mean(q ** 2)))
@@ -350,6 +352,10 @@ def scene(k, T):
         fr = memo.page(W, H, s['ask'], T - s['t0'], .35)
         for a0, b0, c in s['cap']:
             if a0 <= T < b0: paste(fr, cached(('c', c), lambda: caption(c)), CX, 1360); break
+        if SP.get('note') and T > TOT - 2.4: paste(fr, cached(('n', 'ink'), lambda: layer(SP['note'], PF('Bold', 42), C['ink'])), CX, 1480, al=.85)
+        return fr
+    if s.get('chat'):
+        fr = chat.page(s, T, k == 0, lambda e, z: prop(e, z)); paste(fr, cached('b', lambda: badge(st)), 160, 190, s=.82)
         if SP.get('note') and T > TOT - 2.4: paste(fr, cached(('n', 'ink'), lambda: layer(SP['note'], PF('Bold', 42), C['ink'])), CX, 1480, al=.85)
         return fr
     fr = shade(cam(s, T), st); tt = T - s['t0'] + (1.5 if k == 0 else 0); E = STY[st]

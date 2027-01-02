@@ -161,7 +161,7 @@ def run(job):
         t = clean(it['text']); chars += len(t)
         p = os.path.join(od, it['id'] + '.wav')
         if not os.path.exists(p):
-            q = {**tc, **it.get('tc', {})}; open(p, 'wb').write(to24k(tts(t, vid, model, q.get('emotion', 'normal'), q.get('tempo', 1.0), prev=it.get('prev'), nxt=it.get('next'), seed=q.get('seed'), inten=q.get('intensity', 1.0))))
+            q = {**tc, **it.get('tc', {})}; open(p, 'wb').write(to24k(tts(t, it.get('tc', {}).get('voice', vid), model, q.get('emotion', 'normal'), q.get('tempo', 1.0), prev=it.get('prev'), nxt=it.get('next'), seed=q.get('seed'), inten=q.get('intensity', 1.0))))
         print(f'{name}/{it["id"]} ok', flush=True)
     open(os.path.join(od, 'DONE'), 'w').write(time.strftime('%H:%M:%S'))
     zp = os.path.join(ROOT, 'out', name + '.zip')
